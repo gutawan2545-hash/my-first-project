@@ -6,8 +6,8 @@ import random, math
 
 W, H = 540, 960
 FONT_TH = 'font-family="IBM Plex Sans Thai, Noto Sans Thai, sans-serif"'
-FONT_HAND_TH = 'font-family="Sriracha, IBM Plex Sans Thai, sans-serif"'
-FONT_HAND_EN = 'font-family="Caveat, Sriracha, cursive"'
+FONT_HAND_TH = 'font-family="IBM Plex Sans Thai, Noto Sans Thai, sans-serif"'
+FONT_HAND_EN = 'font-family="Caveat, cursive"'
 
 # ------------------------------------------------------------------ filters / defs
 def lit_filter(fid, rim='#ffe2b8', dx=-3, dy=0, rim_op=.9, bounce=None, bdy=-3, bounce_op=.45, ao=.32, tint=None):

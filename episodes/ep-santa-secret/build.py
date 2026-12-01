@@ -75,13 +75,13 @@ chips = ''.join(f'<button type="button" class="chip" data-t="{s["t0"]}" data-i="
 PAGE = f'''<title>ความลับของซานตาคลอส</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;700&family=Inter:wght@500;600&family=Sriracha&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;700&family=Inter:wght@500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: a studio pre-production review for the channel owner
    IDEA the animatic reel and production bible of a small 2D film, laid out like a studio review sheet
    PICTURE the playable 9:16 animatic, with subtitles, grain and watermark, in the first screen
    COLOUR one night palette: ink-blue ground #0d0f14 / panel #1b1f2b (house sheet colour), lavender accent #b18cff, subtitle yellow #ffd84a
-   TYPE IBM Plex Sans Thai (house font) + Sriracha/Caveat for the in-frame handwriting
+   TYPE IBM Plex Sans Thai (house font, also all in-frame Thai) + Caveat for Latin handwriting
    LAYOUT laptop: player left, title + decisions right; phone: title, player, decisions, then sections stacked */
 :root{{color-scheme:dark;--bg:#0d0f14;--panel:#1b1f2b;--panel2:#151924;--ink:#e3e5ee;--muted:#9a9fb6;--line:#2a2e3a;--acc:#b18cff;--yel:#ffd84a;--ok:#7fd6a6;--warn:#ffb36b}}
 *{{box-sizing:border-box;min-width:0}}

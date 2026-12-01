@@ -1,0 +1,5 @@
+fr/
+render_*.log
+mix.wav
+out/body.mp4
+__pycache__/

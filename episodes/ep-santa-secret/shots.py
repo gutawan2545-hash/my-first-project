@@ -15,7 +15,7 @@ def tw(spec, inner, origin=None, cls=''):
 def labelband(y):
     return f'<rect x="-80" y="{y-60}" width="700" height="90" fill="#0b0812" opacity=".55" filter="url(#b16)"/>'
 
-def hand(text, x, y, size, col='#f4ead6', t0=0, t1=1, anchor='start', font=FONT_HAND_TH, weight=400, rot=0, extra=''):
+def hand(text, x, y, size, col='#f4ead6', t0=0, t1=1, anchor='start', font=FONT_HAND_TH, weight=600, rot=0, extra=''):
     tr = f' transform="rotate({rot} {x} {y})"' if rot else ''
     return (f'<g data-tw="w:0>1@{t0}-{t1}"><text x="{x}" y="{y}" font-size="{size}" fill="{col}" text-anchor="{anchor}" '
             f'font-weight="{weight}" {font}{tr} style="paint-order:stroke" stroke="#140c18" stroke-opacity=".55" stroke-width="3" {extra}>{text}</text></g>')
@@ -182,11 +182,7 @@ def s02a():
     forest_fg = forest_band(1010, 8, 7, 260, 380, ('#0b1224', '#141f3a', '#05080f', '#9fb0dc'))
     mapover = tw('o:1>0@0.1-1.3', '<rect x="-80" y="-80" width="700" height="1120" fill="url(#paperG)" opacity=".92"/>'
                  + f'<g transform="translate({300-KX*1.6:.0f},{(560-130)-KY*1.6:.0f}) scale(1.6)">{drawpath(finpath(),"#5a3a3a",2,0,0.01)}</g>')
-    label = (drawpath(f'M 344,428 C 380,380 400,340 420,300', '#f4ead6', 1.8, 1.4, 2.0)
-             + f'<g data-tw="o:0>1@1.3-1.5"><circle cx="344" cy="432" r="5" fill="#ffd84a"/><circle cx="344" cy="432" r="11" fill="none" stroke="#ffd84a" stroke-width="1.6" class="flick"/></g>'
-             + hand('Korvatunturi', 300, 286, 40, '#fff4dc', 1.8, 2.8, font=FONT_HAND_EN)
-             + hand('คอร์วาตุนตูริ · แลปแลนด์ ฟินแลนด์', 300, 312, 15, '#e6dcff', 2.5, 3.3))
-    body = (L(.1, sky) + L(.25, far) + L(.4, mtn + label) + L(.6, snowfield + forest_mid)
+    body = (L(.1, sky) + L(.25, far) + L(.4, mtn) + L(.6, snowfield + forest_mid)
             + L(.5, snow(31, 70, .6, 1.1, .6, dur=14)) + L(.8, snow(32, 40, 1.2, 2.0, .8, dur=10))
             + L(1.6, f'<g filter="url(#b8)">{forest_fg}</g>') + L(1.6, snow(33, 12, 3, 5, .7, blur='b2', dur=6))
             + mapover + grade('#1a2560', .25) + frame_finish('ตำนานฟินแลนด์'))
@@ -205,7 +201,11 @@ def s02b():
     mid = forest_band(640, 17, 30, 70, 130, ('#16223e', '#263862', '#0b1222', '#c9d6f2'), x0=-200, x1=760)
     near = forest_band(820, 18, 14, 200, 300, ('#0e172e', '#1a2848', '#060a14', '#b4c4ea'), x0=-300, x1=900)
     tops = forest_band(1080, 19, 8, 420, 560, ('#070c18', '#0e1628', '#03050a', '#8a9ac4'), x0=-400, x1=1000)
-    body = (L(.08, sky) + L(.2, fells()) + L(.35, mtn + cabin) + L(.6, snowfield + mid) + L(.55, snow(41, 60, .6, 1.1, .6, dur=13))
+    label = (drawpath('M 308,404 C 290,370 270,340 250,318', '#f4ead6', 1.8, .2, .7)
+             + f'<g data-tw="o:0>1@.1-.3"><circle cx="308" cy="406" r="5" fill="#ffd84a"/><circle cx="308" cy="406" r="11" fill="none" stroke="#ffd84a" stroke-width="1.6" class="flick"/></g>'
+             + hand('Korvatunturi', 236, 300, 42, '#fff4dc', .4, 1.4, anchor='middle', font=FONT_HAND_EN)
+             + hand('คอร์วาตุนตูริ · แลปแลนด์ ฟินแลนด์', 236, 326, 15, '#e6dcff', 1.0, 1.8, anchor='middle'))
+    body = (L(.08, sky) + L(.2, fells()) + L(.35, mtn + cabin + label) + L(.6, snowfield + mid) + L(.55, snow(41, 60, .6, 1.1, .6, dur=13))
             + L(1.0, near) + L(1.0, snow(42, 30, 1.3, 2.2, .8, dur=9)) + L(2.0, f'<g filter="url(#b4)">{tops}</g>') + L(2.0, snow(43, 10, 3, 5, .6, blur='b2', dur=5))
             + grade('#1a2560', .25) + frame_finish('ตำนานฟินแลนด์'))
     shot('s02b', 2, 'กล้องเคลื่อนผ่านยอดสนไปยังภูเขา', 11.2, 15.6, '-150 60 1.0>110 -10 1.12', body, key=2.4, trans='dis:.35',
