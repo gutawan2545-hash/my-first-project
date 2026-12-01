@@ -41,6 +41,11 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const Q = new URLSearchParams(location.search);
 const STILL = Q.has('still');
@@ -52,7 +57,7 @@ renderer.setPixelRatio(STILL ? 2 : Math.min(devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 0.98;
+renderer.toneMappingExposure = 0.9;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 frame.appendChild(renderer.domElement);
 
@@ -61,42 +66,22 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
 scene.environmentIntensity = 0.35;
 
-// ---------- backdrop: soft purple-grey studio with window-light gradient ----------
-function gradTex(stops, w = 4, h = 512) {
-  const c = document.createElement('canvas'); c.width = w; c.height = h;
-  const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, h);
-  stops.forEach(([o, col]) => gr.addColorStop(o, col));
-  g.fillStyle = gr; g.fillRect(0, 0, w, h);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
-}
-scene.background = gradTex([[0, '#2a2c44'], [0.55, '#3a3650'], [1, '#1d1f2c']]);
-scene.fog = new THREE.Fog(0x2b2a3e, 6, 14);
-
-const floor = new THREE.Mesh(new THREE.CircleGeometry(6, 64),
-  new THREE.MeshStandardMaterial({ color: 0xc9c6d3, roughness: 0.35, metalness: 0.0 }));
-floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
-// marble veining ring (the interlocked-ring motif on the floor)
-for (const dx of [-0.32, 0.32]) {
-  const r = new THREE.Mesh(new THREE.TorusGeometry(1.25, 0.012, 8, 128),
-    new THREE.MeshStandardMaterial({ color: 0x8f8ca0, roughness: 0.4 }));
-  r.rotation.x = -Math.PI / 2; r.position.set(dx, 0.002, 0.1); r.receiveShadow = true; scene.add(r);
-}
-
-// ---------- lights ----------
-scene.add(new THREE.HemisphereLight(0x9aa3d6, 0x3a2e3a, 0.55));
-const key = new THREE.DirectionalLight(0xfff1e6, 2.1);       // warm-white candle/key from front-left
-key.position.set(-2.4, 3.6, 3.2); key.castShadow = true;
-key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6; key.shadow.bias = -0.0004;
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+// ---------- lights: warm candle key, cool moonlight rim from the windows ----------
+scene.add(new THREE.HemisphereLight(0x8f9ad0, 0x4a3226, 0.45));
+const key = new THREE.DirectionalLight(0xffd6b0, 2.6);
+key.position.set(-3.2, 2.6, 2.0); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 8; key.shadow.bias = -0.0004;
 Object.assign(key.shadow.camera, { left: -2, right: 2, top: 2.6, bottom: -0.4, near: 0.5, far: 12 });
 scene.add(key);
-const fill = new THREE.DirectionalLight(0xd8c8ff, 0.7); fill.position.set(3, 1.6, 2.5); scene.add(fill);
-const rimL = new THREE.DirectionalLight(0x9fb4ff, 2.2); rimL.position.set(-2.5, 2.4, -3); scene.add(rimL); // moonlight from window behind
-const rimR = new THREE.DirectionalLight(0xc0b8ff, 1.8); rimR.position.set(2.8, 2.2, -2.6); scene.add(rimR);
+const fill = new THREE.DirectionalLight(0xffc8a0, 0.5); fill.position.set(3, 1.2, 2.5); scene.add(fill);
+const rimL = new THREE.DirectionalLight(0x8fb0ff, 3.0); rimL.position.set(-2.2, 2.6, -3); scene.add(rimL);
+const rimR = new THREE.DirectionalLight(0x9fb0ff, 2.6); rimR.position.set(2.6, 2.4, -2.6); scene.add(rimR);
 
 // ---------- materials ----------
 const M = {
-  skinBride: skinMat(0xf3cfb6),
-  skinGroom: skinMat(0xeecab0),
+  skinBride: skinMat(0xf2c09c),
+  skinGroom: skinMat(0xeab894),
   hair: new THREE.MeshPhysicalMaterial({ color: 0x141017, roughness: 0.32, clearcoat: 0.5, clearcoatRoughness: 0.35, sheen: 0.6, sheenColor: new THREE.Color(0x4a4458) }),
   eyeWhite: null,
   lash: new THREE.MeshStandardMaterial({ color: 0x0c0a0e, roughness: 0.6 }),
@@ -115,6 +100,7 @@ const M = {
   shoe: new THREE.MeshPhysicalMaterial({ color: 0x0b0b0e, roughness: 0.2, clearcoat: 1 }),
   brow: new THREE.MeshStandardMaterial({ color: 0x1b1418, roughness: 0.8 }),
   mole: new THREE.MeshStandardMaterial({ color: 0x5a3a34, roughness: 0.8 }),
+  crease: new THREE.MeshStandardMaterial({ color: 0xb07862, roughness: 0.7 }),
 };
 
 function skinMat(hex) {
@@ -123,8 +109,8 @@ function skinMat(hex) {
 }
 function skinMat1(hex, vc) {
   const m = new THREE.MeshPhysicalMaterial({
-    color: vc ? 0xffffff : hex, vertexColors: vc, roughness: 0.52,
-    sheen: 0.3, sheenRoughness: 0.6, sheenColor: new THREE.Color(0xff9c88),
+    color: vc ? 0xffffff : hex, vertexColors: vc, roughness: 0.48,
+    sheen: 0.25, sheenRoughness: 0.6, clearcoat: 0.08, clearcoatRoughness: 0.5, sheenColor: new THREE.Color(0xff9c88),
     emissive: new THREE.Color(0xff6a50), emissiveIntensity: 0.035,
   });
   m.userData.base = new THREE.Color(hex);
@@ -133,8 +119,8 @@ function skinMat1(hex, vc) {
     s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_end>', `
       #include <lights_fragment_end>
       float sss = pow(1.0 - abs(dot(normalize(normal), normalize(vViewPosition))), 2.0);
-      reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(0.55, 0.16, 0.10) * 0.22;
-      reflectedLight.directDiffuse += diffuseColor.rgb * vec3(0.5, 0.12, 0.08) * sss * 0.25;
+      reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(0.6, 0.18, 0.1) * 0.3;
+      reflectedLight.directDiffuse += diffuseColor.rgb * vec3(0.7, 0.2, 0.1) * sss * 0.45;
     `);
   };
   return m;
@@ -174,7 +160,6 @@ function eyeTex(irisA, irisB, lashy) {
 }
 
 // ---------- geometry helpers ----------
-const V = (x, y, z) => new THREE.Vector3(x, y, z);
 function mesh(geo, mat, parent, pos, rot, scl) {
   const m = new THREE.Mesh(geo, mat); m.castShadow = true; m.receiveShadow = true;
   if (pos) m.position.copy(pos); if (rot) m.rotation.set(...rot); if (scl) m.scale.set(...scl);
@@ -224,79 +209,88 @@ function strand(parent, pts, w0, w1, thick, mat, twist = 0) {
 }
 
 // ---------- head ----------
-// narrow face, long chin, clear jaw (owner's rule for this episode)
-function headGeo(R, opts = {}) {
-  const g = new THREE.SphereGeometry(R, 96, 72), p = g.attributes.position, v = new THREE.Vector3();
-  const jaw = opts.jaw ?? 0.3, chinDrop = opts.chinDrop ?? 0.22;
+// One sculpted mesh: nose, lips, cheeks, brow ridge and eye sockets are pushed out of the
+// skull itself (animated-film look), then painted: lips, blush, nose tip, eyeshadow, mouth line.
+const gs = (x, y, cx, cy, sx, sy) => Math.exp(-((x - cx) ** 2) / (2 * sx * sx) - ((y - cy) ** 2) / (2 * sy * sy));
+function headGeo(R, o) {
+  const g = new THREE.SphereGeometry(R, 180, 140), p = g.attributes.position, v = new THREE.Vector3();
+  const jaw = o.shape.jaw, chinDrop = o.shape.chinDrop, sm = o.smile, sk = o.smirk;
+  const col = new Float32Array(p.count * 3), c = new THREE.Color();
+  const base = o.skin.userData.base, lipC = new THREE.Color(o.lipCol), blush = new THREE.Color(o.blush),
+    shade = new THREE.Color(o.shade), shadow = new THREE.Color(o.eyeShadow), line = new THREE.Color(o.lineCol);
   for (let i = 0; i < p.count; i++) {
     v.fromBufferAttribute(p, i).divideScalar(R);
     let { x, y, z } = v;
-    x *= 0.8; z *= 0.9;
+    const front = THREE.MathUtils.smoothstep(z, 0.25, 0.7);
+    const ax = Math.abs(x);
+    const groove = (xx) => -0.455 + sm * xx * xx + sk * xx;     // mouth line with smile / smirk
+    let d = 0;
+    d += 0.07 * gs(x, y, 0, -0.02, 0.07, 0.16);                // nose bridge
+    d += 0.16 * gs(x, y, 0, -0.2, 0.09, 0.07);               // nose bulb
+    d += 0.05 * gs(ax, y, 0.11, -0.245, 0.055, 0.045);         // nostril wings
+    d -= 0.02 * gs(ax, y, 0.07, -0.285, 0.03, 0.02);           // nostril holes
+    d += o.lipUp * 1.5 * gs(x, y, 0, groove(x) + 0.04, 0.15, 0.03); // upper lip
+    d += o.lipLo * 1.4 * gs(x, y, 0, groove(x) - 0.05, 0.12, 0.038);  // lower lip
+    d -= 0.04 * gs(x, y - groove(x), 0, 0, 0.18, 0.01);       // mouth seam
+    d -= 0.012 * gs(x, y, 0, -0.34, 0.045, 0.04);              // philtrum
+    d += 0.065 * gs(ax, y, 0.42, -0.2, 0.17, 0.15);            // round cheeks
+    d += 0.035 * gs(ax, y, 0.37, 0.25, 0.2, 0.05);             // brow ridge
+    d -= 0.1 * gs(ax, y, 0.41, 0.05, 0.14, 0.1);               // eye sockets
+    d += 0.04 * gs(x, y, 0, -0.8, 0.16, 0.1);                  // chin ball
+    x += x * d * front * 0.3; y += y * d * front * 0.05; z += d * front;
+    x *= 0.82; z *= 0.9;
     if (y < 0) {
-      const t = -y; // 0..1 towards chin
-      const narrow = 1 - jaw * Math.pow(t, 1.6);
-      x *= narrow; z *= 1 - 0.18 * Math.pow(t, 2);
-      y *= 1 + chinDrop * t;              // longer chin
-      if (z > 0) z += 0.06 * t * (1 - Math.abs(x) * 2); // chin forward
+      const t = -y, narrow = 1 - jaw * Math.pow(t, 1.6);
+      x *= narrow; z *= 1 - 0.16 * t * t; y *= 1 + chinDrop * t;
     }
-    if (z > 0 && y > -0.2 && y < 0.25) z += 0.03 * Math.exp(-((y + 0.05) ** 2) / 0.02) * (1 - Math.abs(x)); // cheek/brow volume
-    if (z > 0.5 && Math.abs(x) > 0.12 && Math.abs(x) < 0.5 && y > -0.1 && y < 0.22) z -= 0.05 * Math.sin(Math.PI * (y + 0.1) / 0.32); // eye sockets plane
-    v.set(x, y, z).multiplyScalar(R);
-    p.setXYZ(i, v.x, v.y, v.z);
+    p.setXYZ(i, x * R, y * R, z * R);
+    // paint (in the undeformed sphere coords, so it lines up with the sculpt)
+    const ux = v.x, uy = v.y, uax = Math.abs(ux), fw = THREE.MathUtils.smoothstep(v.z, 0.3, 0.7);
+    c.copy(base);
+    c.lerp(blush, o.blushK * fw * gs(uax, uy, 0.43, -0.2, 0.15, 0.11));
+    c.lerp(blush, 0.35 * o.blushK * fw * gs(ux, uy, 0, -0.2, 0.08, 0.06));
+    c.lerp(shadow, o.shadowK * fw * gs(uax, uy, 0.41, 0.12, 0.17, 0.07));
+    const lipW = Math.max(gs(ux, uy, 0, groove(ux) + 0.04, 0.145, 0.03), gs(ux, uy, 0, groove(ux) - 0.045, 0.12, 0.036));
+    c.lerp(lipC, fw * THREE.MathUtils.smoothstep(lipW, 0.25, 0.55));
+    c.lerp(line, fw * 0.8 * gs(ux, uy - groove(ux), 0, 0, 0.17, 0.008));
+    c.lerp(shade, 0.45 * THREE.MathUtils.smoothstep(-uy, 0.7, 1.0));
+    col.set([c.r, c.g, c.b], i * 3);
   }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
   g.computeVertexNormals(); return g;
 }
 
 function buildFace(head, R, o) {
   const skin = o.skin;
-  const hg = headGeo(R, o.shape);
-  paintSkin(hg, skin.userData.base, [
-    { at: V(-R * 0.48, -R * 0.22, R * 0.62), r: R * 0.34, col: new THREE.Color(o.blush), k: o.blushK },
-    { at: V(R * 0.48, -R * 0.22, R * 0.62), r: R * 0.34, col: new THREE.Color(o.blush), k: o.blushK },
-    { at: V(0, -R * 1.2, R * 0.2), r: R * 0.6, col: new THREE.Color(o.shade), k: 0.5 },
-  ]);
-  mesh(hg, skin.userData.head, head);
+  mesh(headGeo(R, o), skin.userData.head, head);
   // ears
-  for (const s of [-1, 1]) mesh(new THREE.SphereGeometry(R * 0.2, 24, 16), skin, head, V(s * R * 0.78, -R * 0.05, -R * 0.02), [0, s * 0.4, 0], [0.45, 1, 0.6]);
-  // nose (small, soft bridge)
-  mesh(new THREE.SphereGeometry(R * 0.085, 24, 16), skin, head, V(0, -R * 0.2, R * 0.86), null, [1.15, 0.75, 1]);
-  mesh(new THREE.SphereGeometry(R * 0.06, 24, 16), skin, head, V(0, -R * 0.06, R * 0.84), null, [0.8, 1.8, 0.9]);
-  // eyes
+  for (const s of [-1, 1]) {
+    mesh(new THREE.SphereGeometry(R * 0.22, 32, 20), skin, head, V(s * R * 0.8, -R * 0.06, -R * 0.02), [0, s * 0.45, 0], [0.42, 1, 0.66]);
+  }
+  // eyes: big, glossy, set into the sockets, with thick lids and a crease
   const er = R * o.eyeR, eyeMat = new THREE.MeshPhysicalMaterial({ map: eyeTex(o.irisA, o.irisB), roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.02 });
   for (const s of [-1, 1]) {
-    const eg = new THREE.Group(); eg.position.set(s * R * 0.33, R * 0.04, R * 0.665); eg.rotation.y = s * 0.16; eg.scale.set(1, 1, 0.85); head.add(eg);
-    const ball = mesh(new THREE.SphereGeometry(er, 48, 32), eyeMat, eg, null, [o.lookY ?? 0, o.lookX ?? 0, 0], [1.0, 0.92, 1]);
-    // catchlights (two sparkles for the bride)
+    const eg = new THREE.Group(); eg.position.set(s * R * 0.335, R * 0.035, R * o.eyeZ); eg.rotation.y = s * 0.2; eg.scale.set(1, o.eyeH ?? 1, 0.85); head.add(eg);
+    mesh(new THREE.SphereGeometry(er, 48, 32), eyeMat, eg, null, [o.lookY ?? 0, o.lookX ?? 0, 0]);
     for (const [hx, hy, hs] of o.sparkle) mesh(new THREE.SphereGeometry(er * hs, 12, 8),
       new THREE.MeshBasicMaterial({ color: 0xffffff }), eg, V(er * hx, er * hy, er * 0.97));
-    // upper lid: skin shell covering top part of the eyeball, tilted (lid heaviness)
-    const lid = mesh(new THREE.SphereGeometry(er * 1.08, 48, 24, 0, Math.PI * 2, 0, o.lidCover), skin, eg, null, [o.lidTilt, 0, s * o.lidSlant]);
-    // lash line along the lid edge (thicker toward the outer corner)
-    const eu = new THREE.Euler(o.lidTilt, 0, s * o.lidSlant), lp = [];
-    for (let k = 0; k <= 12; k++) {
-      const az = (-0.58 + k / 12 * 1.16) * Math.PI, th = o.lidCover, rr = er * 1.1;
-      lp.push(V(Math.sin(th) * Math.sin(az) * rr, Math.cos(th) * rr, Math.sin(th) * Math.cos(az) * rr).applyEuler(eu));
+    const eu = new THREE.Euler(o.lidTilt, 0, s * o.lidSlant);
+    const lid = mesh(new THREE.SphereGeometry(er * 1.1, 48, 24, 0, Math.PI * 2, 0, o.lidCover), skin, eg); lid.rotation.copy(eu);
+    // lower lid: thin skin rim
+    const low = mesh(new THREE.SphereGeometry(er * 1.06, 48, 16, 0, Math.PI * 2, Math.PI - 0.55, 0.55), skin, eg); low.rotation.set(-0.35, 0, 0);
+    const edge = (th, rr, a0, a1) => { const pts = []; for (let k = 0; k <= 14; k++) { const az = (a0 + k / 14 * (a1 - a0)) * Math.PI; pts.push(V(Math.sin(th) * Math.sin(az) * rr, Math.cos(th) * rr, Math.sin(th) * Math.cos(az) * rr).applyEuler(eu)); } return pts; };
+    tube(eg, edge(o.lidCover, er * 1.11, -0.56, 0.56), er * o.lashW, M.lash, 32, 6);          // lash line
+    tube(eg, edge(o.lidCover - 0.38, er * 1.13, -0.42, 0.45), er * 0.025, M.crease, 32, 5);  // lid crease
+    if (o.lashes) for (let k = 0; k < 4; k++) {
+      const az = (0.18 + k * 0.11) * Math.PI * s, th = o.lidCover, rr = er * 1.12;
+      const at = V(Math.sin(th) * Math.sin(az) * rr, Math.cos(th) * rr, Math.sin(th) * Math.cos(az) * rr).applyEuler(eu);
+      mesh(new THREE.ConeGeometry(er * 0.04, er * (0.22 + k * 0.04), 6), M.lash, eg, at, [0.9, 0, -s * (0.5 + k * 0.22)]);
     }
-    tube(eg, lp, er * o.lashW, M.lash, 32, 6);
-    // flick lashes at outer corner
-    if (o.lashes) for (let k = 0; k < 3; k++) {
-      const c = mesh(new THREE.ConeGeometry(er * 0.045, er * (0.3 - k * 0.06), 8), M.lash, eg,
-        V(s * er * (0.95 - k * 0.22), er * (0.55 + k * 0.12), er * (0.35 + k * 0.25)), [0.3, 0, -s * (1.05 - k * 0.25)]);
-    }
-    if (o.lowerLid) mesh(new THREE.TorusGeometry(er * 0.98, er * 0.035, 6, 32, Math.PI * 0.8), skin, eg, V(0, 0, 0), [Math.PI / 2 + 0.55, 0, Math.PI * 0.1 + Math.PI]);
-    // brow
-    const by = R * 0.3, bx = s * R * 0.33;
-    tube(head, [V(bx - s * R * 0.15, by + R * o.browIn, R * 0.83), V(bx, by + R * 0.04, R * 0.82), V(bx + s * R * 0.16, by - R * 0.01, R * 0.72)], R * o.browW, M.brow, 24, 6);
+    // brow: soft tapered hair stroke
+    const by = R * 0.33, bx = s * R * 0.34;
+    tube(head, [V(bx - s * R * 0.17, by + R * o.browIn, R * 0.86), V(bx, by + R * 0.06, R * 0.86), V(bx + s * R * 0.18, by + R * 0.0, R * 0.72)], R * o.browW, M.brow, 24, 6);
   }
-  // mouth
-  const my = -R * 0.5, mz = R * 0.83;
-  const lip = o.lip;
-  mesh(new THREE.SphereGeometry(R * 0.11, 32, 16), lip, head, V(0, my - R * 0.035, mz - R * 0.035), [0.2, 0, 0], [1.0, o.lipLower, 0.45]);
-  mesh(new THREE.SphereGeometry(R * 0.1, 32, 16), lip, head, V(0, my + R * 0.022, mz - R * 0.03), [-0.2, 0, 0], [1.05, o.lipUpper, 0.42]);
-  // smile line (corner lift, one side for smirk)
-  const sm = o.smirk;
-  tube(head, [V(-R * 0.15, my + R * (0.02 + sm[0]), mz - R * 0.04), V(0, my - R * 0.005, mz + R * 0.035), V(R * 0.15, my + R * (0.02 + sm[1]), mz - R * 0.04)], R * 0.012, new THREE.MeshStandardMaterial({ color: 0x5a2a2c }), 24, 6);
-  if (o.mole) mesh(new THREE.SphereGeometry(R * 0.022, 12, 8), M.mole, head, V(o.mole * R * 0.36, -R * 0.2, R * 0.8));
+  if (o.mole) mesh(new THREE.SphereGeometry(R * 0.02, 12, 8), M.mole, head, V(o.mole * R * 0.37, -R * 0.24, R * 0.83));
 }
 
 // ---------- bride ----------
@@ -349,12 +343,13 @@ function buildBride() {
   mesh(new THREE.OctahedronGeometry(0.005), M.gem, B, V(0.035, 0.965, 0.186));
 
   // head
-  const H = new THREE.Group(); H.position.set(0, 1.462, 0.008); B.add(H);
+  const H = new THREE.Group(); H.position.set(0, 1.448, 0.01); B.add(H);
   buildFace(H, R, {
-    skin: sk, shape: { jaw: 0.24, chinDrop: 0.17 }, blush: 0xf2a0a0, blushK: 0.45, shade: 0xe0b098,
-    eyeR: 0.235, irisA: '#3a2418', irisB: '#8a5a3a', sparkle: [[-0.28, 0.32, 0.17], [0.22, -0.18, 0.08]],
-    lidCover: 0.95, lidTilt: 0.26, lidSlant: 0.1, lashW: 0.07, lashes: true, lowerLid: true,
-    browIn: 0.0, browW: 0.022, lip: M.lipBride, lipUpper: 0.42, lipLower: 0.55, smirk: [0.035, 0.035], mole: 1,
+    skin: sk, shape: { jaw: 0.2, chinDrop: 0.14 }, blush: 0xf08a7a, blushK: 0.5, shade: 0xc98a6e,
+    eyeShadow: 0xc98a86, shadowK: 0.35, lipCol: 0xc85a66, lineCol: 0x7a2c32, lipUp: 0.04, lipLo: 0.055, smile: 0.9, smirk: 0,
+    eyeR: 0.26, eyeZ: 0.58, eyeH: 1.0, irisA: '#4a2a18', irisB: '#a8703e', sparkle: [[-0.3, 0.3, 0.17], [0.24, -0.2, 0.08]],
+    lidCover: 0.92, lidTilt: 0.2, lidSlant: 0.12, lashW: 0.075, lashes: true,
+    browIn: 0.0, browW: 0.024, mole: 1,
   });
   // hair: cap + centre-ish part + long straight curtains
   const hm = M.hair;
@@ -433,12 +428,13 @@ function buildGroom() {
   mesh(new THREE.CylinderGeometry(0.05, 0.055, 0.05, 24), M.shirt, G, V(0, 1.44, 0));
   mesh(new THREE.CylinderGeometry(0.042, 0.047, 0.09, 24), sk, G, V(0, 1.49, 0));
   // head
-  const H = new THREE.Group(); H.position.set(0, 1.6, 0.012); G.add(H);
+  const H = new THREE.Group(); H.position.set(0, 1.585, 0.014); G.add(H);
   buildFace(H, R, {
-    skin: sk, shape: { jaw: 0.22, chinDrop: 0.17 }, blush: 0xeaa090, blushK: 0.18, shade: 0xd8aa94,
-    eyeR: 0.2, irisA: '#1c1210', irisB: '#3a2a22', sparkle: [[-0.25, 0.25, 0.1]], lookX: 0.12,
-    lidCover: 1.0, lidTilt: 0.62, lidSlant: -0.12, lashW: 0.06, lashes: false, lowerLid: true,
-    browIn: -0.03, browW: 0.03, lip: M.lipGroom, lipUpper: 0.32, lipLower: 0.42, smirk: [0.0, 0.05], mole: 0,
+    skin: sk, shape: { jaw: 0.2, chinDrop: 0.15 }, blush: 0xe08a74, blushK: 0.28, shade: 0xc08468,
+    eyeShadow: 0xb07a6a, shadowK: 0.2, lipCol: 0xc88274, lineCol: 0x6a3a32, lipUp: 0.025, lipLo: 0.04, smile: 0.6, smirk: 0.08,
+    eyeR: 0.23, eyeZ: 0.58, eyeH: 0.92, irisA: '#24160f', irisB: '#5a3a26', sparkle: [[-0.28, 0.24, 0.12]], lookX: 0.12,
+    lidCover: 1.0, lidTilt: 0.36, lidSlant: -0.14, lashW: 0.065, lashes: false,
+    browIn: -0.04, browW: 0.034, mole: 0,
   });
   // hair: short, side-swept, volume on top
   const hm = M.hair;
@@ -457,6 +453,64 @@ function buildGroom() {
 
 function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
+// ---------- backdrop: the ceremony hall at night (kept simple, it sits in the depth-of-field blur) ----------
+function gradTex(stops, w = 4, h = 512) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, h);
+  stops.forEach(([o, col]) => gr.addColorStop(o, col));
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+scene.background = new THREE.Color(0x1a1620);
+const hall = new THREE.Group(); scene.add(hall);
+const wallM = new THREE.MeshStandardMaterial({ color: 0x7d7068, roughness: 0.85 });
+mesh(new THREE.PlaneGeometry(14, 8), wallM, hall, V(0, 4, -4));
+// three tall arched windows: night sky, moon in the middle one
+function archShape(w, h) { const sh = new THREE.Shape(); sh.moveTo(-w / 2, 0); sh.lineTo(-w / 2, h - w / 2); sh.absarc(0, h - w / 2, w / 2, Math.PI, 0, true); sh.lineTo(w / 2, 0); sh.closePath(); return sh; }
+const skyTex = gradTex([[0, '#0e1638'], [0.6, '#22306a'], [1, '#3a3f78']]);
+for (const [x, w, h] of [[-2.2, 1.1, 3.6], [0, 1.8, 5.2], [2.2, 1.1, 3.6]]) {
+  mesh(new THREE.ShapeGeometry(archShape(w + 0.25, h + 0.12), 32), new THREE.MeshStandardMaterial({ color: 0x9a8e84, roughness: 0.5 }), hall, V(x, 0.4, -3.98));
+  const sky = mesh(new THREE.ShapeGeometry(archShape(w, h), 32), new THREE.MeshBasicMaterial({ map: skyTex }), hall, V(x, 0.45, -3.96));
+  // mullions
+  for (let k = 1; k < (w > 1.5 ? 5 : 3); k++) mesh(new THREE.BoxGeometry(0.025, h, 0.02), wallM, hall, V(x - w / 2 + k * w / (w > 1.5 ? 5 : 3), 0.45 + h / 2, -3.95));
+  for (let k = 1; k < 8; k++) mesh(new THREE.BoxGeometry(w, 0.025, 0.02), wallM, hall, V(x, 0.45 + k * h / 8, -3.95));
+}
+mesh(new THREE.CircleGeometry(0.32, 48), new THREE.MeshBasicMaterial({ color: 0xe8ecff }), hall, V(0.15, 3.7, -3.97));
+// stars / city lights through the glass
+{ const sg = new THREE.BufferGeometry(), sp = [], r = mulberry(5); for (let i = 0; i < 120; i++) { const w = [-2.2, 0, 2.2][i % 3]; sp.push(w + (r() - 0.5) * (w ? 1 : 1.7), 0.6 + r() * 4.4, -3.94); }
+  sg.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
+  hall.add(new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xfff0d8, size: 0.03, transparent: true, opacity: 0.8 }))); }
+// curtains: soft folds of ivory satin either side
+const curtM = new THREE.MeshPhysicalMaterial({ color: 0xb8a894, roughness: 0.55, sheen: 0.6, sheenColor: new THREE.Color(0xfff2dd) });
+for (const s0 of [-1, 1]) for (let k = 0; k < 7; k++) mesh(new THREE.CylinderGeometry(0.12, 0.16, 6, 24), curtM, hall, V(s0 * (2.9 + k * 0.17), 3, -3.6 + k * 0.05));
+// candelabras with real warm light
+const flameM = new THREE.MeshBasicMaterial({ color: 0xffd9a0 });
+for (const [x, z] of [[-1.35, -3.2], [1.35, -3.2], [-2.6, -1.8], [2.6, -1.8]]) {
+  mesh(new THREE.CylinderGeometry(0.03, 0.08, 1.6, 16), M.silver, hall, V(x, 0.8, z));
+  for (const dx of [-0.22, 0, 0.22]) {
+    mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.28, 12), new THREE.MeshStandardMaterial({ color: 0xf4efe6, roughness: 0.6 }), hall, V(x + dx, 1.76, z));
+    mesh(new THREE.SphereGeometry(0.018, 12, 8), flameM, hall, V(x + dx, 1.93, z), null, [0.7, 1.6, 0.7]);
+  }
+  const pl = new THREE.PointLight(0xffb878, 1.6, 4.5, 2); pl.position.set(x, 2.0, z); hall.add(pl);
+}
+// rose arrangements (white and blush) behind the couple
+const roseW = new THREE.MeshPhysicalMaterial({ color: 0xf6eee8, roughness: 0.6, sheen: 1, sheenColor: new THREE.Color(0xffffff) });
+const roseP = new THREE.MeshPhysicalMaterial({ color: 0xf0c4c4, roughness: 0.6, sheen: 1, sheenColor: new THREE.Color(0xffe0e0) });
+{ const r = mulberry(9); for (const x of [-1.0, 1.0]) for (let i = 0; i < 40; i++) {
+  const a = r() * Math.PI, rr = 0.35 * Math.sqrt(r());
+  mesh(new THREE.SphereGeometry(0.06 + r() * 0.03, 16, 12), r() < 0.35 ? roseP : roseW, hall, V(x + Math.cos(a) * rr * 1.4, 1.25 + Math.sin(a) * rr, -2.6 + (r() - 0.5) * 0.3));
+} }
+for (const x of [-1.0, 1.0]) mesh(new THREE.CylinderGeometry(0.08, 0.14, 1.2, 16), M.silver, hall, V(x, 0.6, -2.6));
+
+const floor = new THREE.Mesh(new THREE.CircleGeometry(9, 64),
+  new THREE.MeshStandardMaterial({ color: 0xd9d4d0, roughness: 0.28, metalness: 0.0 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+for (const dx of [-0.32, 0.32]) {
+  const r = new THREE.Mesh(new THREE.TorusGeometry(1.25, 0.012, 8, 128),
+    new THREE.MeshStandardMaterial({ color: 0x9a96a6, roughness: 0.4 }));
+  r.rotation.x = -Math.PI / 2; r.position.set(dx, 0.002, 0.1); r.receiveShadow = true; scene.add(r);
+}
+
 const bride = buildBride(); bride.position.set(-0.27, 0, 0); bride.rotation.y = 0.12; scene.add(bride);
 const groom = buildGroom(); groom.position.set(0.32, 0, -0.08); groom.rotation.y = -0.14; scene.add(groom);
 
@@ -469,23 +523,31 @@ scene.add(dust);
 
 // ---------- camera ----------
 const camera = new THREE.PerspectiveCamera(30, 9 / 16, 0.05, 50);
+let AP = 0.004;
 const VIEWS = {
-  front: { p: [0, 1.15, 4.6], t: [0, 0.98, 0] },
-  bride: { p: [-0.2, 1.52, 1.05], t: [-0.27, 1.42, 0] },
-  groom: { p: [0.28, 1.62, 1.1], t: [0.3, 1.55, 0] },
+  front: { p: [0, 1.2, 4.6], t: [0, 1.0, 0] },
+  bride: { p: [-0.17, 1.48, 1.0], t: [-0.26, 1.39, 0.1], ap: 0.0012 },
+  groom: { p: [0.27, 1.6, 1.0], t: [0.31, 1.52, 0.06], ap: 0.0012 },
   side: { p: [-2.3, 1.4, 3.6], t: [0, 1.0, 0] },
 };
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.enabled = !STILL;
-function setView(n) { const v = VIEWS[n]; camera.position.set(...v.p); controls.target.set(...v.t); controls.update(); }
+function setView(n) { const v = VIEWS[n]; AP = v.ap ?? 0.004; camera.position.set(...v.p); controls.target.set(...v.t); controls.update(); }
 setView(Q.get('view') || 'front');
 document.querySelectorAll('button[data-v]').forEach(b => b.onclick = () => {
   document.querySelectorAll('button[data-v]').forEach(x => x.classList.toggle('on', x === b)); setView(b.dataset.v);
 });
 
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bokeh = new BokehPass(scene, camera, { focus: 4.6, aperture: 0.004, maxblur: 0.012 });
+composer.addPass(bokeh);
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(512, 512), 0.22, 0.5, 1.6));
+composer.addPass(new OutputPass());
+function refocus() { bokeh.uniforms.focus.value = camera.position.distanceTo(controls.target); bokeh.uniforms.aperture.value = AP; }
 function size() {
   const w = frame.clientWidth, h = frame.clientHeight;
-  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  renderer.setSize(w, h, false); composer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
 }
 new ResizeObserver(size).observe(frame); size();
 
@@ -493,10 +555,10 @@ let t0 = performance.now();
 function loop(now) {
   const t = (now - t0) / 1000;
   dust.rotation.y = t * 0.02; dust.position.y = Math.sin(t * 0.3) * 0.02;
-  controls.update(); renderer.render(scene, camera);
+  controls.update(); refocus(); composer.render();
   if (!STILL) requestAnimationFrame(loop);
 }
-if (STILL) { size(); renderer.render(scene, camera); window.__done = true; } else requestAnimationFrame(loop);
+if (STILL) { size(); refocus(); composer.render(); window.__done = true; } else requestAnimationFrame(loop);
 </script>
 </body>
 </html>
