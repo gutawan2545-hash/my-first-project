@@ -5,19 +5,20 @@ import random, math
 from world import *
 
 def palette(stage, time):
+    """v2: bright imperial palette. Red lacquer, painted teal beams with gold, green-glazed tiles, white marble."""
     new = stage >= 2
-    p = dict(
-        wall='#ece6da' if new else '#a49b96', wall_s='#cdc4b6' if new else '#8a807e',
-        col='#4a3226' if new else '#7a5048', col_l='#6a4836' if new else '#93685c',
-        beam='#3f2c24' if new else '#6a4a44', band='#5f8f80' if new else '#7a8682',
-        roof='#3d3f4a' if new else '#57545e', roof_l='#585b68' if new else '#6c6872', roof_d='#2a2b33' if new else '#423f48',
-        lattice='#4a3226' if new else '#6a4a42', paper='#f1ece2' if new else '#b8afa4',
-        base='#a7a39c' if new else '#8e8780', base_s='#86827c' if new else '#726c66',
-        ground='#b5b0a7' if stage >= 3 else ('#9a8f7c' if stage >= 1 else '#8d8270'),
-        moss='#7f9a6e', grass='#7c8758' if stage == 0 else '#8a9468', step='#b9b4ab',
-    )
+    if new:
+        p = dict(wall='#f3e8d8', wall_s='#dccdb6', panel='#b23a30', col='#c0342c', col_l='#e05a46', beam='#2f7480', band='#e2b85a',
+                 roof='#2f7a6c', roof_l='#4fa48e', roof_d='#1d544a', lattice='#b0302a', paper='#fdf8ef',
+                 base='#f0ece4', base_s='#d3cdc2', step='#e6e1d6', lane='#c2463a')
+    else:
+        p = dict(wall='#cbbfb2', wall_s='#ad9f92', panel='#93594f', col='#94564c', col_l='#ad6c60', beam='#5c6c70', band='#9a8c72',
+                 roof='#5b6a64', roof_l='#73847c', roof_d='#3e4a46', lattice='#83524a', paper='#d2c8ba',
+                 base='#c2bdb2', base_s='#a39e94', step='#bab5ab', lane='#a8746a')
+    p.update(ground='#ddd6c8' if stage >= 3 else ('#b9ae98' if stage >= 1 else '#ab9f86'),
+             moss='#79b06c', grass='#82944f' if stage == 0 else '#8fa060')
     if time == 'dusk':
-        p['paper'] = '#ffe3c6'
+        p['paper'] = '#ffe0c2'
     return p
 
 def sky(time):
@@ -32,7 +33,7 @@ def sky(time):
 
 def far_bg(cam, time):
     """palace roofs and trees beyond the back wall, softly out of focus."""
-    c = {'day': ('#8a96ac', '#76838f'), 'grey': ('#7b7d8c', '#6c6f78'), 'dusk': ('#4c4a72', '#3f3f62')}[time]
+    c = {'day': ('#5f8fb4', '#6f9e88'), 'grey': ('#8a8fa4', '#7f8a86'), 'dusk': ('#4a4a86', '#3c4a72')}[time]
     o = ''
     for x0, x1, z, h in ((-30, -12, 60, 9), (-8, 10, 70, 12), (12, 34, 58, 8)):
         o += poly(cam, [(x0, 0, z), (x1, 0, z), (x1, h, z), (x0, h, z)], c[1])
@@ -93,77 +94,150 @@ def lantern(cam, X, Y, Z, lit, size=0.34):
     o = ''
     if lit:
         o += f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{s*3.2:.1f}" fill="url(#lantG)" style="mix-blend-mode:screen"/>'
-    body = '#fff0e0' if lit else '#efe4d6'
+    body = '#ff6a50' if lit else '#d8463c'
     o += f'<path d="M {sx:.1f},{sy-s*1.3:.1f} L {sx:.1f},{sy-s*0.9:.1f}" stroke="#3a2a24" stroke-width="{max(.5,s*.08):.1f}"/>'
-    o += f'<rect x="{sx-s*0.36:.1f}" y="{sy-s*0.98:.1f}" width="{s*0.72:.1f}" height="{s*0.16:.1f}" fill="#4a3226"/>'
+    o += f'<rect x="{sx-s*0.36:.1f}" y="{sy-s*0.98:.1f}" width="{s*0.72:.1f}" height="{s*0.16:.1f}" fill="#d9b25e"/>'
     o += f'<ellipse cx="{sx:.1f}" cy="{sy:.1f}" rx="{s*0.62:.1f}" ry="{s*0.82:.1f}" fill="{body}"/>'
     o += f'<ellipse cx="{sx+s*0.18:.1f}" cy="{sy:.1f}" rx="{s*0.36:.1f}" ry="{s*0.8:.1f}" fill="#000" opacity="{.06 if lit else .14}"/>'
-    o += f'<path d="M {sx-s*0.6:.1f},{sy:.1f} L {sx+s*0.6:.1f},{sy:.1f}" stroke="#c9a59a" stroke-width="{max(.4,s*.05):.1f}" opacity=".7"/>'
-    o += f'<rect x="{sx-s*0.36:.1f}" y="{sy+s*0.78:.1f}" width="{s*0.72:.1f}" height="{s*0.16:.1f}" fill="#4a3226"/>'
-    o += f'<path d="M {sx:.1f},{sy+s*0.95:.1f} L {sx:.1f},{sy+s*1.6:.1f}" stroke="#5f8f80" stroke-width="{max(.6,s*.12):.1f}"/>'
+    o += f'<path d="M {sx-s*0.6:.1f},{sy:.1f} L {sx+s*0.6:.1f},{sy:.1f}" stroke="#a8302a" stroke-width="{max(.4,s*.05):.1f}" opacity=".7"/>'
+    o += f'<rect x="{sx-s*0.36:.1f}" y="{sy+s*0.78:.1f}" width="{s*0.72:.1f}" height="{s*0.16:.1f}" fill="#d9b25e"/>'
+    o += f'<path d="M {sx:.1f},{sy+s*0.95:.1f} L {sx:.1f},{sy+s*1.7:.1f}" stroke="#e2b85a" stroke-width="{max(.6,s*.14):.1f}"/>'
+    if lit:
+        o += f'<ellipse cx="{sx-s*0.15:.1f}" cy="{sy-s*0.1:.1f}" rx="{s*0.25:.1f}" ry="{s*0.5:.1f}" fill="#ffd8b8" opacity=".55"/>'
+    return o
+
+def brackets(cam, x0, x1, y, z, p, n, size=0.32):
+    """a row of dougong bracket sets under the eaves."""
+    o = ''
+    for i in range(n + 1):
+        x = x0 + (x1 - x0) * i / n
+        o += poly(cam, [(x - size, y, z), (x + size, y, z), (x + size * 0.7, y + size * 1.2, z), (x - size * 0.7, y + size * 1.2, z)], p['beam'])
+        o += poly(cam, [(x - size * 0.45, y + size * 0.2, z - 0.01), (x + size * 0.45, y + size * 0.2, z - 0.01), (x + size * 0.45, y + size * 0.55, z - 0.01), (x - size * 0.45, y + size * 0.55, z - 0.01)], p['roof_l'])
+        o += poly(cam, [(x - size * 0.12, y + size * 0.62, z - 0.02), (x + size * 0.12, y + size * 0.62, z - 0.02), (x + size * 0.12, y + size * 0.9, z - 0.02), (x - size * 0.12, y + size * 0.9, z - 0.02)], p['band'])
+    return o
+
+def painted_beam(cam, x0, x1, y0, y1, z, p):
+    """polychrome beam: teal ground, gold border, repeating blue/green cartouches."""
+    o = poly(cam, [(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)], p['beam'])
+    h = y1 - y0
+    o += poly(cam, [(x0, y1 - h * 0.12, z - 0.01), (x1, y1 - h * 0.12, z - 0.01), (x1, y1, z - 0.01), (x0, y1, z - 0.01)], p['band'])
+    o += poly(cam, [(x0, y0, z - 0.01), (x1, y0, z - 0.01), (x1, y0 + h * 0.12, z - 0.01), (x0, y0 + h * 0.12, z - 0.01)], p['band'])
+    n = max(2, int((x1 - x0) / 1.8))
+    for i in range(n):
+        xa = x0 + (x1 - x0) * (i + 0.2) / n; xb = x0 + (x1 - x0) * (i + 0.8) / n
+        col = '#3f5fa0' if i % 2 else '#3f9a7a'
+        if p['beam'] != '#2f7480':
+            col = '#6a7480'
+        o += poly(cam, [(xa, y0 + h * 0.25, z - 0.02), (xb, y0 + h * 0.25, z - 0.02), (xb, y1 - h * 0.25, z - 0.02), (xa, y1 - h * 0.25, z - 0.02)], col)
+        o += line(cam, ((xa + xb) / 2, y0 + h * 0.3, z - 0.03), ((xa + xb) / 2, y1 - h * 0.3, z - 0.03), p['band'], 1)
+    return o
+
+def balustrade(cam, x0, x1, z, y, p, gap=None):
+    """white marble railing: posts with round caps, a top rail and carved panels."""
+    o = ''
+    segs = [(x0, x1)] if not gap else [(x0, gap[0]), (gap[1], x1)]
+    for a, b in segs:
+        o += poly(cam, [(a, y, z), (b, y, z), (b, y + 0.55, z), (a, y + 0.55, z)], p['base'])
+        o += poly(cam, [(a, y + 0.1, z - 0.01), (b, y + 0.1, z - 0.01), (b, y + 0.42, z - 0.01), (a, y + 0.42, z - 0.01)], p['base_s'])
+        o += poly(cam, [(a, y + 0.55, z), (b, y + 0.55, z), (b, y + 0.65, z), (a, y + 0.65, z)], '#ffffff')
+        n = max(1, int((b - a) / 0.95))
+        for i in range(n + 1):
+            x = a + (b - a) * i / n
+            o += poly(cam, [(x - 0.09, y, z - 0.02), (x + 0.09, y, z - 0.02), (x + 0.09, y + 0.85, z - 0.02), (x - 0.09, y + 0.85, z - 0.02)], '#fbf9f4')
+            sx, sy = cam.p(x, y + 0.92, z - 0.02); r = cam.scale(x, z, 0.1)
+            o += f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{max(.8,r):.1f}" fill="#fbf9f4"/>'
     return o
 
 def hall(cam, st, time):
+    """main hall: raised white marble terrace, red columns, painted beams, brackets, double-eaved hip roof."""
     p = palette(st, time); o = ''
-    # stone platform
-    o += poly(cam, [(-10, 0, 19.2), (10, 0, 19.2), (10, 0.45, 19.2), (-10, 0.45, 19.2)], p['base_s'])
-    o += poly(cam, [(-10, 0.45, 19.2), (10, 0.45, 19.2), (10, 0.45, 21.2), (-10, 0.45, 21.2)], p['base'])
-    # wall face with bays
-    wall = [(-9, 0.45, 21.2), (9, 0.45, 21.2), (9, 3.5, 21.2), (-9, 3.5, 21.2)]
-    o += poly(cam, wall, p['wall'])
+    T = 1.1                      # terrace height
+    # terrace
+    o += poly(cam, [(-11, 0, 17.6), (11, 0, 17.6), (11, T, 17.6), (-11, T, 17.6)], p['base_s'])
+    o += poly(cam, [(-11, 0.15, 17.59), (11, 0.15, 17.59), (11, T - 0.15, 17.59), (-11, T - 0.15, 17.59)], p['base'])
+    for x in range(-10, 11, 2):
+        o += line(cam, (x, 0.15, 17.58), (x, T - 0.15, 17.58), p['base_s'], 1)
+    o += poly(cam, [(-11, T, 17.6), (11, T, 17.6), (11, T, 21.2), (-11, T, 21.2)], p['base'])
+    # walls: cream upper, red lower panels, lattice
+    o += poly(cam, [(-9, T, 21.2), (9, T, 21.2), (9, 4.4, 21.2), (-9, 4.4, 21.2)], p['wall'])
     cols = [-9, -5.4, -1.8, 1.8, 5.4, 9]
     for i in range(5):
         x0, x1 = cols[i] + 0.25, cols[i + 1] - 0.25
-        if i == 2:   # double doors
-            c = ((x0, 0.45, 21.2), (x1, 0.45, 21.2), (x1, 3.0, 21.2), (x0, 3.0, 21.2))
-            o += lattice_panel(cam, c, p, 8, 8, broken=st < 2, seed=3)
-            o += line(cam, ((x0 + x1) / 2, 0.45, 21.2), ((x0 + x1) / 2, 3.0, 21.2), p['lattice'], 2)
+        if i == 2:
+            c = ((x0, T, 21.2), (x1, T, 21.2), (x1, 3.9, 21.2), (x0, 3.9, 21.2))
+            o += lattice_panel(cam, c, p, 8, 10, broken=st < 2, seed=3)
+            o += line(cam, ((x0 + x1) / 2, T, 21.2), ((x0 + x1) / 2, 3.9, 21.2), p['lattice'], 2.4)
             if st >= 4:
-                for m in (-1, 1):   # sheer jade curtains tied back
+                for m in (-1, 1):
                     xa = x0 if m < 0 else x1
-                    o += poly(cam, [(xa, 3.0, 21.1), (xa + m * -0.9, 3.0, 21.1), (xa + m * -0.2, 1.6, 21.1), (xa + m * -0.5, 0.5, 21.1), (xa, 0.5, 21.1)], '#bfe0d0', 'opacity=".8"')
+                    o += poly(cam, [(xa, 3.9, 21.1), (xa + m * -0.9, 3.9, 21.1), (xa + m * -0.2, 2.3, 21.1), (xa + m * -0.5, T + 0.05, 21.1), (xa, T + 0.05, 21.1)], '#bfe6d4', 'opacity=".85"')
         else:
-            c = ((x0 + 0.3, 1.0, 21.2), (x1 - 0.3, 1.0, 21.2), (x1 - 0.3, 2.8, 21.2), (x0 + 0.3, 2.8, 21.2))
-            o += lattice_panel(cam, c, p, 6, 5, broken=st < 2 and i in (0, 3), seed=i)
-            o += poly(cam, [(x0 + 0.3, 0.45, 21.2), (x1 - 0.3, 0.45, 21.2), (x1 - 0.3, 1.0, 21.2), (x0 + 0.3, 1.0, 21.2)], p['wall_s'])
-    if st < 2:   # cracks and stains
-        for (x, y) in ((-7.6, 2.4), (3.2, 1.6), (6.6, 2.9)):
+            o += poly(cam, [(x0, T, 21.2), (x1, T, 21.2), (x1, 1.9, 21.2), (x0, 1.9, 21.2)], p['panel'])
+            c = ((x0 + 0.15, 1.95, 21.2), (x1 - 0.15, 1.95, 21.2), (x1 - 0.15, 3.9, 21.2), (x0 + 0.15, 3.9, 21.2))
+            o += lattice_panel(cam, c, p, 7, 6, broken=st < 2 and i in (0, 3), seed=i)
+    if st < 2:
+        for (x, y) in ((-7.6, 3.2), (3.2, 2.4), (6.6, 3.7)):
             a, b, c2 = cam.p(x, y, 21.2), cam.p(x + 0.4, y - 0.6, 21.2), cam.p(x + 0.2, y - 1.1, 21.2)
             o += f'<path d="M {a[0]:.0f},{a[1]:.0f} L {b[0]:.0f},{b[1]:.0f} L {c2[0]:.0f},{c2[1]:.0f}" stroke="#5a4e50" stroke-width="1.2" fill="none"/>'
-        o += poly(cam, [(-9, 2.6, 21.19), (-6.5, 3.2, 21.19), (-6.0, 3.5, 21.19), (-9, 3.5, 21.19)], '#6f6668', 'opacity=".5"')
-    o += poly(cam, [(-1.1, 3.05, 21.15), (1.1, 3.05, 21.15), (1.1, 3.45, 21.15), (-1.1, 3.45, 21.15)], '#2e2420')
-    o += poly(cam, [(-1.0, 3.1, 21.14), (1.0, 3.1, 21.14), (1.0, 3.4, 21.14), (-1.0, 3.4, 21.14)], '#5f8f80' if st >= 2 else '#5a5450')
-    # shadow under the eaves
-    o += poly(cam, [(-9, 2.2, 21.18), (9, 2.2, 21.18), (9, 3.5, 21.18), (-9, 3.5, 21.18)], '#2a2030', 'opacity=".28"')
-    # beam and columns
-    o += poly(cam, [(-9.6, 3.2, 20), (9.6, 3.2, 20), (9.6, 3.55, 20), (-9.6, 3.55, 20)], p['beam'])
-    o += poly(cam, [(-9.6, 3.3, 19.99), (9.6, 3.3, 19.99), (9.6, 3.42, 19.99), (-9.6, 3.42, 19.99)], p['band'])
+        o += poly(cam, [(-9, 3.4, 21.19), (-6.5, 4.0, 21.19), (-6.0, 4.4, 21.19), (-9, 4.4, 21.19)], '#6f6668', 'opacity=".45"')
+    o += poly(cam, [(-9, 3.1, 21.18), (9, 3.1, 21.18), (9, 4.4, 21.18), (-9, 4.4, 21.18)], '#2a1830', 'opacity=".22"')
+    # columns, painted beam, brackets
     for x in cols:
-        o += poly(cam, [(x - 0.16, 0.45, 20), (x + 0.16, 0.45, 20), (x + 0.16, 3.2, 20), (x - 0.16, 3.2, 20)], p['col'])
-        o += poly(cam, [(x - 0.16, 0.45, 19.99), (x - 0.04, 0.45, 19.99), (x - 0.04, 3.2, 19.99), (x - 0.16, 3.2, 19.99)], p['col_l'])
-        o += poly(cam, [(x - 0.24, 0.45, 19.98), (x + 0.24, 0.45, 19.98), (x + 0.24, 0.6, 19.98), (x - 0.24, 0.6, 19.98)], p['base_s'])
-    # steps
-    for k in range(3):
-        z = 19.2 - k * 0.3; y = 0.45 - k * 0.15
-        o += poly(cam, [(-1.8, y - 0.15, z), (1.8, y - 0.15, z), (1.8, y, z), (-1.8, y, z)], p['base_s'])
-        o += poly(cam, [(-1.8, y, z), (1.8, y, z), (1.8, y, z + 0.3), (-1.8, y, z + 0.3)], p['step'])
-    # eave underside and roof
-    o += poly(cam, [(-9.9, 3.55, 20), (9.9, 3.55, 20), (9.9, 3.8, 19.1), (-9.9, 3.8, 19.1)], '#2b2228')
-    dmg = [(0.12, 0.25, 0.08, 0.2), (0.62, 0.45, 0.06, 0.25), (0.8, 0.1, 0.05, 0.18)] if st < 2 else None
-    o += tiles(cam, (-9.9, 3.8, 19.1), (9.9, 3.8, 19.1), (9.4, 6.3, 22.6), (-9.4, 6.3, 22.6), 34, p, dmg, 2)
-    # upturned eave corners + ridge with end ornaments
+        o += poly(cam, [(x - 0.2, T, 20), (x + 0.2, T, 20), (x + 0.2, 4.4, 20), (x - 0.2, 4.4, 20)], p['col'])
+        o += poly(cam, [(x - 0.2, T, 19.99), (x - 0.06, T, 19.99), (x - 0.06, 4.4, 19.99), (x - 0.2, 4.4, 19.99)], p['col_l'])
+        o += poly(cam, [(x - 0.32, T, 19.98), (x + 0.32, T, 19.98), (x + 0.32, T + 0.2, 19.98), (x - 0.32, T + 0.2, 19.98)], '#fbf9f4')
+    o += painted_beam(cam, -9.8, 9.8, 4.4, 4.95, 19.95, p)
+    o += brackets(cam, -9.6, 9.6, 4.95, 19.9, p, 16)
+    # front balustrade and grand stairs with a carved central slab
+    o += balustrade(cam, -11, 11, 17.62, T, p, gap=(-2.4, 2.4))
+    for k in range(6):
+        z = 17.6 - k * 0.32; y = T - k * T / 6
+        o += poly(cam, [(-2.4, y - T / 6, z), (2.4, y - T / 6, z), (2.4, y, z), (-2.4, y, z)], p['base_s'])
+        o += poly(cam, [(-2.4, y, z), (2.4, y, z), (2.4, y, z + 0.32), (-2.4, y, z + 0.32)], p['step'])
+    o += poly(cam, [(-0.75, 0, 15.7), (0.75, 0, 15.7), (0.75, T, 17.6), (-0.75, T, 17.6)], '#ffffff')
+    for k in range(4):   # cloud-and-dragon relief on the slab
+        a = lerp3((-0.5, 0.05, 15.8), (-0.5, T - 0.05, 17.5), (k + 0.5) / 4); b = lerp3((0.5, 0.05, 15.8), (0.5, T - 0.05, 17.5), (k + 0.5) / 4)
+        sa, sb = cam.p(*a), cam.p(*b)
+        o += f'<path d="M {sa[0]:.1f},{sa[1]:.1f} Q {(sa[0]+sb[0])/2:.1f},{sa[1]-6:.1f} {sb[0]:.1f},{sb[1]:.1f}" stroke="#d6d0c4" stroke-width="1.6" fill="none"/>'
+    # lower eave (skirt roof)
+    o += poly(cam, [(-10.2, 4.95, 20), (10.2, 4.95, 20), (10.4, 5.15, 18.7), (-10.4, 5.15, 18.7)], '#2b2228')
+    dmg = [(0.12, 0.25, 0.08, 0.4), (0.62, 0.3, 0.06, 0.45)] if st < 2 else None
+    o += tiles(cam, (-10.4, 5.15, 18.7), (10.4, 5.15, 18.7), (9.6, 6.2, 20.2), (-9.6, 6.2, 20.2), 36, p, dmg, 2)
     for m in (-1, 1):
-        o += poly(cam, [(m * 9.9, 3.8, 19.1), (m * 10.6, 4.35, 18.8), (m * 9.5, 4.0, 19.3)], p['roof_d'])
-        o += poly(cam, [(m * 9.4, 6.3, 22.6), (m * 9.9, 7.1, 22.6), (m * 9.2, 6.9, 22.6), (m * 8.9, 6.55, 22.6)], p['roof_d'])
-    o += poly(cam, [(-9.4, 6.3, 22.6), (9.4, 6.3, 22.6), (9.4, 6.6, 22.6), (-9.4, 6.6, 22.6)], p['roof_d'])
-    if st < 1:   # grass on the ridge
+        o += poly(cam, [(m * 10.4, 5.15, 18.7), (m * 10.95, 5.55, 18.5), (m * 10.1, 5.35, 18.9)], p['roof_d'])
+    # upper storey band with its own brackets and a plaque
+    o += poly(cam, [(-8.2, 6.2, 20.4), (8.2, 6.2, 20.4), (8.2, 7.2, 20.4), (-8.2, 7.2, 20.4)], p['col'])
+    o += painted_beam(cam, -8.4, 8.4, 6.75, 7.2, 20.35, p)
+    o += brackets(cam, -8.2, 8.2, 7.2, 20.3, p, 14, 0.26)
+    o += poly(cam, [(-1.3, 5.95, 20.2), (1.3, 5.95, 20.2), (1.3, 7.05, 20.2), (-1.3, 7.05, 20.2)], p['band'])
+    o += poly(cam, [(-1.15, 6.05, 20.19), (1.15, 6.05, 20.19), (1.15, 6.95, 20.19), (-1.15, 6.95, 20.19)], '#1f3f7a' if st >= 2 else '#4a5060')
+    for k in range(3):
+        a = cam.p(-0.6 + k * 0.6, 6.5, 20.18); sz = cam.scale(0, 20.2, 0.18)
+        o += f'<rect x="{a[0]-sz:.1f}" y="{a[1]-sz*1.4:.1f}" width="{sz*2:.1f}" height="{sz*2.8:.1f}" rx="{sz*.3:.1f}" fill="{p["band"]}" opacity=".9"/>'
+    # upper hip roof
+    o += poly(cam, [(-9.2, 7.55, 20.4), (9.2, 7.55, 20.4), (9.4, 7.75, 19.2), (-9.4, 7.75, 19.2)], '#2b2228')
+    o += tiles(cam, (-9.4, 7.75, 19.2), (9.4, 7.75, 19.2), (5.6, 10.0, 22.6), (-5.6, 10.0, 22.6), 30, p, [(0.3, 0.2, 0.08, 0.3)] if st < 2 else None, 6)
+    for m in (-1, 1):   # hip sides, corner flicks, ridge beasts
+        o += poly(cam, [(m * 9.4, 7.75, 19.2), (m * 9.4, 7.75, 26), (m * 5.6, 10.0, 22.6)], p['roof'])
+        o += poly(cam, [(m * 9.4, 7.75, 19.2), (m * 9.95, 8.15, 19.0), (m * 9.1, 7.95, 19.4)], p['roof_d'])
+        o += line(cam, (m * 9.4, 7.8, 19.2), (m * 5.6, 10.05, 22.6), p['roof_d'], 3)
+        for k in range(4):
+            q = lerp3((m * 9.1, 7.9, 19.4), (m * 7.6, 8.9, 20.8), k / 4)
+            sx, sy = cam.p(*q); r = cam.scale(q[0], q[2], 0.16)
+            o += f'<path d="M {sx-r:.1f},{sy:.1f} L {sx:.1f},{sy-r*2:.1f} L {sx+r:.1f},{sy:.1f} Z" fill="{p["roof_d"]}"/>'
+    o += poly(cam, [(-5.6, 10.0, 22.6), (5.6, 10.0, 22.6), (5.6, 10.4, 22.6), (-5.6, 10.4, 22.6)], p['roof_d'])
+    o += poly(cam, [(-5.6, 10.25, 22.59), (5.6, 10.25, 22.59), (5.6, 10.32, 22.59), (-5.6, 10.32, 22.59)], p['band'])
+    for m in (-1, 1):   # chiwen ridge ornaments
+        o += poly(cam, [(m * 5.6, 10.0, 22.6), (m * 6.3, 10.2, 22.6), (m * 6.5, 11.2, 22.6), (m * 6.0, 11.7, 22.6), (m * 5.7, 11.2, 22.6), (m * 5.9, 10.7, 22.6), (m * 5.3, 10.4, 22.6)], p['roof_d'])
+        o += poly(cam, [(m * 6.0, 11.0, 22.59), (m * 6.25, 11.0, 22.59), (m * 6.2, 11.35, 22.59)], p['band'])
+    if st < 1:
         r = random.Random(9)
         for _ in range(9):
-            x = r.uniform(-8, 8); sx, sy = cam.p(x, 6.6, 22.6)
+            x = r.uniform(-5, 5); sx, sy = cam.p(x, 10.4, 22.6)
             o += f'<path d="M {sx-4:.0f},{sy:.0f} L {sx-1:.0f},{sy-8:.0f} L {sx+1:.0f},{sy-2:.0f} L {sx+3:.0f},{sy-9:.0f} L {sx+5:.0f},{sy:.0f} Z" fill="#7c8758"/>'
     if st >= 4:
         for x in (-5.4, -1.8, 1.8, 5.4):
-            o += lantern(cam, x, 2.85, 19.7, time == 'dusk')
+            o += lantern(cam, x, 3.95, 19.6, time == 'dusk', 0.42)
     return o
 
 def wing(cam, st, time, m):
@@ -172,6 +246,7 @@ def wing(cam, st, time, m):
     xw, xc, xe, xr = 8.2 * m, 7 * m, 6.4 * m, 9.2 * m
     z0, z1 = 5.8, 18.6
     o += poly(cam, [(xw, 0.3, z0), (xw, 0.3, z1), (xw, 3.2, z1), (xw, 3.2, z0)], p['wall'])
+    o += poly(cam, [(xw, 0.3, z0), (xw, 0.3, z1), (xw, 1.0, z1), (xw, 1.0, z0)], p['panel'])
     bays = [6.2, 9.4, 12.6, 15.8, 18.6]
     for i in range(4):
         za, zb = bays[i] + 0.3, bays[i + 1] - 0.3
@@ -189,7 +264,11 @@ def wing(cam, st, time, m):
     o += poly(cam, [(xw, 0.3, z0), (xw, 0.3, z1), (xc + 0.4 * m, 0.3, z1), (xc + 0.4 * m, 0.3, z0)], p['base'])
     # beam + columns
     o += poly(cam, [(xc, 3.0, z0), (xc, 3.0, z1), (xc, 3.3, z1), (xc, 3.3, z0)], p['beam'])
-    o += poly(cam, [(xc, 3.08, z0), (xc, 3.08, z1), (xc, 3.18, z1), (xc, 3.18, z0)], p['band'])
+    o += poly(cam, [(xc, 3.03, z0), (xc, 3.03, z1), (xc, 3.08, z1), (xc, 3.08, z0)], p['band'])
+    o += poly(cam, [(xc, 3.22, z0), (xc, 3.22, z1), (xc, 3.27, z1), (xc, 3.27, z0)], p['band'])
+    for k in range(12):
+        za = z0 + (z1 - z0) * (k + 0.2) / 12; zb = z0 + (z1 - z0) * (k + 0.8) / 12
+        o += poly(cam, [(xc, 3.1, za), (xc, 3.1, zb), (xc, 3.2, zb), (xc, 3.2, za)], ('#3f5fa0' if k % 2 else '#3f9a7a') if st >= 2 else '#6a7480')
     for z in [6.2, 9.4, 12.6, 15.8, 18.6]:
         o += poly(cam, [(xc, 0.3, z - 0.15), (xc, 0.3, z + 0.15), (xc, 3.0, z + 0.15), (xc, 3.0, z - 0.15)], p['col'])
         o += poly(cam, [(xc, 0.3, z - 0.15), (xc, 0.3, z - 0.03), (xc, 3.0, z - 0.03), (xc, 3.0, z - 0.15)], p['col_l'])
@@ -253,25 +332,24 @@ def pavilion(cam, st, time):
 
 def ground(cam, st, time):
     p = palette(st, time); o = ''
-    g = [(-7, 0, 1.5), (7, 0, 1.5), (7, 0, 19.2), (-7, 0, 19.2)]
+    g = [(-7, 0, 1.5), (7, 0, 1.5), (7, 0, 17.6), (-7, 0, 17.6)]
     o += poly(cam, g, p['ground'])
     r = random.Random(7)
     if st >= 3:
-        o += grid(cam, g, 22, 30, '#9c968d', 0.6)
+        o += grid(cam, g, 22, 30, '#c2baa9', 0.6)
         # path of large flagstones to the hall
-        for k in range(14):
+        for k in range(13):
             z = 2 + k * 1.22
-            o += poly(cam, [(-0.9, 0.01, z), (0.9, 0.01, z), (0.9, 0.01, z + 1.0), (-0.9, 0.01, z + 1.0)], '#cfc9bd')
-            o += poly(cam, [(-0.9, 0.01, z + 0.85), (0.9, 0.01, z + 0.85), (0.9, 0.01, z + 1.0), (-0.9, 0.01, z + 1.0)], '#a39d92')
+            o += poly(cam, [(-0.9, 0.01, z), (0.9, 0.01, z), (0.9, 0.01, z + 1.0), (-0.9, 0.01, z + 1.0)], '#f2eee6')
+            o += poly(cam, [(-0.9, 0.01, z + 0.85), (0.9, 0.01, z + 0.85), (0.9, 0.01, z + 1.0), (-0.9, 0.01, z + 1.0)], '#d6cfc2')
         # planting beds along the verandas
         for m in (-1, 1):
-            o += poly(cam, [(m * 6.6, 0.01, 6), (m * 5.6, 0.01, 6), (m * 5.6, 0.01, 18.6), (m * 6.6, 0.01, 18.6)], p['moss'])
-            for z in (7, 8.6, 10.4, 13.8, 16.2, 17.8):
+            o += poly(cam, [(m * 6.6, 0.01, 6), (m * 5.6, 0.01, 6), (m * 5.6, 0.01, 17.4), (m * 6.6, 0.01, 17.4)], p['moss'])
+            for z in (7, 8.6, 10.4, 13.8, 15.4, 16.8):
                 sx, sy = cam.p(m * 6.1, 0.3, z); s = cam.scale(m * 6.1, z, 0.5)
-                o += f'<ellipse cx="{sx:.0f}" cy="{sy:.0f}" rx="{s*1.1:.1f}" ry="{s*0.8:.1f}" fill="#5f7d58"/><ellipse cx="{sx-s*0.3:.0f}" cy="{sy-s*0.25:.0f}" rx="{s*0.6:.1f}" ry="{s*0.45:.1f}" fill="#88a676"/>'
-                if z in (8.6, 13.8):
-                    for k in range(5):
-                        o += f'<circle cx="{sx+r.uniform(-s,s):.0f}" cy="{sy+r.uniform(-s*.7,0):.0f}" r="{max(.8,s*.12):.1f}" fill="#f4d6dc"/>'
+                o += f'<ellipse cx="{sx:.0f}" cy="{sy:.0f}" rx="{s*1.1:.1f}" ry="{s*0.8:.1f}" fill="#3f8a52"/><ellipse cx="{sx-s*0.3:.0f}" cy="{sy-s*0.25:.0f}" rx="{s*0.6:.1f}" ry="{s*0.45:.1f}" fill="#6cb86a"/>'
+                for k in range(6):   # peonies
+                    o += f'<circle cx="{sx+r.uniform(-s,s):.0f}" cy="{sy+r.uniform(-s*.7,0):.0f}" r="{max(1,s*.2):.1f}" fill="{r.choice(["#f06a8a","#f7a8c0","#e8445e","#ffd0dc"])}"/>'
     else:
         # dirt with broken old pavers
         for _ in range(40):
@@ -360,10 +438,10 @@ def tree(cam, st, time):
     if st >= 3:
         for k in range(16):
             cx = bx + r.uniform(-1.9, 1.7) * s; cy = by - s * (3.2 + r.uniform(-0.7, 0.9)); rr = s * r.uniform(0.5, 0.85)
-            o += f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{rr:.0f}" fill="{r.choice(["#6f9568", "#7fa774", "#5f845c"])}"/>'
+            o += f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{rr:.0f}" fill="{r.choice(["#4f9a5c", "#6cb86a", "#3f8a52"])}"/>'
         for k in range(40):
             cx = bx + r.uniform(-1.9, 1.7) * s; cy = by - s * (3.2 + r.uniform(-0.9, 1.0))
-            o += f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{max(.8,s*.07):.1f}" fill="{r.choice(["#f6dbe0", "#fbeef0", "#eec2cc"])}"/>'
+            o += f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{max(1,s*.1):.1f}" fill="{r.choice(["#f7a8c0", "#ffd0dc", "#f06a8a"])}"/>'
     else:
         for k in range(14):   # bare twigs and a few dry leaves
             a = r.uniform(-2.6, -0.5); L = s * r.uniform(0.7, 1.4)
@@ -384,12 +462,12 @@ def rock(cam, X, Z, size, seed=1):
 def shrub(cam, X, Z, size, flowers=False, seed=1):
     sx, sy = cam.p(X, 0, Z); s = cam.scale(X, Z, size); r = random.Random(seed); o = ''
     for k in range(7):
-        o += f'<circle cx="{sx + r.uniform(-1,1)*s:.0f}" cy="{sy - s*r.uniform(.3,.9):.0f}" r="{s*r.uniform(.35,.55):.0f}" fill="{r.choice(["#5f845c","#6f9568","#4f7350"])}"/>'
+        o += f'<circle cx="{sx + r.uniform(-1,1)*s:.0f}" cy="{sy - s*r.uniform(.3,.9):.0f}" r="{s*r.uniform(.35,.55):.0f}" fill="{r.choice(["#3f8a52","#4f9a5c","#2f7a48"])}"/>'
     for k in range(4):
-        o += f'<circle cx="{sx + r.uniform(-.8,.6)*s:.0f}" cy="{sy - s*r.uniform(.6,1.1):.0f}" r="{s*r.uniform(.2,.3):.0f}" fill="#88a676"/>'
+        o += f'<circle cx="{sx + r.uniform(-.8,.6)*s:.0f}" cy="{sy - s*r.uniform(.6,1.1):.0f}" r="{s*r.uniform(.2,.3):.0f}" fill="#6cb86a"/>'
     if flowers:
         for k in range(10):
-            o += f'<circle cx="{sx + r.uniform(-1,1)*s:.0f}" cy="{sy - s*r.uniform(.4,1.1):.0f}" r="{max(.8,s*.07):.1f}" fill="{r.choice(["#f6dbe0","#fbeef0"])}"/>'
+            o += f'<circle cx="{sx + r.uniform(-1,1)*s:.0f}" cy="{sy - s*r.uniform(.4,1.1):.0f}" r="{max(.8,s*.07):.1f}" fill="{r.choice(["#f7a8c0","#ffd0dc","#f06a8a"])}"/>'
     return o
 
 def pot(cam, X, Z, size, seed=1):
@@ -402,6 +480,33 @@ def pot(cam, X, Z, size, seed=1):
             f'<circle cx="{sx + dx*s:.0f}" cy="{sy - s*(.95+dy):.0f}" r="{s*rr:.0f}" fill="{c}"/>'
             for dx, dy, rr, c in ((-.25, .1, .3, '#5f845c'), (.2, .05, .32, '#6f9568'), (0, .35, .3, '#7fa774'), (-.05, .15, .2, '#88a676')))
 
+def planter(cam, X, Z, size, seed=1):
+    """large blue-and-white porcelain planter with a flowering shrub."""
+    sx, sy = cam.p(X, 0, Z); s = cam.scale(X, Z, size); r = random.Random(seed)
+    o = (f'<ellipse cx="{sx+s*.3:.0f}" cy="{sy:.0f}" rx="{s*.8:.0f}" ry="{s*.14:.0f}" fill="#2a1e28" opacity=".3" filter="url(#soft)"/>'
+         f'<path d="M {sx-s*.55:.0f},{sy-s*.75:.0f} C {sx-s*.62:.0f},{sy-s*.3:.0f} {sx-s*.4:.0f},{sy:.0f} {sx-s*.3:.0f},{sy:.0f} L {sx+s*.3:.0f},{sy:.0f} C {sx+s*.4:.0f},{sy:.0f} {sx+s*.62:.0f},{sy-s*.3:.0f} {sx+s*.55:.0f},{sy-s*.75:.0f} Z" fill="#f4f6fa"/>'
+         f'<path d="M {sx+s*.1:.0f},{sy-s*.75:.0f} L {sx+s*.55:.0f},{sy-s*.75:.0f} C {sx+s*.62:.0f},{sy-s*.3:.0f} {sx+s*.4:.0f},{sy:.0f} {sx+s*.3:.0f},{sy:.0f} L {sx+s*.05:.0f},{sy:.0f} Z" fill="#c9d2e2"/>'
+         f'<path d="M {sx-s*.5:.0f},{sy-s*.6:.0f} L {sx+s*.5:.0f},{sy-s*.6:.0f} M {sx-s*.45:.0f},{sy-s*.18:.0f} L {sx+s*.45:.0f},{sy-s*.18:.0f}" stroke="#2f5aa8" stroke-width="{max(.8,s*.05):.1f}"/>'
+         f'<path d="M {sx-s*.3:.0f},{sy-s*.42:.0f} q {s*.15:.0f},{-s*.12:.0f} {s*.3:.0f},0 q {s*.15:.0f},{s*.12:.0f} {s*.3:.0f},0" stroke="#2f5aa8" stroke-width="{max(.8,s*.04):.1f}" fill="none"/>'
+         f'<ellipse cx="{sx:.0f}" cy="{sy-s*.75:.0f}" rx="{s*.55:.0f}" ry="{s*.1:.0f}" fill="#2f5aa8"/>')
+    for k in range(9):
+        o += f'<circle cx="{sx + r.uniform(-.7,.7)*s:.0f}" cy="{sy - s*r.uniform(1.0,1.7):.0f}" r="{s*r.uniform(.22,.34):.0f}" fill="{r.choice(["#3f8a52","#4f9a5c","#6cb86a"])}"/>'
+    for k in range(16):
+        o += f'<circle cx="{sx + r.uniform(-.8,.8)*s:.0f}" cy="{sy - s*r.uniform(1.0,1.9):.0f}" r="{max(1,s*.07):.1f}" fill="{r.choice(["#f06a8a","#f7a8c0","#ffd0dc"])}"/>'
+    return o
+
+def censer(cam, X, Z, size=1.2):
+    """bronze tripod incense burner on a marble base."""
+    sx, sy = cam.p(X, 0, Z); s = cam.scale(X, Z, size)
+    return (f'<ellipse cx="{sx+s*.25:.0f}" cy="{sy:.0f}" rx="{s*.6:.0f}" ry="{s*.1:.0f}" fill="#2a1e28" opacity=".3" filter="url(#soft)"/>'
+            f'<rect x="{sx-s*.42:.0f}" y="{sy-s*.18:.0f}" width="{s*.84:.0f}" height="{s*.18:.0f}" fill="#f0ece4"/><rect x="{sx+s*.1:.0f}" y="{sy-s*.18:.0f}" width="{s*.32:.0f}" height="{s*.18:.0f}" fill="#d3cdc2"/>'
+            f'<path d="M {sx-s*.28:.0f},{sy-s*.18:.0f} L {sx-s*.22:.0f},{sy-s*.4:.0f} M {sx+s*.28:.0f},{sy-s*.18:.0f} L {sx+s*.22:.0f},{sy-s*.4:.0f}" stroke="#5a4a2a" stroke-width="{max(1,s*.06):.1f}"/>'
+            f'<path d="M {sx-s*.34:.0f},{sy-s*.72:.0f} C {sx-s*.36:.0f},{sy-s*.4:.0f} {sx+s*.36:.0f},{sy-s*.4:.0f} {sx+s*.34:.0f},{sy-s*.72:.0f} Z" fill="#8a6a34"/>'
+            f'<path d="M {sx+s*.05:.0f},{sy-s*.72:.0f} L {sx+s*.34:.0f},{sy-s*.72:.0f} C {sx+s*.35:.0f},{sy-s*.52:.0f} {sx+s*.2:.0f},{sy-s*.44:.0f} {sx+s*.05:.0f},{sy-s*.43:.0f} Z" fill="#6a4f24"/>'
+            f'<path d="M {sx-s*.4:.0f},{sy-s*.74:.0f} L {sx+s*.4:.0f},{sy-s*.74:.0f} L {sx+s*.36:.0f},{sy-s*.8:.0f} L {sx-s*.36:.0f},{sy-s*.8:.0f} Z" fill="#c9a24a"/>'
+            f'<path d="M {sx-s*.2:.0f},{sy-s*.8:.0f} L {sx-s*.2:.0f},{sy-s*.95:.0f} L {sx-s*.12:.0f},{sy-s*.95:.0f} M {sx+s*.2:.0f},{sy-s*.8:.0f} L {sx+s*.2:.0f},{sy-s*.95:.0f} L {sx+s*.12:.0f},{sy-s*.95:.0f}" stroke="#c9a24a" stroke-width="{max(1,s*.05):.1f}" fill="none"/>'
+            f'<path d="M {sx:.0f},{sy-s*.85:.0f} C {sx-s*.1:.0f},{sy-s*1.2:.0f} {sx+s*.12:.0f},{sy-s*1.4:.0f} {sx:.0f},{sy-s*1.8:.0f}" stroke="#ffffff" stroke-width="{max(1,s*.05):.1f}" fill="none" opacity=".45"/>')
+
 def fg_props(cam, st, time):
     o = ''
     if st == 0:
@@ -412,15 +517,17 @@ def fg_props(cam, st, time):
     elif st >= 3:
         o += rock(cam, -3.4, 4.6, 0.6, 2) + shrub(cam, -4.4, 5.0, 0.7, True, 3) + shrub(cam, -2.6, 5.4, 0.45, False, 4)
         if st >= 4:
+            o += planter(cam, -3.4, 16.4, 0.9, 11) + planter(cam, 3.4, 16.4, 0.9, 12) + censer(cam, 0, 14.6, 1.25)
+            o += planter(cam, -5.0, 7.5, 0.8, 13)
             o += pot(cam, 1.5, 3.6, 0.6, 5) + pot(cam, -1.5, 3.6, 0.6, 6) + shrub(cam, 4.2, 4.6, 0.6, True, 7)
     return o
 
 def grade(time, st, chars=False):
     if time == 'grey':
-        return '<rect width="540" height="960" fill="#3c3f5a" opacity=".24" style="mix-blend-mode:multiply"/><rect width="540" height="960" fill="#8a8ca8" opacity=".06"/>'
+        return '<rect width="540" height="960" fill="#5a5f7a" opacity=".16" style="mix-blend-mode:multiply"/>'
     if time == 'dusk':
-        return '<rect width="540" height="960" fill="#2a2658" opacity=".5" style="mix-blend-mode:multiply"/>'
-    return '<rect width="540" height="960" fill="#fff4ec" opacity=".05"/>'
+        return '<rect width="540" height="960" fill="#2e2a6a" opacity=".36" style="mix-blend-mode:multiply"/>'
+    return '<rect width="540" height="960" fill="#fff6ee" opacity=".04"/>'
 
 def beams(time, st, box=(0, 0, 360, 960)):
     if time == 'dusk':
@@ -445,10 +552,14 @@ WIDE = dict(x=0.6, y=2.7, z=1.2, f=520, hy=320)
 def south(cam, st, time):
     """inner face of the south wall and gate, seen when the camera turns round (yaw = pi)."""
     p = palette(st, time); o = ''
-    o += poly(cam, [(-12, 0, 1.0), (12, 0, 1.0), (12, 3.0, 1.0), (-12, 3.0, 1.0)], p['wall'])
+    o += poly(cam, [(-12, 0, 1.0), (12, 0, 1.0), (12, 3.0, 1.0), (-12, 3.0, 1.0)], p['lane'])
+    o += poly(cam, [(-12, 0, 1.01), (12, 0, 1.01), (12, 0.5, 1.01), (-12, 0.5, 1.01)], p['base_s'])
     o += poly(cam, [(-12.3, 3.0, 1.2), (12.3, 3.0, 1.2), (12.3, 3.4, 0.8), (-12.3, 3.4, 0.8)], p['roof'])
-    o += poly(cam, [(-2.4, 0, 1.2), (2.4, 0, 1.2), (2.4, 3.5, 1.2), (-2.4, 3.5, 1.2)], p['wall_s'])
-    o += poly(cam, [(-1.3, 0.1, 1.21), (1.3, 0.1, 1.21), (1.3, 2.8, 1.21), (-1.3, 2.8, 1.21)], '#cfd6e0' if time != 'dusk' else '#5a5a86')
+    o += poly(cam, [(-2.4, 0, 1.2), (2.4, 0, 1.2), (2.4, 3.5, 1.2), (-2.4, 3.5, 1.2)], p['col'])
+    o += painted_beam(cam, -2.4, 2.4, 2.95, 3.5, 1.21, p)
+    o += poly(cam, [(-1.3, 0.1, 1.21), (1.3, 0.1, 1.21), (1.3, 2.8, 1.21), (-1.3, 2.8, 1.21)], '#a9d0ee' if time != 'dusk' else '#5a5a96')
+    o += poly(cam, [(-1.3, 0.1, 1.205), (1.3, 0.1, 1.205), (1.3, 1.6, 1.205), (-1.3, 1.6, 1.205)], p['lane'])
+    o += poly(cam, [(-1.3, 1.6, 1.204), (1.3, 1.6, 1.204), (1.3, 1.9, 1.204), (-1.3, 1.9, 1.204)], p['roof'])
     for m in (-1, 1):   # gate leaves swung open toward the courtyard
         o += poly(cam, [(1.3 * m, 0.1, 1.22), (1.6 * m, 0.1, 2.4), (1.6 * m, 2.8, 2.4), (1.3 * m, 2.8, 1.22)], p['col'])
     o += poly(cam, [(-2.8, 3.5, 1.5), (2.8, 3.5, 1.5), (2.3, 4.8, 0.5), (-2.3, 4.8, 0.5)], p['roof'])

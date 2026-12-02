@@ -3,7 +3,7 @@ import random, math
 from world import *
 from palace import lantern, lattice_panel, palette, shrub, sky
 
-def _room_shell(cam, w, h, d, wall, wall_s, floor, floor_l, ceil='#2a2026'):
+def _room_shell(cam, w, h, d, wall, wall_s, floor, floor_l, ceil='#7a3e36'):
     o = ''
     o += poly(cam, [(-w, h, 0), (w, h, 0), (w, h, d), (-w, h, d)], ceil)
     o += poly(cam, [(-w, 0, d), (w, 0, d), (w, h, d), (-w, h, d)], wall)
@@ -14,7 +14,8 @@ def _room_shell(cam, w, h, d, wall, wall_s, floor, floor_l, ceil='#2a2026'):
         x = -w + 2 * w * k / 14
         o += line(cam, (x, 0, 0.3), (x, 0, d), floor_l, 0.8, 'opacity=".6"')
     for z in [d * t for t in (0.3, 0.6)]:   # ceiling beams
-        o += poly(cam, [(-w, h - 0.25, z), (w, h - 0.25, z), (w, h, z + 0.25), (-w, h, z + 0.25)], '#3a2a24')
+        o += poly(cam, [(-w, h - 0.25, z), (w, h - 0.25, z), (w, h, z + 0.25), (-w, h, z + 0.25)], '#2f7480')
+        o += poly(cam, [(-w, h - 0.25, z), (w, h - 0.25, z), (w, h - 0.2, z + 0.05), (-w, h - 0.2, z + 0.05)], '#e2b85a')
     return o
 
 def bed(cam, x0, x1, z0, z1, st, cols):
@@ -67,14 +68,14 @@ def bedroom(cam, st=0, time='day', style='cold', extras=''):
     """the main bedroom in the hall's west half. style='palace' is Lin Yue's original quarters (scene 1)."""
     w, h, d = 3.4, 3.3, 7.0
     if style == 'palace':
-        cols = dict(wall='#e7d9d6', wall_s='#cbb8b8', floor='#6a4a42', floor_l='#4e3430', wood='#5a3436', wood_l='#7a4a48',
-                    sheet='#efe2dc', quilt='#c9a3b6', pillow='#e8c8d4', curtain='#e6c9d4')
+        cols = dict(wall='#fbe9ec', wall_s='#efd0d6', floor='#9a6050', floor_l='#7a4a3e', wood='#a8303e', wood_l='#cc4a52',
+                    sheet='#fdf4f2', quilt='#ec8fae', pillow='#fbd6e2', curtain='#f8c6d8')
     elif st >= 2:
-        cols = dict(wall='#ece6da', wall_s='#cfc6b8', floor='#7a5a46', floor_l='#5a4032', wood='#4a3226', wood_l='#6a4836',
-                    sheet='#f2ede2', quilt='#a9cfba', pillow='#e6f1ea', curtain='#cfe8dc')
+        cols = dict(wall='#f8eedf', wall_s='#ead9c2', floor='#a06a48', floor_l='#7e5034', wood='#b0302a', wood_l='#d24a3c',
+                    sheet='#fdf8ef', quilt='#6cc0a0', pillow='#fbe0e6', curtain='#c4ecd8')
     else:
-        cols = dict(wall='#9e958f', wall_s='#857c78', floor='#5e5048', floor_l='#4a3e38', wood='#5e4440', wood_l='#73554e',
-                    sheet='#a69c92', quilt='#8a8278', pillow='#9a9088', curtain='#a8a29a')
+        cols = dict(wall='#bdb2a8', wall_s='#a49890', floor='#7a6658', floor_l='#5e4e44', wood='#7e4a42', wood_l='#965c52',
+                    sheet='#c2b8ac', quilt='#a39a8c', pillow='#b4aa9e', curtain='#c2bab0')
     o = _room_shell(cam, w, h, d, cols['wall'], cols['wall_s'], cols['floor'], cols['floor_l'])
     # window in the back wall with the garden beyond
     win = ((0.4, 1.0, d), (2.6, 1.0, d), (2.6, 2.6, d), (0.4, 2.6, d))
@@ -104,8 +105,8 @@ def bedroom(cam, st=0, time='day', style='cold', extras=''):
         o += vase(cam, 0.6, 0.78, 3.6, 0.35)
         o += f'<g>{lantern(cam, -1.2, 2.5, 3.4, time == "dusk", 0.3)}</g>'
         if style == 'cold' and st >= 4:   # rug, folding screen, plants
-            o += poly(cam, [(-1.6, 0.01, 2.2), (2.2, 0.01, 2.2), (2.2, 0.01, 5.0), (-1.6, 0.01, 5.0)], '#cfe2d7')
-            o += poly(cam, [(-1.4, 0.015, 2.4), (2.0, 0.015, 2.4), (2.0, 0.015, 4.8), (-1.4, 0.015, 4.8)], '#a9cfba', 'opacity=".6"')
+            o += poly(cam, [(-1.6, 0.01, 2.2), (2.2, 0.01, 2.2), (2.2, 0.01, 5.0), (-1.6, 0.01, 5.0)], '#2f6a8a')
+            o += poly(cam, [(-1.4, 0.015, 2.4), (2.0, 0.015, 2.4), (2.0, 0.015, 4.8), (-1.4, 0.015, 4.8)], '#e2b85a', 'opacity=".35"')
             o += poly(cam, [(2.4, 0, 2.4), (3.3, 0, 2.2), (3.3, 1.8, 2.2), (2.4, 1.8, 2.4)], '#e9e3d6')
             o += grid(cam, ((2.4, 0.1, 2.4), (3.3, 0.1, 2.2), (3.3, 1.7, 2.2), (2.4, 1.7, 2.4)), 3, 1, '#4a3226', 1.4)
             o += shrub(cam, -2.8, 2.2, 0.6, True, 8)
@@ -117,15 +118,15 @@ def bedroom(cam, st=0, time='day', style='cold', extras=''):
         o += f'<path d="M {bx-60:.0f},{by:.0f} L {bx+60:.0f},{by:.0f} L {bx2+260:.0f},960 L {bx2-160:.0f},960 Z" fill="url(#beamG)" opacity="{.7 if st>=2 or style=="palace" else .45}" filter="url(#haze)" style="mix-blend-mode:screen"/>'
         o += dust(51, (bx - 80, by, bx + 200, 800), 24)
     if style == 'cold' and st < 2:
-        o += '<rect width="540" height="960" fill="#3c3f5a" opacity=".3" style="mix-blend-mode:multiply"/>'
+        o += '<rect width="540" height="960" fill="#4a4e6a" opacity=".18" style="mix-blend-mode:multiply"/>'
     elif time == 'dusk':
-        o += '<rect width="540" height="960" fill="#2a2658" opacity=".45" style="mix-blend-mode:multiply"/>'
+        o += '<rect width="540" height="960" fill="#2e2a6a" opacity=".36" style="mix-blend-mode:multiply"/>'
     return o
 
 def tearoom(cam, time='day', extras=''):
     """the living room / tea corner in the hall's east half, a moon window onto the garden."""
     w, h, d = 4.0, 3.3, 6.0
-    o = _room_shell(cam, w, h, d, '#ece6da', '#cfc6b8', '#7a5a46', '#5a4032')
+    o = _room_shell(cam, w, h, d, '#f8eedf', '#ead9c2', '#a06a48', '#7e5034')
     cx, cy, r = 0.0, 1.7, 1.15
     pts = [(cx + r * math.cos(a), cy + r * math.sin(a), d) for a in [i * math.pi / 20 for i in range(40)]]
     o += poly(cam, pts, '#9fc3a8' if time == 'day' else '#4a4a78')
@@ -138,17 +139,17 @@ def tearoom(cam, time='day', extras=''):
     o += line(cam, (cx - r, 1.7, d - 0.01), (cx + r, 1.7, d - 0.01), '#4a3226', 0)   # no-op spacer
     for i in range(40):
         a, b = pts[i], pts[(i + 1) % 40]
-        o += line(cam, a, b, '#4a3226', 5)
+        o += line(cam, a, b, '#b0302a', 6)
     # shelves with porcelain on the left wall
     for y in (1.0, 1.6, 2.2):
-        o += poly(cam, [(-w, y, 1.4), (-w, y, 3.6), (-w + 0.35, y, 3.6), (-w + 0.35, y, 1.4)], '#5a3e30')
+        o += poly(cam, [(-w, y, 1.4), (-w, y, 3.6), (-w + 0.35, y, 3.6), (-w + 0.35, y, 1.4)], '#b0302a')
         for z in (1.8, 2.5, 3.2):
             o += vase(cam, -w + 0.18, y, z, 0.3, '#dfeee6' if z != 2.5 else '#cfe0f0', branch=False)
     # low tea table, cushions, tea set
-    o += table(cam, 0.4, 3.0, 0.8, 0.5, 0.42, '#3f2c24', '#5a3e30')
+    o += table(cam, 0.4, 3.0, 0.8, 0.5, 0.42, '#8e2420', '#b0302a')
     for (x, z) in ((-0.9, 3.0), (1.7, 3.0)):
-        o += poly(cam, [(x - 0.35, 0.02, z - 0.35), (x + 0.35, 0.02, z - 0.35), (x + 0.35, 0.16, z - 0.35), (x - 0.35, 0.16, z - 0.35)], '#7fae96')
-        o += poly(cam, [(x - 0.35, 0.16, z - 0.35), (x + 0.35, 0.16, z - 0.35), (x + 0.35, 0.16, z + 0.35), (x - 0.35, 0.16, z + 0.35)], '#a9cfba')
+        o += poly(cam, [(x - 0.35, 0.02, z - 0.35), (x + 0.35, 0.02, z - 0.35), (x + 0.35, 0.16, z - 0.35), (x - 0.35, 0.16, z - 0.35)], '#3f9a7a')
+        o += poly(cam, [(x - 0.35, 0.16, z - 0.35), (x + 0.35, 0.16, z - 0.35), (x + 0.35, 0.16, z + 0.35), (x - 0.35, 0.16, z + 0.35)], '#6cc0a0')
     o += vase(cam, 0.2, 0.42, 3.0, 0.18, '#e8f1ec', False) + vase(cam, 0.7, 0.42, 3.1, 0.1, '#e8f1ec', False)
     o += f'<g>{lantern(cam, 2.6, 2.6, 3.2, time == "dusk", 0.32)}</g>' + vase(cam, 3.3, 0, 5.4, 0.8, '#d7e8e0')
     o += extras
@@ -159,15 +160,15 @@ def tearoom(cam, time='day', extras=''):
 def throne(cam, extras=''):
     """the emperor's study hall: deep red columns, muted gold screen, desk piled with memorials."""
     w, h, d = 6.0, 5.0, 10.0
-    o = _room_shell(cam, w, h, d, '#5a2c32', '#4a2228', '#3a2a2a', '#2a1c1c', '#2a1418')
+    o = _room_shell(cam, w, h, d, '#9a2e2e', '#7e2226', '#5a3e36', '#46302a', '#2f5f6a')
     # screen behind the throne
-    o += poly(cam, [(-2.6, 0.5, d - 0.4), (2.6, 0.5, d - 0.4), (2.6, 3.4, d - 0.4), (-2.6, 3.4, d - 0.4)], '#b89a5a')
+    o += poly(cam, [(-2.6, 0.5, d - 0.4), (2.6, 0.5, d - 0.4), (2.6, 3.4, d - 0.4), (-2.6, 3.4, d - 0.4)], '#e2b85a')
     o += grid(cam, ((-2.6, 0.5, d - 0.41), (2.6, 0.5, d - 0.41), (2.6, 3.4, d - 0.41), (-2.6, 3.4, d - 0.41)), 5, 1, '#6a4a2a', 3)
     sx, sy = cam.p(0, 2.0, d - 0.42); s = cam.scale(0, d - 0.4, 1)
     o += f'<path d="M {sx-s*.8:.0f},{sy+s*.3:.0f} C {sx-s:.0f},{sy-s*.4:.0f} {sx-s*.2:.0f},{sy-s*.8:.0f} {sx+s*.3:.0f},{sy-s*.5:.0f} C {sx+s*.8:.0f},{sy-s*.2:.0f} {sx+s*.6:.0f},{sy+s*.4:.0f} {sx:.0f},{sy+s*.3:.0f}" stroke="#e6cf94" stroke-width="{s*.12:.1f}" fill="none"/>'
     for x in (-4.5, -2.4, 2.4, 4.5):
-        o += poly(cam, [(x - 0.3, 0, d - 1.4), (x + 0.3, 0, d - 1.4), (x + 0.3, h, d - 1.4), (x - 0.3, h, d - 1.4)], '#8e2a2e')
-        o += poly(cam, [(x - 0.3, 0, d - 1.41), (x - 0.12, 0, d - 1.41), (x - 0.12, h, d - 1.41), (x - 0.3, h, d - 1.41)], '#a8403e')
+        o += poly(cam, [(x - 0.3, 0, d - 1.4), (x + 0.3, 0, d - 1.4), (x + 0.3, h, d - 1.4), (x - 0.3, h, d - 1.4)], '#c0342c')
+        o += poly(cam, [(x - 0.3, 0, d - 1.41), (x - 0.12, 0, d - 1.41), (x - 0.12, h, d - 1.41), (x - 0.3, h, d - 1.41)], '#e05a46')
     # dais and desk
     o += poly(cam, [(-3, 0, 5.2), (3, 0, 5.2), (3, 0.4, 5.2), (-3, 0.4, 5.2)], '#4a3030')
     o += poly(cam, [(-3, 0.4, 5.2), (3, 0.4, 5.2), (3, 0.4, 9), (-3, 0.4, 9)], '#5a3a36')
@@ -177,7 +178,7 @@ def throne(cam, extras=''):
     for k, x in enumerate((-1.2, -0.8, 1.0)):
         for j in range(4 - k):
             o += poly(cam, [(x - 0.25, 1.25 + j * 0.05, 5.8), (x + 0.25, 1.25 + j * 0.05, 5.8), (x + 0.25, 1.3 + j * 0.05, 5.8), (x - 0.25, 1.3 + j * 0.05, 5.8)], '#efe2c4' if j % 2 else '#d9c9a4')
-    o += '<rect width="540" height="960" fill="#3a2440" opacity=".25" style="mix-blend-mode:multiply"/>'
+    o += '<rect width="540" height="960" fill="#3a2440" opacity=".1" style="mix-blend-mode:multiply"/>'
     bx, by = cam.p(-4, 4.6, d)
     o += f'<path d="M {bx:.0f},{by:.0f} L {bx+80:.0f},{by:.0f} L 400,960 L 120,960 Z" fill="url(#beamG)" opacity=".5" filter="url(#haze)" style="mix-blend-mode:screen"/>' + dust(71, (100, 200, 400, 700), 18)
     return o
@@ -207,15 +208,17 @@ def gate(cam, st=0, time='grey', open_=0.0, extras='', inside_view=None):
     p = palette(st, time)
     o = sky(time)
     # lane walls either side
-    o += poly(cam, [(-14, 0, 6), (-2.2, 0, 6), (-2.2, 3.0, 6), (-14, 3.0, 6)], p['wall'])
-    o += poly(cam, [(2.2, 0, 6), (14, 0, 6), (14, 3.0, 6), (2.2, 3.0, 6)], p['wall'])
+    o += poly(cam, [(-14, 0, 6), (-2.2, 0, 6), (-2.2, 3.0, 6), (-14, 3.0, 6)], p['lane'])
+    o += poly(cam, [(2.2, 0, 6), (14, 0, 6), (14, 3.0, 6), (2.2, 3.0, 6)], p['lane'])
+    o += poly(cam, [(-14, 0, 5.99), (14, 0, 5.99), (14, 0.5, 5.99), (-14, 0.5, 5.99)], p['base_s'])
     for (a, b) in ((-14, -2.2), (2.2, 14)):
         o += poly(cam, [(a, 3.0, 5.8), (b, 3.0, 5.8), (b, 3.4, 6.2), (a, 3.4, 6.2)], p['roof'])
     if st < 2:
         o += poly(cam, [(-6, 0.4, 5.99), (-3.4, 0.2, 5.99), (-3.0, 1.6, 5.99), (-5.6, 1.9, 5.99)], '#6f6668', 'opacity=".55"')
         o += poly(cam, [(4, 1.2, 5.99), (6.5, 1.0, 5.99), (6.2, 2.4, 5.99), (4.4, 2.2, 5.99)], '#6f6668', 'opacity=".45"')
     # gate house
-    o += poly(cam, [(-2.4, 0, 5.9), (2.4, 0, 5.9), (2.4, 3.6, 5.9), (-2.4, 3.6, 5.9)], p['wall_s'])
+    o += poly(cam, [(-2.4, 0, 5.9), (2.4, 0, 5.9), (2.4, 3.6, 5.9), (-2.4, 3.6, 5.9)], p['panel'])
+    o += poly(cam, [(-2.4, 3.2, 5.89), (2.4, 3.2, 5.89), (2.4, 3.6, 5.89), (-2.4, 3.6, 5.89)], p['beam'])
     # doorway: courtyard visible when open
     dw = [(-1.3, 0.2, 6.0), (1.3, 0.2, 6.0), (1.3, 2.8, 6.0), (-1.3, 2.8, 6.0)]
     o += poly(cam, dw, '#1e1820')

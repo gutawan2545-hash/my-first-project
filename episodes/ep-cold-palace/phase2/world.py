@@ -17,12 +17,12 @@ DEFS = '''<defs>
 <filter id="dof2" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="3.2"/></filter>
 <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="9"/></filter>
 <filter id="haze" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/></filter>
-<radialGradient id="gVig" gradientUnits="userSpaceOnUse" cx="270" cy="420" r="640"><stop offset=".5" stop-color="#05060a" stop-opacity="0"/><stop offset="1" stop-color="#05060a" stop-opacity=".72"/></radialGradient>
+<radialGradient id="gVig" gradientUnits="userSpaceOnUse" cx="270" cy="420" r="680"><stop offset=".6" stop-color="#05060a" stop-opacity="0"/><stop offset="1" stop-color="#05060a" stop-opacity=".45"/></radialGradient>
 <radialGradient id="lantG"><stop offset="0" stop-color="#fff1e0" stop-opacity=".9"/><stop offset=".4" stop-color="#ffd9bc" stop-opacity=".35"/><stop offset="1" stop-color="#ffd0b0" stop-opacity="0"/></radialGradient>
-<linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb2d6"/><stop offset=".7" stop-color="#cfdcea"/><stop offset="1" stop-color="#e8e6ec"/></linearGradient>
-<linearGradient id="skyGrey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f7488"/><stop offset="1" stop-color="#a7a8b6"/></linearGradient>
-<linearGradient id="skyDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2c5a"/><stop offset=".55" stop-color="#6a5d8e"/><stop offset=".85" stop-color="#d79f9a"/><stop offset="1" stop-color="#efc4b0"/></linearGradient>
-<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f8f96"/><stop offset="1" stop-color="#2f5a66"/></linearGradient>
+<linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8ee0"/><stop offset=".6" stop-color="#9fcff2"/><stop offset="1" stop-color="#e4f2fa"/></linearGradient>
+<linearGradient id="skyGrey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a92ae"/><stop offset="1" stop-color="#cfd2de"/></linearGradient>
+<linearGradient id="skyDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2a78"/><stop offset=".5" stop-color="#6a4fae"/><stop offset=".82" stop-color="#ec8fa8"/><stop offset="1" stop-color="#fcc8a8"/></linearGradient>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb0c0"/><stop offset="1" stop-color="#1f6a80"/></linearGradient>
 <linearGradient id="waterDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4f7e"/><stop offset="1" stop-color="#232a4a"/></linearGradient>
 <linearGradient id="beamG" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#fff4ea" stop-opacity=".28"/><stop offset="1" stop-color="#fff4ea" stop-opacity="0"/></linearGradient>
 </defs>'''

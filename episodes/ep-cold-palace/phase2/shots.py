@@ -169,21 +169,21 @@ def shots():
     L.append(S(6, 'ฉาก 2 · ตำหนักเย็น', 14.5, 17, 'Wide · ลานกลาง ก่อน', 'ลานกลางตำหนัก หญ้าขึ้นรก กระเบื้องหลังคาหลุด บ่อน้ำแห้ง ศาลาพัง แสงหม่นเย็น',
                build=lambda: courtyard(cam('wide'), 0, 'grey')))
     def s7():
-        a = R.bedroom(Cam(x=0, y=1.5, z=1.6, f=560, hy=470), 0, 'day')
+        a = R.bedroom(Cam(x=0.2, y=1.55, z=0.5, f=470, hy=390), 0, 'day')
         b = courtyard(Cam(x=-3.8, y=2.2, z=11.6, f=520, hy=400, yaw=-1.25), 0, 'grey')
         c = courtyard(cam('pond', y=1.4, z=7.8, f=640, hy=380), 0, 'grey')
         o = '<clipPath id="m1"><rect y="0" width="540" height="316"/></clipPath><clipPath id="m2"><rect y="322" width="540" height="316"/></clipPath><clipPath id="m3"><rect y="644" width="540" height="316"/></clipPath>'
-        o += f'<g clip-path="url(#m1)"><g transform="translate(0,-260)">{a}</g></g><g clip-path="url(#m2)"><g transform="translate(0,40)">{b}</g></g><g clip-path="url(#m3)"><g transform="translate(0,300)">{c}</g></g>'
+        o += f'<g clip-path="url(#m1)"><g transform="translate(0,-200)">{a}</g></g><g clip-path="url(#m2)"><g transform="translate(0,40)">{b}</g></g><g clip-path="url(#m3)"><g transform="translate(0,300)">{c}</g></g>'
         return '<rect width="540" height="960" fill="#0d0b12"/>' + o
     L.append(S(7, 'ฉาก 2 · ตำหนักเย็น', 17, 19.5, 'Montage 3 ภาพ', 'ห้องนอนฝุ่นเขรอะหยากไย่ · ผนังปีกตะวันตกร้าว หน้าต่างกระดาษขาด · บ่อแห้งดินแตก ตัดตามจังหวะดนตรีเศร้า', build=s7))
     def s8():
-        c = cam('steps')
-        return courtyard(c, 0, 'grey', extras=C.put_seated(c, 'lin', -0.6, 18.9, Y=0.3, look='A', expr='sad', tilt=4))
+        c = Cam(x=1.2, y=1.3, z=13.2, f=560, hy=440)
+        return courtyard(c, 0, 'grey', extras=C.put_seated(c, 'lin', 1.6, 16.7, Y=0.55, look='A', expr='sad', tilt=4))
     L.append(S(8, 'ฉาก 2 · ตำหนักเย็น', 19.5, 22.5, 'MS · บันได', 'นั่งบนบันไดหน้าตำหนัก หน้าเศร้า แล้วเริ่มเงยมองรอบ ๆ', 'ผู้บรรยาย',
                'ตำหนักเย็นคือที่ที่ไม่มีสนมคนไหน|อยากมาอยู่ แต่สำหรับนางแล้ว…', "The Cold Palace is where no consort|wants to live. But for her…", s8))
     L.append(S(9, 'ฉาก 2 · ตำหนักเย็น', 22.5, 25, 'MCU · ประกายตา', 'ตาเป็นประกาย ยิ้มกว้าง ดนตรีเปลี่ยนจากเศร้าเป็นสนุกทันที', 'หลินเยว่',
                'พื้นที่ตั้งเยอะขนาดนี้|อยู่คนเดียวเลยเหรอ?', 'All this space…|just for me?',
-               lambda: mcu(courtyard(cam('steps'), 0, 'grey'), 'lin', 'A', 'idea', 270, 300, 2.5, -5, seated=True)))
+               lambda: mcu(courtyard(Cam(x=1.2, y=1.3, z=13.2, f=560, hy=440), 0, 'grey'), 'lin', 'A', 'idea', 270, 300, 2.5, -5, seated=True)))
     # ---------------- scene 3 · 25-40 s
     def s10():
         c = Cam(x=0.2, y=1.6, z=4.0, f=520, hy=430)
@@ -274,7 +274,7 @@ def shots():
     L.append(S(31, 'ฉาก 5 · เปิดตัว', 73, 75.5, 'Tracking · ห้องนั่งเล่น', 'กล้องเคลื่อนผ่านห้องนั่งเล่น ชั้นเครื่องเคลือบ หน้าต่างวงกลมมองเห็นสวน โต๊ะน้ำชากับเบาะ',
                build=lambda: R.tearoom(Cam(x=0.4, y=1.25, z=1.2, f=560, hy=480))))
     L.append(S(32, 'ฉาก 5 · เปิดตัว', 75.5, 77.5, 'WS · ห้องนอนใหม่', 'ห้องนอนใหม่ เตียงไม้ ม่านผ้าโปร่งพลิ้ว ลำแสงธรรมชาติจากหน้าต่าง (มุมเดียวกับช็อต 7 บน)',
-               build=lambda: R.bedroom(Cam(x=0, y=1.5, z=1.6, f=560, hy=470), 4, 'day')))
+               build=lambda: R.bedroom(Cam(x=0.2, y=1.55, z=0.5, f=470, hy=390), 4, 'day')))
     L.append(S(33, 'ฉาก 5 · เปิดตัว', 77.5, 79.5, 'CU · รายละเอียด', 'สี่ภาพตัดเร็ว ผ้าทอกับพู่ งานไม้เข้าลิ่ม ถ้วยเครื่องเคลือบ โคมไฟ', build=details_grid))
     L.append(S(34, 'ฉาก 5 · เปิดตัว', 79.5, 81.5, 'Low · ผ่านบ่อปลา', 'กล้องเลื่อนต่ำเหนือผิวน้ำ ปลาว่ายผ่าน เห็นเงาศาลาสะท้อนบนน้ำ',
                build=lambda: courtyard(cam('pond'), 4, 'day')))
