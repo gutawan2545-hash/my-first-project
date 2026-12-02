@@ -341,8 +341,11 @@ def human_head(kind='m', hair='short', brows=True, mouth='smile', look=0, expr='
 <path d="M 2,3 L 6.5,15 L 1,17 Z" fill="{s['sh']}"/>
 <ellipse cx="-18" cy="12" rx="6" ry="3" fill="#d9776a" opacity=".3"/><ellipse cx="18" cy="12" rx="6" ry="3" fill="#c46a5e" opacity=".3"/>
 <path d="{eye}" fill="#fbf4ea"/><path d="{mirror(eye)}" fill="#efe2d4"/>
-<circle cx="{-13+look}" cy="-2.6" r="4.1" fill="#2a1a12"/><circle cx="{13+look}" cy="-2.6" r="4.1" fill="#2a1a12"/>
-<circle cx="{-14.4+look}" cy="-4" r="1.2" fill="#fff"/><circle cx="{11.6+look}" cy="-4" r="1.2" fill="#fff"/>
+<circle cx="{-13+look}" cy="-2.6" r="4.3" fill="#5a3422"/><circle cx="{13+look}" cy="-2.6" r="4.3" fill="#5a3422"/>
+<circle cx="{-13+look}" cy="-2.2" r="3.1" fill="#7a4a2c" opacity=".6"/><circle cx="{13+look}" cy="-2.2" r="3.1" fill="#7a4a2c" opacity=".6"/>
+<circle cx="{-13+look}" cy="-2.6" r="2.3" fill="#140c08"/><circle cx="{13+look}" cy="-2.6" r="2.3" fill="#140c08"/>
+<circle cx="{-14.6+look}" cy="-4.2" r="1.3" fill="#fff"/><circle cx="{11.4+look}" cy="-4.2" r="1.3" fill="#fff"/>
+<circle cx="{-11.6+look}" cy="-1" r=".6" fill="#fff" opacity=".8"/><circle cx="{14.4+look}" cy="-1" r=".6" fill="#fff" opacity=".8"/>
 <path d="{kohl}" fill="#120e10"/><path d="{mirror(kohl)}" fill="#120e10"/>
 <path d="{low} M {mirror(low)[2:]}" fill="none" stroke="#120e10" stroke-width="1.2"/>
 {sadlids}{lidsb}{br}

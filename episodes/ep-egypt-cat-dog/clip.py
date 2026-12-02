@@ -6,7 +6,8 @@ import json, re, html as H
 from core import DEFS
 from chars import EG_DEFS, EXTRA_CSS
 from css import ANIM_CSS
-from shots import SHOTS
+from shots_polish import SHOTS
+from env2 import DEFS2
 from script import build_timeline
 
 TL = build_timeline()
@@ -90,7 +91,7 @@ seek(0);
 
 page = ('<!doctype html><html><head><meta charset="utf-8">'
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@500;700&family=Inter:wght@500;600;700&display=swap">'
-        f'<style>{ANIM_CSS}{EXTRA_CSS}{css_up}{CSS}</style></head><body>{DEFS}{EG_DEFS}'
+        f'<style>{ANIM_CSS}{EXTRA_CSS}{css_up}{CSS}</style></head><body>{DEFS}{EG_DEFS}{DEFS2}'
         '<div id="stage">' + ''.join(slots) +
         '<svg id="ov" viewBox="0 0 540 960"><g transform="translate(504,40) scale(.62)" opacity=".85"><ellipse rx="20" ry="15" fill="#7a1fff"/>'
         '<path d="M -15,0 C -8,-8.5 8,-8.5 15,0 C 8,8.5 -8,8.5 -15,0 Z" fill="#05040a"/><circle r="4.2" fill="#d6b0ff"/></g><g id="subs"></g></svg></div>'

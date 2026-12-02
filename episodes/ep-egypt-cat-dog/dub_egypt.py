@@ -1,4 +1,4 @@
-"""Dubs the Egypt episode narration with Tawan's voice (ElevenLabs eleven_v3, with character timestamps).
+"""Dubs the Egypt episode narration with the designed storyteller voice (ElevenLabs eleven_v3, with character timestamps).
 Writes vo/<key>.mp3, vo/<key>.wav and vo/<key>.align.json (read by script.build_timeline()).
 Stops before passing the credit ceiling. The API key is injected by the network proxy.
 Usage: python3 dub_egypt.py [key ...]   (no keys = all lines not yet recorded)"""
@@ -6,7 +6,7 @@ import json, os, sys, base64, subprocess, urllib.request
 from script import VO
 
 API = 'https://api.elevenlabs.io/v1'
-VOICE = 'IM6pYHlwZQDuZqGBrSYI'          # ตะวัน
+VOICE = 'R1WTQRnRhm8G4JO3uPpZ'          # Odd Hours Storyteller TH (F), designed voice (was ตะวัน IM6pYHlwZQDuZqGBrSYI)
 CEILING = 4000
 os.makedirs('vo', exist_ok=True)
 used_p = 'vo/credits_used.json'

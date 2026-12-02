@@ -1,0 +1,566 @@
+<title>อียิปต์ เฟรมทดสอบ 01</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@500;700&family=Inter:wght@500;600&display=swap">
+<style>
+/* VOICE occasion: storybook test frame, single dark stage by choice (one visual world)
+   IDEA a single 9:16 film frame on a projector stage, like a cel held to the light
+   PICTURE Scene 01: orange tabby and black Egyptian dog on a temple terrace at Nile sunset
+   COLOUR stage #0d0f14, sunset violet-to-gold sky, sandstone, lapis and gold accents
+   TYPE IBM Plex Sans Thai 700 for subtitles, Inter for English
+   LAYOUT frame centred, toggle row under it; same on phone */
+:root { color-scheme: dark; --stage:#0d0f14; --ink:#c9cbd6; --muted:#7d8191; --line:#2a2e3a; }
+:root[data-theme=light] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { background: var(--stage); color: var(--ink); }
+body {
+  font-family: "IBM Plex Sans Thai", system-ui, sans-serif;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 28px;
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+}
+.frame {
+  width: min(100%, 470px, calc((100vh - 110px) * 0.5625));
+  min-width: 260px; aspect-ratio: 9 / 16; position: relative; overflow: hidden;
+  box-shadow: 0 0 0 1px var(--line), 0 20px 50px rgba(0,0,0,.5);
+}
+.frame svg { display: block; width: 100%; height: 100%; }
+#guide { display: none; }
+.frame.show-guide #guide { display: inline; }
+.bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center; font-size: 13px; color: var(--muted); }
+button { font: inherit; font-size: 13px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 8px 14px; cursor: pointer; min-height: 40px; }
+button:hover { border-color: var(--muted); }
+button:focus-visible { outline: 2px solid #b18cff; outline-offset: 2px; }
+button[aria-pressed="true"] { border-color: #b18cff; color: #fff; }
+
+/* motion */
+.anim .mote { animation: moteUp 9s linear infinite; }
+.anim .rays { animation: rays 7s ease-in-out infinite alternate; }
+.anim .card { transform-box: fill-box; transform-origin: 50% 0%; animation: unroll 1.4s .5s cubic-bezier(.22,1,.36,1) both; }
+.anim .q { transform-box: fill-box; transform-origin: center; animation: pop .7s 1.6s cubic-bezier(.34,1.56,.64,1) both, qbob 2.8s 2.4s ease-in-out infinite; }
+.anim .sil { animation: fadein .8s 1.3s ease-out both; }
+.s1, .s2 { opacity: 0; }
+.anim .s1 { animation: sub1 6.65s linear infinite; }
+.anim .s2 { animation: sub2 6.65s linear infinite; }
+.frame:not(.anim) .s2 { opacity: 1; }
+@keyframes sub1 { 0%, 9.6% { opacity: 0; transform: translateY(6px); } 12% { opacity: 1; transform: none; } 33.9% { opacity: 1; } 34.6%, 100% { opacity: 0; } }
+@keyframes sub2 { 0%, 35% { opacity: 0; transform: translateY(6px); } 37.5% { opacity: 1; transform: none; } 99% { opacity: 1; } 100% { opacity: 0; } }
+.anim .cam { transform-origin: 270px 420px; animation: push 14s ease-in-out infinite alternate; }
+@keyframes moteUp { from { transform: translate(0,0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { transform: translate(26px,-60px); opacity: 0; } }
+@keyframes rays { from { opacity: .55; } to { opacity: .9; } }
+@keyframes unroll { from { transform: scaleY(.04); opacity: 0; } 30% { opacity: 1; } to { transform: scaleY(1); opacity: 1; } }
+@keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes qbob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes subin { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes push { from { transform: scale(1); } to { transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { .anim * { animation: none !important; } }
+</style>
+
+<!--DEFS--><style>
+svg .spin,svg .spinR,svg .breathe,svg .blink,svg .flick,svg .fall,svg .sway,svg .drift,svg .twinkle,svg .aw,svg .smoke,svg .flame,svg .belt,svg .flutter,svg .steam,svg .writeHand,svg .hammerArm,svg .bob{transform-box:fill-box}
+.spin{animation:spin 8s linear infinite;transform-origin:50% 50%}
+.spinR{animation:spin 8s linear infinite reverse;transform-origin:50% 50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.breathe{animation:breathe 3.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.008,1.018)}}
+.blink{opacity:0;animation:blink 4.3s infinite}
+@keyframes blink{0%,93%{opacity:0}94%,97%{opacity:1}98%,100%{opacity:0}}
+.flick{animation:flick 2.3s infinite;transform-origin:50% 50%}
+@keyframes flick{0%{opacity:.9}17%{opacity:1}31%{opacity:.82}46%{opacity:.97}62%{opacity:.86}80%{opacity:1}100%{opacity:.9}}
+.flame{animation:flame .9s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes flame{0%{transform:scale(1,1) skewX(0)}50%{transform:scale(.94,1.08) skewX(3deg)}100%{transform:scale(1.04,.94) skewX(-3deg)}}
+.fall{animation:fall 9s linear infinite}
+@keyframes fall{from{transform:translateY(0)}to{transform:translateY(var(--h,960px))}}
+.sway{animation:sway 6s ease-in-out infinite alternate}
+@keyframes sway{from{transform:translateX(-8px)}to{transform:translateX(8px)}}
+.drift{animation:drift 7s ease-in-out infinite alternate}
+.drift.d1{animation-duration:9s;animation-delay:-3s}.drift.d2{animation-duration:11s;animation-delay:-5s}
+@keyframes drift{from{transform:translate(-4px,4px)}to{transform:translate(5px,-9px)}}
+.twinkle{animation:tw 3s ease-in-out infinite alternate}.twinkle.t1{animation-duration:4.2s}.twinkle.t2{animation-duration:2.4s;animation-delay:-1s}
+@keyframes tw{from{opacity:.55}to{opacity:1}}
+.aw{animation:aw 9s ease-in-out infinite alternate;transform-origin:50% 50%}
+.aw.a2{animation-duration:12s;animation-delay:-4s}.aw.a3{animation-duration:15s;animation-delay:-7s}
+@keyframes aw{0%{transform:translateX(-14px) scaleY(.92);opacity:.75}50%{opacity:1}100%{transform:translateX(16px) scaleY(1.08);opacity:.85}}
+.smoke{animation:smoke 5s linear infinite;transform-origin:50% 100%}
+@keyframes smoke{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:.55}100%{transform:translate(14px,-70px) scale(1.6);opacity:0}}
+.steam{animation:steam 3.2s ease-out infinite;transform-origin:0 50%}
+@keyframes steam{0%{transform:translate(0,0) scale(.4);opacity:0}20%{opacity:.6}100%{transform:translate(26px,-14px) scale(1.5);opacity:0}}
+.belt{animation:belt 6s linear infinite}
+@keyframes belt{from{transform:translateX(0)}to{transform:translateX(var(--bw,200px))}}
+.flutter{animation:flutter 1.7s ease-in-out infinite alternate;transform-origin:50% 0}
+@keyframes flutter{from{transform:rotate(-4deg) skewY(-2deg)}to{transform:rotate(5deg) skewY(2deg)}}
+.writeHand{animation:write .5s ease-in-out infinite alternate}
+@keyframes write{from{transform:translate(0,0)}to{transform:translate(3px,1.5px)}}
+.hammerArm{animation:ham .7s ease-in-out infinite alternate;transform-origin:20% 20%}
+@keyframes ham{from{transform:rotate(0)}to{transform:rotate(26deg)}}
+.bob{animation:bob 2.6s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.paused *{animation-play-state:paused!important}
+
+svg .earTw,svg .tailTip,svg .wag,svg .walkA,svg .walkB,svg .gallop,svg .scurry,svg .frond,svg .reed,svg .shimmer,svg .fly,svg .lickPaw,svg .lickHead,svg .headBob,svg .tailUp,svg .hem,svg .flameE,svg .pop{transform-box:fill-box}
+.earTw{animation:earTw 5.2s infinite;transform-origin:50% 100%}
+@keyframes earTw{0%,88%,100%{transform:rotate(0)}90%{transform:rotate(-9deg)}92%{transform:rotate(4deg)}94%{transform:rotate(0)}}
+.tailTip{animation:tailTip 3.4s ease-in-out infinite;transform-origin:100% 50%}
+@keyframes tailTip{0%,100%{transform:rotate(0)}50%{transform:rotate(-6deg)}}
+.tailUp{animation:tailUp 1.6s ease-in-out infinite alternate;transform-origin:100% 100%}
+@keyframes tailUp{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+.wag{animation:wag .32s ease-in-out infinite alternate}
+@keyframes wag{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
+.walkA{animation:walk .5s ease-in-out infinite alternate}.walkB{animation:walk .5s ease-in-out infinite alternate-reverse}
+@keyframes walk{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+.gallop{animation:gallop .28s ease-in-out infinite alternate}
+@keyframes gallop{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-10px) rotate(2deg)}}
+.scurry{animation:scurry .12s linear infinite alternate}
+@keyframes scurry{from{transform:translateY(0)}to{transform:translateY(-2px)}}
+.frond{animation:frond 4.5s ease-in-out infinite alternate;transform-origin:0 0}
+@keyframes frond{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+.reed{animation:reed 3.2s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes reed{from{transform:skewX(-4deg)}to{transform:skewX(5deg)}}
+.shimmer{animation:shimmer 3s linear infinite}
+@keyframes shimmer{from{transform:translateX(0)}to{transform:translateX(-60px)}}
+.fly{animation:fly 14s linear infinite}
+@keyframes fly{from{transform:translateX(-120px)}to{transform:translateX(700px)}}
+.lickPaw{animation:lick .45s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes lick{from{transform:rotate(0)}to{transform:rotate(-7deg) translateY(-3px)}}
+.lickHead{animation:lickH .45s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes lickH{from{transform:rotate(-10deg)}to{transform:rotate(-14deg)}}
+.headBob{animation:hb 4s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes hb{from{transform:rotate(-1deg)}to{transform:rotate(1.2deg)}}
+.hem{animation:hem 2.6s ease-in-out infinite alternate;transform-origin:50% 0}
+@keyframes hem{from{transform:skewX(-2deg)}to{transform:skewX(2deg)}}
+.flameE{animation:flame .8s ease-in-out infinite alternate;transform-origin:50% 100%}
+.dustdrift{animation:dustdrift 12s linear infinite}
+@keyframes dustdrift{from{transform:translateX(0)}to{transform:translateX(80px)}}
+</style><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="grain" filterUnits="userSpaceOnUse" x="0" y="0" width="700" height="1120"><feTurbulence type="fractalNoise" baseFrequency="1.5" numOctaves="1" seed="7" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<filter id="stipple" filterUnits="userSpaceOnUse" x="0" y="0" width="540" height="960"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="3"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="discrete" tableValues="0 0 0 1"/><feFuncG type="discrete" tableValues="0 0 0 1"/><feFuncB type="discrete" tableValues="0 0 0 1"/></feComponentTransfer></filter>
+<filter id="b1" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1"/></filter>
+<filter id="b2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>
+<filter id="b4" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>
+<filter id="b8" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+<filter id="b16" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>
+<filter id="b30" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="30"/></filter>
+<filter id="moteBlur" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="1.1"/></filter>
+<filter id="moteGlow" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="1.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="sh" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
+<filter id="paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="3" seed="11"/><feColorMatrix type="matrix" values="0 0 0 0 .45  0 0 0 0 .32  0 0 0 0 .2  0 0 0 .5 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<filter id="woodgrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".008 .16" numOctaves="2" seed="4"/><feColorMatrix type="matrix" values="0 0 0 0 .12  0 0 0 0 .06  0 0 0 0 .08  0 0 0 .55 -.08"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<filter id="litMoon" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="0.86 0 0 0 0  0 0.9 0 0 0.01  0 0 1.04 0 0.04  0 0 0 1 0" result="tg"/><feGaussianBlur in="SourceAlpha" stdDeviation="3.2" result="ab"/><feComposite in="SourceAlpha" in2="ab" operator="arithmetic" k2="1" k3="-1" result="inner"/><feFlood flood-color="#160c1e" flood-opacity="0.32"/><feComposite in2="inner" operator="in" result="aoL"/><feOffset in="SourceAlpha" dx="-3" dy="0" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="edge"/><feGaussianBlur in="edge" stdDeviation=".7" result="eb"/><feFlood class="rimflood" flood-color="#cfe0ff" flood-opacity="0.85"/><feComposite in2="eb" operator="in" result="rimL"/><feOffset in="SourceAlpha" dx="0" dy="-3" result="bo"/><feComposite in="SourceAlpha" in2="bo" operator="out" result="be"/><feGaussianBlur in="be" stdDeviation="1.4" result="beb"/><feFlood flood-color="#9fb6e6" flood-opacity="0.45"/><feComposite in2="beb" operator="in" result="bnc"/><feMerge><feMergeNode in="tg"/><feMergeNode in="aoL"/><feMergeNode in="bnc"/><feMergeNode in="rimL"/></feMerge></filter>
+<filter id="litMoonL" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="0.86 0 0 0 0  0 0.9 0 0 0.01  0 0 1.04 0 0.04  0 0 0 1 0" result="tg"/><feGaussianBlur in="SourceAlpha" stdDeviation="3.2" result="ab"/><feComposite in="SourceAlpha" in2="ab" operator="arithmetic" k2="1" k3="-1" result="inner"/><feFlood flood-color="#160c1e" flood-opacity="0.32"/><feComposite in2="inner" operator="in" result="aoL"/><feOffset in="SourceAlpha" dx="3" dy="0" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="edge"/><feGaussianBlur in="edge" stdDeviation=".7" result="eb"/><feFlood class="rimflood" flood-color="#cfe0ff" flood-opacity="0.85"/><feComposite in2="eb" operator="in" result="rimL"/><feOffset in="SourceAlpha" dx="0" dy="-3" result="bo"/><feComposite in="SourceAlpha" in2="bo" operator="out" result="be"/><feGaussianBlur in="be" stdDeviation="1.4" result="beb"/><feFlood flood-color="#9fb6e6" flood-opacity="0.45"/><feComposite in2="beb" operator="in" result="bnc"/><feMerge><feMergeNode in="tg"/><feMergeNode in="aoL"/><feMergeNode in="bnc"/><feMergeNode in="rimL"/></feMerge></filter>
+<filter id="litWarm" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="3.2" result="ab"/><feComposite in="SourceAlpha" in2="ab" operator="arithmetic" k2="1" k3="-1" result="inner"/><feFlood flood-color="#160c1e" flood-opacity="0.32"/><feComposite in2="inner" operator="in" result="aoL"/><feOffset in="SourceAlpha" dx="3" dy="0" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="edge"/><feGaussianBlur in="edge" stdDeviation=".7" result="eb"/><feFlood class="rimflood" flood-color="#ffd7a8" flood-opacity="0.9"/><feComposite in2="eb" operator="in" result="rimL"/><feOffset in="SourceAlpha" dx="0" dy="-3" result="bo"/><feComposite in="SourceAlpha" in2="bo" operator="out" result="be"/><feGaussianBlur in="be" stdDeviation="1.4" result="beb"/><feFlood flood-color="#e9a477" flood-opacity="0.35"/><feComposite in2="beb" operator="in" result="bnc"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="aoL"/><feMergeNode in="bnc"/><feMergeNode in="rimL"/></feMerge></filter>
+<filter id="litWarmR" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="3.2" result="ab"/><feComposite in="SourceAlpha" in2="ab" operator="arithmetic" k2="1" k3="-1" result="inner"/><feFlood flood-color="#160c1e" flood-opacity="0.32"/><feComposite in2="inner" operator="in" result="aoL"/><feOffset in="SourceAlpha" dx="-3" dy="0" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="edge"/><feGaussianBlur in="edge" stdDeviation=".7" result="eb"/><feFlood class="rimflood" flood-color="#ffd7a8" flood-opacity="0.9"/><feComposite in2="eb" operator="in" result="rimL"/><feOffset in="SourceAlpha" dx="0" dy="-3" result="bo"/><feComposite in="SourceAlpha" in2="bo" operator="out" result="be"/><feGaussianBlur in="be" stdDeviation="1.4" result="beb"/><feFlood flood-color="#e9a477" flood-opacity="0.35"/><feComposite in2="beb" operator="in" result="bnc"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="aoL"/><feMergeNode in="bnc"/><feMergeNode in="rimL"/></feMerge></filter>
+<filter id="litSanta" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="3.2" result="ab"/><feComposite in="SourceAlpha" in2="ab" operator="arithmetic" k2="1" k3="-1" result="inner"/><feFlood flood-color="#160c1e" flood-opacity="0.32"/><feComposite in2="inner" operator="in" result="aoL"/><feOffset in="SourceAlpha" dx="3" dy="0" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="edge"/><feGaussianBlur in="edge" stdDeviation=".7" result="eb"/><feFlood class="rimflood" flood-color="#bcd4ff" flood-opacity="0.95"/><feComposite in2="eb" operator="in" result="rimL"/><feOffset in="SourceAlpha" dx="0" dy="-4" result="bo"/><feComposite in="SourceAlpha" in2="bo" operator="out" result="be"/><feGaussianBlur in="be" stdDeviation="1.4" result="beb"/><feFlood flood-color="#ffb784" flood-opacity="0.4"/><feComposite in2="beb" operator="in" result="bnc"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="aoL"/><feMergeNode in="bnc"/><feMergeNode in="rimL"/></feMerge></filter>
+<filter id="litLamp" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="3.2" result="ab"/><feComposite in="SourceAlpha" in2="ab" operator="arithmetic" k2="1" k3="-1" result="inner"/><feFlood flood-color="#160c1e" flood-opacity="0.32"/><feComposite in2="inner" operator="in" result="aoL"/><feOffset in="SourceAlpha" dx="-3" dy="0" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="edge"/><feGaussianBlur in="edge" stdDeviation=".7" result="eb"/><feFlood class="rimflood" flood-color="#ffe0b0" flood-opacity="0.85"/><feComposite in2="eb" operator="in" result="rimL"/><feOffset in="SourceAlpha" dx="0" dy="-3" result="bo"/><feComposite in="SourceAlpha" in2="bo" operator="out" result="be"/><feGaussianBlur in="be" stdDeviation="1.4" result="beb"/><feFlood flood-color="#f0b48a" flood-opacity="0.3"/><feComposite in2="beb" operator="in" result="bnc"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="aoL"/><feMergeNode in="bnc"/><feMergeNode in="rimL"/></feMerge></filter>
+<radialGradient id="vig" gradientUnits="userSpaceOnUse" cx="270" cy="440" r="640"><stop offset=".45" stop-color="#05060a" stop-opacity="0"/><stop offset="1" stop-color="#05060a" stop-opacity=".78"/></radialGradient>
+<linearGradient id="beamWarm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2bd" stop-opacity=".42"/><stop offset="1" stop-color="#ffe2bd" stop-opacity="0"/></linearGradient>
+<linearGradient id="beamMoon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0ff" stop-opacity=".34"/><stop offset="1" stop-color="#cfe0ff" stop-opacity="0"/></linearGradient>
+<linearGradient id="skyNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1030"/><stop offset=".55" stop-color="#1d2552"/><stop offset="1" stop-color="#3a3f72"/></linearGradient>
+<linearGradient id="skyDeep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060a22"/><stop offset=".6" stop-color="#141c48"/><stop offset="1" stop-color="#2b3266"/></linearGradient>
+<linearGradient id="aur1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cffd2" stop-opacity="0"/><stop offset=".45" stop-color="#7ef0c4" stop-opacity=".55"/><stop offset=".8" stop-color="#5ad1b0" stop-opacity=".25"/><stop offset="1" stop-color="#a989ff" stop-opacity="0"/></linearGradient>
+<linearGradient id="aur2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c79bff" stop-opacity="0"/><stop offset=".5" stop-color="#b48cff" stop-opacity=".4"/><stop offset="1" stop-color="#6fe3c0" stop-opacity="0"/></linearGradient>
+<radialGradient id="moonGlow"><stop offset="0" stop-color="#eef3ff" stop-opacity=".55"/><stop offset=".35" stop-color="#bcd0ff" stop-opacity=".18"/><stop offset="1" stop-color="#bcd0ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="fireGlow"><stop offset="0" stop-color="#ffc48a" stop-opacity=".55"/><stop offset=".5" stop-color="#ff9a62" stop-opacity=".16"/><stop offset="1" stop-color="#ff9a62" stop-opacity="0"/></radialGradient>
+<radialGradient id="lampGlow"><stop offset="0" stop-color="#fff0d6" stop-opacity=".6"/><stop offset=".4" stop-color="#ffd9a8" stop-opacity=".18"/><stop offset="1" stop-color="#ffd9a8" stop-opacity="0"/></radialGradient>
+<radialGradient id="coolGlow"><stop offset="0" stop-color="#d6e2ff" stop-opacity=".45"/><stop offset="1" stop-color="#d6e2ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="contact"><stop offset="0" stop-color="#0a0610" stop-opacity=".75"/><stop offset="1" stop-color="#0a0610" stop-opacity="0"/></radialGradient>
+<linearGradient id="snowGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d4f0"/><stop offset="1" stop-color="#7d88b8"/></linearGradient>
+<linearGradient id="woodWall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a3a3c"/><stop offset=".6" stop-color="#3c2530"/><stop offset="1" stop-color="#241622"/></linearGradient>
+<linearGradient id="table" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a4c3e"/><stop offset=".5" stop-color="#5a3436"/><stop offset="1" stop-color="#2e1a26"/></linearGradient>
+<linearGradient id="paperG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4e7cc"/><stop offset="1" stop-color="#d9c3a0"/></linearGradient>
+<linearGradient id="fadeUp" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#0b0812" stop-opacity=".85"/><stop offset="1" stop-color="#0b0812" stop-opacity="0"/></linearGradient>
+<clipPath id="cSanta"><path d="M -33,-12 C -33,-46 33,-46 33,-12 L 32,8 C 30,24 15,36 0,38 C -15,36 -30,24 -32,8 Z"/></clipPath>
+<clipPath id="cTon"><path d="M -26,-8 C -26,-36 26,-36 26,-8 L 25,6 C 23,20 12,28 0,30 C -12,28 -23,20 -25,6 Z"/></clipPath>
+<clipPath id="cKid"><path d="M -30,-12 C -30,-44 30,-44 30,-12 L 29,6 C 27,22 13,34 0,36 C -13,34 -27,22 -29,6 Z"/></clipPath>
+<clipPath id="eSL"><path d="M -21,-4 C -17,-9.5 -9,-9.5 -5,-3 C -9,0.2 -17,0.2 -21,-4 Z"/></clipPath>
+<clipPath id="eSR"><path d="M 21,-4 C 17,-9.5 9,-9.5 5,-3 C 9,0.2 17,0.2 21,-4 Z"/></clipPath>
+<clipPath id="eTL"><path d="M -17,-2 C -14,-8.5 -6,-8.5 -3,-1 C -6,2.4 -14,2.4 -17,-2 Z"/></clipPath>
+<clipPath id="eTR"><path d="M 17,-2 C 14,-8.5 6,-8.5 3,-1 C 6,2.4 14,2.4 17,-2 Z"/></clipPath>
+<clipPath id="eKL"><path d="M -20,-2 C -16,-9 -7,-9 -3,-1 C -7,2.6 -16,2.6 -20,-2 Z"/></clipPath>
+<clipPath id="eKR"><path d="M 20,-2 C 16,-9 7,-9 3,-1 C 7,2.6 16,2.6 20,-2 Z"/></clipPath>
+<clipPath id="frame"><rect width="540" height="960"/></clipPath>
+</defs></svg><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="bronze" color-interpolation-filters="sRGB" x="-10%" y="-10%" width="120%" height="120%"><feColorMatrix type="saturate" values="0" result="gr"/>
+<feComponentTransfer in="gr" result="br"><feFuncR type="table" tableValues=".10 .42 .78 .98"/><feFuncG type="table" tableValues=".07 .28 .56 .82"/><feFuncB type="table" tableValues=".05 .16 .30 .50"/></feComponentTransfer>
+<feOffset in="SourceAlpha" dx="-3" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="e"/><feGaussianBlur in="e" stdDeviation=".8" result="eb"/>
+<feFlood flood-color="#ffe2a0"/><feComposite in2="eb" operator="in" result="rim"/><feMerge><feMergeNode in="br"/><feMergeNode in="rim"/></feMerge></filter>
+<filter id="papyrus" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9 .02" numOctaves="2" seed="5"/><feColorMatrix type="matrix" values="0 0 0 0 .45  0 0 0 0 .34  0 0 0 0 .18  0 0 0 .45 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<filter id="stone" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="4" seed="9"/><feColorMatrix type="matrix" values="0 0 0 0 .3  0 0 0 0 .25  0 0 0 0 .2  0 0 0 .5 -.1"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<filter id="xray" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .55  0 0 0 0 .9  0 0 0 0 1  .33 .33 .33 0 0"/></filter>
+<filter id="mblur" x="-40%" y="-10%" width="180%" height="120%"><feGaussianBlur stdDeviation="9 0"/></filter>
+<linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f74b8"/><stop offset=".55" stop-color="#8db8de"/><stop offset="1" stop-color="#e6dcc8"/></linearGradient>
+<linearGradient id="skyDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2a5c"/><stop offset=".45" stop-color="#5a5a96"/><stop offset=".75" stop-color="#d89a8a"/><stop offset="1" stop-color="#f2c79a"/></linearGradient>
+<linearGradient id="skyNightE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070b22"/><stop offset=".6" stop-color="#16204a"/><stop offset="1" stop-color="#2a3266"/></linearGradient>
+<linearGradient id="nile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f9ab0"/><stop offset=".5" stop-color="#2f7484"/><stop offset="1" stop-color="#1d4e5e"/></linearGradient>
+<linearGradient id="nileDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8a0a8"/><stop offset=".5" stop-color="#5a6a96"/><stop offset="1" stop-color="#26345c"/></linearGradient>
+<linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2c690"/><stop offset="1" stop-color="#b8925e"/></linearGradient>
+<linearGradient id="sandDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c49a86"/><stop offset="1" stop-color="#6a5068"/></linearGradient>
+<linearGradient id="palaceWall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2ead8"/><stop offset=".6" stop-color="#ddd0b6"/><stop offset="1" stop-color="#b8a88e"/></linearGradient>
+<linearGradient id="templeDark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a52"/><stop offset=".6" stop-color="#262840"/><stop offset="1" stop-color="#14162a"/></linearGradient>
+<linearGradient id="tomb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2c3e"/><stop offset="1" stop-color="#14141f"/></linearGradient>
+<linearGradient id="papyrusG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe0b8"/><stop offset="1" stop-color="#d4bd8c"/></linearGradient>
+<linearGradient id="goldG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d98a"/><stop offset="1" stop-color="#c08a2e"/></linearGradient>
+<linearGradient id="beamSun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2d8" stop-opacity=".45"/><stop offset="1" stop-color="#fff2d8" stop-opacity="0"/></linearGradient>
+<linearGradient id="beamCool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0ff" stop-opacity=".38"/><stop offset="1" stop-color="#cfe0ff" stop-opacity="0"/></linearGradient>
+<radialGradient id="sunGlow"><stop offset="0" stop-color="#fff6e0" stop-opacity=".9"/><stop offset=".25" stop-color="#ffe2b0" stop-opacity=".35"/><stop offset="1" stop-color="#ffe2b0" stop-opacity="0"/></radialGradient>
+<radialGradient id="duskSun"><stop offset="0" stop-color="#ffe6c0" stop-opacity=".95"/><stop offset=".3" stop-color="#f6b088" stop-opacity=".35"/><stop offset="1" stop-color="#f6b088" stop-opacity="0"/></radialGradient>
+<radialGradient id="scanGlow"><stop offset="0" stop-color="#8fe6ff" stop-opacity=".5"/><stop offset="1" stop-color="#8fe6ff" stop-opacity="0"/></radialGradient>
+</defs></svg><!--/DEFS-->
+<div class="frame anim" id="frame">
+<svg viewBox="0 0 540 960" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="เฟรมทดสอบ Scene 01: แมวส้มลายเสือกับสุนัขดำอียิปต์นั่งบนลานวิหาร มองกันท่ามกลางพระอาทิตย์ตกริมแม่น้ำไนล์ มีพีระมิดด้านหลัง และการ์ดกระดาษปาปิรุสพร้อมเครื่องหมายคำถาม">
+<defs>
+  <linearGradient id="tf-sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1e1a46"/><stop offset=".22" stop-color="#43306e"/>
+    <stop offset=".38" stop-color="#8a4579"/><stop offset=".47" stop-color="#d4677a"/>
+    <stop offset=".53" stop-color="#f79a62"/><stop offset=".58" stop-color="#ffcf86"/>
+  </linearGradient>
+  <radialGradient id="tf-sunglow" cx="282" cy="452" r="320" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#fff4d0" stop-opacity="1"/><stop offset=".12" stop-color="#ffd38a" stop-opacity=".85"/>
+    <stop offset=".4" stop-color="#ff9a62" stop-opacity=".35"/><stop offset="1" stop-color="#ff7a60" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="tf-river" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#f3a46c"/><stop offset=".5" stop-color="#9a5b84"/><stop offset="1" stop-color="#4b3866"/>
+  </linearGradient>
+  <linearGradient id="tf-bank" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#b8706a"/><stop offset="1" stop-color="#7d4c5e"/>
+  </linearGradient>
+  <linearGradient id="tf-floor" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#c98a6a"/><stop offset="1" stop-color="#e2a676"/>
+  </linearGradient>
+  <linearGradient id="tf-face" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#a8664e"/><stop offset=".4" stop-color="#8a4f45"/><stop offset="1" stop-color="#5a3440"/>
+  </linearGradient>
+  <linearGradient id="tf-pyrL" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ffbe7e"/><stop offset="1" stop-color="#e48a64"/>
+  </linearGradient>
+  <linearGradient id="tf-pyrR" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#9a5a78"/><stop offset="1" stop-color="#6e4466"/>
+  </linearGradient>
+  <linearGradient id="tf-ray" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#ffe2a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe2a8" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="tf-rayL" x1="1" y1="0" x2="0" y2="0">
+    <stop offset="0" stop-color="#ffe2a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe2a8" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="tf-papyrus" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#f6e6c2"/><stop offset="1" stop-color="#e8cf9e"/>
+  </linearGradient>
+  <linearGradient id="tf-gold" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#c98a22"/>
+  </linearGradient>
+  <radialGradient id="tf-catEye" cx=".45" cy=".4" r=".6">
+    <stop offset="0" stop-color="#f6e27a"/><stop offset=".6" stop-color="#d9a63a"/><stop offset="1" stop-color="#9c6a1c"/>
+  </radialGradient>
+  <radialGradient id="tf-dogEye" cx=".4" cy=".4" r=".7">
+    <stop offset="0" stop-color="#ffd76a"/><stop offset="1" stop-color="#d0801e"/>
+  </radialGradient>
+  <radialGradient id="tf-vign" cx=".5" cy=".45" r=".75">
+    <stop offset=".6" stop-color="#1a0f24" stop-opacity="0"/><stop offset="1" stop-color="#1a0f24" stop-opacity=".38"/>
+  </radialGradient>
+  <filter id="tf-blur1" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.1"/></filter>
+  <filter id="tf-blur2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.4"/></filter>
+  <filter id="tf-blur4" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+  <filter id="tf-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+  <filter id="tf-cloud" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+  <filter id="tf-grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="n"/>
+    <feColorMatrix in="n" values="0 0 0 0 .12  0 0 0 0 .07  0 0 0 0 .14  0 0 0 -2.2 1.25"/>
+  </filter>
+  <filter id="tf-paper" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".04 .9" numOctaves="2" seed="2"/>
+    <feColorMatrix values="0 0 0 0 .55  0 0 0 0 .4  0 0 0 0 .2  0 0 0 -1.4 .9"/>
+  </filter>
+  <filter id="tf-txt" x="-10%" y="-30%" width="120%" height="160%">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="2.4" result="d"/>
+    <feFlood flood-color="#160c14"/><feComposite in2="d" operator="in" result="o"/>
+    <feGaussianBlur in="o" stdDeviation=".6" result="ob"/>
+    <feMerge><feMergeNode in="ob"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+
+  <!-- palm tree, base at 0,0, height ~120 -->
+  <g id="tf-palm">
+    <path d="M -4,0 C -3,-40 1,-82 9,-118 L 13,-117 C 6,-80 4,-40 4,0 Z"/>
+    <path d="M 11,-118 C -6,-132 -30,-128 -46,-104 C -28,-116 -8,-118 11,-113 Z"/>
+    <path d="M 11,-118 C 28,-134 52,-130 66,-106 C 48,-118 28,-120 11,-113 Z"/>
+    <path d="M 11,-118 C 0,-142 -18,-150 -36,-146 C -18,-138 -4,-128 9,-114 Z"/>
+    <path d="M 11,-118 C 22,-144 42,-152 58,-144 C 40,-138 24,-128 13,-114 Z"/>
+    <path d="M 11,-118 C -2,-112 -18,-96 -22,-78 C -10,-94 0,-104 12,-112 Z"/>
+    <path d="M 11,-118 C 26,-112 40,-96 44,-80 C 32,-94 22,-104 11,-112 Z"/>
+    <path d="M 11,-118 C 10,-140 14,-156 20,-162 C 18,-146 16,-132 13,-116 Z"/>
+  </g>
+  <!-- hieroglyph glyphs (carved, fill via currentColor) -->
+  <g id="tf-ankh"><path d="M 0,-14 C -7,-14 -8,-4 -2,1 L -9,1 L -9,5 L -2,5 L -2,18 L 2,18 L 2,5 L 9,5 L 9,1 L 2,1 C 8,-4 7,-14 0,-14 Z M 0,-10 C 3,-10 3,-3 0,0 C -3,-3 -3,-10 0,-10 Z" fill-rule="evenodd"/></g>
+  <g id="tf-eyeH"><path d="M -14,0 C -8,-8 8,-8 14,0 C 8,6 -8,6 -14,0 Z M -4,0 A 4,4 0 1 0 4,0 A 4,4 0 1 0 -4,0 Z M -14,-9 C -4,-14 8,-13 15,-8 L 14,-6 C 6,-11 -4,-11 -13,-7 Z M -2,5 L -6,16 L -3,16 L 1,6 Z M 4,5 C 8,10 12,12 14,9 L 13,7 C 11,9 8,8 6,4 Z" fill-rule="evenodd"/></g>
+  <g id="tf-bird"><path d="M -10,10 L -6,0 C -8,-6 -4,-12 2,-12 L 6,-10 L 2,-8 C 6,-4 10,4 12,10 L 6,8 L 2,12 Z"/></g>
+  <g id="tf-reed"><path d="M -2,14 L -2,-6 C -6,-8 -6,-14 0,-14 C 6,-14 6,-8 2,-6 L 2,14 Z"/></g>
+  <g id="tf-wave"><path d="M -12,0 L -8,-4 L -4,0 L 0,-4 L 4,0 L 8,-4 L 12,0 L 12,3 L 8,-1 L 4,3 L 0,-1 L -4,3 L -8,-1 L -12,3 Z"/></g>
+  <g id="tf-sunG"><circle r="7"/><path d="M -12,10 L 12,10 L 12,13 L -12,13 Z"/></g>
+
+  <!-- cat clip paths (local coords) -->
+  <clipPath id="tf-catHeadC"><path d="M -60,8 C -64,-28 -38,-56 2,-56 C 42,-56 66,-28 62,8 C 66,18 72,26 64,30 C 58,46 32,60 2,60 C -28,60 -54,46 -60,32 C -70,26 -66,16 -60,8 Z"/></clipPath>
+  <clipPath id="tf-catBodyC"><path d="M -44,40 C -78,80 -92,160 -78,214 C -72,236 -48,244 0,244 C 48,244 76,236 80,212 C 92,160 78,84 46,40 Z"/></clipPath>
+  <clipPath id="tf-dogHeadC"><path d="M 38,-12 C 34,-34 14,-44 -12,-40 C -30,-37 -38,-30 -44,-22 C -60,-16 -78,-8 -92,-2 C -99,1 -99,10 -92,13 C -76,17 -60,21 -46,25 C -30,31 -8,38 14,34 C 32,30 42,10 38,-12 Z"/></clipPath>
+  <clipPath id="tf-dogBodyC"><path d="M -22,22 C -52,66 -58,140 -50,200 C -46,240 0,262 42,250 C 82,232 86,140 72,82 C 62,44 48,22 40,8 Z"/></clipPath>
+</defs>
+
+<g class="cam">
+<!-- ===== SKY ===== -->
+<rect width="540" height="960" fill="url(#tf-sky)"/>
+<g fill="#fff6e0" opacity=".7">
+  <circle cx="60" cy="40" r=".9"/><circle cx="210" cy="26" r="1.1"/><circle cx="330" cy="62" r=".8"/><circle cx="470" cy="34" r="1"/><circle cx="410" cy="110" r=".7"/><circle cx="120" cy="96" r=".7"/><circle cx="510" cy="150" r=".8"/>
+</g>
+<rect width="540" height="960" fill="url(#tf-sunglow)"/>
+<!-- clouds: violet tops, lit coral undersides -->
+<g filter="url(#tf-cloud)">
+  <path d="M -20,214 C 40,196 110,200 170,208 C 220,196 300,194 360,206 C 300,222 200,226 120,226 C 60,228 10,226 -20,222 Z" fill="#6b3f78" opacity=".85"/>
+  <path d="M 20,222 C 90,214 170,214 250,218 C 200,228 110,232 30,230 Z" fill="#f08a78" opacity=".75"/>
+  <path d="M 300,150 C 360,136 450,134 560,146 L 560,170 C 470,166 380,168 300,164 Z" fill="#553770" opacity=".8"/>
+  <path d="M 330,166 C 400,160 480,160 560,164 L 560,172 C 480,172 400,172 330,170 Z" fill="#e2788a" opacity=".7"/>
+  <path d="M 230,300 C 300,286 400,284 560,296 L 560,320 C 440,314 330,318 230,314 Z" fill="#9a4f80" opacity=".8"/>
+  <path d="M 250,314 C 340,306 450,306 560,312 L 560,322 C 450,322 340,322 250,320 Z" fill="#ffb07e" opacity=".8"/>
+  <path d="M -20,330 C 30,322 90,322 140,330 C 90,338 30,340 -20,338 Z" fill="#b65a7e" opacity=".8"/>
+  <path d="M -20,338 C 40,334 100,334 150,336 C 100,342 40,344 -20,344 Z" fill="#ffc48a" opacity=".8"/>
+  <path d="M 180,388 C 240,382 320,382 400,388 C 330,394 250,396 180,394 Z" fill="#d8738a" opacity=".55"/>
+</g>
+<!-- sun -->
+<circle cx="282" cy="454" r="30" fill="#fff3cf"/>
+<circle cx="282" cy="454" r="46" fill="#fff3cf" opacity=".35" filter="url(#tf-soft)"/>
+
+<!-- ===== FAR LAYER (blurred: pyramids, city) ===== -->
+<g filter="url(#tf-blur1)">
+  <!-- tiny far pyramid -->
+  <path d="M 318,476 L 352,436 L 388,476 Z" fill="#c07a7a" opacity=".8"/>
+  <g transform="translate(-170,0)">
+  <!-- big pyramid -->
+  <path d="M 190,476 L 340,318 L 345,476 Z" fill="url(#tf-pyrR)"/>
+  <path d="M 340,318 L 490,476 L 345,476 Z" fill="url(#tf-pyrL)"/>
+  <path d="M 340,318 L 343,476" stroke="#ffd7a0" stroke-width="1.2" opacity=".7"/>
+  <g stroke="#c26a5a" stroke-width=".8" opacity=".45">
+    <path d="M 240,423 L 341,423"/><path d="M 262,400 L 341,400"/><path d="M 284,377 L 341,377"/><path d="M 218,447 L 342,447"/><path d="M 305,355 L 340,355"/>
+  </g>
+  <g stroke="#53315a" stroke-width=".8" opacity=".5">
+    <path d="M 343,423 L 440,423"/><path d="M 343,400 L 418,400"/><path d="M 342,377 L 396,377"/><path d="M 344,447 L 463,447"/>
+  </g>
+  </g>
+  <!-- second pyramid -->
+  <path d="M 420,478 L 500,392 L 503,478 Z" fill="#e89a72"/>
+  <path d="M 500,392 L 590,478 L 503,478 Z" fill="#7a4a6c"/>
+  <!-- far bank city: houses + obelisk -->
+  <g fill="#8e5574">
+    <rect x="0" y="462" width="34" height="18"/><rect x="30" y="454" width="22" height="26"/><rect x="50" y="466" width="40" height="14"/>
+    <rect x="96" y="440" width="5" height="40"/><path d="M 96,440 L 98.5,433 L 101,440 Z"/>
+    <rect x="200" y="468" width="30" height="12"/><rect x="226" y="463" width="18" height="17"/>
+    <rect x="380" y="466" width="26" height="14"/><rect x="404" y="460" width="20" height="20"/>
+  </g>
+  <g fill="#c07a6e" opacity=".9"><rect x="0" y="462" width="34" height="2"/><rect x="30" y="454" width="22" height="2"/><rect x="96" y="440" width="2" height="40"/></g>
+  <g fill="#5c3657"><rect x="8" y="468" width="3" height="4"/><rect x="36" y="460" width="3" height="5"/><rect x="62" y="470" width="3" height="4"/><rect x="232" y="469" width="3" height="4"/><rect x="410" y="466" width="3" height="5"/></g>
+</g>
+
+<!-- ===== RIVER ===== -->
+<rect x="0" y="478" width="540" height="60" fill="url(#tf-river)"/>
+<g stroke="#fff0c0" stroke-linecap="round" opacity=".85">
+  <path d="M 250,484 L 314,484" stroke-width="2.4"/><path d="M 258,491 L 304,491" stroke-width="2"/><path d="M 240,499 L 328,499" stroke-width="1.6" opacity=".7"/>
+  <path d="M 264,507 L 298,507" stroke-width="1.6"/><path d="M 232,516 L 332,516" stroke-width="1.1" opacity=".5"/><path d="M 270,526 L 294,526" stroke-width="1.2" opacity=".6"/>
+</g>
+<g stroke="#ffd6a8" stroke-width="1" opacity=".35" stroke-linecap="round">
+  <path d="M 230,490 L 270,490"/><path d="M 320,500 L 380,500"/><path d="M 30,506 L 70,506"/><path d="M 420,518 L 470,518"/><path d="M 260,524 L 300,524"/>
+</g>
+<!-- felucca boat silhouette -->
+<g fill="#4a2d4f" filter="url(#tf-blur1)">
+  <path d="M 214,508 L 250,508 C 246,513 218,513 214,508 Z"/><path d="M 232,507 L 232,478 L 245,507 Z" fill="#6d4166"/><path d="M 232,478 L 221,503 L 232,503 Z" fill="#5b3558"/>
+</g>
+
+<!-- ===== MID LAYER: near bank, palms (light blur) ===== -->
+<path d="M 0,532 C 120,522 260,528 380,524 C 450,522 510,526 540,530 L 540,600 L 0,600 Z" fill="url(#tf-bank)"/>
+<g filter="url(#tf-blur1)">
+  <g fill="#4a2a4c">
+    <use href="#tf-palm" transform="translate(30,538) scale(1.05)"/>
+    <use href="#tf-palm" transform="translate(70,540) scale(.8) rotate(-4)"/>
+    <use href="#tf-palm" transform="translate(458,536) scale(1.15) rotate(3)"/>
+    <use href="#tf-palm" transform="translate(505,540) scale(.85) rotate(-6)"/>
+    <use href="#tf-palm" transform="translate(410,540) scale(.6)"/>
+    <use href="#tf-palm" transform="translate(212,532) scale(.45)"/>
+  </g>
+  <!-- warm rim on palm trunks facing sun -->
+  <g fill="#ff9e6a" opacity=".6">
+    <path d="M 26,538 C 27,500 30,470 38,440 L 39,441 C 32,470 29,500 28,538 Z"/>
+    <path d="M 454,536 C 454,496 458,460 466,402 L 467,403 C 460,460 456,496 456,536 Z"/>
+  </g>
+  <!-- papyrus reeds -->
+  <g stroke="#5e3758" stroke-width="1.6" stroke-linecap="round">
+    <path d="M 110,560 L 114,520"/><path d="M 118,560 L 124,514"/><path d="M 126,560 L 128,526"/><path d="M 360,560 L 356,518"/><path d="M 368,560 L 370,512"/>
+  </g>
+  <g fill="#5e3758">
+    <path d="M 114,520 L 106,510 L 122,510 Z"/><path d="M 124,514 L 116,503 L 133,504 Z"/><path d="M 128,526 L 121,517 L 135,517 Z"/><path d="M 356,518 L 348,508 L 364,508 Z"/><path d="M 370,512 L 362,501 L 378,502 Z"/>
+  </g>
+</g>
+
+<!-- ===== GOD RAYS from sun ===== -->
+<g class="rays" style="mix-blend-mode:screen">
+  <path d="M 282,454 L 560,330 L 560,420 Z" fill="url(#tf-ray)" opacity=".35"/>
+  <path d="M 282,454 L -20,330 L -20,430 Z" fill="url(#tf-rayL)" opacity=".35"/>
+  <path d="M 282,454 L -20,560 L -20,690 Z" fill="url(#tf-rayL)" opacity=".28"/>
+  <path d="M 282,454 L 560,520 L 560,640 Z" fill="url(#tf-ray)" opacity=".3"/>
+  <path d="M 282,454 L 560,700 L 520,820 Z" fill="url(#tf-ray)" opacity=".22"/>
+  <path d="M 282,454 L 380,960 L 250,960 Z" fill="url(#tf-ray)" opacity=".16"/>
+</g>
+
+<!-- ===== TERRACE ===== -->
+<!-- low back parapet -->
+<path d="M 0,584 L 540,584 L 540,600 L 0,600 Z" fill="#b5735e"/>
+<path d="M 0,584 L 540,584 L 540,587 L 0,587 Z" fill="#f2b483"/>
+<!-- floor -->
+<path d="M 0,600 L 540,600 L 540,716 L 0,716 Z" fill="url(#tf-floor)"/>
+<g stroke="#a86a52" stroke-width="1" opacity=".55">
+  <path d="M 0,628 L 540,628"/><path d="M 0,664 L 540,664"/>
+  <path d="M 90,600 L 40,716"/><path d="M 200,600 L 180,716"/><path d="M 320,600 L 340,716"/><path d="M 440,600 L 500,716"/>
+  <path d="M 140,628 L 128,664"/><path d="M 262,628 L 262,664"/><path d="M 384,628 L 396,664"/>
+</g>
+<!-- sun bounce on floor -->
+<ellipse cx="282" cy="636" rx="220" ry="40" fill="#ffd9a0" opacity=".35" filter="url(#tf-soft)"/>
+<!-- front lip -->
+<rect x="0" y="716" width="540" height="10" fill="#f4bf8a"/>
+<rect x="0" y="726" width="540" height="234" fill="url(#tf-face)"/>
+<rect x="0" y="726" width="540" height="6" fill="#3e2230" opacity=".5"/>
+<!-- carved panel with hieroglyphs -->
+<g>
+  <rect x="34" y="770" width="472" height="166" rx="4" fill="#7c4842" opacity=".55"/>
+  <rect x="34" y="770" width="472" height="2" fill="#c98a6a" opacity=".6"/>
+  <g stroke="#4a2832" stroke-width="1.2" opacity=".6">
+    <path d="M 94,780 L 94,926"/><path d="M 154,780 L 154,926"/><path d="M 214,780 L 214,926"/><path d="M 326,780 L 326,926"/><path d="M 386,780 L 386,926"/><path d="M 446,780 L 446,926"/>
+  </g>
+  <!-- cartouche center -->
+  <rect x="236" y="782" width="68" height="144" rx="34" fill="none" stroke="#e8b07e" stroke-width="2.4" opacity=".7"/>
+  <rect x="236" y="784" width="68" height="144" rx="34" fill="none" stroke="#3a1e2a" stroke-width="2" opacity=".5"/>
+  <g fill="#3e2230" opacity=".7">
+    <use href="#tf-ankh" x="64" y="808"/><use href="#tf-bird" x="64" y="860"/><use href="#tf-wave" x="64" y="904"/>
+    <use href="#tf-eyeH" x="124" y="808"/><use href="#tf-reed" x="124" y="860"/><use href="#tf-sunG" x="124" y="900"/>
+    <use href="#tf-bird" x="184" y="808"/><use href="#tf-ankh" x="184" y="862"/><use href="#tf-wave" x="184" y="904"/>
+    <use href="#tf-sunG" x="270" y="810"/><use href="#tf-bird" x="270" y="852"/><use href="#tf-reed" x="270" y="896"/>
+    <use href="#tf-reed" x="356" y="808"/><use href="#tf-eyeH" x="356" y="860"/><use href="#tf-ankh" x="356" y="906"/>
+    <use href="#tf-wave" x="416" y="808"/><use href="#tf-bird" x="416" y="860"/><use href="#tf-sunG" x="416" y="900"/>
+    <use href="#tf-ankh" x="476" y="808"/><use href="#tf-reed" x="476" y="860"/><use href="#tf-bird" x="476" y="904"/>
+  </g>
+  <!-- carved highlight lip (light from upper-left) -->
+  <g fill="#d8966e" opacity=".35" transform="translate(-1,-1)">
+    <use href="#tf-ankh" x="64" y="808"/><use href="#tf-eyeH" x="124" y="808"/><use href="#tf-bird" x="184" y="808"/><use href="#tf-sunG" x="270" y="810"/><use href="#tf-reed" x="356" y="808"/><use href="#tf-wave" x="416" y="808"/><use href="#tf-ankh" x="476" y="808"/>
+  </g>
+</g>
+<!-- stone texture specks -->
+<g fill="#3a1f2a" opacity=".25">
+  <circle cx="20" cy="750" r="1.2"/><circle cx="120" cy="745" r="1"/><circle cx="260" cy="752" r="1.4"/><circle cx="410" cy="748" r="1"/><circle cx="520" cy="756" r="1.3"/><circle cx="18" cy="900" r="1.2"/><circle cx="522" cy="880" r="1"/><circle cx="300" cy="946" r="1.2"/>
+</g>
+
+<!--CHARS--><g opacity=".9"><ellipse class="pass-contact" cx="410" cy="702" rx="78" ry="9" fill="url(#contact)" opacity="0.8"/><ellipse class="pass-contact" cx="162" cy="714" rx="80" ry="9" fill="url(#contact)" opacity="0.8"/></g><g transform="translate(405,431) scale(1.35)"><g filter="url(#litWarm)"><g class="breathe"><g class="wag" style="transform-origin:34px 180px"><path d="M 34,182 C 60,176 70,150 56,138 C 44,128 34,142 44,150" fill="none" stroke="#272832" stroke-width="9" stroke-linecap="round"/></g><ellipse cx="-34" cy="168" rx="20" ry="26" fill="#5a5c6c"/><ellipse cx="34" cy="168" rx="20" ry="26" fill="#272832"/><g transform="scale(1,1)"><path d="M -20,36 C -40,70 -44,150 -38,192 L 38,192 C 44,150 40,70 20,36 Z" fill="#3c3d48"/><path d="M -20,36 C -40,70 -44,150 -38,192 L -24,192 C -28,140 -28,80 -10,40 Z" fill="#5a5c6c"/><path d="M 12,40 C 28,80 30,140 26,192 L 38,192 C 44,150 40,70 20,36 Z" fill="#272832"/><path d="M -13,48 C -20,90 -18,140 -12,172 L 12,172 C 18,140 20,90 13,48 Z" fill="#9a9aa8"/><path d="M 2,50 C 12,90 12,140 8,172 L 12,172 C 18,140 20,90 13,48 Z" fill="#7a7a88"/></g><path d="M -20,120 L -9,120 L -9,198 L -20,198 Z" fill="#9a9aa8"/><path d="M 9,120 L 20,120 L 20,198 L 9,198 Z" fill="#7a7a88"/><ellipse cx="-14" cy="199" rx="9" ry="4.5" fill="#9a9aa8"/><ellipse cx="14" cy="199" rx="9" ry="4.5" fill="#7a7a88"/><path d="M -16,44 C -6,52 6,52 16,44" fill="none" stroke="#2f6fb0" stroke-width="7" stroke-linecap="round"/><circle cx="-8" cy="49" r="1.7" fill="#e0b04a"/><circle cx="0" cy="50.5" r="1.7" fill="#e0b04a"/><circle cx="8" cy="49" r="1.7" fill="#e0b04a"/><g transform="translate(0,-2)"><g class="dogHeadF">
+<g class="earL"><path d="M -24,-34 L -34,-98 L -5,-44 Z" fill="#5a5c6c"/><path d="M -22,-42 L -29,-86 L -11,-48 Z" fill="#6e6070"/></g>
+<g class="earR earTw"><path d="M 24,-34 L 34,-98 L 5,-44 Z" fill="#272832"/><path d="M 22,-42 L 29,-86 L 11,-48 Z" fill="#584c5c"/></g>
+<path d="M -26,-30 C -26,-50 26,-50 26,-30 C 26,-10 16,10 11,34 C 7,45 -7,45 -11,34 C -16,10 -26,-10 -26,-30 Z" fill="#3c3d48"/>
+<path d="M 10,-46 C 22,-42 26,-34 26,-30 C 26,-10 16,10 11,34 C 8,40 4,44 2,44 C 8,20 14,0 14,-20 C 14,-32 12,-40 10,-46 Z" fill="#272832"/>
+<path d="M -26,-30 C -26,-42 -20,-48 -12,-49 C -18,-40 -20,-24 -16,-6 C -14,8 -10,22 -8,34 C -14,14 -26,-10 -26,-30 Z" fill="#5a5c6c"/>
+<path d="M -12,8 C -9,30 -7,42 0,45 C 7,42 9,30 12,8 C 6,13 -6,13 -12,8 Z" fill="#9a9aa8"/>
+<circle cx="-12" cy="-26" r="3" fill="#9a9aa8"/><circle cx="12" cy="-26" r="3" fill="#7a7a88"/>
+<path d="M -20,-14 C -17,-21 -8,-21 -5,-14 C -8,-9 -17,-9 -20,-14 Z" fill="#d6a03c"/><path d="M 20,-14 C 17,-21 8,-21 5,-14 C 8,-9 17,-9 20,-14 Z" fill="#d6a03c"/>
+<circle cx="-15" cy="-14.5" r="3.6" fill="#120c08"/><circle cx="9" cy="-14.5" r="3.6" fill="#120c08"/>
+<circle cx="-17" cy="-16.5" r="1.4" fill="#fff"/><circle cx="7" cy="-16.5" r="1.4" fill="#fff"/>
+<path d="M -21,-14 C -17,-22 -8,-22 -4,-14 M 21,-14 C 17,-22 8,-22 4,-14" fill="none" stroke="#0d0d12" stroke-width="1.7"/>
+<g class="blink"><path d="M -21,-14 C -17,-22 -8,-22 -4,-14 C -8,-8 -17,-8 -21,-14 Z" fill="#3c3d48"/><path d="M 21,-14 C 17,-22 8,-22 4,-14 C 8,-8 17,-8 21,-14 Z" fill="#272832"/><path d="M -20,-12 Q -12,-8 -5,-12 M 20,-12 Q 12,-8 5,-12" stroke="#0d0d12" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>
+<path d="M -7,36 C -7,31 7,31 7,36 C 7,41 3,44 0,44 C -3,44 -7,41 -7,36 Z" fill="#0d0d12"/><ellipse cx="-2.5" cy="34" rx="2" ry="1.2" fill="#fff" opacity=".35"/>
+<g class="mouthD"><path d="M -9,47 C -7,58 7,58 9,47 Z" fill="#4a1e1a"/><path d="M -5,52 C -5,64 5,64 5,52 Z" fill="#e07f8a"/></g>
+</g></g></g></g></g><g transform="translate(150,516) scale(1.14)"><g filter="url(#litWarmR)"><g class="breathe"><path d="M 54,150 C 92,148 96,182 50,182 C 20,184 0,178 -14,173" fill="none" stroke="#c46f2c" stroke-width="17" stroke-linecap="round"/><g class="tailTip"><path d="M -14,173 C -26,170 -34,164 -36,158" fill="none" stroke="#e8913f" stroke-width="15" stroke-linecap="round"/><circle cx="-36" cy="157" r="7.5" fill="#fbf3e6"/></g><ellipse cx="-50" cy="140" rx="24" ry="28" fill="#f6ae62"/><ellipse cx="50" cy="140" rx="24" ry="28" fill="#c46f2c"/><path d="M -44,24 C -66,50 -74,120 -60,158 C -50,172 50,172 60,158 C 74,120 66,50 44,24 Z" fill="#e8913f"/><path d="M -44,24 C -66,50 -74,120 -60,158 L -42,163 C -54,120 -52,62 -30,30 Z" fill="#f6ae62"/><path d="M 30,30 C 52,62 54,120 42,163 L 60,158 C 74,120 66,50 44,24 Z" fill="#c46f2c"/><path d="M -50,80 L -40,86 L -52,92 Z M -54,104 L -42,108 L -55,114 Z M 50,80 L 40,86 L 52,92 Z M 54,104 L 42,108 L 55,114 Z" fill="#a85a22"/><path d="M -26,26 C -38,64 -36,120 -24,156 L 24,156 C 36,120 38,64 26,26 Z" fill="#fbf3e6"/><path d="M 4,30 C 18,70 18,120 12,156 L 24,156 C 36,120 38,64 26,26 Z" fill="#e2d1ba"/><path d="M -26,110 L -10,110 L -10,164 L -26,164 Z" fill="#fbf3e6"/><path d="M 10,110 L 26,110 L 26,164 L 10,164 Z" fill="#e2d1ba"/><ellipse cx="-18" cy="166" rx="13" ry="8" fill="#fbf3e6"/><ellipse cx="18" cy="166" rx="13" ry="8" fill="#e2d1ba"/><path d="M -22,164 L -22,172 M -14,164 L -14,172 M 14,164 L 14,172 M 22,164 L 22,172" stroke="#e2d1ba" stroke-width="1.2"/><g transform="rotate(0)"><g class="catHead"><g class="earL"><path d="M -42,-22 L -37,-72 L -11,-44 Z" fill="#f6ae62"/><path d="M -36,-32 L -33,-62 L -18,-44 Z" fill="#e8a09a"/></g><g class="earR earTw"><path d="M 42,-22 L 37,-72 L 11,-44 Z" fill="#c46f2c"/><path d="M 36,-32 L 33,-62 L 18,-44 Z" fill="#c9837e"/></g>
+<path d="M -46,-4 L -56,4 L -45,9 L -52,17 L -38,20 Z" fill="#f6ae62"/><path d="M 46,-4 L 56,4 L 45,9 L 52,17 L 38,20 Z" fill="#c46f2c"/>
+<path d="M -46,-4 C -48,-34 -26,-48 0,-48 C 26,-48 48,-34 46,-4 C 44,20 26,34 0,34 C -26,34 -44,20 -46,-4 Z" fill="#e8913f"/>
+<path d="M 18,-44 C 36,-36 48,-20 46,-4 C 44,16 30,30 12,33 C 26,22 34,8 34,-6 C 34,-22 28,-36 18,-44 Z" fill="#c46f2c"/>
+<path d="M -46,-6 C -46,-26 -36,-40 -22,-46 C -32,-36 -38,-22 -38,-8 C -38,8 -30,22 -18,30 C -34,24 -46,10 -46,-6 Z" fill="#f6ae62"/>
+<path d="M -6,-47 C -4,-30 -8,-16 -13,-3 L 13,-3 C 8,-16 4,-30 6,-47 Z" fill="#fbf3e6"/>
+<path d="M -30,-38 L -22,-31 L -32,-30 Z M -40,-24 L -30,-20 L -41,-16 Z M 30,-38 L 22,-31 L 32,-30 Z M 40,-24 L 30,-20 L 41,-16 Z" fill="#a85a22"/>
+<path d="M -24,10 C -26,-4 -10,-6 0,2 C 10,-6 26,-4 24,10 C 22,24 10,32 0,32 C -10,32 -22,24 -24,10 Z" fill="#fbf3e6"/>
+<path d="M 0,2 C 10,-6 26,-4 24,10 C 22,24 10,32 0,32 C 9,26 14,16 12,4 Z" fill="#e2d1ba"/>
+<ellipse cx="-28" cy="12" rx="6" ry="3" fill="#e8a09a" opacity=".4"/><ellipse cx="28" cy="12" rx="6" ry="3" fill="#e8a09a" opacity=".4"/>
+<g><circle cx="-19" cy="-10" r="10" fill="#a9c95c"/><circle cx="-19" cy="-7.5" r="6.2" fill="#dbe88f" opacity=".7"/><ellipse cx="-16" cy="-10" rx="2.6" ry="7.5" fill="#1e1a14"/><circle cx="-19.5" cy="-13.8" r="2.4" fill="#fff"/><circle cx="-13.0" cy="-6.5" r="1.0" fill="#fff"/><circle cx="-19" cy="-10" r="10" fill="none" stroke="#4a2a18" stroke-width="1.6"/><path d="M -31,-23 L -7,-23 L -7,-11 C -15.0,-12.5 -23.0,-12.5 -31,-11 Z" fill="#e8913f"/><path d="M -29,-11 Q -19,-12.5 -9,-11" fill="none" stroke="#4a2a18" stroke-width="1.8"/></g><g><circle cx="19" cy="-10" r="10" fill="#a9c95c"/><circle cx="19" cy="-7.5" r="6.2" fill="#dbe88f" opacity=".7"/><ellipse cx="22" cy="-10" rx="2.6" ry="7.5" fill="#1e1a14"/><circle cx="18.5" cy="-13.8" r="2.4" fill="#fff"/><circle cx="25.0" cy="-6.5" r="1.0" fill="#fff"/><circle cx="19" cy="-10" r="10" fill="none" stroke="#4a2a18" stroke-width="1.6"/><path d="M 7,-23 L 31,-23 L 31,-11 C 23.0,-12.5 15.0,-12.5 7,-11 Z" fill="#c46f2c"/><path d="M 9,-11 Q 19,-12.5 29,-11" fill="none" stroke="#4a2a18" stroke-width="1.8"/></g><g class="blink"><circle cx="-19" cy="-10" r="11" fill="#e8913f"/><circle cx="19" cy="-10" r="11" fill="#c46f2c"/><path d="M -29,-9 Q -19,-4 -9,-9 M 9,-9 Q 19,-4 29,-9" fill="none" stroke="#4a2a18" stroke-width="2" stroke-linecap="round"/></g>
+<path d="M -5,3 L 5,3 L 0,8.5 Z" fill="#d9797f"/>
+<g class="mouthC"><path d="M 0,9 L 0,12.5 M -8,13 Q -4,17.5 0,12.5 Q 4,17.5 8,13" fill="none" stroke="#6a3a2a" stroke-width="1.7" stroke-linecap="round"/></g>
+<g stroke="#fffaf0" stroke-width="1" opacity=".75" stroke-linecap="round"><path d="M -18,11 L -52,6 M -18,14 L -52,16 M 18,11 L 52,6 M 18,14 L 52,16"/></g>
+</g></g></g></g></g><!--/CHARS-->
+<!-- foreground column fragment (deep blur, frames left edge) -->
+<g filter="url(#tf-blur4)">
+  <path d="M -30,0 L 14,0 L 14,960 L -30,960 Z" fill="#3a2032" opacity=".9"/>
+  <path d="M 8,0 L 14,0 L 14,960 L 8,960 Z" fill="#ff9e6a" opacity=".45"/>
+</g>
+
+<!-- dust motes in the sun beam: sharp-with-bloom and soft far ones -->
+<g fill="#fff1c8">
+  <g class="mote"><circle cx="230" cy="470" r="1.4"/><circle cx="230" cy="470" r="3.2" opacity=".25"/></g>
+  <g class="mote" style="animation-delay:-2s"><circle cx="300" cy="560" r="1.2"/><circle cx="300" cy="560" r="3" opacity=".25"/></g>
+  <g class="mote" style="animation-delay:-4s"><circle cx="270" cy="420" r="1"/></g>
+  <g class="mote" style="animation-delay:-6s"><circle cx="340" cy="600" r="1.3"/><circle cx="340" cy="600" r="3" opacity=".22"/></g>
+  <g class="mote" style="animation-delay:-1s"><circle cx="420" cy="500" r="2.6" opacity=".35"/></g>
+  <g class="mote" style="animation-delay:-5s"><circle cx="210" cy="590" r="3" opacity=".3"/></g>
+  <g class="mote" style="animation-delay:-3s"><circle cx="480" cy="440" r="1.1"/></g>
+  <g class="mote" style="animation-delay:-7s"><circle cx="260" cy="650" r="2.4" opacity=".3"/></g>
+</g>
+</g><!-- /cam -->
+
+<!-- grade + grain over picture -->
+<rect width="540" height="960" fill="url(#tf-vign)"/>
+<rect width="540" height="960" filter="url(#tf-grain)" opacity=".16"/>
+
+<!-- ===== GRAPHICS LAYER ===== -->
+<!-- papyrus question card (reveal) -->
+<g class="card">
+  <path d="M 150,112 L 390,112 L 386,236 L 154,238 Z" fill="url(#tf-papyrus)"/>
+  <path d="M 150,112 L 390,112 L 386,236 L 154,238 Z" filter="url(#tf-paper)" opacity=".5"/>
+  <path d="M 150,112 L 390,112 L 386,236 L 154,238 Z" fill="none" stroke="#8a5a2a" stroke-width="1.4"/>
+  <!-- rolled ends -->
+  <rect x="142" y="104" width="256" height="12" rx="6" fill="#d9b678" stroke="#8a5a2a" stroke-width="1.2"/>
+  <rect x="146" y="232" width="248" height="12" rx="6" fill="#d9b678" stroke="#8a5a2a" stroke-width="1.2"/>
+  <g class="sil" fill="#2a1a14">
+    <!-- cat silhouette -->
+    <path d="M 196,222 C 192,200 196,178 206,168 C 204,160 204,150 208,144 L 212,154 L 220,154 L 224,144 C 228,152 228,162 224,168 C 232,178 236,198 232,222 Z"/>
+    <path d="M 232,218 C 244,216 248,204 242,198" fill="none" stroke="#2a1a14" stroke-width="4" stroke-linecap="round"/>
+    <!-- dog silhouette -->
+    <path d="M 312,222 L 314,188 C 306,180 306,168 314,160 L 298,156 L 296,150 L 316,146 L 318,124 L 324,142 L 328,124 L 332,146 C 340,154 344,168 340,182 C 350,192 352,210 348,222 Z"/>
+  </g>
+  <text class="q" x="270" y="200" text-anchor="middle" font-family="IBM Plex Sans Thai, sans-serif" font-weight="700" font-size="56" fill="#9a2a22">?</text>
+</g>
+
+<!-- time capsule label -->
+<g>
+  <rect x="20" y="22" width="132" height="28" rx="14" fill="#1b1424" fill-opacity=".82" stroke="#9b7ae0" stroke-width="1.4"/>
+  <text x="86" y="41" text-anchor="middle" font-family="IBM Plex Sans Thai, sans-serif" font-weight="500" font-size="13" fill="#efe6ff">ฉาก 01 · ช็อต 1</text>
+</g>
+<!-- eye watermark -->
+<g transform="translate(506,36)" opacity=".75">
+  <path d="M -14,0 C -8,-8 8,-8 14,0 C 8,8 -8,8 -14,0 Z" fill="none" stroke="#b18cff" stroke-width="1.8"/>
+  <circle r="4" fill="#b18cff"/>
+</g>
+
+<!-- subtitles, centred at y 712 · real script v1 chunks 1–2 (timeline s01a 0–6.65 s) -->
+<g filter="url(#tf-txt)" text-anchor="middle"><g class="s1"><text x="270" y="706" font-family="IBM Plex Sans Thai, sans-serif" font-weight="700" font-size="20" fill="#ffd84a">เมื่อพูดถึงอียิปต์โบราณ</text><text x="270" y="730" font-family="Inter, sans-serif" font-weight="600" font-size="13" fill="#ffffff">When we think of ancient Egypt,</text></g><g class="s2"><text x="270" y="692" font-family="IBM Plex Sans Thai, sans-serif" font-weight="700" font-size="20" fill="#ffd84a">หลายคนคงนึกถึงแมวที่ได้รับการยกย่อง</text><text x="270" y="720" font-family="IBM Plex Sans Thai, sans-serif" font-weight="700" font-size="20" fill="#ffd84a">ราวกับเป็นสัตว์ศักดิ์สิทธิ์</text><text x="270" y="744" font-family="Inter, sans-serif" font-weight="600" font-size="13" fill="#ffffff">many picture cats revered almost like sacred animals.</text></g></g>
+
+<!-- subtitle safe zone guide 60–75% -->
+<g id="guide">
+  <rect x="0" y="576" width="540" height="144" fill="#ff3b6b" fill-opacity=".12" stroke="#ff3b6b" stroke-dasharray="6 5"/>
+  <text x="10" y="592" font-size="12" fill="#ff8fab" font-family="Inter, sans-serif">subtitle zone 60–75%</text>
+</g>
+</svg>
+</div>
+
+<div class="bar">
+  <button id="replay" type="button">เล่นใหม่</button>
+  <button id="motion" type="button" aria-pressed="true">การเคลื่อนไหว</button>
+  <button id="gbtn" type="button" aria-pressed="false">เส้นช่วงซับ</button>
+</div>
+
+<script>
+{
+  const f = document.getElementById('frame');
+  const g = document.getElementById('gbtn');
+  const m = document.getElementById('motion');
+  g.addEventListener('click', () => { const on = f.classList.toggle('show-guide'); g.setAttribute('aria-pressed', on); });
+  m.addEventListener('click', () => { const on = f.classList.toggle('anim'); m.setAttribute('aria-pressed', on); });
+  document.getElementById('replay').addEventListener('click', () => {
+    f.classList.remove('anim'); void f.offsetWidth; f.classList.add('anim'); m.setAttribute('aria-pressed', 'true');
+  });
+}
+</script>
