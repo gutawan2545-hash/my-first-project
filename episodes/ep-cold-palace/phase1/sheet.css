@@ -1,0 +1,43 @@
+/* Layout: line-up across the top, then one section per character: face close-up beside the turnaround, outfits, expression grid.
+   Single dark look by choice, matching the existing Odd Hours character sheets. */
+:root { --stage: #0d0f14; --panel: #141822; --ink: #dfe1ea; --muted: #8a8ea4; --line: #2a2e3a; --accent: #c9a8ff;
+  --font: "IBM Plex Sans Thai", "Noto Sans Thai", system-ui, sans-serif; color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { background: var(--stage); color: var(--ink); }
+body { font: 15px/1.55 var(--font); margin: 0; overflow-x: clip;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px; }
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 28px; }
+.mast h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.1; margin: 0; font-weight: 600; letter-spacing: -.01em; }
+.mast h1 span { display: block; font-size: 15px; font-weight: 400; color: var(--accent); margin-top: 8px; letter-spacing: 0; }
+.mast p { color: var(--muted); max-width: 70ch; margin: 10px 0 12px; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; }
+nav a { color: var(--ink); text-decoration: none; font-size: 14px; padding: 6px 12px; border: 1px solid #3a3150; border-radius: 999px; background: #1a1626; }
+nav a:hover { border-color: var(--accent); }
+figure { margin: 0; display: grid; gap: 6px; align-content: start; }
+figure svg { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 0 0 1px var(--line); }
+figcaption { font-size: 13px; color: var(--muted); }
+figcaption b { color: var(--ink); font-weight: 500; margin-right: 6px; }
+.rl { font: 11px var(--font); fill: #4a5064; }
+section { display: grid; gap: 14px; padding-top: 22px; border-top: 1px solid var(--line); scroll-margin-top: 12px; }
+section h2 { font-size: 26px; margin: 0; font-weight: 600; }
+section h2 span { font-size: 14px; color: var(--muted); font-weight: 400; margin-left: 10px; }
+section header p { margin: 4px 0 0; max-width: 80ch; color: #b9bccb; }
+h3 { font-size: 15px; font-weight: 500; margin: 6px 0 0; color: var(--accent); }
+.top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 14px; align-items: start; }
+.turn, .looks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.looks { max-width: 760px; }
+.exgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+#emp .exgrid, #eun .exgrid, #tao .exgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 760px; }
+.exgrid.cat { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.ex figcaption { text-align: center; }
+.cat3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 12px; color: var(--muted); }
+.chips span { display: inline-flex; align-items: center; gap: 6px; }
+.chips i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; box-shadow: 0 0 0 1px var(--line); }
+@media (max-width: 760px) {
+  .top { grid-template-columns: 1fr; }
+  .exgrid, #emp .exgrid, #eun .exgrid, #tao .exgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .exgrid.cat { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cat3 { grid-template-columns: 1fr; max-width: 420px; }
+}
+@media (max-width: 420px) { .exgrid, #emp .exgrid, #eun .exgrid, #tao .exgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
