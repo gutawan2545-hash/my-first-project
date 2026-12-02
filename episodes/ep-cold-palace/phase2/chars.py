@@ -9,8 +9,20 @@ import world
 # head-top / feet in drawing units, and real height in metres
 SPEC = {'lin': (-70, 452, 1.62), 'emp': (-62, 504, 1.78), 'eun': (-48, 476, 1.66), 'tao': (-68, 428, 1.52)}
 
+ANIM = False   # set by phase3/anim.py: each figure carries blink / talk variants
+
 def fig(ch, look='A', expr='neutral', tilt=0, exo=None, prop=''):
-    return B.person(ch, 'F', look, expr, tilt, exo) + prop
+    if not ANIM:
+        return B.person(ch, 'F', look, expr, tilt, exo) + prop
+    import parts
+    base = dict(parts.EXPR[expr]); base.update(B.EXO.get(ch, {}).get(expr) or {}); base.update(exo or {})
+    blink = dict(base); blink['eye'] = dict(closed='relax'); blink['eyeR'] = dict(closed='relax')
+    talk_m = 'open' if base.get('mo') not in ('O', 'grin', 'open') else 'gasp'
+    talk = dict(base); talk['mo'] = talk_m
+    tb = dict(blink); tb['mo'] = talk_m
+    v = lambda o: B.person(ch, 'F', look, expr, tilt, o)
+    return (f'<g class="actor" data-ch="{ch}"><g class="v0">{v(base)}</g><g class="v1" display="none">{v(blink)}</g>'
+            f'<g class="v2" display="none">{v(talk)}</g><g class="v3" display="none">{v(tb)}</g></g>' + prop)
 
 def put(cam, ch, X, Z, look='A', expr='neutral', tilt=0, exo=None, prop='', Y=0.0):
     top, feet, h = SPEC[ch]

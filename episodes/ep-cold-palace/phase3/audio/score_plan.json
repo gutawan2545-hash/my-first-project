@@ -1,0 +1,153 @@
+{
+ "positive_global_styles": [
+  "traditional Chinese orchestra",
+  "cinematic fantasy",
+  "cozy",
+  "instrumental",
+  "mid-range mix",
+  "pentatonic"
+ ],
+ "negative_global_styles": [
+  "vocals",
+  "singing",
+  "lyrics",
+  "EDM",
+  "heavy bass",
+  "rock"
+ ],
+ "sections": [
+  {
+   "section_name": "ทะลุมิติ",
+   "positive_local_styles": [
+    "mysterious",
+    "magical shimmer",
+    "guzheng harmonics",
+    "soft taiko pulse",
+    "xiao flute",
+    "time travel, ends with a sudden stop"
+   ],
+   "negative_local_styles": [
+    "vocals",
+    "drum kit"
+   ],
+   "duration_ms": 10286,
+   "lines": []
+  },
+  {
+   "section_name": "ตำหนักเย็น",
+   "positive_local_styles": [
+    "melancholic",
+    "slow erhu solo",
+    "sparse guzheng",
+    "wind",
+    "sad deserted palace, last 3 seconds turn bright and playful"
+   ],
+   "negative_local_styles": [
+    "vocals",
+    "drums"
+   ],
+   "duration_ms": 15256,
+   "lines": []
+  },
+  {
+   "section_name": "วางแผน",
+   "positive_local_styles": [
+    "playful",
+    "bouncy pizzicato",
+    "guzheng plucks",
+    "woodblock",
+    "dizi melody",
+    "light percussion",
+    "clever planning, upbeat"
+   ],
+   "negative_local_styles": [
+    "vocals"
+   ],
+   "duration_ms": 13621,
+   "lines": []
+  },
+  {
+   "section_name": "รีโนเวท",
+   "positive_local_styles": [
+    "energetic",
+    "rhythmic",
+    "pipa and guzheng ostinato",
+    "small drums",
+    "dizi",
+    "cheerful montage",
+    "renovation montage, steady driving beat"
+   ],
+   "negative_local_styles": [
+    "vocals",
+    "electric guitar"
+   ],
+   "duration_ms": 24042,
+   "lines": []
+  },
+  {
+   "section_name": "เปิดตัว",
+   "positive_local_styles": [
+    "grand",
+    "cinematic",
+    "warm strings with guzheng",
+    "swelling erhu and dizi",
+    "big gong",
+    "triumphant",
+    "grand reveal, builds to a proud climax"
+   ],
+   "negative_local_styles": [
+    "vocals"
+   ],
+   "duration_ms": 18464,
+   "lines": []
+  },
+  {
+   "section_name": "ข่าวลือ",
+   "positive_local_styles": [
+    "comedic",
+    "courtly",
+    "brisk pizzicato",
+    "pipa",
+    "woodblock",
+    "playful bassoon-like sheng",
+    "rumours spread, palace gossip"
+   ],
+   "negative_local_styles": [
+    "vocals"
+   ],
+   "duration_ms": 14528,
+   "lines": []
+  },
+  {
+   "section_name": "ไม่ย้ายออก",
+   "positive_local_styles": [
+    "light comedic",
+    "gentle guzheng",
+    "warm",
+    "sparse",
+    "pauses for jokes",
+    "soft ending",
+    "emperor visits, ends warm and cosy"
+   ],
+   "negative_local_styles": [
+    "vocals",
+    "heavy drums"
+   ],
+   "duration_ms": 16794,
+   "lines": []
+  },
+  {
+   "section_name": "question card",
+   "positive_local_styles": [
+    "gentle guzheng loop",
+    "curious",
+    "light"
+   ],
+   "negative_local_styles": [
+    "vocals"
+   ],
+   "duration_ms": 4400,
+   "lines": []
+  }
+ ]
+}

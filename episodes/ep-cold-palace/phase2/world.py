@@ -130,4 +130,4 @@ def place(cam, svg, X, Z, height_m, units_h, feet_units, Y=0.0, flip=False):
     s = cam.scale(X, Z, height_m) / units_h
     fl = ' scale(-1,1)' if flip else ''
     sh = f'<ellipse cx="{sx:.1f}" cy="{sy:.1f}" rx="{70*s:.1f}" ry="{10*s:.1f}" fill="#1a1018" opacity=".45" filter="url(#soft)"/>'
-    return sh + f'<g transform="translate({sx:.1f},{sy - feet_units*s:.1f}) scale({s:.4f}){fl}">{svg}</g>'
+    return f'<g class="placed">' + sh + f'<g transform="translate({sx:.1f},{sy - feet_units*s:.1f}) scale({s:.4f}){fl}"><g class="breath" data-feet="{feet_units}">{svg}</g></g></g>'

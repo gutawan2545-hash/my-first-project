@@ -331,8 +331,8 @@ def slider(before_svg, after_svg, pos=0.5, label=True):
     x = 540 * pos
     o = f'<clipPath id="slL"><rect width="{x:.0f}" height="960"/></clipPath><clipPath id="slR"><rect x="{x:.0f}" width="{540-x:.0f}" height="960"/></clipPath>'
     o += f'<g clip-path="url(#slL)">{before_svg}</g><g clip-path="url(#slR)">{after_svg}</g>'
-    o += f'<rect x="{x-1.5:.0f}" y="0" width="3" height="960" fill="#fff"/><circle cx="{x:.0f}" cy="480" r="22" fill="#fff"/>'
-    o += f'<path d="M {x-12:.0f},480 l 7,-7 v 14 Z M {x+12:.0f},480 l -7,-7 v 14 Z" fill="{INK}"/>'
+    o += f'<g id="handle"><rect x="268.5" y="0" width="3" height="960" fill="#fff"/><circle cx="270" cy="480" r="22" fill="#fff"/>'
+    o += f'<path d="M 258,480 l 7,-7 v 14 Z M 282,480 l -7,-7 v 14 Z" fill="{INK}"/></g>'.replace('<g id="handle">', f'<g id="handle" transform="translate({x-270:.0f},0)">')
     if label:
         o += f'<rect x="20" y="130" width="86" height="30" rx="15" fill="#120e1c" fill-opacity=".8" stroke="#9a86ff"/>' + T(63, 151, 1, 'ก่อน', 14, '#f2eefa', 600)
         o += f'<rect x="434" y="130" width="86" height="30" rx="15" fill="#120e1c" fill-opacity=".8" stroke="#9a86ff"/>' + T(477, 151, 1, 'หลัง', 14, '#f2eefa', 600)

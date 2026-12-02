@@ -390,11 +390,11 @@ def pond(cam, st, time):
         for k in range(5):   # ripples
             x, z = cx + r.uniform(-1.4, 1.4), cz + r.uniform(-1.8, 1.8)
             sx, sy = cam.p(x, 0.04, z); s = cam.scale(x, z, 0.35)
-            o += f'<ellipse cx="{sx:.0f}" cy="{sy:.0f}" rx="{s*1.4:.1f}" ry="{s*0.4:.1f}" fill="none" stroke="#e6f0f2" stroke-width=".8" opacity=".5"/>'
+            o += f'<ellipse class="ripple" cx="{sx:.0f}" cy="{sy:.0f}" rx="{s*1.4:.1f}" ry="{s*0.4:.1f}" fill="none" stroke="#e6f0f2" stroke-width=".8" opacity=".5"/>'
         for (x, z, col) in ((cx - 0.8, cz - 0.6, '#f08a4a'), (cx + 0.5, cz + 0.4, '#f4f0ea'), (cx + 0.1, cz - 1.4, '#e8743c'), (cx - 0.2, cz + 1.2, '#f4b070')):
             sx, sy = cam.p(x, 0.04, z); s = cam.scale(x, z, 0.32)
-            o += (f'<g transform="translate({sx:.1f},{sy:.1f}) rotate({r.uniform(-40,40):.0f})"><ellipse rx="{s:.1f}" ry="{s*0.32:.1f}" fill="{col}"/>'
-                  f'<path d="M {-s:.1f},0 l {-s*0.5:.1f},{-s*0.35:.1f} l 0,{s*0.7:.1f} Z" fill="{col}"/><circle cx="{s*0.3:.1f}" cy="{-s*0.12:.1f}" r="{max(.4,s*.12):.1f}" fill="#f9e9e0"/></g>')
+            o += (f'<g class="koi" data-s="{s:.1f}"><g transform="translate({sx:.1f},{sy:.1f}) rotate({r.uniform(-40,40):.0f})"><ellipse rx="{s:.1f}" ry="{s*0.32:.1f}" fill="{col}"/>'
+                  f'<path d="M {-s:.1f},0 l {-s*0.5:.1f},{-s*0.35:.1f} l 0,{s*0.7:.1f} Z" fill="{col}"/><circle cx="{s*0.3:.1f}" cy="{-s*0.12:.1f}" r="{max(.4,s*.12):.1f}" fill="#f9e9e0"/></g></g>')
         for (x, z) in ((cx + 1.2, cz - 1.0), (cx - 1.4, cz + 0.8), (cx + 0.9, cz + 1.7)):
             sx, sy = cam.p(x, 0.04, z); s = cam.scale(x, z, 0.4)
             o += f'<ellipse cx="{sx:.0f}" cy="{sy:.0f}" rx="{s:.1f}" ry="{s*0.35:.1f}" fill="#6f9a66"/><path d="M {sx:.0f},{sy:.0f} l {s:.1f},{-s*0.2:.1f} l 0,{s*0.3:.1f} Z" fill="#4f7a4e"/>'

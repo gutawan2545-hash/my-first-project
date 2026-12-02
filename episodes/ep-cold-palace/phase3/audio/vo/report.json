@@ -1,0 +1,205 @@
+{
+ "used": 687,
+ "results": {
+  "E1": {
+   "best": {
+    "path": "audio/vo/E1_t1.mp3",
+    "take": 1,
+    "dur": 2.59,
+    "heard": null,
+    "score": null
+   },
+   "takes": [
+    {
+     "path": "audio/vo/E1_t1.mp3",
+     "take": 1,
+     "dur": 2.59,
+     "heard": null,
+     "score": null
+    }
+   ],
+   "text": "ฝ่าบาทมีรับสั่ง... ให้เจ้าไปอยู่ตำหนักเย็น!",
+   "who": "E"
+  },
+  "L1": {
+   "best": {
+    "path": "audio/vo/L1_t1.mp3",
+    "take": 1,
+    "dur": 2.51,
+    "heard": null,
+    "score": null
+   },
+   "takes": [
+    {
+     "path": "audio/vo/L1_t1.mp3",
+     "take": 1,
+     "dur": 2.51,
+     "heard": null,
+     "score": null
+    }
+   ],
+   "text": "เดี๋ยวนะ... ฉันเพิ่งมาถึงเองนะ!",
+   "who": "L"
+  },
+  "N1": {
+   "best": {
+    "path": "audio/vo/N1_t1.mp3",
+    "take": 1,
+    "dur": 6.84,
+    "heard": null,
+    "score": null
+   },
+   "takes": [
+    {
+     "path": "audio/vo/N1_t1.mp3",
+     "take": 1,
+     "dur": 6.84,
+     "heard": null,
+     "score": null
+    }
+   ],
+   "text": "ตำหนักเย็น... คือที่ที่ไม่มีสนมคนไหนอยากมาอยู่  แต่สำหรับนางแล้ว...",
+   "who": "N"
+  },
+  "L2": {
+   "best": {
+    "path": "audio/vo/L2_t1.mp3",
+    "take": 1,
+    "dur": 3.71,
+    "heard": null,
+    "score": null
+   },
+   "takes": [
+    {
+     "path": "audio/vo/L2_t1.mp3",
+     "take": 1,
+     "dur": 3.71,
+     "heard": null,
+     "score": null
+    }
+   ],
+   "text": "พื้นที่ตั้งเยอะขนาดนี้... อยู่คนเดียวเลยเหรอ?",
+   "who": "L"
+  },
+  "L3": {
+   "best": {
+    "path": "audio/vo/L3_t1.mp3",
+    "take": 1,
+    "dur": 5.96,
+    "heard": null,
+    "score": null
+   },
+   "takes": [
+    {
+     "path": "audio/vo/L3_t1.mp3",
+     "take": 1,
+     "dur": 5.96,
+     "heard": null,
+     "score": null
+    }
+   ],
+   "text": "ตรงนี้ทำห้องนอน ตรงนั้นทำสวน ส่วนตรงนี้... ทำบ่อปลา!",
+   "who": "L"
+  },
+  "N2": {
+   "best": {
+    "path": "audio/vo/N2_t1.mp3",
+    "take": 1,
+    "dur": 6.69,
+    "heard": null,
+    "score": null
+   },
+   "takes": [
+    {
+     "path": "audio/vo/N2_t1.mp3",
+     "take": 1,
+     "dur": 6.69,
+     "heard": null,
+     "score": null
+    }
+   ],
+   "text": "เมื่อมีแผนแล้ว นางจึงนำเครื่องประดับบางส่วนไปแลกวัสดุ และขอความช่วยเหลือจากคนดูแลตำหนัก",
+   "who": "N"
+  },
+  "N3": {
+   "best": {
+    "path": "audio/vo/N3_t1.mp3",
+    "take": 1,
+    "dur": 5.72,
+    "heard": null,
+    "score": null
+   },
+   "takes": [
+    {
+     "path": "audio/vo/N3_t1.mp3",
+     "take": 1,
+     "dur": 5.72,
+     "heard": null,
+     "score": null
+    }
+   ],
+   "text": "จากตำหนักที่ไม่มีใครอยากมาอยู่... กลายเป็นสถานที่ที่นางไม่อยากออกไปไหนอีกเลย",
+   "who": "N"
+  },
+  "E2": {
+   "best": {
+    "path": "audio/vo/E2_t1.mp3",
+    "take": 1,
+    "dur": 5.72,
+    "heard": null,
+    "score": null
+   },
+   "takes": [
+    {
+     "path": "audio/vo/E2_t1.mp3",
+     "take": 1,
+     "dur": 5.72,
+     "heard": null,
+     "score": null
+    }
+   ],
+   "text": "ฝ่าบาทพ่ะย่ะค่ะ... กระหม่อมว่าตำหนักเย็นตอนนี้ น่าอยู่กว่าตำหนักของพระองค์อีกพ่ะย่ะค่ะ",
+   "who": "E"
+  },
+  "K1": {
+   "best": {
+    "path": "audio/vo/K1_t1.mp3",
+    "take": 1,
+    "dur": 3.4,
+    "heard": null,
+    "score": null
+   },
+   "takes": [
+    {
+     "path": "audio/vo/K1_t1.mp3",
+     "take": 1,
+     "dur": 3.4,
+     "heard": null,
+     "score": null
+    }
+   ],
+   "text": "ข้าจะคืนตำแหน่งให้เจ้า... กลับเข้าวังเสียเถอะ",
+   "who": "K"
+  },
+  "L4": {
+   "best": {
+    "path": "audio/vo/L4_t1.mp3",
+    "take": 1,
+    "dur": 4.68,
+    "heard": null,
+    "score": null
+   },
+   "takes": [
+    {
+     "path": "audio/vo/L4_t1.mp3",
+     "take": 1,
+     "dur": 4.68,
+     "heard": null,
+     "score": null
+    }
+   ],
+   "text": "ไม่เพคะ...  ที่นี่ไม่มีใครแย่งห้องน้ำกับหม่อมฉัน",
+   "who": "L"
+  }
+ }
+}
