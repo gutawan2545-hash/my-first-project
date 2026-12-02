@@ -6,8 +6,8 @@ from core import mirror, g, contact
 # ---------------------------------------------------------------- palettes
 C = dict(o='#e8913f', ol='#f6ae62', os='#c46f2c', od='#a85a22', w='#fbf3e6', ws='#e2d1ba', pink='#e8a09a', nose='#d9797f',
          iris='#a9c95c', iris2='#dbe88f', line='#4a2a18')
-D = dict(d='#a9693a', dl='#c98a52', ds='#7e4a28', dd='#5e3620', cr='#ecd3a2', crs='#d4b382', nose='#24170f', ear='#c98a6a',
-         collar='#2f6fb0', gold='#e0b04a')
+D = dict(d='#3c3d48', dl='#5a5c6c', ds='#272832', dd='#15161c', cr='#9a9aa8', crs='#7a7a88', nose='#0d0d12', ear='#6e6070',
+         ear2='#584c5c', eye='#d6a03c', pupil='#120c08', line='#0d0d12', collar='#2f6fb0', gold='#e0b04a')
 GOLD = dict(g='#e0b04a', gl='#f4d27a', gs='#b07e2a')
 LAPIS, TURQ, CARN = '#2f5fa8', '#3aa6a0', '#b8492e'
 
@@ -200,8 +200,8 @@ def dog_side_head(mouth='closed', ear='up'):
 <path d="M 20,10 L 62,8 C 66,9 66,11 62,12 L 30,14 C 24,14 20,12 20,10 Z" fill="{d['cr']}"/>
 <ellipse cx="65" cy="4" rx="5" ry="4" fill="{d['nose']}"/>
 {m}
-<path d="M 12,-6 C 16,-11 22,-11 25,-6 C 22,-3 16,-3 12,-6 Z" fill="#3a2010"/><circle cx="17" cy="-7.5" r="1.3" fill="#fff"/>
-<path d="M 10,-7 C 15,-13 22,-13 27,-7" fill="none" stroke="#24150c" stroke-width="1.6"/>
+<path d="M 12,-6 C 16,-11 22,-11 25,-6 C 22,-3 16,-3 12,-6 Z" fill="{d['eye']}"/><circle cx="18.5" cy="-6.6" r="2.4" fill="{d['pupil']}"/><circle cx="17" cy="-7.5" r="1.3" fill="#fff"/>
+<path d="M 10,-7 C 15,-13 22,-13 27,-7" fill="none" stroke="{d['line']}" stroke-width="1.6"/>
 <circle cx="18" cy="-13" r="2" fill="{d['cr']}" opacity=".8"/>
 </g>'''
 
@@ -244,20 +244,20 @@ def dog_head_front(mood='eager', look=0, blink=True):
     lids = ''
     if blink:
         lids = (f'<g class="blink"><path d="M -21,-14 C -17,-22 -8,-22 -4,-14 C -8,-8 -17,-8 -21,-14 Z" fill="{d["d"]}"/><path d="{mirror("M -21,-14 C -17,-22 -8,-22 -4,-14 C -8,-8 -17,-8 -21,-14 Z")}" fill="{d["ds"]}"/>'
-                f'<path d="M -20,-12 Q -12,-8 -5,-12 M 20,-12 Q 12,-8 5,-12" stroke="#24150c" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>')
+                f'<path d="M -20,-12 Q -12,-8 -5,-12 M 20,-12 Q 12,-8 5,-12" stroke="{d['line']}" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>')
     brow_y = -26 if mood != 'serious' else -24
     return f'''<g class="dogHeadF">
 <g class="earL"><path d="M -24,-34 L -34,-98 L -5,-44 Z" fill="{d['dl']}"/><path d="M -22,-42 L -29,-86 L -11,-48 Z" fill="{d['ear']}"/></g>
-<g class="earR earTw"><path d="M 24,-34 L 34,-98 L 5,-44 Z" fill="{d['ds']}"/><path d="M 22,-42 L 29,-86 L 11,-48 Z" fill="#a8705a"/></g>
+<g class="earR earTw"><path d="M 24,-34 L 34,-98 L 5,-44 Z" fill="{d['ds']}"/><path d="M 22,-42 L 29,-86 L 11,-48 Z" fill="{d['ear2']}"/></g>
 <path d="{head}" fill="{d['d']}"/>
 <path d="M 10,-46 C 22,-42 26,-34 26,-30 C 26,-10 16,10 11,34 C 8,40 4,44 2,44 C 8,20 14,0 14,-20 C 14,-32 12,-40 10,-46 Z" fill="{d['ds']}"/>
 <path d="M -26,-30 C -26,-42 -20,-48 -12,-49 C -18,-40 -20,-24 -16,-6 C -14,8 -10,22 -8,34 C -14,14 -26,-10 -26,-30 Z" fill="{d['dl']}"/>
 <path d="M -12,8 C -9,30 -7,42 0,45 C 7,42 9,30 12,8 C 6,13 -6,13 -12,8 Z" fill="{d['cr']}"/>
 <circle cx="-12" cy="{brow_y}" r="3" fill="{d['cr']}"/><circle cx="12" cy="{brow_y}" r="3" fill="{d['crs']}"/>
-<path d="{eye}" fill="#3a2010"/><path d="{mirror(eye)}" fill="#3a2010"/>
-<circle cx="{-12+look}" cy="-14.5" r="3.6" fill="#1a0e08"/><circle cx="{12+look}" cy="-14.5" r="3.6" fill="#1a0e08"/>
+<path d="{eye}" fill="{d['eye']}"/><path d="{mirror(eye)}" fill="{d['eye']}"/>
+<circle cx="{-12+look}" cy="-14.5" r="3.6" fill="{d['pupil']}"/><circle cx="{12+look}" cy="-14.5" r="3.6" fill="{d['pupil']}"/>
 <circle cx="{-14+look}" cy="-16.5" r="1.4" fill="#fff"/><circle cx="{10+look}" cy="-16.5" r="1.4" fill="#fff"/>
-<path d="M -21,-14 C -17,-22 -8,-22 -4,-14 M 21,-14 C 17,-22 8,-22 4,-14" fill="none" stroke="#24150c" stroke-width="1.7"/>
+<path d="M -21,-14 C -17,-22 -8,-22 -4,-14 M 21,-14 C 17,-22 8,-22 4,-14" fill="none" stroke="{d['line']}" stroke-width="1.7"/>
 {lids}
 <path d="M -7,36 C -7,31 7,31 7,36 C 7,41 3,44 0,44 C -3,44 -7,41 -7,36 Z" fill="{d['nose']}"/><ellipse cx="-2.5" cy="34" rx="2" ry="1.2" fill="#fff" opacity=".35"/>
 <g class="mouthD">{m}</g>
