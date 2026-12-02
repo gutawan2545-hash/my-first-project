@@ -1,0 +1,44 @@
+<title>Cold Palace Preview</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: the 9:16 video on the left, what is in it on the right; stacks on phones. Single dark look by choice. */
+:root { --stage: #0d0f14; --ink: #e2e3ec; --muted: #8a8ea4; --line: #2a2e3a; --accent: #c9a8ff; color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { background: var(--stage); color: var(--ink); }
+body { font: 15px/1.6 "IBM Plex Sans Thai", system-ui, sans-serif; margin: 0; overflow-x: clip;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 22px; }
+h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.1; margin: 0; font-weight: 700; }
+h1 span { display: block; font-size: 15px; font-weight: 500; color: var(--accent); margin-top: 8px; }
+.main { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 28px; align-items: start; }
+video { width: 100%; aspect-ratio: 9 / 16; background: #000; border-radius: 10px; box-shadow: 0 0 0 1px var(--line); display: block; }
+h2 { font-size: 17px; margin: 0 0 6px; color: var(--accent); font-weight: 600; }
+ul { margin: 0 0 18px; padding-left: 20px; color: #c3c6d4; display: grid; gap: 4px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin-bottom: 18px; }
+td { padding: 6px 4px; border-bottom: 1px solid var(--line); color: #c3c6d4; vertical-align: top; }
+td:first-child { color: var(--ink); white-space: nowrap; width: 9em; }
+@media (max-width: 720px) { .main { grid-template-columns: 1fr; } video { max-width: 380px; margin: 0 auto; } }
+</style>
+<div class="wrap">
+  <h1>ทะลุมิติมาอยู่ตำหนักเย็น<span>Phase 03 · Video Preview 1080×1920 · รอตรวจก่อน Render 4K</span></h1>
+  <div class="main">
+    <video src="preview_web.mp4" controls playsinline preload="metadata" poster="poster.jpg"></video>
+    <div>
+      <h2>ในคลิป</h2>
+      <table>
+        <tr><td>ความยาว</td><td>เรื่อง 113 วินาที + การ์ดคำถาม A/B 4.4 วินาที + โลโก้ปิดท้าย 2.6 วินาที รวมราว 2:00</td></tr>
+        <tr><td>เสียงพากย์</td><td>ผู้บรรยายหญิง (เสียงประจำช่อง) · หลินเยว่ · ขันที · ฮ่องเต้ รวม 10 ประโยค</td></tr>
+        <tr><td>ดนตรี</td><td>วงดนตรีจีน กู่เจิง ขลุ่ยตี๋ เอ้อหู ผีผา แต่งเป็นเพลงเดียว 8 ท่อนตามฉาก ลึกลับ เศร้า สนุก ตัดต่อเร็ว ยิ่งใหญ่ ประชัน อบอุ่น ดนตรีเบากว่าเสียงพูดราว 9 dB และหยุดตอนปล่อยมุก</td></tr>
+        <tr><td>เสียงประกอบ</td><td>ฆ้อง เกราะไม้ตอนมุก ประตูไม้ลั่น ม้วนราชโองการ พู่กัน ลูกคิด ไม้กวาด เคาะกระเบื้อง ขัดไม้ เทน้ำ ปลาคาร์ป แมวคราง ถ้วยชา เสียงลมในตำหนักร้าง นกในสวน จิ้งหรีดยามเย็น</td></tr>
+        <tr><td>การเคลื่อนไหว</td><td>กะพริบตา ปากขยับตามเสียงของคนพูดคนนั้นเท่านั้น หายใจ เดินเข้าเฟรม กล้องดัน แพน และไล่ตาม ฝุ่นลอย โคมไหว ปลาว่าย ระลอกน้ำ แปลนลากเส้นเอง การ์ดเด้งขึ้น สไลเดอร์ก่อนและหลัง แปลนเอียงเป็นภาพจริง</td></tr>
+      </table>
+      <h2>ยังไม่ได้ทำในฉบับ Preview</h2>
+      <ul>
+        <li>ตรวจคำพากย์อัตโนมัติไม่ได้ เพราะคีย์ ElevenLabs ไม่มีสิทธิ์ใช้ speech-to-text ต้องฟังด้วยหูว่าแต่ละประโยคชัดไหม</li>
+        <li>ตัวละครยังหันหน้าตรงตลอดตามแบบที่อนุมัติ ท่าแขนยังเป็นท่าเดิม</li>
+        <li>ฉบับนี้ 1080×1920 ถ้าผ่านแล้วจะ Render ใหม่เป็น 2160×3840</li>
+      </ul>
+    </div>
+  </div>
+</div>
