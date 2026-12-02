@@ -82,7 +82,7 @@ def centre():
           f'<text y="16" text-anchor="middle" font-size="44" font-weight="700" fill="#f4d27a" font-family="Inter, sans-serif" letter-spacing="1">VS</text></g></g>')
     def plaque(x, label, cls):
         return f'<g class="{cls}">' + papyrus_card(x, 92, 132, 44, f'<text x="{x+66}" y="121" text-anchor="middle" font-size="20" font-weight="700" fill="#2a1e14" {TH}>{label}</text>') + '</g>'
-    return split + vs + plaque(26, 'ฝ่ายหมา', 's2-pl') + plaque(382, 'ฝ่ายแมว', 's2-pr')
+    return split + plaque(26, 'ฝ่ายหมา', 's2-pl') + plaque(382, 'ฝ่ายแมว', 's2-pr')
 
 def overlay():
     tag = ('<g transform="translate(20,22)"><rect width="132" height="28" rx="14" fill="#1b1424" fill-opacity=".82" stroke="#9b7ae0" stroke-width="1.4"/>'
@@ -153,7 +153,7 @@ SCRIPT = '''<script>
 
 def build():
     pic = left_side() + right_side()
-    svg = (f'<svg viewBox="0 0 540 960" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ช็อต 2: จอแบ่งทแยง ฝั่งซ้ายหมาดำเทานั่งยืดอกในวิหารสีลาพิส ฝั่งขวาแมวส้มเลียขาในห้องเก็บข้าว ป้าย VS ทองตรงกลาง">'
+    svg = (f'<svg viewBox="0 0 540 960" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ช็อต 2: จอแบ่งทแยง ฝั่งซ้ายหมาดำเทานั่งยืดอกในวิหารสีลาพิส ฝั่งขวาแมวส้มเลียขาในห้องเก็บข้าว เส้นแบ่งสีทองตรงกลาง">'
            f'{SVG_DEFS}<g class="cam2">{pic}{centre()}</g>'
            '<rect width="540" height="960" fill="url(#vig)"/><rect width="540" height="960" filter="url(#stipple)" opacity=".06" style="mix-blend-mode:overlay"/>'
            f'{overlay()}</svg>')
