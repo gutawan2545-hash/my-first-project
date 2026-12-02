@@ -152,3 +152,4 @@
 - ระบบคลิปของตอนนี้: `clip.py` (รวมทุกช็อต) → `render_clip.js` → `mix_egypt.py` (เสียงพากย์ + ดนตรี `music/` + เอฟเฟกต์ `sfx/`) → `assemble_clip.sh` (ต่อ outro, -14 LUFS)
 - รอบเก็บงาน (polish): ช็อตที่แก้อยู่ใน `shots_polish.py` (ไม่แก้ `shots.py`) ฉากละเอียดใช้ร่วมกันใน `env2.py` (ห้องเก็บข้าว วิหาร ทะเลทราย โต๊ะอาลักษณ์) · ฉบับก่อนแก้สำรองใน `reference/v2_shots/`
 - ซับและเวลาใช้จาก `script.py` (`SUBS`, `build_timeline()`) ห้ามใช้ข้อความชั่วคราว
+- ปกตอนนี้: `cover_egypt.py` → `render_cover_egypt.js` → `out/cover_egypt.png` ใช้ตำแหน่งคงที่จาก `cover/cover_template.json` ภาพเด่นคือฉากช็อต 1 (ไม่แก้ `cover/cover.py` ของตอนที่ 1)
