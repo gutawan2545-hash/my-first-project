@@ -2,3 +2,4 @@ __pycache__/
 fr/
 *.log
 mix.wav
+out/
