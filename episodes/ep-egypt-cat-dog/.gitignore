@@ -3,3 +3,6 @@ fr/
 *.log
 mix.wav
 out/
+vo/*.wav
+sfx/*.wav
+music/*.wav
