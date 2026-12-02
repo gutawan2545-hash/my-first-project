@@ -1,0 +1,47 @@
+/* Layout: header, Before/After band, graphics gallery, storyboard grouped by scene with a proportional scene timeline.
+   Single dark look by choice, matching the channel's review pages. */
+:root { --stage: #0d0f14; --ink: #e2e3ec; --muted: #8a8ea4; --line: #2a2e3a; --accent: #c9a8ff;
+  --font: "IBM Plex Sans Thai", "Noto Sans Thai", system-ui, sans-serif; color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { background: var(--stage); color: var(--ink); }
+body { font: 15px/1.55 var(--font); margin: 0; overflow-x: clip;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 56px; }
+.wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 32px; }
+.mast h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.1; margin: 0; font-weight: 700; }
+.mast h1 span { display: block; font-size: 15px; font-weight: 500; color: var(--accent); margin-top: 8px; }
+.mast p { color: #b9bccb; max-width: 78ch; margin: 10px 0 12px; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; }
+nav a { color: var(--ink); text-decoration: none; font-size: 14px; padding: 6px 12px; border: 1px solid #3a3150; border-radius: 999px; background: #1a1626; }
+nav a:hover { border-color: var(--accent); }
+section { display: grid; gap: 14px; padding-top: 22px; border-top: 1px solid var(--line); scroll-margin-top: 12px; }
+h2 { font-size: 26px; margin: 0; font-weight: 700; }
+.lead { margin: -6px 0 0; color: #b9bccb; }
+h3.sub { font-size: 15px; font-weight: 500; color: var(--accent); margin: 10px 0 0; }
+figure { margin: 0; display: grid; gap: 6px; align-content: start; }
+img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 0 0 1px var(--line); background: #1b1f2b; }
+figcaption { font-size: 13px; color: var(--muted); }
+figcaption b { color: var(--ink); font-weight: 600; margin-right: 6px; }
+.ba { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ba.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.gfx { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+.tl { display: flex; gap: 3px; border-radius: 8px; overflow: hidden; }
+.seg { --c: #888; flex: 1; background: color-mix(in srgb, var(--c) 28%, #14121c); border-top: 3px solid var(--c); padding: 8px 8px 7px; text-decoration: none; color: var(--ink); display: grid; gap: 2px; min-width: 0; }
+.seg b { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.seg span { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.scene { border-top: 0; padding-top: 6px; gap: 10px; }
+.scene header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.scene h3 { --c: #888; margin: 0; font-size: 19px; font-weight: 700; padding-left: 10px; border-left: 4px solid var(--c); }
+.scene header span { font-size: 13px; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 14px; }
+.card { display: grid; gap: 6px; align-content: start; }
+.card p { margin: 0; font-size: 13px; color: #c3c6d4; line-height: 1.5; }
+.card .line { color: #ffd84a; }
+.card .line b { color: var(--ink); font-weight: 600; margin-right: 4px; }
+.card .en { color: var(--muted); font-size: 12px; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 12px; color: var(--muted); }
+.meta .no { font-weight: 700; color: var(--ink); font-size: 14px; }
+.meta .k { color: var(--accent); }
+#next ul { margin: 0; padding-left: 20px; color: #c3c6d4; display: grid; gap: 6px; max-width: 80ch; }
+@media (max-width: 900px) { .gfx { grid-template-columns: repeat(4, minmax(0, 1fr)); } .ba.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .ba, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gfx { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .seg span { display: none; } }

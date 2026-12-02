@@ -1,0 +1,7 @@
+tmp/
+frames/*.jpg
+frames/svg/
+env/*.jpg
+env/svg/
+sb_preview.html
+__pycache__/
