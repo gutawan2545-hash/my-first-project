@@ -2,7 +2,7 @@
 # python3 build.py
 import heads, body, body2, cat
 from body import shadow
-from parts import EXPR
+from parts import EXPR, G
 
 BG = '#1b1f2b'; FLOOR = '#161a24'
 
@@ -20,23 +20,37 @@ EXO = {
     'eun': {'neutral': dict(br=(0, 1, 0, 1), mo='flat', eye=dict(o=1, lid=0.18))},
 }
 
-def person(ch, view='F', look='A', expr='neutral'):
+def person(ch, view='F', look='A', expr='neutral', tilt=0, exo=None):
+    t = f'rotate({tilt} 0 46)'
     if ch == 'lin':
-        back, fh = heads.head('lin', view, expr, look)
+        back, fh = heads.head('lin', view, expr, look, exo=exo)
         b = body.lin_side(look) if view == 'S' else body.lin_front(look, view)
-        return back + b + fh
-    back, fh = heads.head(ch, view, expr, exo=EXO.get(ch, {}).get(expr))
+        return G(back, t) + b + G(fh, t)
+    o = dict(EXO.get(ch, {}).get(expr) or {}); o.update(exo or {})
+    back, fh = heads.head(ch, view, expr, exo=o)
+    back, fh = G(back, t), G(fh, t)
     b = body2.SIDE[ch]() if view == 'S' else body2.FRONT[ch](view)
     if ch in ('emp', 'eun'):
         b = f'<g transform="translate(0,-5)">{b}</g>'
     return back + b + fh
 
-def turnaround(ch, look='A', names=('หน้าตรง', 'มุม 3/4', 'ด้านข้าง 90°')):
-    out = ''
+def turnaround(ch, look='A'):
     ft = FEET[ch]
-    for v, n in zip('FQS', names):
-        inner = shadow(0 if v != 'S' else 6, ft + 2, 62 if v != 'S' else 54, 8) + person(ch, v, look)
-        out += fig(svg((-105, -112, 210, 640), inner, f'{n}', floor=ft - 6), n)
+    inner = shadow(0, ft + 2, 62, 8) + person(ch, 'F', look)
+    return fig(svg((-105, -112, 210, 640), inner, 'เต็มตัว หน้าตรง', floor=ft - 6), 'เต็มตัว หน้าตรง')
+
+POSES = {
+    'lin': [('idea', 'คิดไอเดียออก เอียงหัว', -7, 'B'), ('deadpan', 'หน้าตายตอนปล่อยมุก', 0, 'A'), ('proud', 'ภูมิใจ เชิดหน้านิด ๆ', 5, 'C'), ('tired', 'เหนื่อย คอตก', 9, 'B')],
+    'emp': [('neutral', 'สุขุม จริงจัง', 0, None), ('confused', 'สงสัย เอียงหัว', -6, None), ('deadpan', 'อึ้ง พูดไม่ออก', 3, None)],
+    'eun': [('neutral', 'เคร่งขรึม', 0, None), ('happy', 'กลั้นหัวเราะ', 6, None), ('deadpan', 'ยืนอึ้ง', -3, None)],
+    'tao': [('confused', 'ไม่เข้าใจ เอียงหัว', -8, None), ('shock', 'ตกใจ', 0, None), ('idea', 'ตื่นเต้นอยากช่วย', 6, None)],
+}
+
+def poses(ch, exmap):
+    ft = FEET[ch]; out = ''
+    for e, lab, tilt, lk in POSES[ch]:
+        inner = shadow(0, ft + 2, 62, 8) + person(ch, 'F', lk or 'A', e, tilt, exmap.get(e))
+        out += fig(svg((-105, -112, 210, 640), inner, lab, floor=ft - 6), lab)
     return out
 
 def face_close(ch, look='A', expr='neutral'):
@@ -83,10 +97,10 @@ def cat_panels():
     out = ''
     out += fig(svg((-200, -200, 400, 400), f'<g transform="translate(0,-45) scale(1.15)">{shadow(0,168,100,12)}{cat.sit_front("smug")}</g>', 'นั่งหน้าตรง', floor=150),
                '<b>นั่งหน้าตรง</b>สีหน้าประจำตัว: ตาปรือ เหล่มองข้าง ยิ้มมุมปากข้างเดียว')
-    out += fig(svg((-200, -200, 400, 400), f'<g transform="translate(-16,6) scale(0.98)">{shadow(0,96,140,10)}{cat.walk_side()}</g>', 'ด้านข้าง', floor=96),
-               '<b>ด้านข้าง 90°</b>เดินช้า ๆ ตัวอวบ พุงห้อย ขนอกฟู หางหนา')
-    out += fig(svg((-200, -200, 400, 400), f'<g transform="translate(6,30) scale(1.0)">{shadow(0,86,170,12)}{cat.loaf_q()}</g>', 'มุม 3/4 นอนบนเบาะ', floor=90),
-               '<b>มุม 3/4</b>ขดตัวบนเบาะใหม่ หลับตาข้างหนึ่ง อีกข้างแอบมอง')
+    out += fig(svg((-200, -200, 400, 400), f'<g transform="translate(0,-45) scale(1.15)">{shadow(0,168,100,12)}<g transform="translate(0,0)">{cat.sit_front("sleepy")}</g></g>', 'นั่งง่วง', floor=150),
+               '<b>นั่งง่วง</b>ตาปรือ จะหลับแล้ว')
+    out += fig(svg((-200, -200, 400, 400), f'<g transform="translate(0,-45) scale(1.15)">{shadow(0,168,100,12)}{cat.sit_front("wide")}</g>', 'นั่งตกใจ', floor=150),
+               '<b>นั่งตกใจ</b>ตาโต ปากอ้า')
     tiles = ''
     for k, lab in (('smug', 'กวน'), ('sleepy', 'ง่วง'), ('annoyed', 'รำคาญ'), ('wide', 'ตกใจ'), ('happy', 'พอใจ'), ('closed', 'หาว')):
         hd = cat.head(k, mood='back' if k == 'annoyed' else 'up')
@@ -100,9 +114,11 @@ LIN_EX = [('neutral', 'ปกติ'), ('shock', 'ตกใจ'), ('confused', '
 def section(ch, title, sub, traits, colors, exprs, extra=''):
     h = f'<section id="{ch}"><header><h2>{title}<span>{sub}</span></h2><p>{traits}</p></header>'
     h += '<div class="top">'
+    h += turnaround(ch)
     h += fig(face_close(ch), 'ใบหน้าระยะใกล้ · แสงกลางจากซ้าย', 'face')
-    h += f'<div class="turn">{turnaround(ch)}</div></div>'
+    h += '</div>'
     h += extra
+    h += f'<h3>สีหน้ากับท่าทางเต็มตัว</h3><div class="poses">{poses(ch, {e: o for e, l, o in exprs if o})}</div>'
     h += '<h3>สีหน้า</h3><div class="exgrid">' + ''.join(expr_tile(ch, e, l, o) for e, l, o in exprs) + '</div>'
     h += chips(colors) + '</section>'
     return h

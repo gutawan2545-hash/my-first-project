@@ -8,17 +8,17 @@ PAL = {
                 lash='#1b1119', iris='#5b3324', iris2='#8b5a3a', white='#fdf7f1', white2='#ecdcd2', lower='#b97c6e', crease='#d5997c',
                 brow='#16121b', lip='#c25c6a', lip2='#d97884', lipline='#9a4052', nose='#e0a283', blush='#f08f8a'),
     'tao': dict(skin='#fbdcc2', sh='#eeb795', deep='#d79c7a', lt='#fff2e5', neck='#f0c8a8', neck2='#daa686',
-                hair='#2a1c1d', hair2='#1a1113', hairhi='#55393a', hairhi2='#3d292a',
+                hair='#16121b', hair2='#0d0b11', hairhi='#3d3245', hairhi2='#2a2231',
                 lash='#2a1617', iris='#6a3a22', iris2='#a06a3c', white='#fdf7f1', white2='#ecdcd2', lower='#c08470', crease='#d59a7c',
-                brow='#2a1c1d', lip='#cc6470', lip2='#e2858e', lipline='#a24a58', nose='#e2a383', blush='#f3877f'),
+                brow='#1a1418', lip='#cc6470', lip2='#e2858e', lipline='#a24a58', nose='#e2a383', blush='#f3877f'),
     'emp': dict(skin='#f0cdaa', sh='#dba884', deep='#c08c68', lt='#fbe3c8', neck='#e2b791', neck2='#c69670',
                 hair='#121016', hair2='#0a090c', hairhi='#34303c', hairhi2='#24212a',
                 lash='#141014', iris='#2e1c16', iris2='#4d3122', white='#f8f1ea', white2='#e2d3c8', lower='#a8705e', crease='#c78f6e',
                 brow='#17121a', lip='#b0685f', lip2='#cf8f84', nose='#d09a76', blush='#e48c7e'),
     'eun': dict(skin='#f2d6bd', sh='#ddb193', deep='#c49474', lt='#fdebd8', neck='#e6bf9f', neck2='#cb9c7c',
-                hair='#3a3236', hair2='#28222a', hairhi='#5c5258', hairhi2='#463e44',
+                hair='#16121b', hair2='#0d0b11', hairhi='#3d3245', hairhi2='#2a2231',
                 lash='#2a2024', iris='#2e1f18', iris2='#4f3628', white='#f8f1ea', white2='#e4d6cc', lower='#b08070', crease='#c99a7e',
-                brow='#5a4a48', lip='#b7756c', lip2='#d29a8f', nose='#d29e80', blush='#e8907e'),
+                brow='#1f1a1e', lip='#b7756c', lip2='#d29a8f', nose='#d29e80', blush='#e8907e'),
 }
 
 # ------------------------------------------------------------ face shapes

@@ -23,7 +23,9 @@ section h2 { font-size: 26px; margin: 0; font-weight: 600; }
 section h2 span { font-size: 14px; color: var(--muted); font-weight: 400; margin-left: 10px; }
 section header p { margin: 4px 0 0; max-width: 80ch; color: #b9bccb; }
 h3 { font-size: 15px; font-weight: 500; margin: 6px 0 0; color: var(--accent); }
-.top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 14px; align-items: start; }
+.top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 14px; align-items: start; max-width: 1000px; }
+.poses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+#emp .poses, #eun .poses, #tao .poses { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 760px; }
 .turn, .looks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .looks { max-width: 760px; }
 .exgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
@@ -35,7 +37,8 @@ h3 { font-size: 15px; font-weight: 500; margin: 6px 0 0; color: var(--accent); }
 .chips span { display: inline-flex; align-items: center; gap: 6px; }
 .chips i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; box-shadow: 0 0 0 1px var(--line); }
 @media (max-width: 760px) {
-  .top { grid-template-columns: 1fr; }
+  .top { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .poses, #emp .poses, #eun .poses, #tao .poses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .exgrid, #emp .exgrid, #eun .exgrid, #tao .exgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .exgrid.cat { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cat3 { grid-template-columns: 1fr; max-width: 420px; }
