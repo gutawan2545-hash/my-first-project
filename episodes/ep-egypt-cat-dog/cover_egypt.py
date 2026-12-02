@@ -21,9 +21,9 @@ scene = src[src.index('<g class="cam">') + len('<g class="cam">'):src.index('</g
 
 ART = f'''
 <rect width="540" height="960" fill="#07050c"/>
-<rect width="540" height="200" fill="#1e1a46"/>   <!-- sky top colour continues above the scene: no seam -->
-<g transform="translate(-27,175) scale(1.1)">{scene}</g>
-<rect width="540" height="560" fill="url(#cv-topfade)"/>
+<rect width="540" height="110" fill="#1e1a46"/>   <!-- sky top colour continues above the scene: no seam -->
+<g transform="translate(-27,85) scale(1.1)">{scene}</g>
+<rect width="540" height="430" fill="url(#cv-topfade)"/>
 <rect width="540" height="960" fill="url(#cv-vig)"/>
 <rect width="540" height="960" filter="url(#cv-grain)" opacity=".08" style="mix-blend-mode:screen"/>
 <rect width="540" height="960" filter="url(#cv-grain)" opacity=".05" style="mix-blend-mode:overlay"/>
