@@ -6,11 +6,11 @@ PAL = {
     'lin': dict(skin='#f9dcc4', sh='#ebb898', deep='#d49a7a', lt='#fff1e4', neck='#efc8aa', neck2='#d9a688',
                 hair='#16121b', hair2='#0d0b11', hairhi='#3d3245', hairhi2='#2a2231',
                 lash='#1b1119', iris='#5b3324', iris2='#8b5a3a', white='#fdf7f1', white2='#ecdcd2', lower='#b97c6e', crease='#d5997c',
-                brow='#2e1f22', lip='#c06a72', lip2='#e9a3a2', nose='#e0a283', blush='#f08f8a'),
+                brow='#16121b', lip='#c25c6a', lip2='#d97884', lipline='#9a4052', nose='#e0a283', blush='#f08f8a'),
     'tao': dict(skin='#fbdcc2', sh='#eeb795', deep='#d79c7a', lt='#fff2e5', neck='#f0c8a8', neck2='#daa686',
                 hair='#2a1c1d', hair2='#1a1113', hairhi='#55393a', hairhi2='#3d292a',
                 lash='#2a1617', iris='#6a3a22', iris2='#a06a3c', white='#fdf7f1', white2='#ecdcd2', lower='#c08470', crease='#d59a7c',
-                brow='#4a2c24', lip='#d0767c', lip2='#f0aaa8', nose='#e2a383', blush='#f3877f'),
+                brow='#2a1c1d', lip='#cc6470', lip2='#e2858e', lipline='#a24a58', nose='#e2a383', blush='#f3877f'),
     'emp': dict(skin='#f0cdaa', sh='#dba884', deep='#c08c68', lt='#fbe3c8', neck='#e2b791', neck2='#c69670',
                 hair='#121016', hair2='#0a090c', hairhi='#34303c', hairhi2='#24212a',
                 lash='#141014', iris='#2e1c16', iris2='#4d3122', white='#f8f1ea', white2='#e2d3c8', lower='#a8705e', crease='#c78f6e',
@@ -23,8 +23,8 @@ PAL = {
 
 # ------------------------------------------------------------ face shapes
 FACE = {
-    'lin': 'M -32,-14 C -32,-47 32,-47 32,-14 L 31,3 C 29,21 14,35 0,38 C -14,35 -29,21 -31,3 Z',
-    'tao': 'M -33,-13 C -33,-46 33,-46 33,-13 L 32,4 C 30,22 15,35 0,37 C -15,35 -30,22 -32,4 Z',
+    'lin': 'M -31,-14 C -31,-45 31,-45 31,-14 L 30,4 C 28,20 13,37 0,40.5 C -13,37 -28,20 -30,4 Z',
+    'tao': 'M -31.5,-14 C -31.5,-45 31.5,-45 31.5,-14 L 30.5,5 C 28.5,21 14,36 0,39 C -14,36 -28.5,21 -30.5,5 Z',
     'emp': 'M -32,-16 C -32,-49 32,-49 32,-16 L 31,4 C 30,16 24,26 15,33 L 6,39 C 2,41 -2,41 -6,39 L -15,33 C -24,26 -30,16 -31,4 Z',
     'eun': 'M -34,-14 C -34,-47 34,-47 34,-14 L 34,6 C 33,22 18,36 0,38 C -18,36 -33,22 -34,6 Z',
 }
@@ -159,12 +159,13 @@ def face(ch, view, ex, pal, kind):
         bl = ex.get('blush', 0.5)
         o.append(blush(-19, 12, 7, 3.6, bl, pal['blush']) + blush(19, 12, 7, 3.6, bl * 0.9, pal['blush']))
         ex1 = ex['eye']; ex2 = ex.get('eyeR', ex1)
-        o.append(G(eye(kind, pal, mirror=False, **ex1), 'translate(-13.5,0)'))
-        o.append(G(eye(kind, pal, mirror=True, **ex2), 'translate(13.5,0)'))
+        ex_ = 13.2 if kind in ('lin', 'tao') else 13.5
+        o.append(G(eye(kind, pal, mirror=False, **ex1), f'translate({-ex_},0)'))
+        o.append(G(eye(kind, pal, mirror=True, **ex2), f'translate({ex_},0)'))
         b = ex['br']
         o.append(G(brow(kind, pal, b[0], b[1], mirror=False), 'translate(-10,0)'))
         o.append(G(brow(kind, pal, b[2], b[3], mirror=True), 'translate(10,0)'))
-        o.append(mouth(kind, pal, ex['mo'], 0, 23 if ch != 'emp' else 25))
+        o.append(mouth(kind, pal, ex['mo'], 0, 23 if ch != 'emp' else 25, 0.86 if kind in ('lin', 'tao') and ex['mo'] not in ('lips', 'lipsmile') else 1))
     elif view == 'Q':
         fp = FACEQ[ch]
         cid, cdef = clip(fp); o.append(cdef)
