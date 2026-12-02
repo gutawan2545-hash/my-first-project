@@ -34,7 +34,9 @@ for s in SHOTS:
         css_up += st
         slots.append(f'<div class="slot anim" data-i="{len(slots)}" data-kind="css" hidden>{svg}</div>')
     else:
-        slots.append(f'<div class="slot" data-i="{len(slots)}" data-kind="oh" hidden><svg class="sbsvg" viewBox="0 0 540 960" data-cam="{s["cam"]}" data-dur="{t["dur"]}">'
+        # animation was authored for s['dur']; if the voice-timed slot is shorter, play the shot's own timeline faster to fit
+        k = max(1.0, s['dur'] / t['dur'])
+        slots.append(f'<div class="slot" data-i="{len(slots)}" data-kind="oh" data-k="{k:.4f}" hidden><svg class="sbsvg" viewBox="0 0 540 960" data-cam="{s["cam"]}" data-dur="{t["dur"] * k:.3f}">'
                      f'<g clip-path="url(#frame)">{s["body"]}</g></svg></div>')
 
 META = [dict(id=s['id'], t0=T[s['id']]['t0'], dur=T[s['id']]['dur'], trans='cut' if s['id'] in UPGRADED else s['trans']) for s in SHOTS]
@@ -56,7 +58,7 @@ const sub = document.getElementById('subs');
 function trans(s){const [k,v]=(s.trans||'cut').split(':');return {k,d:+v||0}}
 function place(i, lt){
   const d = slots[i];
-  if (d.dataset.kind === 'oh') { OH.set(d.querySelector('svg'), lt); }
+  if (d.dataset.kind === 'oh') { OH.set(d.querySelector('svg'), lt * (+d.dataset.k || 1)); }
   for (const a of d.getAnimations({subtree:true})) { a.pause(); a.currentTime = Math.max(0, lt) * 1000; }
 }
 let lastSub = -2;

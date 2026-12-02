@@ -4,87 +4,87 @@ import json, os, re
 
 # female narrator (the script says ค่ะ/คะ) -> proposed voice: ตะวัน (IM6pYHlwZQDuZqGBrSYI)
 VO = {
- 'v1': 'เมื่อพูดถึงอียิปต์โบราณ หลายคนคงนึกถึงแมวที่ได้รับการยกย่องราวกับเป็นสัตว์ศักดิ์สิทธิ์ แต่รู้ไหมคะว่า สุนัขเองก็มีความสำคัญไม่แพ้กัน แล้วถ้าทั้งสองต้องมาแข่งกัน ใครจะชนะ?',
- 'v2': 'หมาและแมวไม่ได้ปรากฏอยู่แค่ในชีวิตของราชวงศ์เท่านั้น หลักฐานทางศิลปะยังแสดงให้เห็นความสัมพันธ์ระหว่างสัตว์เหล่านี้กับมนุษย์ แต่รายละเอียดชีวิตสัตว์เลี้ยงของชาวบ้านยังมีหลักฐานน้อยกว่าของชนชั้นสูง',
- 'v3': 'อียิปต์โบราณพึ่งพาการเกษตรเป็นอย่างมาก แต่เมื่อมีธัญพืชสะสมไว้จำนวนมาก สิ่งที่ตามมาก็คือหนู แมวจึงมีบทบาทสำคัญในการควบคุมสัตว์รบกวนและช่วยปกป้องเสบียงอาหาร',
- 'v4': 'แมวยังเชื่อมโยงกับเทพีบัสเตต เทพีที่เกี่ยวข้องกับการปกป้อง ครอบครัว และความอุดมสมบูรณ์ ซึ่งมักปรากฏในรูปลักษณ์ของแมวหรือหญิงสาวที่มีศีรษะเป็นแมว',
- 'v5a': 'แมวบางตัวได้รับการดูแลเป็นพิเศษ อย่างทามิว แมวของเจ้าชายทุตโมส พระโอรสของฟาโรห์อเมนโฮเทปที่ 3 ซึ่งเมื่อเสียชีวิตก็ได้รับโลงหินปูนแกะสลักอย่างประณีตเป็นของตัวเอง',
- 'v5b': 'คนสมัยนี้ซื้อคอนโดแมวให้ลูก ส่วนเจ้าชายอียิปต์มีโลงหินให้แมวเลยค่ะ',
- 'v6a': 'ส่วนฝั่งสุนัขก็มีหน้าที่สำคัญไม่แพ้กัน ภาพเขียนและภาพสลักโบราณแสดงให้เห็นว่าสุนัขถูกใช้ในการล่าสัตว์ รวมถึงมีบทบาทในการเฝ้าระวังและเป็นเพื่อนของมนุษย์',
- 'v6b': 'ขณะที่หมากำลังทำงานอย่างขยันขันแข็ง แมวของเราก็ทำงานหนักเหมือนกันค่ะ... หนักไปทางนอน',
- 'v7': 'และไม่ใช่แค่แมวที่ได้รับเกียรติเป็นพิเศษ จารึกสมัยราชอาณาจักรเก่ากล่าวถึงสุนัขชื่ออาบูติยู ซึ่งได้รับสิ่งของสำหรับพิธีฝังศพตามพระบัญชาของกษัตริย์',
- 'v8': 'ส่วนสัตว์ตระกูลสุนัขก็เชื่อมโยงกับเทพอนูบิส เทพเจ้าที่เกี่ยวข้องกับการทำมัมมี่ การปกป้องผู้ตาย และพิธีกรรมในโลกหลังความตาย',
- 'v9': 'เฮโรโดตุส นักประวัติศาสตร์ชาวกรีก บันทึกไว้ว่า เมื่อแมวในบ้านเสียชีวิตตามธรรมชาติ คนในบ้านจะโกนคิ้วเพื่อแสดงความอาลัย แต่ถ้าเป็นสุนัข พวกเขาจะโกนผมและขนตามร่างกายด้วย',
- 'v10': 'นักโบราณคดีค้นพบมัมมี่ทั้งแมวและสัตว์ตระกูลสุนัขจำนวนมาก แต่การเป็นสัตว์ศักดิ์สิทธิ์ไม่ได้หมายความว่าจะมีชีวิตสุขสบายเสมอไป เพราะหลักฐานบ่งชี้ว่าสัตว์บางส่วนถูกเพาะเลี้ยงและฆ่าเพื่อใช้เป็นเครื่องถวายเทพเจ้า',
- 'v11': 'ถ้าจะถามว่าใครสำคัญกว่ากัน คงตอบได้ยาก เพราะแมวมีบทบาทในการควบคุมสัตว์รบกวน ส่วนสุนัขช่วยล่าสัตว์และเฝ้าระวัง ทั้งสองยังเชื่อมโยงกับความเชื่อทางศาสนาในรูปแบบที่แตกต่างกัน',
- 'v12a': 'ผ่านมาหลายพันปี หมาก็ยังเป็นเพื่อนที่ซื่อสัตย์ของมนุษย์',
- 'v12b': 'ส่วนแมว... ก็ยังทำเหมือนมนุษย์เป็นพนักงานของตัวเองเหมือนเดิม',
+ 'v1': 'พูดถึงอียิปต์โบราณ หลายคนนึกถึงแมวก่อนเลย เพราะแมวที่นั่นถูกยกย่องแทบจะเป็นสัตว์ศักดิ์สิทธิ์ แต่รู้ไหมคะ หมาก็สำคัญไม่แพ้กันเลยนะ แล้วถ้าสองตัวนี้มาแข่งกัน ใครจะชนะ?',
+ 'v2': 'หมากับแมวไม่ได้อยู่แค่ในวังนะคะ ภาพวาดโบราณบอกเราว่าพวกมันอยู่ใกล้ชิดกับคนมาก แต่ถ้าเป็นสัตว์เลี้ยงของชาวบ้านธรรมดา หลักฐานจะมีน้อยกว่าของคนชั้นสูงเยอะเลย',
+ 'v3': 'ชาวอียิปต์ทำนาเป็นหลัก พอเก็บข้าวไว้เยอะ ๆ ก็มีแขกไม่ได้รับเชิญตามมา นั่นก็คือหนู แมวเลยกลายเป็นยามเฝ้าโกดัง คอยจับหนู และช่วยปกป้องเสบียงอาหาร',
+ 'v4': 'แมวยังผูกพันกับเทพีบัสเตต เทพีผู้ดูแลบ้าน ครอบครัว และความอุดมสมบูรณ์ ซึ่งมักโผล่มาในร่างแมว หรือเป็นผู้หญิงหัวแมวค่ะ',
+ 'v5a': 'แมวบางตัวได้รับการดูแลแบบพิเศษสุด ๆ อย่างทามิว แมวของเจ้าชายทุตโมส ลูกชายของฟาโรห์อเมนโฮเทปที่สาม ตอนทามิวตาย ก็ได้โลงหินปูนแกะสลักสวย ๆ เป็นของตัวเองเลย',
+ 'v5b': 'สมัยนี้เราซื้อคอนโดแมวให้ลูก แต่เจ้าชายอียิปต์จัดโลงหินให้แมวเลยค่ะ',
+ 'v6a': 'ฝั่งหมาก็งานยุ่งไม่แพ้กัน ภาพวาดและภาพสลักโบราณบอกเราว่า หมาเป็นผู้ช่วยล่าสัตว์ แถมยังเฝ้าบ้าน และเป็นเพื่อนคู่ใจของคนด้วย',
+ 'v6b': 'ระหว่างที่หมาทำงานกันหัวหมุน แมวของเราก็ขยันไม่แพ้กันค่ะ... ขยันนอน',
+ 'v7': 'แล้วไม่ได้มีแค่แมวนะที่ได้รับเกียรติ มีจารึกโบราณเล่าถึงหมาชื่ออาบูติยู ที่กษัตริย์สั่งให้มอบของสำหรับงานศพให้มันด้วย',
+ 'v8': 'ส่วนสัตว์ตระกูลสุนัข ก็ผูกพันกับเทพอนูบิส เทพผู้ดูแลการทำมัมมี่ ปกป้องคนตาย และพิธีกรรมหลังความตาย',
+ 'v9': 'เฮโรโดตุส นักประวัติศาสตร์ชาวกรีกเขียนไว้ว่า ถ้าแมวในบ้านตายตามธรรมชาติ คนในบ้านจะโกนคิ้วไว้ทุกข์ แต่ถ้าเป็นหมา จะโกนทั้งหัวทั้งตัวเลยค่ะ',
+ 'v10': 'นักโบราณคดีเจอมัมมี่แมวและสัตว์ตระกูลสุนัขเยอะมาก แต่การเป็นสัตว์ศักดิ์สิทธิ์ ไม่ได้แปลว่าชีวิตจะสบายเสมอไปนะคะ เพราะหลักฐานบ่งชี้ว่า บางตัวถูกเลี้ยงไว้เพื่อฆ่าเป็นเครื่องบูชาเทพเจ้า',
+ 'v11': 'สรุปแล้วใครสำคัญกว่ากัน ตอบยากเลยค่ะ แมวช่วยจับหนู หมาช่วยล่าสัตว์และเฝ้าบ้าน แล้วทั้งสองตัวก็ผูกพันกับความเชื่อทางศาสนาคนละแบบ',
+ 'v12a': 'ผ่านไปหลายพันปี หมาก็ยังเป็นเพื่อนแท้ของมนุษย์',
+ 'v12b': 'ส่วนแมว... ก็ยังคิดว่ามนุษย์เป็นพนักงานของมันเหมือนเดิม',
 }
 EDITS = {'v10': 'เพิ่มคำว่า "หลักฐานบ่งชี้ว่า" เพราะการเพาะเลี้ยงและฆ่าสัตว์อนุมานจากหลักฐาน (ผลสแกนมัมมี่ลูกแมว Sci Rep 2020 และขนาดของสุสานอนูบิส) ไม่มีบันทึกตรง ๆ'}
 
 # subtitle chunks: (vo key, Thai with | line breaks, English)
 SUBS = [
- ('v1', 'เมื่อพูดถึงอียิปต์โบราณ', 'When we think of ancient Egypt,'),
- ('v1', 'หลายคนคงนึกถึงแมวที่ได้รับการยกย่อง|ราวกับเป็นสัตว์ศักดิ์สิทธิ์', 'many picture cats revered almost like sacred animals.'),
- ('v1', 'แต่รู้ไหมคะว่า|สุนัขเองก็มีความสำคัญไม่แพ้กัน', 'But did you know dogs mattered just as much?'),
- ('v1', 'แล้วถ้าทั้งสองต้องมาแข่งกัน|ใครจะชนะ?', 'So if the two went head to head, who would win?'),
- ('v2', 'หมาและแมวไม่ได้ปรากฏอยู่|แค่ในชีวิตของราชวงศ์เท่านั้น', 'Dogs and cats were not only part of royal life.'),
- ('v2', 'หลักฐานทางศิลปะยังแสดงให้เห็น|ความสัมพันธ์ระหว่างสัตว์เหล่านี้กับมนุษย์', 'Art shows how closely they lived with people,'),
- ('v2', 'แต่รายละเอียดชีวิตสัตว์เลี้ยงของชาวบ้าน|ยังมีหลักฐานน้อยกว่าของชนชั้นสูง', 'but we know far less about ordinary families\' pets than the elite\'s.'),
- ('v3', 'อียิปต์โบราณพึ่งพา|การเกษตรเป็นอย่างมาก', 'Ancient Egypt depended heavily on farming.'),
- ('v3', 'แต่เมื่อมีธัญพืชสะสมไว้จำนวนมาก|สิ่งที่ตามมาก็คือหนู', 'Where grain piles up, mice follow.'),
- ('v3', 'แมวจึงมีบทบาทสำคัญ|ในการควบคุมสัตว์รบกวน', 'So cats played a key role in pest control'),
- ('v3', 'และช่วยปกป้องเสบียงอาหาร', 'and protecting food stores.'),
- ('v4', 'แมวยังเชื่อมโยงกับเทพีบัสเตต', 'Cats were also linked to the goddess Bastet,'),
- ('v4', 'เทพีที่เกี่ยวข้องกับการปกป้อง|ครอบครัว และความอุดมสมบูรณ์', 'associated with protection, family and fertility,'),
- ('v4', 'ซึ่งมักปรากฏในรูปลักษณ์ของแมว|หรือหญิงสาวที่มีศีรษะเป็นแมว', 'often shown as a cat or a woman with a cat\'s head.'),
- ('v5a', 'แมวบางตัวได้รับการดูแลเป็นพิเศษ', 'Some cats got special treatment,'),
- ('v5a', 'อย่างทามิว แมวของเจ้าชายทุตโมส|พระโอรสของฟาโรห์อเมนโฮเทปที่ 3', 'like Ta-Miu, cat of Prince Thutmose, son of Amenhotep III.'),
- ('v5a', 'ซึ่งเมื่อเสียชีวิตก็ได้รับโลงหินปูน|แกะสลักอย่างประณีตเป็นของตัวเอง', 'When she died, she got her own finely carved limestone coffin.'),
- ('v5b', 'คนสมัยนี้ซื้อคอนโดแมวให้ลูก', 'Today we buy our cats a cat tree.'),
- ('v5b', 'ส่วนเจ้าชายอียิปต์|มีโลงหินให้แมวเลยค่ะ', 'An Egyptian prince gave his a stone coffin.'),
- ('v6a', 'ส่วนฝั่งสุนัขก็มีหน้าที่สำคัญไม่แพ้กัน', 'Dogs had important jobs too.'),
- ('v6a', 'ภาพเขียนและภาพสลักโบราณแสดงให้เห็นว่า|สุนัขถูกใช้ในการล่าสัตว์', 'Ancient paintings and reliefs show dogs used for hunting,'),
- ('v6a', 'รวมถึงมีบทบาทในการเฝ้าระวัง|และเป็นเพื่อนของมนุษย์', 'as guards, and as companions.'),
- ('v6b', 'ขณะที่หมากำลังทำงานอย่างขยันขันแข็ง', 'While the dog works hard,'),
- ('v6b', 'แมวของเราก็ทำงานหนักเหมือนกันค่ะ...', 'our cat works hard too...'),
- ('v6b', 'หนักไปทางนอน', 'at sleeping.'),
- ('v7', 'และไม่ใช่แค่แมว|ที่ได้รับเกียรติเป็นพิเศษ', 'And cats were not the only ones honoured.'),
- ('v7', 'จารึกสมัยราชอาณาจักรเก่า|กล่าวถึงสุนัขชื่ออาบูติยู', 'An Old Kingdom inscription names a dog, Abuwtiyuw,'),
- ('v7', 'ซึ่งได้รับสิ่งของสำหรับพิธีฝังศพ|ตามพระบัญชาของกษัตริย์', 'given burial goods by order of the king.'),
- ('v8', 'ส่วนสัตว์ตระกูลสุนัข|ก็เชื่อมโยงกับเทพอนูบิส', 'Canines were linked to the god Anubis,'),
- ('v8', 'เทพเจ้าที่เกี่ยวข้องกับการทำมัมมี่|การปกป้องผู้ตาย', 'god of mummification and protector of the dead,'),
- ('v8', 'และพิธีกรรมในโลกหลังความตาย', 'and of rites for the afterlife.'),
- ('v9', 'เฮโรโดตุส นักประวัติศาสตร์ชาวกรีก|บันทึกไว้ว่า', 'The Greek historian Herodotus wrote'),
- ('v9', 'เมื่อแมวในบ้านเสียชีวิตตามธรรมชาติ|คนในบ้านจะโกนคิ้วเพื่อแสดงความอาลัย', 'that when a house cat died naturally, the family shaved their eyebrows,'),
- ('v9', 'แต่ถ้าเป็นสุนัข|พวกเขาจะโกนผมและขนตามร่างกายด้วย', 'but for a dog they shaved their head and whole body.'),
- ('v10', 'นักโบราณคดีค้นพบมัมมี่ทั้งแมว|และสัตว์ตระกูลสุนัขจำนวนมาก', 'Archaeologists have found huge numbers of cat and canine mummies.'),
- ('v10', 'แต่การเป็นสัตว์ศักดิ์สิทธิ์|ไม่ได้หมายความว่าจะมีชีวิตสุขสบายเสมอไป', 'But being sacred did not always mean a comfortable life:'),
- ('v10', 'เพราะหลักฐานบ่งชี้ว่าสัตว์บางส่วน|ถูกเพาะเลี้ยงและฆ่า|เพื่อใช้เป็นเครื่องถวายเทพเจ้า', 'evidence suggests some were bred and killed as offerings to the gods.'),
- ('v11', 'ถ้าจะถามว่าใครสำคัญกว่ากัน|คงตอบได้ยาก', 'So who mattered more? Hard to say.'),
- ('v11', 'เพราะแมวมีบทบาท|ในการควบคุมสัตว์รบกวน', 'Cats controlled pests,'),
- ('v11', 'ส่วนสุนัขช่วยล่าสัตว์และเฝ้าระวัง', 'dogs hunted and kept watch,'),
- ('v11', 'ทั้งสองยังเชื่อมโยงกับความเชื่อทางศาสนา|ในรูปแบบที่แตกต่างกัน', 'and both were tied to religion in different ways.'),
- ('v12a', 'ผ่านมาหลายพันปี|หมาก็ยังเป็นเพื่อนที่ซื่อสัตย์ของมนุษย์', 'Thousands of years later, dogs are still our loyal friends,'),
+ ('v1', 'พูดถึงอียิปต์โบราณ|หลายคนนึกถึงแมวก่อนเลย', 'Say "ancient Egypt" and most people think of cats first,'),
+ ('v1', 'เพราะแมวที่นั่นถูกยกย่อง|แทบจะเป็นสัตว์ศักดิ์สิทธิ์', 'because cats there were treated almost like sacred animals.'),
+ ('v1', 'แต่รู้ไหมคะ|หมาก็สำคัญไม่แพ้กันเลยนะ', 'But guess what? Dogs mattered just as much.'),
+ ('v1', 'แล้วถ้าสองตัวนี้มาแข่งกัน|ใครจะชนะ?', 'So if these two went head to head, who would win?'),
+ ('v2', 'หมากับแมวไม่ได้อยู่|แค่ในวังนะคะ', 'Dogs and cats didn\'t just live in palaces.'),
+ ('v2', 'ภาพวาดโบราณบอกเราว่า|พวกมันอยู่ใกล้ชิดกับคนมาก', 'Old paintings show they lived close to people,'),
+ ('v2', 'แต่ถ้าเป็นสัตว์เลี้ยงของชาวบ้านธรรมดา|หลักฐานจะมีน้อยกว่าของคนชั้นสูงเยอะเลย', 'but we know much less about ordinary families\' pets than the elite\'s.'),
+ ('v3', 'ชาวอียิปต์ทำนาเป็นหลัก', 'Egyptians mostly lived off farming.'),
+ ('v3', 'พอเก็บข้าวไว้เยอะ ๆ|ก็มีแขกไม่ได้รับเชิญตามมา|นั่นก็คือหนู', 'Store lots of grain and uninvited guests show up: mice.'),
+ ('v3', 'แมวเลยกลายเป็นยามเฝ้าโกดัง|คอยจับหนู', 'So cats became the warehouse guards, catching mice'),
+ ('v3', 'และช่วยปกป้องเสบียงอาหาร', 'and protecting the food supply.'),
+ ('v4', 'แมวยังผูกพันกับเทพีบัสเตต', 'Cats were also tied to the goddess Bastet,'),
+ ('v4', 'เทพีผู้ดูแลบ้าน|ครอบครัว และความอุดมสมบูรณ์', 'protector of home, family and fertility,'),
+ ('v4', 'ซึ่งมักโผล่มาในร่างแมว|หรือเป็นผู้หญิงหัวแมวค่ะ', 'often shown as a cat or a cat-headed woman.'),
+ ('v5a', 'แมวบางตัวได้รับการดูแล|แบบพิเศษสุด ๆ', 'Some cats got VIP treatment,'),
+ ('v5a', 'อย่างทามิว แมวของเจ้าชายทุตโมส|ลูกชายของฟาโรห์อเมนโฮเทปที่สาม', 'like Ta-Miu, cat of Prince Thutmose, son of Amenhotep III.'),
+ ('v5a', 'ตอนทามิวตาย|ก็ได้โลงหินปูนแกะสลักสวย ๆ|เป็นของตัวเองเลย', 'When she died, she got her own beautifully carved limestone coffin.'),
+ ('v5b', 'สมัยนี้เราซื้อคอนโดแมวให้ลูก', 'Today we buy our cats a cat tree.'),
+ ('v5b', 'แต่เจ้าชายอียิปต์|จัดโลงหินให้แมวเลยค่ะ', 'An Egyptian prince gave his a stone coffin.'),
+ ('v6a', 'ฝั่งหมาก็งานยุ่งไม่แพ้กัน', 'Dogs were just as busy.'),
+ ('v6a', 'ภาพวาดและภาพสลักโบราณบอกเราว่า|หมาเป็นผู้ช่วยล่าสัตว์', 'Ancient paintings and carvings show dogs helping on the hunt,'),
+ ('v6a', 'แถมยังเฝ้าบ้าน|และเป็นเพื่อนคู่ใจของคนด้วย', 'guarding the house, and keeping people company.'),
+ ('v6b', 'ระหว่างที่หมาทำงานกันหัวหมุน', 'While the dogs worked flat out,'),
+ ('v6b', 'แมวของเราก็ขยันไม่แพ้กันค่ะ...', 'our cat worked just as hard...'),
+ ('v6b', 'ขยันนอน', 'at sleeping.'),
+ ('v7', 'แล้วไม่ได้มีแค่แมวนะ|ที่ได้รับเกียรติ', 'And cats weren\'t the only ones honoured.'),
+ ('v7', 'มีจารึกโบราณ|เล่าถึงหมาชื่ออาบูติยู', 'An ancient inscription tells of a dog named Abuwtiyuw,'),
+ ('v7', 'ที่กษัตริย์สั่งให้มอบ|ของสำหรับงานศพให้มันด้วย', 'whose burial gifts were ordered by the king himself.'),
+ ('v8', 'ส่วนสัตว์ตระกูลสุนัข|ก็ผูกพันกับเทพอนูบิส', 'Canines were tied to the god Anubis,'),
+ ('v8', 'เทพผู้ดูแลการทำมัมมี่|ปกป้องคนตาย', 'god of mummification and protector of the dead,'),
+ ('v8', 'และพิธีกรรมหลังความตาย', 'and of rites for the afterlife.'),
+ ('v9', 'เฮโรโดตุส นักประวัติศาสตร์ชาวกรีก|เขียนไว้ว่า', 'The Greek historian Herodotus wrote'),
+ ('v9', 'ถ้าแมวในบ้านตายตามธรรมชาติ|คนในบ้านจะโกนคิ้วไว้ทุกข์', 'that when a house cat died naturally, the family shaved their eyebrows,'),
+ ('v9', 'แต่ถ้าเป็นหมา|จะโกนทั้งหัวทั้งตัวเลยค่ะ', 'but for a dog they shaved their head and whole body.'),
+ ('v10', 'นักโบราณคดีเจอมัมมี่แมว|และสัตว์ตระกูลสุนัขเยอะมาก', 'Archaeologists have found loads of cat and canine mummies.'),
+ ('v10', 'แต่การเป็นสัตว์ศักดิ์สิทธิ์|ไม่ได้แปลว่าชีวิตจะสบายเสมอไปนะคะ', 'But being sacred didn\'t always mean an easy life:'),
+ ('v10', 'เพราะหลักฐานบ่งชี้ว่า|บางตัวถูกเลี้ยงไว้เพื่อฆ่า|เป็นเครื่องบูชาเทพเจ้า', 'evidence suggests some were bred to be killed as offerings to the gods.'),
+ ('v11', 'สรุปแล้วใครสำคัญกว่ากัน|ตอบยากเลยค่ะ', 'So who mattered more? Tough call.'),
+ ('v11', 'แมวช่วยจับหนู', 'Cats caught mice,'),
+ ('v11', 'หมาช่วยล่าสัตว์และเฝ้าบ้าน', 'dogs hunted and guarded the house,'),
+ ('v11', 'แล้วทั้งสองตัวก็ผูกพัน|กับความเชื่อทางศาสนาคนละแบบ', 'and both were tied to religion in their own way.'),
+ ('v12a', 'ผ่านไปหลายพันปี|หมาก็ยังเป็นเพื่อนแท้ของมนุษย์', 'Thousands of years later, dogs are still our true friends,'),
  ('v12b', 'ส่วนแมว...', 'and cats...'),
- ('v12b', 'ก็ยังทำเหมือนมนุษย์|เป็นพนักงานของตัวเองเหมือนเดิม', 'still treat humans like their staff.'),
+ ('v12b', 'ก็ยังคิดว่ามนุษย์|เป็นพนักงานของมันเหมือนเดิม', 'still think humans are their staff.'),
 ]
 
 # edit plan: per narration block, which shot starts at which phrase; silent beats after it
 PLAN = [
- dict(vo='v1', lead=.7, shots=[('s01a', None), ('s01b', 'แต่รู้ไหม'), ('s01c', 'แล้วถ้าทั้งสอง')], tail=.9),
- dict(vo='v2', lead=.4, shots=[('s02a', None), ('s02b', 'หลักฐานทางศิลปะ')], tail=.6),
- dict(vo='v3', lead=.4, shots=[('s03a', None), ('s03b', 'แต่เมื่อมีธัญพืช'), ('s03c', 'และช่วยปกป้อง')], tail=.1, after=[('s03d', 1.2), ('s03e', 2.4)]),
- dict(vo='v4', lead=1.6, shots=[('s04a', None), ('s04b', 'เทพีที่เกี่ยวข้อง'), ('s04c', 'ซึ่งมักปรากฏ')], tail=1.4),
- dict(vo='v5a', lead=.5, shots=[('s05a', None), ('s05b', 'แมวของเจ้าชาย'), ('s05c', 'ซึ่งเมื่อเสียชีวิต')], tail=.5),
+ dict(vo='v1', lead=.7, shots=[('s01a', None), ('s01b', 'แต่รู้ไหม'), ('s01c', 'แล้วถ้าสองตัว')], tail=.9),
+ dict(vo='v2', lead=.4, shots=[('s02a', None), ('s02b', 'ภาพวาดโบราณ')], tail=.6),
+ dict(vo='v3', lead=.4, shots=[('s03a', None), ('s03b', 'พอเก็บข้าว'), ('s03c', 'และช่วยปกป้อง')], tail=.1, after=[('s03d', 1.2), ('s03e', 2.4)]),
+ dict(vo='v4', lead=1.6, shots=[('s04a', None), ('s04b', 'เทพีผู้ดูแล'), ('s04c', 'ซึ่งมักโผล่')], tail=1.4),
+ dict(vo='v5a', lead=.5, shots=[('s05a', None), ('s05b', 'แมวของเจ้าชาย'), ('s05c', 'ตอนทามิวตาย')], tail=.5),
  dict(vo='v5b', lead=.1, shots=[('s05d', None)], tail=1.1),
- dict(vo='v6a', lead=.5, shots=[('s06a', None), ('s06b', 'แสดงให้เห็น'), ('s06c', 'รวมถึงมีบทบาท')], tail=.3),
+ dict(vo='v6a', lead=.5, shots=[('s06a', None), ('s06b', 'บอกเราว่า'), ('s06c', 'แถมยังเฝ้าบ้าน')], tail=.3),
  dict(vo='v6b', lead=.1, shots=[(None, None), ('s06d', 'แมวของเรา')], tail=1.2),
- dict(vo='v7', lead=.5, shots=[('s07a', None), ('s07b', 'จารึก')], tail=.3, after=[('s07c', 3.9)]),
- dict(vo='v8', lead=1.2, shots=[('s08a', None), ('s08b', 'ก็เชื่อมโยงกับเทพ'), ('s08c', 'และพิธีกรรม')], tail=1.4),
- dict(vo='v9', lead=.5, shots=[('s09a', None), ('s09b', 'เมื่อแมวในบ้าน')], tail=.6, after=[('s09c', 3.0), ('s09d', 2.6)]),
+ dict(vo='v7', lead=.5, shots=[('s07a', None), ('s07b', 'มีจารึก')], tail=.3, after=[('s07c', 3.9)]),
+ dict(vo='v8', lead=1.2, shots=[('s08a', None), ('s08b', 'ก็ผูกพันกับเทพ'), ('s08c', 'และพิธีกรรม')], tail=1.4),
+ dict(vo='v9', lead=.5, shots=[('s09a', None), ('s09b', 'ถ้าแมวในบ้าน')], tail=.6, after=[('s09c', 3.0), ('s09d', 2.6)]),
  dict(vo='v10', lead=.9, shots=[('s10a', None), ('s10b', 'แต่การเป็นสัตว์'), ('s10c', 'เพราะหลักฐาน')], tail=1.2),
- dict(vo='v11', lead=.5, shots=[('s11a', None), ('s11b', 'ทั้งสองยัง')], tail=.8),
+ dict(vo='v11', lead=.5, shots=[('s11a', None), ('s11b', 'แล้วทั้งสองตัว')], tail=.8),
  dict(vo='v12a', lead=1.2, shots=[('s12a', None)], tail=.5),
  dict(vo='v12b', lead=.1, shots=[('s12b', None)], tail=3.0),
 ]
@@ -110,18 +110,19 @@ def alignment(key):
     s, st, end = estimate_alignment(VO[key])
     return s, st, end, False
 
+PACE = .7   # scales the silent lead-in/tail around each narration block (faster storytelling)
 def build_timeline():
     t = 0.0; shots = []; vo_at = {}; real = True; cur = None
     for blk in PLAN:
         k = blk['vo']; s, st, end, is_real = alignment(k); real &= is_real
-        vo_start = t + blk['lead']; vo_at[k] = (vo_start, end)
+        vo_start = t + blk['lead'] * PACE; vo_at[k] = (vo_start, end)
         for sid, ph in blk['shots']:
             if sid is None: continue
             at = t if ph is None else vo_start + st[s.find(ph)] - .15
             assert ph is None or s.find(ph) >= 0, (k, ph)
             if cur: cur['t1'] = round(at, 3)
             cur = dict(id=sid, t0=round(at, 3)); shots.append(cur)
-        t = vo_start + end + blk['tail']
+        t = vo_start + end + blk['tail'] * (PACE if blk['tail'] < 2 else 1)
         for sid, d in blk.get('after', []):
             cur['t1'] = round(t, 3); cur = dict(id=sid, t0=round(t, 3)); shots.append(cur); t += d
     cur['t1'] = round(t, 3)

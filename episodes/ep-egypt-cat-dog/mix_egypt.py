@@ -76,12 +76,15 @@ P = {  # shot: [(sound, offset s, gain dB)]
  's11a': [('pop', t, -13) for t in (.6, 1.1, 1.6, 2.1)], 's11b': [('bark', .4, -10)],
  's12a': [('barks_happy', .3, -10), ('paws_sand', .8, -15), ('birds_dusk', .5, -18)], 's12b': [('meow', 1.4, -12)],
 }
+from shots import SHOTS as _SH
+K = {x['id']: max(1.0, x['dur'] / T[x['id']]['dur']) for x in _SH}   # same speed-up as the picture (clip.py)
 cache = {}
 for sid, cues in P.items():
     for name, off, g in cues:
+        off = off / K[sid]
         if name not in cache: x = load(f'sfx/{name}.wav'); cache[name] = x / (np.abs(x).max() + 1e-9)
         x = cache[name].copy(); room = int((T[sid]['t1'] - T[sid]['t0'] - off + .4) * SR)
-        if len(x) > room > 0: x[room - int(.3 * SR):room] *= np.linspace(1, 0, int(.3 * SR)); x = x[:room]   # don't spill into the next shot
+        if len(x) > room > 0: f_ = min(int(.3 * SR), room // 2); x[room - f_:room] *= np.linspace(1, 0, f_); x = x[:room]   # don't spill into the next shot
         add(fx, x, T[sid]['t0'] + off, db(g))
 
 mix = np.stack([voice, voice], 1) * .95 + music + np.stack([fx, fx], 1) * .9
