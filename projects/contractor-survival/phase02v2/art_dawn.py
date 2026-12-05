@@ -59,7 +59,9 @@ def shophouse(c, x0, z, w, H, seed, lit_shop=False, shutter=1.0, wall='#5f7f93')
         o += plant(pp[0], pp[1], c.k(z) * .6, pot='#c9875c', kind='olive' if j % 2 else 'monstera', seed=seed + j, leaf='#2f6b5a', leaf2='#3f8f74')
     return o
 
-def dawn():
+DAWN_SUB = ('ตีห้าสี่สิบ… ต้องไปรอร้านวัสดุเปิด', 'Five forty a.m.… off to wait for the hardware store to open.')
+
+def dawn(sub=DAWN_SUB, overlay=''):
     c = Cam(hy=430, f=520, h=120)
     o = ''
     ZB = 1300
@@ -154,7 +156,7 @@ def dawn():
     pp = c.p(-8, 15, 76); o += plant(pp[0], pp[1], c.k(80) * .3, pot='#c9875c', kind='monstera', seed=21, leaf='#2f6b5a', leaf2='#3f8f74')
     pp = c.p(42, 15, 84); o += plant(pp[0], pp[1], c.k(84) * .3, pot='#d9d4c8', kind='olive', seed=22, leaf='#2f6b5a', leaf2='#3f8f74')
     o += motes((380, 120, 540, 560), 50, 2, '#ffe9d0', avoid=(230, 330, 360, 620))
-    return frame(o, ('ตีห้าสี่สิบ… ต้องไปรอร้านวัสดุเปิด', 'Five forty a.m.… off to wait for the hardware store to open.'),
+    return frame(o, sub, overlay=overlay,
                  tag='05:40', label='Scene 02 · ออกจากบ้านตอนฟ้ายังมืด', vig=.3)
 
 SHOTS = [('S02', 'Scene 02 · ออกจากบ้านตอนฟ้ายังมืด', 'ช็อตเปิดฉาก 05:40', dawn)]

@@ -6,8 +6,11 @@ PAL = dict(wall='#d6e2d4', wall_l='#e7e0d4', wall_r='#f8f3ea', ceil='#f6f3ee', f
            floor='#d8b58a', mel='#f5f2ec', mel_s='#e4dccf', hmr='#8db596', oak='#d3aa7c', oak_d='#b98d5f', handle='#2d3034',
            tool='#e2604a', teal='#2a9d8f', card='#c9a274', card_l='#d9b88c')
 
-def site():
-    c = Cam(hy=300, f=560, h=165)
+SITE_SUB = ('ครับ… รายได้ดี\nแต่รายจ่ายแม่งดีกว่า', 'Yeah... the income is good.\nThe expenses are even better.')
+
+def site(people=None, sub=SITE_SUB, tag=None, extra=None, cam=None):
+    """approved scene; optional hooks only for storyboard variants (defaults = approved still)"""
+    c = cam or Cam(hy=300, f=560, h=165)
     X0, X1, D, CH = -260, 260, 420, 270
     o = ''
     # ---------------- shell
@@ -201,17 +204,22 @@ def site():
     X, Y, K = at(-80, 195); o += pr.toolbox(X, Y, K)
     X, Y, K = at(-25, 205); o += pr.drill(X, Y, K, flip=True)
     # ---------------- characters: Somchai at the wardrobe, Tawan midground-left with the tape
-    s_ = cast.somchai()
-    o += c.feet(-10, 388)
-    o += c.person(s_, -10, 388, {'mouth': 'neutral', 'look': (-1.6, .4), 'brow': (-1, 0)}, 165)
-    t = cast.tawan('early', bag=False, phone=False)
-    o += c.feet(50, 199)
-    o += c.person(t, 50, 199, {'mouth': 'dry', 'lid': .3, 'look': (-1.8, .6), 'brow': (-3, 1)})
+    if people is not None:
+        o += people(c)
+    else:
+      s_ = cast.somchai()
+      o += c.feet(-10, 388)
+      o += c.person(s_, -10, 388, {'mouth': 'neutral', 'look': (-1.6, .4), 'brow': (-1, 0)}, 165)
+      t = cast.tawan('early', bag=False, phone=False)
+      o += c.feet(50, 199)
+      o += c.person(t, 50, 199, {'mouth': 'dry', 'lid': .3, 'look': (-1.8, .6), 'brow': (-3, 1)})
     o += beam
+    if extra is not None:
+        o += extra(c)
     # ---------------- foreground (blurred): laminated boards bottom-left, tape measure + screws bottom-right
     o += blur(pr.board_stack(150, 985, 4.6, 110, 14, '#d3aa7c', PAL['hmr'], '#ece6da', 14, '#bcd3e2'), 'dofL')
     o += blur(pr.bucket(470, 1000, 5.2, '#e2604a') + pr.tape_measure(300, 955, 6, 50) + ''.join(f'<rect x="{350+i*17}" y="{905+(i%3)*9}" width="9" height="2.6" rx="1" fill="#9aa0aa" transform="rotate({i*37} {354+i*17} {906+(i%3)*9})"/>' for i in range(6)), 'dofL')
     o += motes((180, 150, 540, 620), 110, 8, '#fff8ea', avoid=(330, 260, 480, 420))
-    return frame(o, ('ครับ… รายได้ดี\nแต่รายจ่ายแม่งดีกว่า', 'Yeah... the income is good.\nThe expenses are even better.'), label='ตัวอย่าง B · หน้างานบิลท์อิน')
+    return frame(o, sub, tag=tag, label='ตัวอย่าง B · หน้างานบิลท์อิน')
 
 SHOTS = [('B', 'Wide · หน้างานบิลท์อิน (สาย)', 'Scene 01 ช็อต 04 · Scene 02', site)]

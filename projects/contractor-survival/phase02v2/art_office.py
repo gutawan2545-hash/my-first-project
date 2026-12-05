@@ -54,7 +54,9 @@ def skyline(x, y, w, h, dusk, seed=4):
         o += blur(pts, 'dofS') + glow(x + w / 2, y + h - 18, w * .5, '#ffd9b0', .15)
     return clip(x, y, w, h, o)
 
-def office(dusk=False):
+OFFICE_SUB = ('สวัสดีครับ ผมชื่อตะวัน\nเรียนจบอินทีเรียมา', "Hi, I'm Tawan.\nI studied interior design.")
+
+def office(dusk=False, sub=OFFICE_SUB, overlay=''):
     c = Cam(hy=312, f=560, h=145)
     X0, X1, Z, CH = -170, 170, 330, 270
     o = ''
@@ -242,8 +244,7 @@ def office(dusk=False):
         wa, wb = c.p(wx0, wy1, Z), c.p(wx1, wy0, Z)
         o += glow((wa[0] + wb[0]) / 2, wb[1], 200, '#9fb8ff', .10)
     o += motes((60, 120, 480, 560), 70, 5, '#fff8ea', avoid=(200, 260, 340, 440)) if not dusk else motes((40, 160, 320, 600), 50, 5, '#f4f2ee', avoid=(200, 260, 340, 440))
-    sub = ('สวัสดีครับ ผมชื่อตะวัน\nเรียนจบอินทีเรียมา', "Hi, I'm Tawan.\nI studied interior design.")
-    return frame(o, sub, label='ออฟฟิศ · มุมโต๊ะทำงาน', vig=.2 if not dusk else .32)
+    return frame(o, sub, overlay=overlay, label='ออฟฟิศ · มุมโต๊ะทำงาน', vig=.2 if not dusk else .32)
 
 def office_day(): return office(False)
 def office_dusk(): return office(True)
