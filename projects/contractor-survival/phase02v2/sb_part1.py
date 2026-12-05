@@ -248,7 +248,7 @@ def store(pay=False):
     o += motes((200, 150, 520, 520), 30, 4, '#ffffff', avoid=(150, 250, 400, 520))
     return frame(o, sub, tag=tag, label='ช็อต 16' if pay else 'ช็อต 07', vig=.16)
 
-def worker_home():
+def worker_home(sub=('ช่าง: ลูกพี่ครับ\nวันนี้ผมขอหยุดนะ', "Worker: Boss,\nI'm taking today off."), tag='08:24', night=False, ex=None):
     """Shot 10b · the young worker answers at home: plastic chair, motorbike, iced tea (daylight)"""
     c = Cam(hy=360, f=560, h=110)
     o = f'<rect width="{W}" height="400" fill="#a9d3ea"/>'
@@ -263,7 +263,7 @@ def worker_home():
     # young worker seated on a red plastic chair, phone to ear, iced tea
     y_ = cast.young()
     o += c.rect(-30, 45, 30, 105, 335, '#d9473a', rx=6)
-    o += c.person(y_, 0, 325, {'mouth': 'o', 'lid': .2, 'look': (.5, .2), 'brow': (-1, -2)}, 178, y=-38)
+    o += c.person(y_, 0, 325, ex or {'mouth': 'o', 'lid': .2, 'look': (.5, .2), 'brow': (-1, -2)}, 178, y=-38)
     o += c.box(-44, 44, 50, 56, 296, 326, '#e2604a', top='#ef6f5a') + c.rect(-44, 0, 44, 52, 295.8, '#d9473a') + c.contact(-46, 46, 294, 328, .3)
     for lx in (-30, 26):
         o += c.box(lx, lx + 4, 0, 42, 300, 304, '#c43c30')
@@ -271,7 +271,13 @@ def worker_home():
     o += f'<path d="M {tp[0]-6*kk:.1f},{tp[1]-20*kk:.1f} L {tp[0]+6*kk:.1f},{tp[1]-20*kk:.1f} L {tp[0]+4*kk:.1f},{tp[1]:.1f} L {tp[0]-4*kk:.1f},{tp[1]:.1f} Z" fill="#e8964a" opacity=".9"/><rect x="{tp[0]-.6*kk:.1f}" y="{tp[1]-28*kk:.1f}" width="{1.2*kk:.1f}" height="{10*kk:.1f}" fill="#f4f3ef"/>'
     pp = c.p(-120, 0, 300); o += plant(pp[0], pp[1], c.k(300) * .6, pot='#c9875c', kind='monstera', seed=31)
     pp = c.p(110, 0, 290); o += plant(pp[0], pp[1], c.k(290) * .5, pot='#3f8f74', kind='olive', seed=32)
-    return frame(o, ('ช่าง: ลูกพี่ครับ\nวันนี้ผมขอหยุดนะ', "Worker: Boss,\nI'm taking today off."), tag='08:24', label='ช็อต 10b', vig=.14)
+    if night:   # same porch at night: cool teal shade, one warm fluorescent porch light over the worker
+        o = (f'<g style="mix-blend-mode:normal">{o}</g><rect width="{W}" height="{H}" fill="#3f7280" opacity=".38" style="mix-blend-mode:multiply"/>'
+             f'<rect width="{W}" height="300" fill="#10283a" opacity=".55"/>')
+        lp = c.p(0, 230, 360)
+        o += f'<rect x="{lp[0]-40:.1f}" y="{lp[1]:.1f}" width="80" height="5" rx="2" fill="#f4fbff"/>' + glow(lp[0], lp[1] + 150, 230, '#fff3dc', .6) + glow(lp[0], lp[1] + 4, 40, '#ffffff', .6)
+        o += ''.join(f'<rect x="{30+i*55}" y="{60+(i%3)*30}" width="6" height="6" fill="#ffd9a8" opacity=".8"/>' for i in range(9))
+    return frame(o, sub, tag=tag, label='ช่างหนุ่ม', vig=.3 if night else .14)
 
 # ------------------------------------------------------------------ editorial graphics
 def g_timeline():

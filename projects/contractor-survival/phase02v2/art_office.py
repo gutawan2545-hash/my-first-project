@@ -56,7 +56,7 @@ def skyline(x, y, w, h, dusk, seed=4):
 
 OFFICE_SUB = ('สวัสดีครับ ผมชื่อตะวัน\nเรียนจบอินทีเรียมา', "Hi, I'm Tawan.\nI studied interior design.")
 
-def office(dusk=False, sub=OFFICE_SUB, overlay=''):
+def office(dusk=False, sub=OFFICE_SUB, overlay='', ex=None, tag=None):
     c = Cam(hy=312, f=560, h=145)
     X0, X1, Z, CH = -170, 170, 330, 270
     o = ''
@@ -156,7 +156,7 @@ def office(dusk=False, sub=OFFICE_SUB, overlay=''):
         o += c.line((-22, 58 + i * 6.2, 228.7), (22, 58 + i * 6.2, 228.7), '#4a4d55', .6)
     o += c.rect(-27, 110, 27, 116, 228.6, VIOLET, rx=3)
     t = cast.tawan('early', bag=False, tape=False, phone=False)
-    o += c.person(t, 0, 218, {'mouth': 'smile', 'look': (0, .3), 'brow': (-1.5, -1.5), 'blush': True}, y=-40)
+    o += c.person(t, 0, 218, ex or {'mouth': 'smile', 'look': (0, .3), 'brow': (-1.5, -1.5), 'blush': True}, y=-40)
     i_c1 = len(o)
     # desk: walnut top on a charcoal steel body, front panel facing us
     tx0, tx1, tz0, tz1, th = -150, 150, 118, 192, 74
@@ -244,7 +244,7 @@ def office(dusk=False, sub=OFFICE_SUB, overlay=''):
         wa, wb = c.p(wx0, wy1, Z), c.p(wx1, wy0, Z)
         o += glow((wa[0] + wb[0]) / 2, wb[1], 200, '#9fb8ff', .10)
     o += motes((60, 120, 480, 560), 70, 5, '#fff8ea', avoid=(200, 260, 340, 440)) if not dusk else motes((40, 160, 320, 600), 50, 5, '#f4f2ee', avoid=(200, 260, 340, 440))
-    return frame(o, sub, overlay=overlay, label='ออฟฟิศ · มุมโต๊ะทำงาน', vig=.2 if not dusk else .32)
+    return frame(o, sub, tag=tag, overlay=overlay, label='ออฟฟิศ · มุมโต๊ะทำงาน', vig=.2 if not dusk else .32)
 
 def office_day(): return office(False)
 def office_dusk(): return office(True)

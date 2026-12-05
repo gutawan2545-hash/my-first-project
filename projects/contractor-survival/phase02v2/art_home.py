@@ -6,7 +6,7 @@ PAL = dict(wall='#f4eee6', wall_l='#ece4d8', wall_r='#f7f1e8', ceil='#f7f3ed', f
            walnut='#8a5a3c', walnut_d='#6e4630', oak='#d7b087', white='#f6f3ee', white_s='#e9e3d9', trav='#e8dccb', trav_v='#cbb9a4',
            brass='#c9a25a', sage='#a9bfa0', sage_d='#8fa886', terra='#d27a58', glass='#cfe0e4', led='#fff1d6')
 
-def home():
+def home(people=None, sub=('จากห้องเปล่า กลายเป็นบ้านที่ลูกค้ายิ้มได้', 'From an empty room to a home the client loves.'), tag='AFTER'):
     c = Cam(hy=262, f=500, h=150)
     X0, X1, D, CH = -255, 255, 560, 280
     o = ''
@@ -159,12 +159,15 @@ def home():
     o += f'<ellipse cx="{ax:.1f}" cy="{ay:.1f}" rx="{18*kk:.1f}" ry="{4*kk:.1f}" fill="#3a3d44"/><path d="M {ax:.1f},{ay:.1f} L {ax:.1f},{ay-150*kk:.1f} Q {ax:.1f},{ay-235*kk:.1f} {lamp_x:.1f},{lamp_y-10*kk:.1f}" stroke="{PAL["brass"]}" stroke-width="{1.4*kk:.1f}" fill="none"/>'
     o += f'<path d="M {lamp_x-16*kk:.1f},{lamp_y+10*kk:.1f} C {lamp_x-16*kk:.1f},{lamp_y-8*kk:.1f} {lamp_x+16*kk:.1f},{lamp_y-8*kk:.1f} {lamp_x+16*kk:.1f},{lamp_y+10*kk:.1f} Z" fill="#f2ece2"/>' + glow(lamp_x, lamp_y + 12 * kk, 90, '#fff0d6', .5)
     # client (delighted) and Tawan (proud) by the coffee table
-    cl = cast.client()
-    o += c.feet(-95, 330)
-    o += c.person(cl, -95, 330, {'mouth': 'grin', 'eye': 'happy', 'brow': (-4, -3), 'blush': True}, 160)
-    t = cast.tawan('pro', bag=False, phone=False, tape=True)
-    o += c.feet(85, 352)
-    o += c.person(t, 85, 352, {'mouth': 'proud', 'lid': .25, 'look': (-1.2, 0), 'brow': (-2, -1.5)})
+    if people is not None:
+        o += people(c)
+    else:
+      cl = cast.client()
+      o += c.feet(-95, 330)
+      o += c.person(cl, -95, 330, {'mouth': 'grin', 'eye': 'happy', 'brow': (-4, -3), 'blush': True}, 160)
+      t = cast.tawan('pro', bag=False, phone=False, tape=True)
+      o += c.feet(85, 352)
+      o += c.person(t, 85, 352, {'mouth': 'proud', 'lid': .25, 'look': (-1.2, 0), 'brow': (-2, -1.5)})
     # coffee table: round travertine top on a fluted walnut drum
     tx_, ty_ = c.p(0, 0, 285); kk = c.k(285)
     o += f'<ellipse cx="{tx_:.1f}" cy="{ty_:.1f}" rx="{58*kk:.1f}" ry="{9*kk:.1f}" fill="#4a3a30" opacity=".3" filter="url(#soft)"/>'
@@ -199,6 +202,6 @@ def home():
     fg += '<path d="M 200,802 C 230,820 260,880 250,1000 L 330,1000 C 330,920 300,830 280,802 Z" fill="#efe6d8"/>'
     o += blur(fg, 'dofL')
     o += motes((10, 220, 260, 640), 80, 6, '#fff6e6', avoid=(150, 380, 340, 520))
-    return frame(o, ('จากห้องเปล่า กลายเป็นบ้านที่ลูกค้ายิ้มได้', 'From an empty room to a home the client loves.'), tag='AFTER', label='ตัวอย่าง D · บ้านที่ตกแต่งเสร็จ')
+    return frame(o, sub, tag=tag, label='ตัวอย่าง D · บ้านที่ตกแต่งเสร็จ')
 
 SHOTS = [('D', 'Medium-wide · บ้านที่ตกแต่งเสร็จ (After)', 'Scene 08 Before & After', home)]
