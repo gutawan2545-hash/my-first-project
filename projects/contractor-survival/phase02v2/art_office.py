@@ -21,7 +21,7 @@ def skyline(x, y, w, h, dusk, seed=4):
         tx = x + w * .3
         o += f'<rect x="{tx-10:.1f}" y="{y+h*.12:.1f}" width="20" height="{h:.1f}" fill="#2c3470"/><rect x="{tx-6:.1f}" y="{y+h*.06:.1f}" width="12" height="{h*.06+1:.1f}" fill="#343d7c"/><rect x="{tx-.6:.1f}" y="{y:.1f}" width="1.2" height="{h*.06:.1f}" fill="#5a63a0"/>'
         o += ''.join(f'<rect x="{tx-5:.1f}" y="{y+h*.07+i*3.2:.1f}" width="10" height="1.4" fill="#ffd98a"/>' for i in range(5))
-        o += ''.join(f'<rect x="{tx-8+j*4:.1f}" y="{y+h*.16+i*6:.1f}" width="1.8" height="2.4" fill="#ffd98a" opacity="{r.uniform(.3,1):.2f}"/>' for i in range(int(h*.8/6)) for j in range(5) if r.random() < .5)
+        o += ''.join(f'<rect x="{tx-8+j*4:.1f}" y="{y+h*.16+i*6:.1f}" width="1.8" height="2.4" fill="#e6eeff" opacity="{r.uniform(.3,1):.2f}"/>' for i in range(int(h*.8/6)) for j in range(5) if r.random() < .5)
     else:
         o += blur(f'<ellipse cx="{x+w*.3}" cy="{y+h*.18}" rx="40" ry="8" fill="#fff" opacity=".8"/><ellipse cx="{x+w*.75}" cy="{y+h*.1}" rx="28" ry="6" fill="#fff" opacity=".7"/>', 'haze')
     far, near = '', ''
@@ -34,7 +34,7 @@ def skyline(x, y, w, h, dusk, seed=4):
             for i in range(int(bh / 7)):
                 for j in range(int(bw / 6)):
                     if r.random() < .3:
-                        far += f'<rect x="{bx+2+j*6:.1f}" y="{y+h-bh+3+i*7:.1f}" width="2.2" height="2.6" fill="#ffd98a" opacity="{r.uniform(.5,1):.2f}"/>'
+                        far += f'<rect x="{bx+2+j*6:.1f}" y="{y+h-bh+3+i*7:.1f}" width="2.2" height="2.6" fill="{r.choice(['#dfe8ff', '#eef2ff', '#ffe2a8'])}" opacity="{r.uniform(.5,1):.2f}"/>'
         bx += bw + r.uniform(1, 6)
     bx = x - 20
     while bx < x + w:   # near blocks
@@ -44,14 +44,14 @@ def skyline(x, y, w, h, dusk, seed=4):
         for i in range(int(bh / 9)):
             for j in range(int(bw / 8)):
                 if dusk and r.random() < .45:
-                    near += f'<rect x="{bx+3+j*8:.1f}" y="{y+h-bh+4+i*9:.1f}" width="3.4" height="4" fill="{r.choice(["#ffd98a", "#ffe9b8", "#f5cd48"])}"/>'
+                    near += f'<rect x="{bx+3+j*8:.1f}" y="{y+h-bh+4+i*9:.1f}" width="3.4" height="4" fill="{r.choice(["#e9f0ff", "#dfe8ff", "#f4f6ff", "#ffe6b8"])}"/>'
                 elif not dusk and r.random() < .8:
                     near += f'<rect x="{bx+3+j*8:.1f}" y="{y+h-bh+4+i*9:.1f}" width="4" height="4.5" fill="#a9c6de"/>'
         bx += bw + r.uniform(2, 8)
     o += blur(far, 'dofS') + (glow(x + w / 2, y + h, w * .7, '#ff9f73', .28) if dusk else '') + blur(near, 'dofS')
     if dusk:  # string of warm lights on the building opposite
         pts = ''.join(f'<circle cx="{x+i*9:.1f}" cy="{y+h-20+3*math.sin(i*.6):.1f}" r="1.3" fill="#ffe2a0"/>' for i in range(int(w / 9) + 1))
-        o += blur(pts, 'dofS') + glow(x + w / 2, y + h - 18, w * .5, '#ffcf88', .25)
+        o += blur(pts, 'dofS') + glow(x + w / 2, y + h - 18, w * .5, '#ffd9b0', .15)
     return clip(x, y, w, h, o)
 
 def office(dusk=False):
@@ -64,7 +64,7 @@ def office(dusk=False):
         o += c.line((X0 - 200, 0, zz), (X1 + 200, 0, zz), '#a9a49d' if not dusk else '#8d8890', .6, 'opacity=".6"')
     o += c.flat(.3, -200, 200, 60, 300, '#d9d6cf') + c.flat(.4, -190, 190, 68, 292, '#e6e3dc')
     o += c.poly([(-190, .5, 80), (190, .5, 80), (190, .5, 92), (-190, .5, 92)], VIOLET)
-    o += c.poly([(-190, .5, 96), (190, .5, 96), (190, .5, 101), (-190, .5, 101)], YELLOW)
+    o += c.poly([(-190, .5, 96), (190, .5, 96), (190, .5, 101), (-190, .5, 101)], LILAC)
     # ---------------- back wall: concrete panels + ceiling strip
     ax, ay = c.p(X0, CH, Z); bx, by = c.p(X1, 0, Z)
     o += concrete(ax, ay, bx - ax, by - ay, '#cfd0d1' if not dusk else '#b9b6bb', 7, step=30)
@@ -100,7 +100,7 @@ def office(dusk=False):
     o += c.contact(sx0, sx1, sz, Z, .3)
     for i, yy in enumerate((40, 92, 144, 196)):
         if i in (0, 2):
-            o += c.rect(sx0 + 2.5, yy - 50, sx1 - 2.5, yy - 2, Z - 2, [VIOLET, None, YELLOW][i])
+            o += c.rect(sx0 + 2.5, yy - 50, sx1 - 2.5, yy - 2, Z - 2, [VIOLET, None, '#8f949c'][i])
     for xx in (sx0, sx1 - 2.5):
         o += c.box(xx, xx + 2.5, 0, 230, sz, sz + 2.5, f'url(#{gidc})', top='#e3e5e8', sidec='#9da1a8')
     for yy in (40, 92, 144, 196):
@@ -114,12 +114,12 @@ def office(dusk=False):
                 for j in range(rr.randint(3, 6)):
                     if x > sx1 - 8: break
                     w_ = rr.uniform(2.5, 5); h_ = rr.uniform(24, 34)
-                    o += c.rect(x, yy, x + w_, yy + h_, sz + 10, rr.choice([VIOLET, YELLOW, CHAR, '#f4f3ef', LILAC, SILVER]))
+                    o += c.rect(x, yy, x + w_, yy + h_, sz + 10, rr.choice([VIOLET, CHAR, '#f4f3ef', LILAC, SILVER, '#f4f3ef', CHAR, YELLOW if rr.random() < .3 else SILVER]))
                     x += w_ + .4
                 x += 4
             elif k_ < .8:
                 w_ = rr.uniform(16, 24)
-                o += c.box(x, x + w_, yy, yy + rr.uniform(12, 18), sz + 6, sz + 28, rr.choice(['#f4f3ef', BUTTER, '#e3e4e6']))
+                o += c.box(x, x + w_, yy, yy + rr.uniform(12, 18), sz + 6, sz + 28, rr.choice(['#f4f3ef', '#e3e4e6', '#c9ccd1']))
                 x += w_ + 3
             else:
                 if yy > 0:
@@ -136,8 +136,16 @@ def office(dusk=False):
     o += poster(pa[0], pa[1], pb[0] - pa[0], pb[1] - pa[1], 1)
     # ---------------- pendant above the desk
     pa_ = c.p(-58, CH, 205)
-    pen, pt = cone_pendant(pa_[0], pa_[1], c.k(205) * .85, YELLOW, drop=78)
-    o += pen
+    # office linear LED pendant over the desk (charcoal body, light strip underneath)
+    ly0 = CH - 34
+    for xx in (-70, 70):
+        o += c.line((xx, CH, 205), (xx, ly0 + 3, 205), '#3a3c42', .5)
+    o += c.box(-90, 90, ly0, ly0 + 3, 201, 209, CHAR, top='#3a3c42')
+    o += c.flat(ly0 - .1, -87, 87, 202, 208, '#f7f8fb')
+    pt = c.p(0, ly0, 205)
+    # recessed linear ceiling lights further back (office grid)
+    for zz in (270, 310):
+        o += c.poly([(-120, CH - .3, zz), (120, CH - .3, zz), (120, CH - .3, zz + 6), (-120, CH - .3, zz + 6)], '#f2f5fb')
     i_c0 = len(o)
     # ---------------- chair back, Tawan seated, desk
     o += c.rect(-27, 50, 27, 116, 229, CHAR, rx=10)
@@ -154,7 +162,7 @@ def office(dusk=False):
     o += c.rect(tx0 + 4, 4, -40, th - 5, tz0 + 1.9, '#34363c')
     for j in range(3):
         y0 = 6 + j * 21
-        o += c.rect(tx0 + 7, y0, -43, y0 + 19, tz0 + 1.8, '#3a3c43') + c.rect(-120, y0 + 14, -76, y0 + 16, tz0 + 1.7, YELLOW)
+        o += c.rect(tx0 + 7, y0, -43, y0 + 19, tz0 + 1.8, '#3a3c43') + c.rect(-120, y0 + 14, -76, y0 + 16, tz0 + 1.7, '#c5c8cc')
     o += c.rect(-38, 4, tx1 - 6, th - 5, tz0 + 1.9, '#6e4a33')
     fa, fb = c.p(-38, th - 5, tz0 + 1.8), c.p(tx1 - 6, 4, tz0 + 1.8)
     o += clip(fa[0], fa[1], fb[0] - fa[0], fb[1] - fa[1], wood_grain(fa[0], fa[1], fb[0] - fa[0], fb[1] - fa[1], '#6e4a33', 11, 14, True, .35))
@@ -191,39 +199,49 @@ def office(dusk=False):
     o += f'<path d="M {m1[0]:.1f},{m1[1]:.1f} L {m2[0]:.1f},{m2[1]:.1f}" stroke="#4b5ea8" stroke-width=".7"/>'
     for i, col in enumerate([VIOLET, YELLOW, LILAC, CHAR, '#f4f3ef']):
         o += lay(-36 + i * 6, -29 + i * 6, 136 + (i % 2) * 3, 148 + (i % 2) * 3, col, .5)
-    o += lay(18, 27, 128, 137, VIOLET, 10) + c.rect(18, th + 7, 27, th + 9, 127.9, YELLOW)
+    o += lay(18, 27, 128, 137, VIOLET, 10) + c.rect(18, th + 7, 27, th + 9, 127.9, '#f4f3ef')
     o += lay(110, 132, 140, 152, '#1f2126', .8)
-    tm = c.p(-10, th, 126); o += pr.tape_measure(tm[0], tm[1], c.k(126) * .8, 0)
+    tm = c.p(-26, th, 128); o += pr.tape_measure(tm[0], tm[1], c.k(126) * .8, 0)
     lx, ly = c.p(-88, th, 182)
     o += task_lamp(lx, ly, c.k(182) * .8, VIOLET)
     pm = c.p(128, th, 190); o += arch_model(pm[0], pm[1] + 22 * c.k(190) * .4, c.k(190) * .4, True)
+    # office cues: stacked document trays (left back) + desk name plate (front)
+    for j in range(3):
+        o += c.box(-104, -72, th + j * 6, th + j * 6 + 1.2, 172, 196, '#9da1a8', top='#c5c8cc') + c.box(-102, -74, th + j * 6 + 1.2, th + j * 6 + 2.4, 175, 193, '#f4f3ef')
+    o += c.box(-2, 22, th, th + 5, 124, 126, CHAR, top='#3a3c42')
+    np_a, np_b = c.p(-2, th + 5, 123.9), c.p(22, th, 123.9)
+    o += T((np_a[0] + np_b[0]) / 2, np_a[1] + (np_b[1] - np_a[1]) * .62, 'TAWAN · INTERIOR DESIGNER', (np_b[1] - np_a[1]) * .34, '#e9e7e2', 600, 'middle', EN)
     # ---------------- foreground props on the near desk edge (sharp)
-    pp = c.p(52, th, 132); o += c.flat(th + .1, 34, 60, 122, 138, '#2a1a10', 'opacity=".3" filter="url(#soft2)"') + plant_pot(pp[0], pp[1], c.k(128) * .28, YELLOW, 'monstera', 8)
-    for i, (col, hh) in enumerate([(CHAR, 4), (VIOLET, 3.5), ('#f4f3ef', 5), (LILAC, 3), (YELLOW, 4)]):
-        y0 = th + sum(h_ for _, h_ in [(CHAR, 4), (VIOLET, 3.5), ('#f4f3ef', 5), (LILAC, 3), (YELLOW, 4)][:i])
+    pp = c.p(52, th, 132); o += c.flat(th + .1, 34, 60, 122, 138, '#2a1a10', 'opacity=".3" filter="url(#soft2)"') + plant_pot(pp[0], pp[1], c.k(128) * .28, '#e9e7e2', 'monstera', 8)
+    for i, (col, hh) in enumerate([(CHAR, 4), (VIOLET, 3.5), ('#f4f3ef', 5), (LILAC, 3), ('#c5c8cc', 4)]):
+        y0 = th + sum(h_ for _, h_ in [(CHAR, 4), (VIOLET, 3.5), ('#f4f3ef', 5), (LILAC, 3), ('#c5c8cc', 4)][:i])
         o += c.box(-64 + i * 1, -40 + i * 1, y0, y0 + hh, 120, 138, col, top=shade(col, .15))
     # ---------------- light
     o += o_beam
     if dusk:
         # night: interior lit only by its lamps -> tint the interior groups (never the window view), then add the light back
         fid, fidc = uid('nt'), uid('ntc')
-        flt = (f'<filter id="{fid}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".36 0 0 0 0  0 .39 0 0 .005  0 0 .58 0 .035  0 0 0 1 0"/></filter>'
+        flt = (f'<filter id="{fid}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".38 0 0 0 0  0 .43 0 0 .01  0 0 .55 0 .03  0 0 0 1 0"/></filter>'
                f'<filter id="{fidc}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".66 0 0 0 0  0 .66 0 0 .01  0 0 .8 0 .035  0 0 0 1 0"/></filter>')
         g_ = lambda t, f=fid: f'<g filter="url(#{f})">{t}</g>'
         o = flt + g_(o[:i_w0]) + o[i_w0:i_w1] + g_(o[i_w1:i_c0]) + g_(o[i_c0:i_c1], fidc) + g_(o[i_c1:])
         # warm pools: pendant cone, desk lamp, warm LED strips under the shelves; cool monitor spill on Tawan
-        cone = f'<path d="M {pt[0]-18:.1f},{pt[1]-4:.1f} L {pt[0]+18:.1f},{pt[1]-4:.1f} L {pt[0]+120:.1f},{pt[1]+330:.1f} L {pt[0]-110:.1f},{pt[1]+330:.1f} Z" fill="#ffd99a" opacity=".16"/>'
-        o += blur(cone, 'soft') + glow(pt[0], pt[1] + 10, 70, '#ffe6b0', .6) + glow(pt[0] + 10, pt[1] + 300, 200, '#ffc47a', .42)
+        a0, a1_ = c.p(-87, ly0, 205), c.p(87, ly0, 205)
+        cone = f'<path d="M {a0[0]:.1f},{a0[1]:.1f} L {a1_[0]:.1f},{a1_[1]:.1f} L {a1_[0]+60:.1f},{a1_[1]+300:.1f} L {a0[0]-60:.1f},{a0[1]+300:.1f} Z" fill="#f4f1ea" opacity=".05"/>'
+        o += blur(cone, 'soft') + blur(f'<path d="M {a0[0]:.1f},{a0[1]+1:.1f} L {a1_[0]:.1f},{a1_[1]+1:.1f}" stroke="#ffffff" stroke-width="3"/>', 'soft2')
+        o += glow(pt[0], pt[1] + 330, 170, '#f6efe4', .16)
+        for zz in (270, 310):
+            q0 = c.p(0, CH, zz + 3); o += glow(q0[0], q0[1], 140, '#eef3ff', .18)
         lh = (lx + 27 * c.k(182) * .8, ly - 31 * c.k(182) * .8)
-        o += glow(lh[0], lh[1], 46, '#ffe9c0', .7) + glow(lh[0] + 30, ly + 30, 190, '#ffbd70', .5)
+        o += glow(lh[0], lh[1], 40, '#fff4e4', .6) + glow(lh[0] + 30, ly + 30, 150, '#ffe0bc', .3)
         for yy in (40, 92, 144, 196):
             a1, b1 = c.p(-163, yy - 2.5, Z - 6), c.p(-84, yy - 2.5, Z - 6)
-            o += f'<path d="M {a1[0]:.1f},{a1[1]:.1f} L {b1[0]:.1f},{b1[1]:.1f}" stroke="#ffe2a8" stroke-width="1.6"/>' + glow((a1[0] + b1[0]) / 2, a1[1] + 14, 70, '#ffcf8a', .3)
+            o += f'<path d="M {a1[0]:.1f},{a1[1]:.1f} L {b1[0]:.1f},{b1[1]:.1f}" stroke="#f3f5ff" stroke-width="1.2"/>' + glow((a1[0] + b1[0]) / 2, a1[1] + 14, 60, '#e9eeff', .16)
         fp = c.p(0, 80, 218)
-        o += glow(fp[0] + 30, fp[1] - 10, 95, '#a9c6ff', .22) + glow(gp[0] - 6, gp[1], 40, '#bcd6ff', .35)
+        o += glow(fp[0] + 30, fp[1] - 10, 80, '#a9c6ff', .12) + glow(gp[0] - 6, gp[1], 40, '#bcd6ff', .35)
         wa, wb = c.p(wx0, wy1, Z), c.p(wx1, wy0, Z)
-        o += glow((wa[0] + wb[0]) / 2, wb[1], 200, '#ff9f73', .12)
-    o += motes((60, 120, 480, 560), 70, 5, '#fff8ea', avoid=(200, 260, 340, 440)) if not dusk else motes((40, 160, 320, 600), 60, 5, '#ffe9c4', avoid=(200, 260, 340, 440))
+        o += glow((wa[0] + wb[0]) / 2, wb[1], 200, '#9fb8ff', .10)
+    o += motes((60, 120, 480, 560), 70, 5, '#fff8ea', avoid=(200, 260, 340, 440)) if not dusk else motes((40, 160, 320, 600), 50, 5, '#f4f2ee', avoid=(200, 260, 340, 440))
     sub = ('สวัสดีครับ ผมชื่อตะวัน\nเรียนจบอินทีเรียมา', "Hi, I'm Tawan.\nI studied interior design.")
     return frame(o, sub, label='ออฟฟิศ · มุมโต๊ะทำงาน', vig=.2 if not dusk else .32)
 
