@@ -295,21 +295,21 @@ def young():
 # ------------------------------------------------------------------ CLIENT ~40
 def _client_hair():
     h, hi = '#2a1d1e', '#4b3536'
-    back = f'<path d="M -38,-10 C -42,-44 -22,-60 0,-60 C 22,-60 42,-44 38,-10 L 40,40 C 36,46 26,48 22,44 L -22,44 C -26,48 -36,46 -40,40 Z" fill="{h}"/>'
+    back = f'<path d="M -38,-10 C -42,-44 -22,-60 0,-60 C 22,-60 42,-44 38,-10 L 42,54 C 38,60 28,62 22,56 L -22,56 C -28,62 -38,60 -42,54 Z" fill="{h}"/>'
     front = (
-        f'<path d="M -38,-6 C -40,-42 -22,-60 2,-60 C 26,-60 40,-42 38,-6 L 36,30 L 30,38 L 28,10 C 28,-12 22,-30 10,-40 C -6,-32 -22,-20 -30,-6 L -32,30 L -38,38 Z" fill="{h}"/>'
+        f'<path d="M -38,-6 C -40,-42 -22,-60 2,-60 C 26,-60 40,-42 38,-6 L 38,46 L 31,54 L 28,10 C 28,-12 22,-30 10,-40 C -6,-32 -22,-20 -30,-6 L -32,46 L -40,54 Z" fill="{h}"/>'
         f'<path d="M 10,-40 C -6,-34 -22,-22 -31,-4 L -26,-10 C -18,-24 -4,-34 10,-40 Z" fill="{hi}"/>'
         f'<path d="M -30,-48 C -20,-58 -6,-60 6,-58 C -6,-54 -18,-48 -24,-40 Z" fill="{hi}"/>'
         # tucked behind the right ear, gold stud
         f'<circle cx="34" cy="10" r="2" fill="#d8b46a"/>'
         f'<circle cx="-34" cy="10" r="2" fill="#e4c47e"/>')
-    side_back = f'<path d="M -36,-14 C -40,-42 -18,-58 4,-56 C 22,-54 30,-40 30,-26 L 6,-28 C -6,-20 -10,-6 -8,14 L -10,40 C -20,46 -34,44 -40,38 Z" fill="{h}"/>'
-    side = (f'<path d="M 30,-24 C 32,-46 16,-60 -4,-60 C -26,-60 -42,-44 -42,-16 L -42,38 C -36,46 -20,46 -14,40 L -15,14 C -18,2 -16,-10 -10,-17 C 2,-27 18,-28 30,-24 Z" fill="{h}"/>'
-            f'<path d="M -42,-10 L -42,38 C -38,42 -34,43 -30,42 L -34,0 Z" fill="#3b2a2b"/>'
+    side_back = f'<path d="M -36,-14 C -40,-42 -18,-58 4,-56 C 22,-54 30,-40 30,-26 L 6,-28 C -6,-20 -10,-6 -8,14 L -10,52 C -20,60 -34,58 -40,50 Z" fill="{h}"/>'
+    side = (f'<path d="M 30,-24 C 32,-46 16,-60 -4,-60 C -26,-60 -42,-44 -42,-16 L -42,50 C -36,58 -20,58 -14,52 L -15,14 C -18,2 -16,-10 -10,-17 C 2,-27 18,-28 30,-24 Z" fill="{h}"/>'
+            f'<path d="M -42,-10 L -42,50 C -38,54 -34,55 -30,54 L -34,0 Z" fill="#3b2a2b"/>'
             f'<path d="M -24,-48 C -14,-56 0,-58 12,-55 C 2,-52 -10,-48 -16,-40 Z" fill="{hi}"/>'
             f'<circle cx="-6" cy="12" r="2" fill="#e4c47e"/>')
-    b34 = f'<path d="M -38,-10 C -42,-44 -20,-60 2,-60 C 24,-60 38,-44 35,-10 L 36,38 C 30,46 22,46 18,42 L -22,44 C -28,48 -38,46 -40,40 Z" fill="{h}"/>'
-    s34 = (f'<path d="M -37,-6 C -39,-42 -20,-60 4,-60 C 26,-60 37,-42 34,-6 L 33,28 L 28,36 L 27,8 C 27,-12 22,-30 14,-40 C -2,-32 -18,-20 -28,-6 L -30,30 L -37,38 Z" fill="{h}"/>'
+    b34 = f'<path d="M -38,-10 C -42,-44 -20,-60 2,-60 C 24,-60 38,-44 35,-10 L 38,52 C 32,60 24,60 20,54 L -22,56 C -28,62 -40,60 -42,52 Z" fill="{h}"/>'
+    s34 = (f'<path d="M -37,-6 C -39,-42 -20,-60 4,-60 C 26,-60 37,-42 34,-6 L 35,44 L 29,52 L 27,8 C 27,-12 22,-30 14,-40 C -2,-32 -18,-20 -28,-6 L -31,46 L -38,54 Z" fill="{h}"/>'
            f'<path d="M 14,-40 C -2,-34 -18,-22 -29,-4 L -24,-10 C -14,-24 0,-34 14,-40 Z" fill="{hi}"/>'
            f'<path d="M -28,-48 C -18,-58 -4,-60 8,-58 C -4,-54 -16,-48 -22,-40 Z" fill="{hi}"/>'
            f'<circle cx="-30" cy="10" r="2" fill="#e4c47e"/>')
@@ -324,7 +324,7 @@ def client():
         'shirt': tone('#ece7de', '#f8f5ef', '#cfc8bc'),
         'pants': tone('#4a4d57', '#5d616d', '#383a42'),
         'shoes': tone('#c7a48a', '#d9bba3', '#a8866d'),
-        'shoe': 'loafer', 'sleeve': 'three', 'sw': 42, 'cw': 35, 'neck': 7.5,
+        'shoe': 'loafer', 'sleeve': 'three', 'sw': 44, 'cw': 36, 'neck': 9,
         'default': {'mouth': 'smile', 'brow': (-1, 0)},
         'collar': {
             'front': '<path d="M -11,49 L 0,66 L 11,49 L 14,51 L 0,72 L -14,51 Z" fill="#cfc8bc"/><path d="M -10,49 L 0,64 L 10,49 Z" fill="#f4d6be"/><path d="M -5,60 Q 0,66 5,60" fill="none" stroke="#d8b46a" stroke-width="1.2"/>',
@@ -339,6 +339,105 @@ def client():
         },
         'hem': 232,
         'torso_extra': '<path d="M -35,226 L 35,226 L 36,232 L -36,232 Z" fill="#cfc8bc" opacity=".5"/>',
+    }
+
+# ------------------------------------------------------------------ FATHER ~56
+def _father_hair():
+    g, d, w = '#4a4950', '#2a292f', '#a9a8b0'
+    front = (
+        # receding hairline: high forehead, grey at the temples
+        f'<path d="M -35,-6 C -38,-40 -24,-58 0,-58 C 24,-58 38,-40 35,-6 L 32,-18 L 30,-32 C 22,-42 14,-46 6,-46 C 2,-42 -2,-42 -6,-46 C -14,-46 -22,-42 -30,-32 L -32,-18 Z" fill="{d}"/>'
+        f'<path d="M -30,-32 C -26,-48 -12,-55 0,-56 C -10,-52 -18,-46 -22,-40 Z" fill="{g}"/>'
+        f'<path d="M -35,-6 L -32,-18 L -30,-32 L -36,-24 Z M 35,-6 L 32,-18 L 30,-32 L 36,-24 Z" fill="{w}"/>'
+        # thin metal reading glasses
+        f'<g fill="#fff" fill-opacity=".05" stroke="#8d8a86" stroke-width="1.2"><rect x="-23" y="-8" width="17" height="11" rx="3.5"/><rect x="6" y="-8" width="17" height="11" rx="3.5"/></g>'
+        f'<path d="M -6,-3 Q 0,-5 6,-3 M -23,-4 L -31,-5 M 23,-4 L 31,-5" fill="none" stroke="#8d8a86" stroke-width="1.2"/>')
+    side = (
+        f'<path d="M 10,-46 C -10,-50 -30,-42 -35,-22 C -37,-8 -33,4 -28,10 L -22,8 L -18,-2 C -16,-10 -12,-18 -6,-24 C 0,-34 4,-42 10,-46 Z" fill="{d}"/>'
+        f'<path d="M -30,-16 C -30,-8 -28,-2 -26,4 L -22,-6 Z" fill="{w}"/>'
+        f'<path d="M 14,-4 L 28,-4 L 28,4 L 14,4 Z" fill="#fff" fill-opacity=".05" stroke="#8d8a86" stroke-width="1.2"/><path d="M 14,-2 L -6,-4" stroke="#8d8a86" stroke-width="1.2"/>')
+    s34 = (
+        f'<path d="M -34,-6 C -37,-40 -22,-58 2,-58 C 24,-58 36,-40 32,-8 L 30,-20 L 28,-32 C 22,-42 16,-46 10,-46 C 6,-42 2,-42 -2,-46 C -10,-46 -20,-42 -28,-32 L -30,-18 Z" fill="{d}"/>'
+        f'<path d="M -28,-32 C -24,-48 -10,-55 2,-56 C -8,-52 -16,-46 -20,-40 Z" fill="{g}"/>'
+        f'<path d="M -34,-6 L -30,-18 L -28,-32 L -35,-24 Z" fill="{w}"/>'
+        f'<g fill="#fff" fill-opacity=".05" stroke="#8d8a86" stroke-width="1.2"><rect x="-13" y="-8" width="17" height="11" rx="3.5"/><rect x="12" y="-8" width="11" height="11" rx="3"/></g>'
+        f'<path d="M 4,-3 Q 8,-5 12,-3 M -13,-4 L -28,-6" fill="none" stroke="#8d8a86" stroke-width="1.2"/>')
+    return {'front': front, 'side': side, '34': s34}
+
+def father():
+    s = '#9a6640'
+    fe = {'front': f'<path d="M -12,-30 Q 0,-32 12,-30 M -9,-35 Q 0,-36.5 9,-35" fill="none" stroke="{s}" stroke-width="1" opacity=".7"/><path d="M -6,12 C -10,15 -11,20 -9,25 M 6,12 C 10,15 11,20 9,25" fill="none" stroke="{s}" stroke-width="1.1" opacity=".75"/>',
+          '34': f'<path d="M -8,-30 Q 4,-32 16,-30" fill="none" stroke="{s}" stroke-width="1" opacity=".7"/><path d="M 2,12 C -2,15 -3,20 -1,25" fill="none" stroke="{s}" stroke-width="1.1" opacity=".75"/>',
+          'side': f'<path d="M 20,-30 Q 26,-31 30,-29" fill="none" stroke="{s}" stroke-width="1" opacity=".7"/>'}
+    return {
+        'name': 'father', 'face': 'long', 'skin': tone('#d7a27a', '#e6b991', '#ba8558', '#9e6a41'),
+        'lid': '#1d1614', 'iris': '#3a2418', 'brow': '#3d3c42', 'browth': 3, 'wrinkles': True,
+        'lip': '#8e5244', 'blushc': '#c9705e', 'blusho': .18,
+        'hair': _father_hair(), 'face_extra': fe,
+        'shirt': tone('#8a978c', '#a2afa4', '#6c786e'),
+        'pants': tone('#3b4052', '#4d5368', '#2c3040'),
+        'shoes': tone('#4a3a30', '#5e4b3f', '#36291f'),
+        'shoe': 'sandal', 'sleeve': 'short', 'sw': 46, 'cw': 39, 'belly': 3, 'neck': 9,
+        'default': {'mouth': 'flat', 'lid': .35, 'brow': (-3, 2)},
+        'collar': {
+            'front': '<path d="M -12,49 L -4,64 L 0,56 L 4,64 L 12,49" fill="#6c786e"/><path d="M 0,58 L 0,232" stroke="#6c786e" stroke-width="1.2"/><circle cx="0" cy="84" r="1.6" fill="#e2e4dc"/><circle cx="0" cy="124" r="1.6" fill="#e2e4dc"/><circle cx="0" cy="164" r="1.6" fill="#e2e4dc"/><circle cx="0" cy="204" r="1.6" fill="#e2e4dc"/><rect x="-30" y="92" width="16" height="16" fill="#97a499"/><rect x="-27" y="88" width="3" height="12" fill="#3b4052"/>',
+            '34': '<path d="M 6,62 L 6,232" stroke="#6c786e" stroke-width="1.2"/><circle cx="6" cy="124" r="1.6" fill="#e2e4dc"/><circle cx="6" cy="164" r="1.6" fill="#e2e4dc"/><rect x="-26" y="92" width="15" height="16" fill="#97a499"/>',
+            'side': ''},
+        'over': {
+            # a folded bank letter in his hand
+            'front': '<path d="M -64,240 L -40,236 L -38,262 L -62,266 Z" fill="#efe9de"/><path d="M -60,246 L -44,243 M -60,251 L -44,248 M -60,256 L -50,254" stroke="#b5463f" stroke-width="1.1"/>',
+            '34': '<path d="M -62,240 L -38,236 L -36,262 L -60,266 Z" fill="#efe9de"/><path d="M -58,246 L -42,243 M -58,251 L -42,248" stroke="#b5463f" stroke-width="1.1"/>',
+            'side': '<path d="M 0,244 L 14,242 L 16,266 L 2,268 Z" fill="#efe9de"/>'},
+    }
+
+# ------------------------------------------------------------------ MOTHER ~53
+def _mother_hair():
+    h, hi, gr = '#1c1619', '#3d3036', '#8f8a90'
+    front = (
+        # centre part, pulled back into a low bun
+        f'<path d="M -35,-4 C -38,-40 -20,-58 0,-58 C 20,-58 38,-40 35,-4 L 31,-14 C 28,-30 14,-42 0,-44 C -14,-42 -28,-30 -31,-14 Z" fill="{h}"/>'
+        f'<path d="M 0,-44 C -12,-42 -26,-32 -31,-14 L -28,-18 C -22,-32 -12,-40 0,-44 Z M 0,-44 C 12,-42 26,-32 31,-14 L 28,-18 C 22,-32 12,-40 0,-44 Z" fill="{hi}"/>'
+        f'<path d="M -26,-48 C -18,-55 -8,-57 0,-57 C -8,-53 -16,-48 -20,-42 Z" fill="{gr}" opacity=".8"/>'
+        f'<path d="M -2,-57 L 0,-44 L 2,-57 Z" fill="#e8c3a0" opacity=".5"/>'
+        f'<circle cx="-35" cy="10" r="1.8" fill="#d8b46a"/><circle cx="35" cy="10" r="1.8" fill="#c9a45c"/>')
+    side = (
+        f'<path d="M 26,-34 C 22,-50 6,-58 -10,-56 C -28,-54 -38,-38 -36,-18 C -35,-6 -31,2 -26,6 L -20,4 L -18,-6 C -16,-14 -10,-22 -2,-28 C 8,-34 18,-36 26,-34 Z" fill="{h}"/>'
+        f'<ellipse cx="-38" cy="6" rx="11" ry="12" fill="{h}"/><path d="M -46,0 C -42,-4 -36,-4 -32,0" fill="none" stroke="{hi}" stroke-width="2"/>'
+        f'<path d="M -20,-48 C -10,-54 2,-56 12,-52 C 2,-50 -8,-46 -14,-40 Z" fill="{gr}" opacity=".8"/>'
+        f'<circle cx="-6" cy="12" r="1.8" fill="#d8b46a"/>')
+    s34 = (
+        f'<ellipse cx="-34" cy="6" rx="8" ry="11" fill="{h}"/>'
+        f'<path d="M -34,-4 C -37,-40 -18,-58 2,-58 C 22,-58 36,-40 32,-6 L 29,-16 C 26,-30 14,-42 4,-44 C -10,-42 -26,-30 -29,-14 Z" fill="{h}"/>'
+        f'<path d="M 4,-44 C -8,-42 -24,-32 -29,-14 L -26,-18 C -20,-32 -8,-40 4,-44 Z" fill="{hi}"/>'
+        f'<path d="M -24,-48 C -16,-55 -6,-57 2,-57 C -6,-53 -14,-48 -18,-42 Z" fill="{gr}" opacity=".8"/>'
+        f'<circle cx="-31" cy="10" r="1.8" fill="#d8b46a"/>')
+    return {'front': front, 'side': side, '34': s34}
+
+def mother():
+    s = '#b98763'
+    fe = {'front': f'<path d="M -6,12 C -10,15 -11,20 -9,24 M 6,12 C 10,15 11,20 9,24" fill="none" stroke="{s}" stroke-width="1" opacity=".7"/>',
+          '34': f'<path d="M 2,12 C -2,15 -3,20 -1,24" fill="none" stroke="{s}" stroke-width="1" opacity=".7"/>', 'side': ''}
+    dots = ''.join(f'<circle cx="{x}" cy="{y}" r="1.6" fill="#e9d3d3" opacity=".7"/>' for x in (-28, -14, 0, 14, 28) for y in (80, 110, 140, 170, 200))
+    batik = ''.join(f'<path d="M -44,{y} L 44,{y}" stroke="#8d6559" stroke-width="2.4"/><path d="M -44,{y+6} L 44,{y+6}" stroke="#4f3333" stroke-width="1"/>' for y in (300, 360, 420)) + \
+            ''.join(f'<path d="M {x},{y} l 5,-6 l 5,6 l -5,6 Z" fill="#a37a66" opacity=".6"/>' for x in (-34, -14, 6, 26) for y in (330, 390))
+    return {
+        'name': 'mother', 'face': 'soft', 'skin': tone('#ecc49e', '#f6d7b6', '#d8a47c', '#c08a62'),
+        'lid': '#1a1216', 'iris': '#3b241c', 'brow': '#2a1d1e', 'browth': 2.5, 'crease': True, 'wrinkles': True,
+        'lip': '#9a5a58', 'blushc': '#e08a7c', 'blusho': .3,
+        'hair': _mother_hair(), 'face_extra': fe,
+        'shirt': tone('#b9858a', '#cc9ca0', '#976a70'),
+        'pants': tone('#6e4a4a', '#835b59', '#563939'),
+        'shoes': tone('#5a4636', '#6e5846', '#46362a'),
+        'shoe': 'sandal', 'pantslen': 'skirt', 'skirt_pat': batik, 'sleeve': 'short', 'sw': 42, 'cw': 36, 'belly': 4, 'neck': 8.5,
+        'default': {'mouth': 'flat', 'brow': (-4, 1)},
+        'torso_extra': dots,
+        'collar': {'front': '<path d="M -12,49 C -8,61 8,61 12,49" fill="none" stroke="#976a70" stroke-width="4"/>',
+                   '34': '<path d="M -10,49 C -6,61 10,61 14,50" fill="none" stroke="#976a70" stroke-width="4"/>',
+                   'side': '<path d="M -8,50 C 0,56 8,56 12,51" fill="none" stroke="#976a70" stroke-width="4"/>'},
+        'over': {
+            # calculator, adding up the debt
+            'front': '<rect x="38" y="236" width="20" height="28" rx="3" fill="#3a3d46"/><rect x="41" y="239" width="14" height="6" rx="1" fill="#a9c4b2"/><path d="M 42,250 h3 m3,0 h3 m3,0 h2 M 42,255 h3 m3,0 h3 m3,0 h2 M 42,260 h3 m3,0 h3 m3,0 h2" stroke="#9aa0aa" stroke-width="2"/>',
+            '34': '<rect x="30" y="236" width="17" height="28" rx="3" fill="#3a3d46"/>', 'side': ''},
     }
 
 MAIN = [('tawan', tawan), ('somchai', somchai), ('ek', ek), ('young', young), ('client', client)]

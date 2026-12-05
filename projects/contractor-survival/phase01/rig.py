@@ -283,6 +283,33 @@ def shoe_front(kind, cols, x, side):
                 f'<rect x="{x+6 if side>0 else x-10}" y="494" width="5" height="3" fill="#5a4636"/>')
     return ''
 
+
+def skirt(c, view):
+    """ankle-length wrap skirt (pha thung): one tube, no crotch gap"""
+    pb, pl, ps = T(c, 'pants'); sk = c['skin']; raw = c.get('skirt_pat', '')
+    D = {'front': "M -40,226 L 40,226 C 46,300 46,400 43,466 L -43,466 C -46,400 -46,300 -40,226 Z",
+         'side': "M -22,226 L 22,226 C 28,300 28,400 24,466 L -20,466 C -24,400 -26,300 -22,226 Z",
+         '34': "M -38,226 L 34,226 C 40,300 40,400 36,466 L -40,466 C -43,400 -43,300 -38,226 Z"}[view]
+    cid = uid('sk')
+    pat = f'<clipPath id="{cid}"><path d="{D}"/></clipPath><g clip-path="url(#{cid})">{raw}</g>' if raw else ''
+    if view == 'front':
+        d = "M -40,226 L 40,226 C 46,300 46,400 43,466 L -43,466 C -46,400 -46,300 -40,226 Z"
+        return (f'<rect x="-20" y="440" width="11" height="36" fill="{sk["b"]}"/><rect x="9" y="440" width="11" height="36" fill="{sk["s"]}"/>'
+                f'<path d="{d}" fill="{pb}"/>{pat}'
+                f'<path d="M -40,226 L -26,226 C -30,300 -30,400 -30,466 L -43,466 C -46,400 -46,300 -40,226 Z" fill="{pl}" opacity=".85"/>'
+                f'<path d="M 24,226 L 40,226 C 46,300 46,400 43,466 L 28,466 C 30,400 30,300 24,226 Z" fill="{ps}" opacity=".9"/>'
+                f'<path d="M 6,232 C 10,300 12,400 10,466" fill="none" stroke="{ps}" stroke-width="2"/>')
+    if view == 'side':
+        d = "M -22,226 L 22,226 C 28,300 28,400 24,466 L -20,466 C -24,400 -26,300 -22,226 Z"
+        return (f'<rect x="-2" y="440" width="15" height="40" fill="{sk["b"]}"/><path d="{d}" fill="{pb}"/>{pat}'
+                f'<path d="M -22,226 L -12,226 C -14,300 -14,400 -10,466 L -20,466 C -24,400 -26,300 -22,226 Z" fill="{pl}" opacity=".85"/>'
+                f'<path d="M 14,226 L 22,226 C 28,300 28,400 24,466 L 16,466 C 18,400 18,300 14,226 Z" fill="{ps}"/>')
+    d = "M -38,226 L 34,226 C 40,300 40,400 36,466 L -40,466 C -43,400 -43,300 -38,226 Z"
+    return (f'<rect x="-24" y="440" width="11" height="36" fill="{sk["b"]}"/><rect x="14" y="440" width="10" height="34" fill="{sk["s"]}"/>'
+            f'<path d="{d}" fill="{pb}"/>{pat}'
+            f'<path d="M -38,226 L -24,226 C -28,300 -28,400 -27,466 L -40,466 C -43,400 -43,300 -38,226 Z" fill="{pl}" opacity=".85"/>'
+            f'<path d="M 20,226 L 34,226 C 40,300 40,400 36,466 L 24,466 C 26,400 26,300 20,226 Z" fill="{ps}" opacity=".9"/>')
+
 def body_front(c):
     sb, sl, ss = T(c, 'shirt'); pb, pl, ps = T(c, 'pants')
     sk = c['skin']; sw = c.get('sw', 47); cw = c.get('cw', 42); bl = c.get('belly', 0)
@@ -304,6 +331,7 @@ def body_front(c):
         out += f'<path d="M -{hw+2},{legend-6} L -9,{legend-6} L -9,{legend} L -{hw+2},{legend} Z M 9,{legend-6} L {hw+2},{legend-6} L {hw+2},{legend} L 9,{legend} Z" fill="{ps}" opacity=".6"/>'
     else:
         out += f'<rect x="-{hw-4}" y="460" width="{hw-13}" height="12" rx="2" fill="{pb}"/><rect x="9" y="460" width="{hw-13}" height="12" rx="2" fill="{ps}"/>'
+    if c.get('pantslen') == 'skirt': out = skirt(c, 'front')
     shoe = c.get('shoe', 'sneaker'); shc = T(c, 'shoes') + (sk['b'],)
     out += shoe_front(shoe, shc, -22, -1) + shoe_front(shoe, shc, 22, 1)
     out += c.get('legs_extra', '')
@@ -358,6 +386,7 @@ def body_side(c):
     out += (f'<path d="M -20,228 L 22,228 L 24,300 L 18,{legend} L -4,{legend} L -12,300 Z" fill="{pb}"/>'
             f'<path d="M -20,228 L -8,228 L -2,300 L 2,{legend} L -4,{legend} L -12,300 Z" fill="{pl}"/>'
             f'<path d="M 14,232 L 22,228 L 24,300 L 18,{legend} L 12,{legend} C 14,380 16,300 14,232 Z" fill="{ps}"/>')
+    if c.get('pantslen') == 'skirt': out = skirt(c, 'side'); legend = 0
     # shoe pointing right
     if shoe == 'boot':
         out += (f'<path d="M -6,450 L 18,450 L 20,474 C 32,476 40,482 40,490 L 40,497 L -8,497 L -8,476 Z" fill="{hb}"/>'
@@ -414,6 +443,7 @@ def body_34(c):
                 f'<path d="M -32,336 L -8,336 L -10,472 L -27,472 Z" fill="{sk["b"]}"/><path d="M -32,336 L -26,336 L -25,472 L -27,472 Z" fill="{sk["l"]}"/>')
     else:
         out += f'<rect x="-31" y="458" width="24" height="12" rx="2" fill="{pb}"/><rect x="11" y="458" width="19" height="12" rx="2" fill="{ps}"/>'
+    if c.get('pantslen') == 'skirt': out = skirt(c, '34')
     shc = (hb, hl, hs, sk['b'])
     out += f'<g transform="translate(-19,0)">{shoe_front(shoe, shc, 0, -1)}</g>'
     out += f'<g transform="translate(24,-4) scale(.86,1)">{shoe_front(shoe, shc, 0, 1)}</g>'
