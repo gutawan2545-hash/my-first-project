@@ -1,6 +1,7 @@
 # Office · Scene 01 shot 01 — a work corner: Tawan seated at his computer desk (medium shot, front view).
 # Contemporary creative studio materials (concrete, chrome, charcoal steel, walnut top) with violet/yellow accents.
-# Two lighting options on one layout: O1 day, O2 dusk (warm lamps + lit city windows).
+# Night city mood (user's pick): interior lit by its lamps and monitor, lit city view through a big window.
+# office(False) keeps the earlier daylight version for reference.
 from env import *
 from deco import *
 import props as pr
@@ -9,19 +10,25 @@ def skyline(x, y, w, h, dusk, seed=4):
     """city view inside the window (screen-space rect)"""
     r = random.Random(seed)
     if dusk:
-        gid, g = grad([(0, '#34407e', 1), (.45, '#6e64b0', 1), (.78, '#e79a86', 1), (1, '#f7c98e', 1)])
+        gid, g = grad([(0, '#101638', 1), (.4, '#232a66', 1), (.72, '#4b3f8e', 1), (.9, '#a8628a', 1), (1, '#e9956e', 1)])
     else:
         gid, g = grad([(0, '#7fbde8', 1), (.7, '#cfe9f6', 1), (1, '#eef6f6', 1)])
     o = g + f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="url(#{gid})"/>'
     if dusk:
-        o += glow(x + w * .72, y + h * .2, 22, '#fff1d0', .9) + f'<circle cx="{x+w*.72:.1f}" cy="{y+h*.2:.1f}" r="9" fill="#fbecc8"/>'
+        o += ''.join(f'<circle cx="{x+r.uniform(0,w):.1f}" cy="{y+r.uniform(0,h*.45):.1f}" r="{r.uniform(.4,1):.1f}" fill="#fff" opacity="{r.uniform(.3,.8):.2f}"/>' for _ in range(40))
+        o += glow(x + w * .78, y + h * .16, 40, '#fff1d0', .55) + f'<circle cx="{x+w*.78:.1f}" cy="{y+h*.16:.1f}" r="11" fill="#fbecc8"/><circle cx="{x+w*.78-3:.1f}" cy="{y+h*.16-2:.1f}" r="2" fill="#efdcae"/>'
+        # landmark tower with a lit crown
+        tx = x + w * .3
+        o += f'<rect x="{tx-10:.1f}" y="{y+h*.12:.1f}" width="20" height="{h:.1f}" fill="#2c3470"/><rect x="{tx-6:.1f}" y="{y+h*.06:.1f}" width="12" height="{h*.06+1:.1f}" fill="#343d7c"/><rect x="{tx-.6:.1f}" y="{y:.1f}" width="1.2" height="{h*.06:.1f}" fill="#5a63a0"/>'
+        o += ''.join(f'<rect x="{tx-5:.1f}" y="{y+h*.07+i*3.2:.1f}" width="10" height="1.4" fill="#ffd98a"/>' for i in range(5))
+        o += ''.join(f'<rect x="{tx-8+j*4:.1f}" y="{y+h*.16+i*6:.1f}" width="1.8" height="2.4" fill="#ffd98a" opacity="{r.uniform(.3,1):.2f}"/>' for i in range(int(h*.8/6)) for j in range(5) if r.random() < .5)
     else:
         o += blur(f'<ellipse cx="{x+w*.3}" cy="{y+h*.18}" rx="40" ry="8" fill="#fff" opacity=".8"/><ellipse cx="{x+w*.75}" cy="{y+h*.1}" rx="28" ry="6" fill="#fff" opacity=".7"/>', 'haze')
     far, near = '', ''
     bx = x - 10
     while bx < x + w:   # far towers
-        bw = r.uniform(16, 34); bh = r.uniform(.25, .75) * h
-        col = '#4a5491' if dusk else '#c9d9e8'
+        bw = r.uniform(16, 34); bh = r.uniform(.3, .8) * h
+        col = r.choice(['#262d63', '#2b3369', '#30386f']) if dusk else '#c9d9e8'
         far += f'<rect x="{bx:.1f}" y="{y+h-bh:.1f}" width="{bw:.1f}" height="{bh:.1f}" fill="{col}"/>'
         if dusk:
             for i in range(int(bh / 7)):
@@ -32,7 +39,7 @@ def skyline(x, y, w, h, dusk, seed=4):
     bx = x - 20
     while bx < x + w:   # near blocks
         bw = r.uniform(26, 50); bh = r.uniform(.12, .38) * h
-        col = r.choice(['#3a3f6e', '#454a78', '#3f3a66']) if dusk else r.choice(['#e8eef2', '#dde5ec', '#f2f2ef'])
+        col = r.choice(['#1c2250', '#20275a', '#252656']) if dusk else r.choice(['#e8eef2', '#dde5ec', '#f2f2ef'])
         near += f'<rect x="{bx:.1f}" y="{y+h-bh:.1f}" width="{bw:.1f}" height="{bh+2:.1f}" fill="{col}"/>'
         for i in range(int(bh / 9)):
             for j in range(int(bw / 8)):
@@ -41,7 +48,7 @@ def skyline(x, y, w, h, dusk, seed=4):
                 elif not dusk and r.random() < .8:
                     near += f'<rect x="{bx+3+j*8:.1f}" y="{y+h-bh+4+i*9:.1f}" width="4" height="4.5" fill="#a9c6de"/>'
         bx += bw + r.uniform(2, 8)
-    o += blur(far, 'dofS') + blur(near, 'dofS')
+    o += blur(far, 'dofS') + (glow(x + w / 2, y + h, w * .7, '#ff9f73', .28) if dusk else '') + blur(near, 'dofS')
     if dusk:  # string of warm lights on the building opposite
         pts = ''.join(f'<circle cx="{x+i*9:.1f}" cy="{y+h-20+3*math.sin(i*.6):.1f}" r="1.3" fill="#ffe2a0"/>' for i in range(int(w / 9) + 1))
         o += blur(pts, 'dofS') + glow(x + w / 2, y + h - 18, w * .5, '#ffcf88', .25)
@@ -68,18 +75,20 @@ def office(dusk=False):
     for tx_ in (-120, 110):
         p0 = c.p(tx_, CH - 1, 253); kk = c.k(253)
         o += f'<rect x="{p0[0]-3*kk:.1f}" y="{p0[1]:.1f}" width="{6*kk:.1f}" height="{12*kk:.1f}" rx="{2*kk:.1f}" fill="{CHAR}"/>' + glow(p0[0], p0[1] + 14 * kk, 30 * kk, '#fff4dc', .5)
+    i_w0 = len(o)
     # ---------------- window with city view (steel frame)
-    wx0, wx1, wy0, wy1 = -62, 92, 92, 250
+    wx0, wx1, wy0, wy1 = -78, 98, 84, 258
     a, b = c.p(wx0, wy1, Z - .3), c.p(wx1, wy0, Z - .3)
     o += c.rect(wx0 - 5, wy0 - 6, wx1 + 5, wy1 + 4, Z - .2, CHAR)
     o += skyline(a[0], a[1], b[0] - a[0], b[1] - a[1], dusk)
     for xm in (wx0 + (wx1 - wx0) / 3, wx0 + 2 * (wx1 - wx0) / 3):
         o += c.rect(xm - 1.2, wy0, xm + 1.2, wy1, Z - .4, CHAR)
-    o += c.rect(wx0, 195, wx1, 197.5, Z - .4, CHAR)
+    o += c.rect(wx0, 200, wx1, 202.5, Z - .4, CHAR)
     gl = f'<path d="M {a[0]+20:.1f},{a[1]:.1f} L {a[0]+50:.1f},{a[1]:.1f} L {a[0]+5:.1f},{b[1]:.1f} L {a[0]-25:.1f},{b[1]:.1f} Z" fill="#fff" opacity=".08"/>'
     o += clip(a[0], a[1], b[0] - a[0], b[1] - a[1], gl)
-    o += c.box(wx0 - 8, wx1 + 8, wy0 - 9, wy0 - 6, Z - 14, Z, '#bfc2c6', top='#e3e5e8')  # stone sill
-    o += c.rect(wx0 - 4, wy1 + 4, wx1 + 4, wy1 + 12, Z - 3, '#e6e4de' if not dusk else '#cfc9c9')  # rolled blind
+    o += c.box(wx0 - 8, wx1 + 8, wy0 - 9, wy0 - 6, Z - 14, Z, '#bfc2c6' if not dusk else '#3c3f5e', top='#e3e5e8' if not dusk else '#5a5d80')  # stone sill
+    o += c.rect(wx0 - 4, wy1 + 4, wx1 + 4, wy1 + 12, Z - 3, '#e6e4de' if not dusk else '#34374f')  # rolled blind
+    i_w1 = len(o)
     o_beam = ''
     if not dusk:
         bp = [c.p(wx0, wy1, Z), c.p(wx1, wy1, Z)]
@@ -129,6 +138,7 @@ def office(dusk=False):
     pa_ = c.p(-58, CH, 205)
     pen, pt = cone_pendant(pa_[0], pa_[1], c.k(205) * .85, YELLOW, drop=78)
     o += pen
+    i_c0 = len(o)
     # ---------------- chair back, Tawan seated, desk
     o += c.rect(-27, 50, 27, 116, 229, CHAR, rx=10)
     o += c.rect(-24, 54, 24, 112, 228.8, '#3b3e46', rx=9)
@@ -137,6 +147,7 @@ def office(dusk=False):
     o += c.rect(-27, 110, 27, 116, 228.6, VIOLET, rx=3)
     t = cast.tawan('early', bag=False, tape=False, phone=False)
     o += c.person(t, 0, 218, {'mouth': 'smile', 'look': (0, .3), 'brow': (-1.5, -1.5), 'blush': True}, y=-40)
+    i_c1 = len(o)
     # desk: walnut top on a charcoal steel body, front panel facing us
     tx0, tx1, tz0, tz1, th = -150, 150, 118, 192, 74
     o += c.contact(tx0, tx1, tz0, tz1, .35) + c.box(tx0 + 4, tx1 - 4, 0, th - 3, tz0 + 2, tz1, '#e9e8e4')
@@ -194,14 +205,29 @@ def office(dusk=False):
     # ---------------- light
     o += o_beam
     if dusk:
-        o += glow(lx + 30, ly - 10, 150, '#ffd9a0', .35) + glow(pt[0], pt[1] + 40, 200, '#ffe3b0', .3)
-        o += f'<rect width="{W}" height="{H}" fill="#2f5a6a" opacity=".10" style="mix-blend-mode:multiply"/>'
-    o += motes((60, 120, 480, 560), 70, 5, '#fff8ea', avoid=(200, 260, 340, 440))
+        # night: interior lit only by its lamps -> tint the interior groups (never the window view), then add the light back
+        fid, fidc = uid('nt'), uid('ntc')
+        flt = (f'<filter id="{fid}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".36 0 0 0 0  0 .39 0 0 .005  0 0 .58 0 .035  0 0 0 1 0"/></filter>'
+               f'<filter id="{fidc}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".66 0 0 0 0  0 .66 0 0 .01  0 0 .8 0 .035  0 0 0 1 0"/></filter>')
+        g_ = lambda t, f=fid: f'<g filter="url(#{f})">{t}</g>'
+        o = flt + g_(o[:i_w0]) + o[i_w0:i_w1] + g_(o[i_w1:i_c0]) + g_(o[i_c0:i_c1], fidc) + g_(o[i_c1:])
+        # warm pools: pendant cone, desk lamp, warm LED strips under the shelves; cool monitor spill on Tawan
+        cone = f'<path d="M {pt[0]-18:.1f},{pt[1]-4:.1f} L {pt[0]+18:.1f},{pt[1]-4:.1f} L {pt[0]+120:.1f},{pt[1]+330:.1f} L {pt[0]-110:.1f},{pt[1]+330:.1f} Z" fill="#ffd99a" opacity=".16"/>'
+        o += blur(cone, 'soft') + glow(pt[0], pt[1] + 10, 70, '#ffe6b0', .6) + glow(pt[0] + 10, pt[1] + 300, 200, '#ffc47a', .42)
+        lh = (lx + 27 * c.k(182) * .8, ly - 31 * c.k(182) * .8)
+        o += glow(lh[0], lh[1], 46, '#ffe9c0', .7) + glow(lh[0] + 30, ly + 30, 190, '#ffbd70', .5)
+        for yy in (40, 92, 144, 196):
+            a1, b1 = c.p(-163, yy - 2.5, Z - 6), c.p(-84, yy - 2.5, Z - 6)
+            o += f'<path d="M {a1[0]:.1f},{a1[1]:.1f} L {b1[0]:.1f},{b1[1]:.1f}" stroke="#ffe2a8" stroke-width="1.6"/>' + glow((a1[0] + b1[0]) / 2, a1[1] + 14, 70, '#ffcf8a', .3)
+        fp = c.p(0, 80, 218)
+        o += glow(fp[0] + 30, fp[1] - 10, 95, '#a9c6ff', .22) + glow(gp[0] - 6, gp[1], 40, '#bcd6ff', .35)
+        wa, wb = c.p(wx0, wy1, Z), c.p(wx1, wy0, Z)
+        o += glow((wa[0] + wb[0]) / 2, wb[1], 200, '#ff9f73', .12)
+    o += motes((60, 120, 480, 560), 70, 5, '#fff8ea', avoid=(200, 260, 340, 440)) if not dusk else motes((40, 160, 320, 600), 60, 5, '#ffe9c4', avoid=(200, 260, 340, 440))
     sub = ('สวัสดีครับ ผมชื่อตะวัน\nเรียนจบอินทีเรียมา', "Hi, I'm Tawan.\nI studied interior design.")
-    return frame(o, sub, label='ออฟฟิศ · มุมโต๊ะทำงาน', vig=.2 if not dusk else .3)
+    return frame(o, sub, label='ออฟฟิศ · มุมโต๊ะทำงาน', vig=.2 if not dusk else .32)
 
 def office_day(): return office(False)
 def office_dusk(): return office(True)
 
-SHOTS = [('O1', 'ออฟฟิศ · มุมโต๊ะคอม (กลางวัน)', 'Scene 01 ช็อต 01', office_day),
-         ('O2', 'ออฟฟิศ · มุมโต๊ะคอม (ตอนเย็น ไฟเมือง)', 'Scene 01 ช็อต 01', office_dusk)]
+SHOTS = [('O', 'ออฟฟิศ · มุมโต๊ะคอม กลางคืน ไฟเมือง', 'Scene 01 ช็อต 01', office_dusk)]

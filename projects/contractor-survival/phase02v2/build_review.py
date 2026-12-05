@@ -3,8 +3,7 @@ from env import DEFS
 import art_office
 
 NOTES = {
-    'O1': 'กลางวัน: แสงธรรมชาติจากหน้าต่าง วิวตึกฟ้าใส โทนสดใสตามแนวคอมเมดี้',
-    'O2': 'ตอนเย็น: ไฟเมืองเปิด ท้องฟ้าม่วงไล่ส้ม แสงอุ่นจากโคมเหลืองกับโคมโต๊ะม่วง',
+    'O': 'ห้องโทนน้ำเงินกลางคืน แสงอุ่นจากโคมแขวนเหลือง โคมโต๊ะม่วง และไฟ LED ใต้ชั้น แสงฟ้าจากจอคอมตกที่หน้าตะวัน นอกหน้าต่างบานใหญ่เห็นตึกเปิดไฟ ตึกสูงหลังคาเรืองแสง พระจันทร์ และขอบฟ้าส้มจาง ๆ',
 }
 cards = ''
 for code, title, shot, fn in art_office.SHOTS:
@@ -26,7 +25,7 @@ figcaption p{{margin:6px 0 0;line-height:1.6;color:#45484f}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute;width:0;height:0"><defs>{DEFS}</defs></svg>
 <header><h1>ฉากออฟฟิศ · มุมนั่งทำงานหน้าโต๊ะคอม</h1>
-<p>ตามที่สั่ง: ใช้แค่มุมโต๊ะทำงาน ตะวันนั่งหน้าตรง กล้องระดับ Medium Shot เห็นตัวครึ่งตัว จัดเลย์เอาต์เดียวกันแต่ให้ 2 แบบแสง</p>
+<p>ปรับตามที่เลือก: เปลี่ยนโทนเป็นแบบวิวเมืองกลางคืน ตะวันนั่งหน้าตรง Medium Shot เห็นครึ่งตัว</p>
 <p>วัสดุ: ผนังคอนกรีต ชั้นโครเมียม โต๊ะท็อปไม้วอลนัทกับเหล็กสีชาร์โคล ไม่มีระแนงไม้ · สีเน้น
 <span class="chips"><span style="background:#7755C7"></span><span style="background:#B7A3E3"></span><span style="background:#F5CD48"></span><span style="background:#F1E8AE"></span><span style="background:#C5C8CC"></span><span style="background:#292B30"></span></span></p>
 <p>ภาพตัวอย่างความละเอียดหน้าจอ (ยังไม่ Full Render) · ฉากบ้านลูกค้าจะส่งรอบถัดไป</p></header>
