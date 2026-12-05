@@ -336,6 +336,7 @@ def body_front(c):
     out += shoe_front(shoe, shc, -22, -1) + shoe_front(shoe, shc, 22, 1)
     out += c.get('legs_extra', '')
     # arms
+    _a0 = len(out)
     armcol_l = sk['b'] if sleeve == 'short' else sb
     armcol_r = sk['s'] if sleeve == 'short' else ss
     out += (f'<path d="M -{ax+7},112 L -{ax-7},116 L -{ax-6},170 L -{ax-7},236 L -{ax+7},236 L -{ax+9},170 Z" fill="{armcol_l}"/>'
@@ -350,6 +351,12 @@ def body_front(c):
     elif sleeve == 'long':
         out += f'<rect x="-{ax+8}" y="224" width="16" height="10" rx="2" fill="{sl}"/><rect x="{ax-8}" y="224" width="16" height="10" rx="2" fill="{ss}"/>'
     out += hand(-ax, sk, -1) + hand(ax, sk, 1)
+    hide = c.get('hide_arm')  # 'L' = viewer-left arm, 'R' = viewer-right, 'LR' = both (pose drawn by the scene)
+    if hide:
+        x0 = -(cw - 6) if 'L' in hide else -400
+        x1 = (cw - 6) if 'R' in hide else 400
+        cid = uid('ha')
+        out = out[:_a0] + f'<clipPath id="{cid}"><rect x="{x0}" y="0" width="{x1-x0}" height="600"/></clipPath><g clip-path="url(#{cid})">' + out[_a0:] + '</g>'
     # torso
     b = bl
     torso = (f"M -12,49 L 12,49 C 28,51 42,56 {sw},66 L {sw+10},116 L {cw-2},122 C {cw+b},160 {cw+b},200 {cw},{hem} "

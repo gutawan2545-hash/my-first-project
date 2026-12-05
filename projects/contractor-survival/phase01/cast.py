@@ -40,10 +40,9 @@ def _tawan_hair(hair='#15141a', hi='#3a3848', messy=False):
 
 TAWAN_SKIN = tone('#f2cda6', '#fbe0c4', '#deaa83', '#c78e68')
 
-def _tawan_props():
+def _tawan_props(bag=True, tape=True, phone=True):
     strap = '#2a2e38'
-    front = (
-        # cross-body strap + document bag on his left hip (viewer right)
+    B = {'front': (
         f'<path d="M -30,54 L -22,52 L 44,214 L 36,218 Z" fill="{strap}"/>'
         f'<path d="M -30,54 L -26,53 L 40,216 L 36,218 Z" fill="#3a3f4c"/>'
         f'<rect x="40" y="188" width="10" height="30" rx="2" fill="#e8edf3"/><rect x="47" y="182" width="9" height="34" rx="2" fill="#a9bad2"/>'
@@ -52,33 +51,30 @@ def _tawan_props():
         f'<path d="M 26,206 L 70,206 L 70,236 L 26,236 Z" fill="#4a5164"/>'
         f'<path d="M 26,206 L 34,206 L 34,236 L 26,236 Z" fill="#5a6278"/>'
         f'<rect x="44" y="230" width="9" height="10" rx="1.5" fill="#8b93a6"/>'
-        f'<path d="M 26,262 L 72,262 L 72,264 L 24,264 Z" fill="#23262f"/>'
-        # tape measure clipped to his right front pocket (viewer left)
-        f'<rect x="-36" y="238" width="18" height="18" rx="5" fill="#363944"/>'
-        f'<rect x="-36" y="238" width="18" height="6" rx="3" fill="#cf5a43"/>'
-        f'<rect x="-34" y="253" width="8" height="4" fill="#e9e4d8"/><circle cx="-27" cy="248" r="3" fill="#4a4e5c"/>'
-        # phone in his right hand
-        f'<rect x="-60" y="248" width="13" height="24" rx="2.5" fill="#1b1d25"/><rect x="-58.5" y="250" width="10" height="20" rx="1.5" fill="#33405e"/>'
-        f'<path d="M -58.5,250 L -52,250 L -58.5,262 Z" fill="#53628a" opacity=".6"/>'
-    )
-    side = (
+        f'<path d="M 26,262 L 72,262 L 72,264 L 24,264 Z" fill="#23262f"/>'),
+      'side': (
         f'<path d="M -10,52 L -4,50 L 26,206 L 20,208 Z" fill="{strap}"/>'
         f'<path d="M -30,198 L -14,198 L -12,256 L -30,256 Z" fill="#3a3f4d"/><path d="M -30,198 L -24,198 L -24,256 L -30,256 Z" fill="#2c303b"/>'
-        f'<rect x="-28" y="180" width="8" height="22" rx="2" fill="#e8edf3"/>'
-        f'<rect x="-18" y="238" width="14" height="18" rx="5" fill="#363944"/><rect x="-18" y="238" width="14" height="6" rx="3" fill="#cf5a43"/>'
-        f'<rect x="-2" y="248" width="12" height="22" rx="2.5" fill="#1b1d25"/><rect x="7" y="250" width="2.5" height="18" fill="#33405e"/>'
-    )
-    s34 = (
+        f'<rect x="-28" y="180" width="8" height="22" rx="2" fill="#e8edf3"/>'),
+      '34': (
         f'<path d="M -34,58 L -26,55 L 34,214 L 26,218 Z" fill="{strap}"/>'
         f'<path d="M -34,58 L -30,57 L 30,216 L 26,218 Z" fill="#3a3f4c"/>'
         f'<rect x="34" y="186" width="9" height="30" rx="2" fill="#e8edf3"/><circle cx="38.5" cy="186" r="4.5" fill="#dce3ec"/>'
         f'<path d="M 20,206 L 52,206 L 52,262 L 18,262 Z" fill="#3a3f4d"/><path d="M 20,206 L 52,206 L 52,236 L 20,236 Z" fill="#4a5164"/>'
-        f'<path d="M 20,206 L 27,206 L 27,236 L 20,236 Z" fill="#5a6278"/><rect x="34" y="230" width="8" height="10" rx="1.5" fill="#8b93a6"/>'
-        f'<rect x="-34" y="238" width="17" height="18" rx="5" fill="#363944"/><rect x="-34" y="238" width="17" height="6" rx="3" fill="#cf5a43"/>'
-        f'<rect x="-32" y="253" width="8" height="4" fill="#e9e4d8"/>'
-        f'<rect x="-60" y="248" width="13" height="24" rx="2.5" fill="#1b1d25"/><rect x="-58.5" y="250" width="10" height="20" rx="1.5" fill="#33405e"/>'
-    )
-    return {'front': front, 'side': side, '34': s34}
+        f'<path d="M 20,206 L 27,206 L 27,236 L 20,236 Z" fill="#5a6278"/><rect x="34" y="230" width="8" height="10" rx="1.5" fill="#8b93a6"/>')}
+    TP = {'front': ('<rect x="-36" y="238" width="18" height="18" rx="5" fill="#363944"/><rect x="-36" y="238" width="18" height="6" rx="3" fill="#cf5a43"/>'
+                    '<rect x="-34" y="253" width="8" height="4" fill="#e9e4d8"/><circle cx="-27" cy="248" r="3" fill="#4a4e5c"/>'),
+          'side': '<rect x="-18" y="238" width="14" height="18" rx="5" fill="#363944"/><rect x="-18" y="238" width="14" height="6" rx="3" fill="#cf5a43"/>',
+          '34': ('<rect x="-34" y="238" width="17" height="18" rx="5" fill="#363944"/><rect x="-34" y="238" width="17" height="6" rx="3" fill="#cf5a43"/>'
+                 '<rect x="-32" y="253" width="8" height="4" fill="#e9e4d8"/>')}
+    PH = {'front': ('<rect x="-60" y="248" width="13" height="24" rx="2.5" fill="#1b1d25"/><rect x="-58.5" y="250" width="10" height="20" rx="1.5" fill="#33405e"/>'
+                    '<path d="M -58.5,250 L -52,250 L -58.5,262 Z" fill="#53628a" opacity=".6"/>'),
+          'side': '<rect x="-2" y="248" width="12" height="22" rx="2.5" fill="#1b1d25"/><rect x="7" y="250" width="2.5" height="18" fill="#33405e"/>',
+          '34': '<rect x="-60" y="248" width="13" height="24" rx="2.5" fill="#1b1d25"/><rect x="-58.5" y="250" width="10" height="20" rx="1.5" fill="#33405e"/>'}
+    out = {}
+    for v in ('front', 'side', '34'):
+        out[v] = (B[v] if bag else '') + (TP[v] if tape else '') + (PH[v] if phone else '')
+    return out
 
 def _crew(col, view, w=12):
     if view == 'front':
@@ -87,7 +83,7 @@ def _crew(col, view, w=12):
         return f'<path d="M -{w-2},49 C -6,61 10,61 {w+2},50" fill="none" stroke="{col}" stroke-width="4"/>'
     return f'<path d="M -8,50 C 0,56 8,56 12,51" fill="none" stroke="{col}" stroke-width="4"/>'
 
-def tawan(state='early'):
+def tawan(state='early', bag=True, tape=True, phone=True):
     messy = state == 'chaos'
     c = {
         'name': 'tawan', 'face': 'oval', 'skin': TAWAN_SKIN,
@@ -99,7 +95,7 @@ def tawan(state='early'):
         'shoes': tone('#eeebe4', '#ffffff', '#d3cec4'),
         'shoe': 'sneaker', 'sleeve': 'short', 'sw': 48, 'cw': 41,
         'default': {'mouth': 'smile'},
-        'over': _tawan_props(),
+        'over': _tawan_props(bag, tape, phone),
         'collar': {v: _crew('#121318', v) for v in ('front', 'side', '34')},
         # small chest emblem: a set-square, his own little mark
         'torso_extra': '<path d="M -28,84 L -14,84 L -28,98 Z" fill="none" stroke="#8d93a8" stroke-width="2"/>',
