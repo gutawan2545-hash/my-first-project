@@ -149,11 +149,11 @@ OPTIONS = {
         skin="#f8d5c0", skin_sh="#ecbca6", hair="#2b2128", hair_sh="#1e171b",
         sweater="#f3e7d8", sweater_sh="#e0cdb9", pattern="#b02745", skirt="#8e1f3e", skirt_sh="#6f1730",
         bow="#c02a48", bow_sh="#951f37",
-        head=dict(cy=152, rx=62, top=62, bot=62, k=(0.552, 0.552, 0.552)),
+        head=dict(cy=152, rx=51, top=62, bot=68, k=(0.552, 0.6, 0.46), hair_rx=62),
         body=dict(sy=226, sx=38, hip=326, wx=40, sk0=314, sk1=398, skw0=38, skw1=70, hipx=15, knee=476, ankle=548,
                   thr=12, shr=9, armr=10, foreR=8.5, elbow=(56, 292), wrist=(60, 350), hand=9.5, neck=(212, 9),
                   torso_r=(14, 6), bulge=0, hem="flat", foot=(36, 17)),
-        eye=dict(kind="dot", ex=22, ey=10, rx=5.4, ry=7.6), mouth_y=36, mouth_w=9, cheek=(38, 28, 10, 5.5),
+        eye=dict(kind="dot", ex=21, ey=10, rx=5.4, ry=7.6), mouth_y=37, mouth_w=9, cheek=(33, 28, 9.5, 5.5),
         brow=dict(dy=-16, w=10, t=3), nose=None, hstyle="geo", bowk="geo",
     ),
     "B": dict(
@@ -387,7 +387,7 @@ def cheeks(pen, S):
 def hair_paths(S):
     """Returns (back, front, details_front, details_back) path data for the option's hairstyle."""
     h = S["head"]; B = S["body"]
-    cx, cy, rx, top, bot = CX, h["cy"], h["rx"], h["top"], h["bot"]
+    cx, cy, rx, top, bot = CX, h["cy"], h.get("hair_rx", h["rx"]), h["top"], h["bot"]
     kind = S["hstyle"]
     hip = B["hip"]
     if kind == "geo":
@@ -396,10 +396,11 @@ def hair_paths(S):
         back = (f"M {f(cx-R)},{f(yb-10)} L {f(cx-R)},{f(cy)} A {f(R)} {f(R)} 0 0 1 {f(cx+R)},{f(cy)} "
                 f"L {f(cx+R)},{f(yb-10)} Q {f(cx+R)},{f(yb)} {f(cx+R-10)},{f(yb)} L {f(cx-R+10)},{f(yb)} Q {f(cx-R)},{f(yb)} {f(cx-R)},{f(yb-10)} Z")
         r2 = rx + 5
+        fr = h["rx"]          # side curtains follow the face width, so a slimmer face shows
         bl = cy - top * 0.3
         front = (f"M {f(cx-r2)},{f(cy+16)} L {f(cx-r2)},{f(cy)} A {f(r2)} {f(r2)} 0 0 1 {f(cx+r2)},{f(cy)} L {f(cx+r2)},{f(cy+16)} "
-                 f"L {f(cx+rx-12)},{f(cy+16)} L {f(cx+rx-12)},{f(bl)} L {f(cx+5)},{f(bl)} L {f(cx)},{f(bl-10)} L {f(cx-5)},{f(bl)} "
-                 f"L {f(cx-rx+12)},{f(bl)} L {f(cx-rx+12)},{f(cy+16)} Z")
+                 f"L {f(cx+fr-12)},{f(cy+16)} L {f(cx+fr-12)},{f(bl)} L {f(cx+5)},{f(bl)} L {f(cx)},{f(bl-10)} L {f(cx-5)},{f(bl)} "
+                 f"L {f(cx-fr+12)},{f(bl)} L {f(cx-fr+12)},{f(cy+16)} Z")
         return back, front, "", ""
     if kind == "puff":
         R = rx + 12
@@ -489,7 +490,7 @@ def hair_paths(S):
 
 def bow(pen, S):
     h = S["head"]
-    bx, by = CX - h["rx"] * 0.62, h["cy"] - h["top"] * 0.92
+    bx, by = CX - h.get("hair_rx", h["rx"]) * 0.62, h["cy"] - h["top"] * 0.92
     k = S["bowk"]
     c, sh = S["bow"], S["bow_sh"]
     s = {"geo": 1.0, "puff": 1.15, "organic": 1.0, "clean": 0.85, "cherry": 1.0}[k]
@@ -684,7 +685,7 @@ def build(key, prefix, expr="neutral", look=(0, 0)):
     shine = ""
     if S["shade"] or S["hstyle"] in ("geo",):
         # a simple highlight band on the crown
-        shine = (f'<path d="M {f(CX-h["rx"]*0.55)},{f(h["cy"]-h["top"]*0.78)} Q {f(CX)},{f(h["cy"]-h["top"]*1.02)} {f(CX+h["rx"]*0.5)},{f(h["cy"]-h["top"]*0.8)}" '
+        shine = (f'<path d="M {f(CX-h.get("hair_rx", h["rx"])*0.55)},{f(h["cy"]-h["top"]*0.78)} Q {f(CX)},{f(h["cy"]-h["top"]*1.02)} {f(CX+h.get("hair_rx", h["rx"])*0.5)},{f(h["cy"]-h["top"]*0.8)}" '
                  f'fill="none" stroke="{"#4d3b45" if S["hstyle"] != "geo" else "#4a3a43"}" stroke-width="{4 if S["hstyle"] != "puff" else 6}" stroke-linecap="round" opacity="0.9"/>')
     front_hair = piece(f"{p}-hair-front", "Front hair", pen.shape(hf, hr, hrsh, extra=det_f + shine))
     head = rig(f"{p}-head", (CX, neckTop),
