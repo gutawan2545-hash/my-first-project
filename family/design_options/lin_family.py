@@ -241,6 +241,9 @@ def face_base(pen, C, p):
     return piece(f"{p}-face", "Head / face", pen.shape(hp, C["skin"], C["skin_sh"], sd=(7, 2)))
 
 
+# Dad, Mom and the older brother share Ruoxi's face shape (head rx/top/bot/k) by the user's request;
+# their eyes, brows, nose, mouth, hair and accessories stay their own.
+
 # ================================================================== DAD 林志远
 # Broad, squarer face with a full jaw; small kind eyes behind soft-rectangle glasses, thick level
 # brows, a broad rounded nose, neat moustache over a warm closed smile. Short side-parted hair
@@ -320,7 +323,7 @@ DAD = dict(
     skin="#f3cdb3", skin_sh="#e2ad93", hair="#2a2326", hair_sh="#1b1618",
     top="#6d8466", top_sh="#566b50", lower="#4a4248", lower_sh="#363036", top_kind="sweater", lower_kind="pants", cuffs=True,
     cuff=("#566b50", "#46593f"), shoe=("#6b4532", "#4f3224", "loafer"),
-    head=dict(cy=222, rx=56, top=60, bot=72, k=(0.6, 0.74, 0.6)),
+    head=dict(cy=222, rx=51, top=62, bot=68, k=(0.552, 0.6, 0.46)),
     body=dict(sy=296, sx=56, hip=408, wx=60, torso_r=(22, 10), bulge=9, armr=14.5, foreR=13, elbow=(70, 352), wrist=(74, 400),
               hand=12.5, neck=12, hipx=23, knee=492, thr=20, shr=17.5, foot=(48, 21)),
     hair_fn=dad_hair, face_fn=dad_face, collar_fn=dad_collar, torso_extra=dad_torso,
@@ -414,7 +417,7 @@ MOM = dict(
     skin="#f9d9c6", skin_sh="#ecbda8", hair="#2e2228", hair_sh="#1f171b",
     top="#8e2440", top_sh="#6e1a31", lower="#f1e4d2", lower_sh="#d9c5ae", top_kind="blouse", lower_kind="skirt",
     cuff=("#f6ebdc", "#ddc9b5"), shoe=("#7a1f38", "#5c1729", "flat"),
-    head=dict(cy=238, rx=51, top=62, bot=68, k=(0.56, 0.64, 0.36)),
+    head=dict(cy=238, rx=51, top=62, bot=68, k=(0.552, 0.6, 0.46)),
     body=dict(sy=310, sx=44, hip=396, wx=37, torso_r=(18, 6), bulge=1, armr=11.5, foreR=10, elbow=(58, 360), wrist=(60, 404),
               hand=10.5, neck=10, hipx=14, knee=500, thr=13.5, shr=11, foot=(36, 18), sk0=390, sk1=528, skw0=40, skw1=72),
     hair_fn=mom_hair, face_fn=mom_face, collar_fn=mom_collar, torso_extra=mom_torso,
@@ -493,7 +496,7 @@ BRO = dict(
     skin="#f6d2bb", skin_sh="#e6b59c", hair="#231c20", hair_sh="#161114",
     top="#6c7f9c", top_sh="#556682", lower="#363c4f", lower_sh="#262b3a", top_kind="hoodie", lower_kind="pants",
     cuff=("#556682", "#46556e"), shoe=("#ece6df", "#c9bfb6", "sneaker"),
-    head=dict(cy=216, rx=49, top=61, bot=78, k=(0.57, 0.6, 0.4)),
+    head=dict(cy=216, rx=51, top=62, bot=68, k=(0.552, 0.6, 0.46)),
     body=dict(sy=294, sx=48, hip=414, wx=48, torso_r=(18, 8), bulge=1, armr=12.5, foreR=11, elbow=(62, 356), wrist=(64, 408),
               hand=11.5, neck=11, hipx=19, knee=496, thr=16.5, shr=14, foot=(44, 20)),
     hair_fn=bro_hair, face_fn=bro_face, collar_fn=bro_collar, torso_extra=bro_torso,
