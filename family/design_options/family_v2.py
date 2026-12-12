@@ -350,7 +350,18 @@ RS = dict(RV.OPTIONS["A"])
 RSKIN = (RS["skin"], RS["skin_sh"])
 
 
+RUOXI_FLOW_ENDS = False   # user: keep the approved straight-cut ends (flowing ends kept in code, unused)
+
+
 def ruoxi_hair(part):
+    if not RUOXI_FLOW_ENDS:
+        hb, hf, hdet, _ = RV.hair_paths(RS)
+        if part == "back":
+            return LF_shape(hb)
+        h = RS["head"]; hr = h.get("hair_rx", h["rx"])
+        shine = (f'<path d="M {f(CX-hr*0.55)},{f(h["cy"]-h["top"]*0.78)} Q {f(CX)},{f(h["cy"]-h["top"]*1.02)} {f(CX+hr*0.5)},{f(h["cy"]-h["top"]*0.8)}" '
+                 f'fill="none" stroke="#4a3a43" stroke-width="4" stroke-linecap="round" opacity="0.9"/>')
+        return LF_shape(hf, ln(hdet, 1.4, "#46363f") + shine)
     h = RS["head"]; B = RS["body"]
     cx, cy, top, bot = CX, h["cy"], h["top"], h["bot"]
     fr = h["rx"]
