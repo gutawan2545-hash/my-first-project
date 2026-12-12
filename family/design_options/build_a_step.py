@@ -13,6 +13,9 @@ STEPS = {
     3: ("backup/ruoxi_vector_before_A_nose_mouth.py", "เอาโบว์ออก · จมูกกลมสีแดงระเรื่อ · ปากหัวเราะอ้าปาก",
         "แก้ 3 จุด: เอาโบว์สีแดงออก · จมูกเปลี่ยนเป็นจมูกกลมสีชมพูอมแดง ครึ่งล่างเข้มกว่าเล็กน้อยและมีจุดแสงเล็ก ๆ · ปากขยับลงมาและเป็นปากหัวเราะอ้ากว้าง มีฟันบน ช่องปาก และลิ้น · หน้า ตา คิ้ว แก้ม ผม และชุดยังเหมือนขั้นที่ 2",
         "The red bow is removed, the nose becomes a round rosy button nose, and the mouth is moved lower into a wide open laugh with teeth and tongue."),
+    4: ("backup/ruoxi_vector_before_A_eyes.py", "ตาแบบอัลมอนด์ · ไฝใต้ตา · แก้มชมพูจางแบบไล่เฉด",
+        "แก้ 3 จุด: ดวงตาเปลี่ยนเป็นทรงอัลมอนด์ตามภาพอ้างอิงแต่เล็กกว่า มีตาขาว ม่านตาน้ำตาลเข้ม แสงหนึ่งจุด เส้นเปลือกตาบนมีหางตาเล็ก ๆ ขนตาสั้นสองเส้น เส้นตาล่างบาง และชั้นตาจาง ๆ · ไฝเล็กใต้ตาขวา · แก้มเป็นชมพูจางแบบไล่เฉดจางออกที่ขอบ ไม่มีขอบแข็ง · ส่วนอื่นยังเหมือนขั้นที่ 3",
+        "The dot eyes become small almond eyes with dark brown irises, a thin winged lid and short lashes, a small beauty mark is added under one eye, and the cheeks become a pale pink blush that fades out at the edges."),
 }
 STEP = int(sys.argv[1]) if len(sys.argv) > 1 else max(STEPS)
 BEFORE, TITLE, NOTE, SEARCH = STEPS[STEP]

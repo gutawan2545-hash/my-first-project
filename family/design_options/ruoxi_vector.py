@@ -153,7 +153,7 @@ OPTIONS = {
         body=dict(sy=226, sx=38, hip=326, wx=40, sk0=314, sk1=398, skw0=38, skw1=70, hipx=15, knee=476, ankle=548,
                   thr=12, shr=9, armr=10, foreR=8.5, elbow=(56, 292), wrist=(60, 350), hand=9.5, neck=(212, 9),
                   torso_r=(14, 6), bulge=0, hem="flat", foot=(36, 17)),
-        eye=dict(kind="dot", ex=21, ey=10, rx=5.4, ry=7.6), mouth_y=45, mouth_w=14, mouth_kind="laugh", cheek=(33, 28, 9.5, 5.5),
+        eye=dict(kind="almond", ex=21, ey=10, rx=9, ry=5.6, mole=1), mouth_y=45, mouth_w=14, mouth_kind="laugh", cheek=(31, 27, 9.5, 5.5), cheek_soft=True,
         brow=dict(dy=-16, w=10, t=3), nose="button", hstyle="geo", hcut="straight", bowk="geo", no_bow=True,
     ),
     "B": dict(
@@ -231,6 +231,8 @@ def eye(pen, S, side, expr, look=(0, 0)):
     parts = []
     if expr == "surprised":
         rx, ry = rx * 1.1, ry * 1.12
+    if kind == "almond":
+        return almond_eye(pen, S, side, expr, x, y, rx, ry, look)
     closed = expr in ("blink",) or (expr == "happy" and kind in ("dot", "clean", "big"))
     if closed:
         if expr == "happy":   # ^ ^
@@ -298,6 +300,57 @@ def eye(pen, S, side, expr, look=(0, 0)):
     parts.append(piece(f"{p}-eye-{sid}-pupil", f"Pupil {sid}", pupil))
     parts.append(piece(f"{p}-eye-{sid}-lid", f"Eyelid {sid}",
                        lid + low + f'<path d="{wd}" fill="none" stroke="{ink}" stroke-width="{f(outline_w)}"/>' + top_lash))
+    return "".join(parts)
+
+
+def almond_eye(pen, S, side, expr, x, y, rx, ry, look):
+    """Almond eye: white, dark brown iris, one highlight, upper lid line with a small wing,
+    two short lashes, thin lower lid, soft crease. Optional beauty mark under the eye."""
+    s, p = side, pen.p
+    sid = "L" if s < 0 else "R"
+    E = S["eye"]
+    ink, lower_c, crease_c = "#2a1b1f", "#8a5a50", "#cf998a"
+    inner, outer = (x - s * rx, y + 1), (x + s * rx, y - 0.6)
+    P = lambda q: f"{f(q[0])},{f(q[1])}"
+    up1, up2 = (x - s * rx * 0.55, y - ry * 1.15), (x + s * rx * 0.45, y - ry * 1.22)
+    lo1, lo2 = (x + s * rx * 0.55, y + ry * 0.95), (x - s * rx * 0.5, y + ry * 0.95)
+    wing = (x + s * (rx + 2.6), y - ry * 0.62)
+    lid = (f"M {P(inner)} C {P(up1)} {P(up2)} {P(outer)} L {P(wing)} "
+           f"C {P((up2[0], up2[1] - 2.0))} {P((up1[0], up1[1] - 1.2))} {P((inner[0] - s * 0.3, inner[1] - 0.6))} Z")
+    lashes = "".join(pen.line(f"M {f(x + s*rx*k)},{f(y - ry*h)} l {f(s*dx)},{f(-dy)}", 1.1, ink)
+                     for k, h, dx, dy in ((0.58, 1.0, 1.8, 2.4), (0.8, 0.82, 2.4, 1.9)))
+    parts = []
+    if expr == "blink":
+        d = f"M {P(inner)} Q {f(x)},{f(y + ry*0.55)} {P(outer)}"
+        parts.append(piece(f"{p}-eye-{sid}-lid", f"Eyelid {sid}",
+                           pen.line(d, 1.8, ink) + pen.line(f"M {P(outer)} l {f(s*2.6)},{f(-1.6)}", 1.4, ink)))
+    else:
+        wd = f"M {P(inner)} C {P(up1)} {P(up2)} {P(outer)} C {P(lo1)} {P(lo2)} {P(inner)} Z"
+        c = nid(p + "e")
+        ir = ry * 0.98 * (0.85 if expr == "surprised" else 1)
+        ix, iy = x + look[0] + s * 0.3, y + 0.7 + look[1]
+        iris = (f'<path d="{ell(ix, iy, ir, ir)}" fill="#5a3829"/>'
+                f'<path d="M {f(ix-ir*0.8)},{f(iy+ir*0.35)} Q {f(ix)},{f(iy+ir*0.9)} {f(ix+ir*0.8)},{f(iy+ir*0.35)} '
+                f'Q {f(ix)},{f(iy+ir*1.3)} {f(ix-ir*0.8)},{f(iy+ir*0.35)} Z" fill="#7a5038"/>'
+                f'<path d="{ell(ix, iy, ir*0.46, ir*0.46)}" fill="#1c110e"/>'
+                f'<circle cx="{f(ix-ir*0.38)}" cy="{f(iy-ir*0.4)}" r="{f(ir*0.24)}" fill="#fff"/>')
+        shut = ""
+        if expr == "annoyed":   # heavy lid
+            shut = (f'<path d="M {f(x-rx-2)},{f(y-ry-3)} L {f(x+rx+2)},{f(y-ry-3)} L {f(x+rx+2)},{f(y-ry*0.15)} '
+                    f'L {f(x-rx-2)},{f(y-ry*0.15)} Z" fill="{S["skin"]}"/>')
+        parts.append(f'<clipPath id="{c}"><path d="{wd}"/></clipPath>')
+        parts.append(piece(f"{p}-eye-{sid}-white", f"Eye white {sid}", f'<path d="{wd}" fill="#fffdfa"/>'))
+        parts.append(piece(f"{p}-eye-{sid}-pupil", f"Iris {sid}", f'<g clip-path="url(#{c})">{iris}{shut}</g>'))
+        low = pen.line(f"M {f(x + s*rx*0.95)},{f(y + 0.3)} C {P((x + s*rx*0.5, y + ry*1.02))} "
+                       f"{P((x - s*rx*0.3, y + ry*1.04))} {f(x - s*rx*0.62)},{f(y + ry*0.78)}", 0.9, lower_c)
+        crease = pen.line(f"M {f(x - s*rx*0.5)},{f(y - ry*1.45)} Q {f(x)},{f(y - ry*1.85)} {f(x + s*rx*0.45)},{f(y - ry*1.6)}",
+                          0.9, crease_c)
+        top = (f'<path d="M {f(x-rx-2)},{f(y-ry*0.15)} L {f(x+rx+2)},{f(y-ry*0.15)}" stroke="{ink}" stroke-width="1.6"/>'
+               if expr == "annoyed" else "")
+        parts.append(piece(f"{p}-eye-{sid}-lid", f"Eyelid {sid}", f'<path d="{lid}" fill="{ink}"/>' + lashes + low + crease + top))
+    if E.get("mole") and s == E["mole"]:
+        parts.append(piece(f"{p}-mole", "Beauty mark",
+                           f'<circle cx="{f(x + s*rx*0.42)}" cy="{f(y + ry + 3.6)}" r="0.72" fill="#3e2a2e"/>'))
     return "".join(parts)
 
 
@@ -399,6 +452,12 @@ def nose(pen, S):
 def cheeks(pen, S):
     dx, dy, rx, ry = S["cheek"]
     h = S["head"]
+    if S.get("cheek_soft"):   # pale pink that fades out at the edge (radial gradient), no hard rim
+        g = nid(pen.p + "ck")
+        out = (f'<radialGradient id="{g}"><stop offset="0" stop-color="#f4a0ab" stop-opacity="0.55"/>'
+               f'<stop offset="0.55" stop-color="#f4a0ab" stop-opacity="0.3"/><stop offset="1" stop-color="#f4a0ab" stop-opacity="0"/></radialGradient>'
+               + "".join(f'<path d="{ell(CX+s*dx, h["cy"]+dy, rx*1.45, ry*1.45)}" fill="url(#{g})"/>' for s in (-1, 1)))
+        return piece(f"{pen.p}-cheeks", "Cheeks", out)
     out = "".join(f'<path d="{ell(CX+s*dx, h["cy"]+dy, rx, ry)}" fill="{BLUSH}" opacity="0.55"/>' for s in (-1, 1))
     if S["title"].startswith("Organic"):
         for s in (-1, 1):
