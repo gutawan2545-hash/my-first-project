@@ -19,6 +19,9 @@ STEPS = {
     5: ("backup/ruoxi_vector_before_A_dot_lashes.py", "กลับไปใช้ตาจุดแบบเดิม + เติมขนตา",
         "แก้จุดเดียว: เอาตาแบบอัลมอนด์ออก กลับไปใช้ตาจุดดำแบบเดิม แล้วเติมขนตาสั้นโค้ง 3 เส้นที่หางตาด้านบน · ยังคงไฝใต้ตาและแก้มชมพูจางจากขั้นที่ 4 · ส่วนอื่นยังเหมือนเดิม",
         "The almond eyes are replaced by the original black dot eyes with three short curved lashes at the outer corners; the beauty mark and soft blush are kept."),
+    6: ("backup/ruoxi_vector_before_A_chibi.py", "สัดส่วนเตี้ยป้อม ประมาณ 3 หัว",
+        "แก้จุดเดียว: สัดส่วนตัวจากราว 4 หัวเป็นราว 3 หัว ตามภาพอ้างอิง หัวขนาดเท่าเดิม ลำตัว แขน และขาสั้นลง ไหล่ เอว แขน และขาอวบขึ้นเล็กน้อย เท้าใหญ่ขึ้นนิดหน่อย · หน้า ผม ตา ขนตา จมูก ปาก แก้ม และชุดยังเหมือนขั้นที่ 5",
+        "The body proportions change from about four heads tall to a short, chubby three heads tall; the head size, face, hair and outfit stay the same."),
 }
 STEP = int(sys.argv[1]) if len(sys.argv) > 1 else max(STEPS)
 BEFORE, TITLE, NOTE, SEARCH = STEPS[STEP]
@@ -27,6 +30,9 @@ old = importlib.util.module_from_spec(spec); spec.loader.exec_module(old)
 
 def svg(m, p, vb):
     inner, _, _ = m.build("A", p)
+    if vb == FACE:   # crop follows wherever the head sits in that version
+        cy = m.OPTIONS["A"]["head"]["cy"]
+        vb = f"60 {cy - 82} 180 180"
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}">{inner}</svg>'
 
 FACE, FULL = "60 70 180 180", "0 0 300 600"
