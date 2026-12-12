@@ -155,7 +155,7 @@ OPTIONS = {
                   thr=15.5, shr=12.5, armr=12.5, foreR=11, elbow=(60, 382), wrist=(63, 424), hand=11.5, neck=(322, 10),
                   torso_r=(20, 8), bulge=2, hem="flat", foot=(40, 21)),
         eye=dict(kind="dot", ex=21, ey=10, rx=5.4, ry=7.6, lashes=3, mole=1), mouth_y=45, mouth_w=14, mouth_kind="laugh", cheek=(31, 27, 9.5, 5.5), cheek_soft=True,
-        brow=dict(dy=-16, w=10, t=3), nose="button", hstyle="geo", hcut="straight", bowk="geo", no_bow=True,
+        brow=dict(dy=-16, w=10, t=3), nose="button", hstyle="geo", hcut="straight", bowk="geo", no_bow=True, ears=True,
     ),
     "B": dict(
         title="Soft Rounded Cartoon",
@@ -804,6 +804,24 @@ def build(key, prefix, expr="neutral", look=(0, 0)):
     # head
     face = piece(f"{p}-face", "Head / face", pen.shape(hp, sk, sksh, sd=(S["sd"][0] + 2, 2)))
     ears = ""
+    ears_front = ""
+    if S.get("ears"):
+        # ears peek out over the side hair (hair tucked behind them), each with a small pearl stud
+        ey_ = h["cy"] + S["eye"]["ey"] + 7
+        ear_svg = ""
+        for s_ in (-1, 1):
+            x0 = CX + s_ * (h["rx"] + 1.5)
+            X = lambda u: f(x0 + s_ * u)
+            d = (f"M {X(-4)},{f(ey_-8)} C {X(2)},{f(ey_-12)} {X(8)},{f(ey_-7)} {X(7.5)},{f(ey_-1)} "
+                 f"C {X(7)},{f(ey_+5)} {X(4)},{f(ey_+9)} {X(0.5)},{f(ey_+9.5)} C {X(-2)},{f(ey_+9.5)} {X(-4)},{f(ey_+7)} {X(-4.5)},{f(ey_+4)} Z")
+            inner = f"M {X(-0.5)},{f(ey_-5)} C {X(3.5)},{f(ey_-6.5)} {X(5)},{f(ey_-2)} {X(3.5)},{f(ey_+1.5)} C {X(2.5)},{f(ey_+3.5)} {X(0.5)},{f(ey_+3)} {X(0)},{f(ey_+5)}"
+            px, py = x0 + s_ * 1.2, ey_ + 9.5
+            pearl = (f'<circle cx="{f(px)}" cy="{f(py)}" r="2.5" fill="#fbf5ec" stroke="#d8c6b2" stroke-width="0.9"/>'
+                     f'<circle cx="{f(px-0.8)}" cy="{f(py-0.8)}" r="0.8" fill="#ffffff"/>')
+            ear_svg += (piece(f"{p}-ear-{'L' if s_ < 0 else 'R'}", f"Ear {'L' if s_ < 0 else 'R'}", pen.shape(d, sk, sksh))
+                    + pen.line(inner, 1.2, sksh)
+                    + piece(f"{p}-earring-{'L' if s_ < 0 else 'R'}", f"Earring {'L' if s_ < 0 else 'R'}", pearl))
+        ears_front = ear_svg
     eyes = rig(f"{p}-eyes", (CX, h["cy"] + S["eye"]["ey"]),
                eye(pen, S, -1, expr, look) + eye(pen, S, 1, expr, look))
     det_f = pen.line(hdet, 1.4, S["hair_sh"] if S["outline"] == "ink" else "#46363f") if hdet else ""
@@ -814,7 +832,7 @@ def build(key, prefix, expr="neutral", look=(0, 0)):
                  f'fill="none" stroke="{"#4d3b45" if S["hstyle"] != "geo" else "#4a3a43"}" stroke-width="{4 if S["hstyle"] != "puff" else 6}" stroke-linecap="round" opacity="0.9"/>')
     front_hair = piece(f"{p}-hair-front", "Front hair", pen.shape(hf, hr, hrsh, extra=det_f + shine))
     head = rig(f"{p}-head", (CX, neckTop),
-               face + ears + cheeks(pen, S) + nose(pen, S) + eyes + brows(pen, S, expr) + mouth(pen, S, expr) + front_hair + bow(pen, S))
+               face + ears + cheeks(pen, S) + nose(pen, S) + eyes + brows(pen, S, expr) + mouth(pen, S, expr) + front_hair + ears_front + bow(pen, S))
     pivots.update({"neck": (CX, neckTop), "waist": waist})
     torso_rig = rig(f"{p}-torso", waist, torso + neck + collar + "".join(arms) + head)
     out.append(torso_rig)

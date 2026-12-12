@@ -22,6 +22,9 @@ STEPS = {
     6: ("backup/ruoxi_vector_before_A_chibi.py", "สัดส่วนเตี้ยป้อม ประมาณ 3 หัว",
         "แก้จุดเดียว: สัดส่วนตัวจากราว 4 หัวเป็นราว 3 หัว ตามภาพอ้างอิง หัวขนาดเท่าเดิม ลำตัว แขน และขาสั้นลง ไหล่ เอว แขน และขาอวบขึ้นเล็กน้อย เท้าใหญ่ขึ้นนิดหน่อย · หน้า ผม ตา ขนตา จมูก ปาก แก้ม และชุดยังเหมือนขั้นที่ 5",
         "The body proportions change from about four heads tall to a short, chubby three heads tall; the head size, face, hair and outfit stay the same."),
+    7: ("backup/ruoxi_vector_before_A_ears.py", "เห็นหู + ต่างหูมุกเม็ดเล็ก",
+        "แก้จุดเดียว: เพิ่มหูทั้งสองข้างให้โผล่ออกมาเหนือผมด้านข้าง (เหมือนทัดผมไว้หลังหู) และใส่ต่างหูมุกเม็ดเล็กที่ติ่งหู · สัดส่วนเตี้ยป้อมจากขั้นที่ 6 ผ่านแล้ว ไม่ได้แก้ · ส่วนอื่นยังเหมือนเดิม",
+        "Ears are added on both sides, peeking out over the hair, each with a small pearl stud earring."),
 }
 STEP = int(sys.argv[1]) if len(sys.argv) > 1 else max(STEPS)
 BEFORE, TITLE, NOTE, SEARCH = STEPS[STEP]
