@@ -16,6 +16,9 @@ STEPS = {
     4: ("backup/ruoxi_vector_before_A_eyes.py", "ตาแบบอัลมอนด์ · ไฝใต้ตา · แก้มชมพูจางแบบไล่เฉด",
         "แก้ 3 จุด: ดวงตาเปลี่ยนเป็นทรงอัลมอนด์ตามภาพอ้างอิงแต่เล็กกว่า มีตาขาว ม่านตาน้ำตาลเข้ม แสงหนึ่งจุด เส้นเปลือกตาบนมีหางตาเล็ก ๆ ขนตาสั้นสองเส้น เส้นตาล่างบาง และชั้นตาจาง ๆ · ไฝเล็กใต้ตาขวา · แก้มเป็นชมพูจางแบบไล่เฉดจางออกที่ขอบ ไม่มีขอบแข็ง · ส่วนอื่นยังเหมือนขั้นที่ 3",
         "The dot eyes become small almond eyes with dark brown irises, a thin winged lid and short lashes, a small beauty mark is added under one eye, and the cheeks become a pale pink blush that fades out at the edges."),
+    5: ("backup/ruoxi_vector_before_A_dot_lashes.py", "กลับไปใช้ตาจุดแบบเดิม + เติมขนตา",
+        "แก้จุดเดียว: เอาตาแบบอัลมอนด์ออก กลับไปใช้ตาจุดดำแบบเดิม แล้วเติมขนตาสั้นโค้ง 3 เส้นที่หางตาด้านบน · ยังคงไฝใต้ตาและแก้มชมพูจางจากขั้นที่ 4 · ส่วนอื่นยังเหมือนเดิม",
+        "The almond eyes are replaced by the original black dot eyes with three short curved lashes at the outer corners; the beauty mark and soft blush are kept."),
 }
 STEP = int(sys.argv[1]) if len(sys.argv) > 1 else max(STEPS)
 BEFORE, TITLE, NOTE, SEARCH = STEPS[STEP]

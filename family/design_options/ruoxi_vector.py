@@ -153,7 +153,7 @@ OPTIONS = {
         body=dict(sy=226, sx=38, hip=326, wx=40, sk0=314, sk1=398, skw0=38, skw1=70, hipx=15, knee=476, ankle=548,
                   thr=12, shr=9, armr=10, foreR=8.5, elbow=(56, 292), wrist=(60, 350), hand=9.5, neck=(212, 9),
                   torso_r=(14, 6), bulge=0, hem="flat", foot=(36, 17)),
-        eye=dict(kind="almond", ex=21, ey=10, rx=9, ry=5.6, mole=1), mouth_y=45, mouth_w=14, mouth_kind="laugh", cheek=(31, 27, 9.5, 5.5), cheek_soft=True,
+        eye=dict(kind="dot", ex=21, ey=10, rx=5.4, ry=7.6, lashes=3, mole=1), mouth_y=45, mouth_w=14, mouth_kind="laugh", cheek=(31, 27, 9.5, 5.5), cheek_soft=True,
         brow=dict(dy=-16, w=10, t=3), nose="button", hstyle="geo", hcut="straight", bowk="geo", no_bow=True,
     ),
     "B": dict(
@@ -258,6 +258,19 @@ def eye(pen, S, side, expr, look=(0, 0)):
         if expr == "annoyed":
             body += pen.line(f"M {f(x-rx*1.3)},{f(yy-ryy*1.05)} L {f(x+rx*1.3)},{f(yy-ryy*1.05)}", 2.4, ink)
         parts.append(piece(f"{p}-eye-{sid}-pupil", f"Eye {sid}", body))
+        n = E.get("lashes", 0)
+        if n and expr != "annoyed":
+            # short curved lashes growing from the upper outer edge of the dot eye
+            ls = ""
+            for i in range(n):
+                a = math.radians(-72 + i * 24)          # angle on the eye outline, outer-top quarter
+                bx, by = x + side * rx * math.cos(a), yy + ryy * math.sin(a)
+                ln = 3.4 - i * 0.4
+                ls += pen.line(f"M {f(bx)},{f(by)} q {f(side*ln*0.35)},{f(-ln*0.75)} {f(side*ln)},{f(-ln*0.85)}", 1.3, ink)
+            parts.append(piece(f"{p}-eye-{sid}-lashes", f"Lashes {sid}", ls))
+        if E.get("mole") and side == E["mole"]:
+            parts.append(piece(f"{p}-mole", "Beauty mark",
+                               f'<circle cx="{f(x + side*rx*0.9)}" cy="{f(y + ry + 4.2)}" r="0.72" fill="#3e2a2e"/>'))
         return "".join(parts)
     # eyes with whites: western / big / lidded
     wd = ell(x, y, rx, ry)
