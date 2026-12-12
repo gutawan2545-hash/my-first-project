@@ -433,6 +433,35 @@ def c_xiaoyu():
     return dict(key='xiaoyu', zh='林小宇', py='Lín Xiǎoyǔ', th='หลิน เสี่ยวอวี่', role='น้องชาย 弟弟 · 9 ปี', kind='m', back=back, head=head, body=body, scale=.7, kidhead=1.3,
                 note='เด็กผู้ชายหน้าตาน่ารัก ผิวขาวอมชมพู ตากลมโตสดใส แก้มนิด ๆ ผมดำสั้นทรงธรรมชาติมีปอยชี้ทะเล้นหนึ่งปอย ยิ้มกว้างซุกซน · เสื้อไหมพรมสีแดงสดลายต้นคริสต์มาสกับตุ๊กตาหิมะ แถบจุดเขียวขาว กางเกงสีครีม ถุงเท้าลายจุดคริสต์มาส')
 
+# ---------------------------------------------------------------- สัดส่วนเตี้ยปุ๊กลุก (ผู้ใช้สั่ง: ตัวเตี้ย อวบ ดูน่ารัก)
+# บีบช่วงขาเฉพาะแนวตั้ง (มือ เสื้อ รองเท้าไม่บิด) ขยายตัวออกข้างนิด ๆ และขยายหัวรอบคอ ฉบับสัดส่วนเดิม family_v2_r3.py
+CHIBI = dict(cut_f=232, cut_m=272, shoe=440, k=.45, k_kid=.55, head=1.36, head_kid=1.16, wide=1.14)
+
+def chibify(c):
+    C = CHIBI; kid = bool(c.get('kidhead'))
+    cut = C['cut_f'] if c['kind'] == 'f' else C['cut_m']
+    if kid: cut = 270
+    k = C['k_kid'] if kid else C['k']
+    d = (C['shoe'] - cut) * (1 - k)
+    cid = c['key'] + 'CH'; b = c['body']
+    clips = (f'<clipPath id="{cid}a"><rect x="-200" y="-300" width="400" height="{cut + 300}"/></clipPath>'
+             f'<clipPath id="{cid}b"><rect x="-200" y="{cut - 2}" width="400" height="{C["shoe"] - cut + 2.5}"/></clipPath>'
+             f'<clipPath id="{cid}c"><rect x="-200" y="{C["shoe"]}" width="400" height="200"/></clipPath>')
+    body = (f'{clips}<g clip-path="url(#{cid}a)">{b}</g>'
+            f'<g transform="translate(0,{cut}) scale(1,{k}) translate(0,{-cut})"><g clip-path="url(#{cid}b)">{b}</g></g>'
+            f'<g transform="translate(0,{-d:.1f})"><g clip-path="url(#{cid}c)">{b}</g></g>')
+    c = dict(c)
+    c['body'] = f'<g transform="scale({C["wide"]},1)">{body}</g>'
+    c['lf'] = {'f': 470, 'm': 488}[c['kind']] - d
+    c['headk'] = C['head_kid'] if kid else C['head']
+    return c
+
+def _chibi(fn):
+    def w(): return chibify(fn())
+    w.__name__ = fn.__name__; return w
+
+FAMILY_TALL = [c_dad, c_mom, c_yuchen, c_ruoxi, c_xiaoyu]
+c_dad, c_mom, c_yuchen, c_ruoxi, c_xiaoyu = [_chibi(f) for f in FAMILY_TALL]
 FAMILY = [c_dad, c_mom, c_yuchen, c_ruoxi, c_xiaoyu]
 
 # ================================================================ แมวเดลต้า 德尔塔: แมวส้มลายสลิด หูตั้ง หางยาวลายปล้อง

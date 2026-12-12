@@ -24,11 +24,11 @@ def person(fn, expr, x, feet, S, suf):
     if expr:
         c['back'], c['head'] = X.head_expr(c['key'], expr)
     head, back = c['head'], c['back']
-    k = c.get('kidhead')
-    if k:
+    k = (c.get('kidhead') or 1) * c.get('headk', 1)
+    if k != 1:
         head = f'<g transform="translate(0,46) scale({k}) translate(0,-46)">{head}</g>'
         back = f'<g transform="translate(0,46) scale({k}) translate(0,-46)">{back}</g>' if back else ''
-    s = S * c['scale']; lf = {'f': 470, 'm': 488}[c['kind']]
+    s = S * c['scale']; lf = c.get('lf', {'f': 470, 'm': 488}[c['kind']])
     body = f'<g filter="url(#clRim_room)">{back}{c["body"]}{head}</g>'
     return CL.contact_shadow(x, feet, s * 1.4) + f'<g transform="translate({x},{feet - lf * s:.1f}) scale({s:.3f})">{uniq(body, suf)}</g>'
 
@@ -189,13 +189,13 @@ def dust():
             out.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{random.uniform(3, 5):.1f}" fill="#fff2dc" opacity="{random.uniform(.12, .25):.2f}" filter="url(#scBlur2)"/>')
     return '<g>' + ''.join(out) + '</g>'
 
-FEET = 846; S = 1.0
-cast = (person(F.c_dad, 'base', 680, FEET - 18, S * .97, '_dad') +
-        person(F.c_yuchen, 'sly', 1120, FEET - 16, S * .97, '_yc') +
-        person(F.c_mom, 'base', 825, FEET - 6, S * .99, '_ma') +
-        person(F.c_ruoxi, 'base', 980, FEET + 4, S, '_rx') +
-        person(F.c_xiaoyu, 'happy', 610, FEET + 22, S * .96, '_xy'))
-cat = f'{CL.contact_shadow(520, 872, .9, 40)}<g transform="translate(518,{872 - 125 * .55:.0f}) scale(-.55,.55)">{F.delta_sit()}</g>'
+FEET = 846; S = 1.14
+cast = (person(F.c_dad, 'base', 650, FEET - 18, S * .97, '_dad') +
+        person(F.c_yuchen, 'sly', 1170, FEET - 16, S * .97, '_yc') +
+        person(F.c_mom, 'base', 815, FEET - 6, S * .99, '_ma') +
+        person(F.c_ruoxi, 'base', 990, FEET + 4, S, '_rx') +
+        person(F.c_xiaoyu, 'happy', 540, FEET + 22, S * .96, '_xy'))
+cat = f'{CL.contact_shadow(182, 884, .9, 40)}<g transform="translate(180,{884 - 125 * .55:.0f}) scale(-.55,.55)">{F.delta_sit()}</g>'
 
 svg = (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="ครอบครัวหลินกับแมวเดลต้าหน้าต้นคริสต์มาส">'
        f'<defs>{WRAP_DEFS}</defs>'
@@ -224,7 +224,7 @@ ul {{ margin:0; padding-left:1.2em; color:var(--muted); line-height:1.75; max-wi
 <h1>F · ครอบครัวหลินหน้าต้นคริสต์มาส<span>ห้องนั่งเล่นบ้านในไทย คืนวันคริสต์มาส · 16:9 · แสงหลักจากไฟต้นคริสต์มาสฝั่งซ้าย แสงรองจากโคมตั้งพื้น หน้าต่างเป็นฟ้ากลางคืนสีคราม</span></h1>
 {svg}
 <ul>
-<li><b>ตำแหน่งคน</b> ซ้ายไปขวา: น้องชาย (หน้าสุด ใกล้กองของขวัญ) · คุณพ่อ · คุณแม่ · รั่วซี (กลางภาพ) · พี่ชาย (ยิ้มเจ้าเล่ห์) · เดลต้านั่งข้างกองของขวัญ</li>
+<li><b>ตำแหน่งคน</b> ซ้ายไปขวา: น้องชาย (หน้าสุด ใกล้กองของขวัญ) · คุณพ่อ · คุณแม่ · รั่วซี (กลางภาพ) · พี่ชาย (ยิ้มเจ้าเล่ห์) · เดลต้านั่งหน้ากองของขวัญฝั่งซ้าย</li>
 <li><b>กองของขวัญใต้ต้นไม้</b> ซ้ายไปขวา: กล่อง 3 เขียวลายเกล็ดหิมะใหญ่สุด มีกล่อง 1 แดงแบนขนาดกล่องมือถือ ริบบิ้นทอง วางซ้อนบน · กล่อง 4 น้ำเงินลายดาวทรงสูง · กล่อง 2 ชมพูลายจุดเล็ก · ด้านหน้า กล่อง 5 กระดาษคราฟต์หนัก ริบบิ้นแดง</li>
 <li><b>ห้อง</b> หน้าต่างบานไม้ มองเห็นต้นมะพร้าวกับหลังคาบ้านข้าง ๆ · โซฟาผ้าเทาครีม หมอนแดงเขียว · ผนังบัว · กรอบรูปครอบครัว · นาฬิกาแขวน · ไฟประดับพาดผนัง · ต้นมอนสเตอร่า · พรมแดงขอบทอง · พื้นไม้ปาร์เก้</li>
 <li>โทนช่อง: ห้องน้ำตาลอมม่วง แสงอุ่นขาวพีช ไม่ออกเหลือง · ฉากหลังเบาเบลอ · เม็ดเกรน · ฝุ่นในลำแสง · เงาตกเยื้องขวาล่าง · แสงขอบส้มทองที่ตัวละครฝั่งต้นไม้</li>

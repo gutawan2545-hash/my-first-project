@@ -12,8 +12,8 @@ def uniq(svg, suf):
 
 def assemble(c):
     head, back = c['head'], c['back']
-    k = c.get('kidhead')
-    if k:
+    k = (c.get('kidhead') or 1) * c.get('headk', 1)
+    if k != 1:
         head = f'<g transform="translate(0,46) scale({k}) translate(0,-46)">{head}</g>'
         back = f'<g transform="translate(0,46) scale({k}) translate(0,-46)">{back}</g>' if back else ''
     return f'<g filter="url(#clRim_sheet)">{back}{c["body"]}{head}</g>'
@@ -26,10 +26,12 @@ DEFS = CL.defs({'sheet': LIGHT}) + f'<svg width="0" height="0" style="position:a
 
 def face_panel(c, suf, big=False):
     vb = '-62 -88 124 150' if not c.get('kidhead') else '-66 -98 132 160'
-    return f'<svg viewBox="{vb}" role="img" aria-label="หน้า{c["zh"]}"><rect x="-70" y="-110" width="140" height="190" fill="{BG}"/>{uniq(assemble(c), suf)}</svg>'
+    hk = 1 / c.get('headk', 1)   # หัวขนาดเท่าเดิมในกรอบหน้า
+    return (f'<svg viewBox="{vb}" role="img" aria-label="หน้า{c["zh"]}"><rect x="-70" y="-110" width="140" height="190" fill="{BG}"/>'
+            f'<g transform="translate(0,46) scale({hk:.3f}) translate(0,-46)">{uniq(assemble(c), suf)}</g></svg>')
 
 def full_panel(c, suf):
-    s = 1.42 * c['scale']; lf = LF[c['kind']]
+    s = 1.42 * c['scale']; lf = c.get('lf', LF[c['kind']])
     return (f'<svg viewBox="0 0 360 820" role="img" aria-label="{c["zh"]} เต็มตัว"><rect width="360" height="820" fill="{BG}"/><rect y="745" width="360" height="75" fill="{FLOOR}"/>'
             f'<ellipse cx="180" cy="747" rx="{80 * c["scale"]:.0f}" ry="9" fill="#0e1118"/><g transform="translate(180,{745 - lf * s:.1f}) scale({s:.3f})">{uniq(assemble(c), suf)}</g></svg>')
 
@@ -38,7 +40,7 @@ def lineup():
     xs = {'dad': 200, 'mom': 450, 'yuchen': 720, 'ruoxi': 990, 'xiaoyu': 1240}
     g = ''
     for c in CH:
-        s = S * c['scale']; lf = LF[c['kind']]
+        s = S * c['scale']; lf = c.get('lf', LF[c['kind']])
         g += f'<g transform="translate({xs[c["key"]]},{FEET - lf * s:.1f}) scale({s:.3f})">{uniq(assemble(c), "_L")}</g>'
         g += f'<text x="{xs[c["key"]]}" y="868" text-anchor="middle" class="lbl">{c["zh"]} · {c["th"]}</text>'
     g += f'<g transform="translate(1440,{FEET - 125 * .62:.0f}) scale(.62)">{F.delta_sit()}</g><text x="1440" y="868" text-anchor="middle" class="lbl">德尔塔 · เดลต้า</text>'
@@ -47,7 +49,7 @@ def lineup():
             f'{guides}{g}</svg>')
 
 def costume(c, suf, y0, h):
-    s = 1.42 * c['scale']; lf = LF[c['kind']]
+    s = 1.42 * c['scale']; lf = c.get('lf', LF[c['kind']])
     return (f'<svg viewBox="80 {y0} 200 {h}" role="img" aria-label="ลายเสื้อ {c["zh"]}"><rect x="0" y="0" width="360" height="820" fill="{BG}"/>'
             f'<g transform="translate(180,{745 - lf * s:.1f}) scale({s:.3f})">{uniq(assemble(c), suf)}</g></svg>')
 
