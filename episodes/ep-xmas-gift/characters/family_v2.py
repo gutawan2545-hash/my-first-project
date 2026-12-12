@@ -94,7 +94,7 @@ def eye_pair(cid, iris_c, iris_d, *, r=5.1, size=1.0, lift=0.0, lashes_up=4, las
     right = left
     o.append(left)
     o.append(f'<g transform="scale(-1,1)">{right}</g>')
-    return ''.join(o)
+    return f'<g transform="translate(0,-1.5) scale(.9,.82) translate(0,1.5)">' + ''.join(o) + '</g>'
 
 def brows(col, *, inner=-11.6, outer=-12.8, arch=2.2, t=1.9, male=False, x0=-23, x1=-5.6):
     th = t * (1.35 if male else 1)
@@ -218,8 +218,12 @@ RX_DEFS = (f'<clipPath id="rx2face"><path d="{_B2.FACE}"/></clipPath><clipPath i
 RX_BOW = ('<g transform="translate(25,-50) rotate(18)"><path d="M 0,0 C -10,-8 -12,6 0,2 C 12,6 10,-8 0,0 Z" fill="#b8263a"/>'
           '<path d="M 0,0 C -10,-8 -11,-1 -6,1 Z" fill="#d8404e"/><circle r="2.2" fill="#8e1a2c"/><path d="M -1,2 L -4,10 M 1,2 L 4,9" stroke="#b8263a" stroke-width="1.6"/></g>')
 
+def _small_eyes(h):   # ย่อส่วนตา (อายแชโดว์ ชั้นตา ตา ขนตา ขอบตาล่าง) ของหน้าเจ้าสาวรอบ 2
+    i = h.index('<path d="M -21.4,-3 C'); j = h.index('<!-- beauty mark')
+    return h[:i] + '<g transform="translate(0,-1.5) scale(.9,.82) translate(0,1.5)">' + h[i:j] + '</g>' + h[j:]
+
 def head_ruoxi(expr='smile'):
-    head = _HH.replace('b2face', 'rx2face').replace('b2eyeL', 'rx2eyeL').replace('b2eyeR', 'rx2eyeR') + RX_BOW
+    head = _small_eyes(_HH).replace('b2face', 'rx2face').replace('b2eyeL', 'rx2eyeL').replace('b2eyeR', 'rx2eyeR') + RX_BOW
     return f'<g>{_HB}</g>', f'<g>{head}</g>'
 
 def head_ruoxi_old(expr='smile'):
