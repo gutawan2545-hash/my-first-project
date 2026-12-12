@@ -153,8 +153,8 @@ OPTIONS = {
         body=dict(sy=226, sx=38, hip=326, wx=40, sk0=314, sk1=398, skw0=38, skw1=70, hipx=15, knee=476, ankle=548,
                   thr=12, shr=9, armr=10, foreR=8.5, elbow=(56, 292), wrist=(60, 350), hand=9.5, neck=(212, 9),
                   torso_r=(14, 6), bulge=0, hem="flat", foot=(36, 17)),
-        eye=dict(kind="dot", ex=21, ey=10, rx=5.4, ry=7.6), mouth_y=37, mouth_w=9, cheek=(33, 28, 9.5, 5.5),
-        brow=dict(dy=-16, w=10, t=3), nose=None, hstyle="geo", hcut="straight", bowk="geo",
+        eye=dict(kind="dot", ex=21, ey=10, rx=5.4, ry=7.6), mouth_y=45, mouth_w=14, mouth_kind="laugh", cheek=(33, 28, 9.5, 5.5),
+        brow=dict(dy=-16, w=10, t=3), nose="button", hstyle="geo", hcut="straight", bowk="geo", no_bow=True,
     ),
     "B": dict(
         title="Soft Rounded Cartoon",
@@ -329,6 +329,21 @@ def mouth(pen, S, expr):
     x, y = CX + 1, h["cy"] + S["mouth_y"]
     w = S["mouth_w"]
     ink = S["ink"] if S["outline"] == "ink" else "#4a2730"
+    if S.get("mouth_kind") == "laugh" and expr in ("neutral", "happy", "blink"):
+        # wide open laugh: soft top edge, deep rounded bottom, upper teeth and tongue as flat shapes
+        hh = w * 1.1
+        d = (f"M {f(x-w)},{f(y-1.5)} Q {f(x)},{f(y+2.5)} {f(x+w)},{f(y-1.5)} "
+             f"C {f(x+w*1.02)},{f(y+hh*0.72)} {f(x+w*0.55)},{f(y+hh)} {f(x)},{f(y+hh)} "
+             f"C {f(x-w*0.55)},{f(y+hh)} {f(x-w*1.02)},{f(y+hh*0.72)} {f(x-w)},{f(y-1.5)} Z")
+        teeth = (f"M {f(x-w-2)},{f(y-4)} L {f(x+w+2)},{f(y-4)} L {f(x+w+2)},{f(y+1.5)} "
+                 f"Q {f(x)},{f(y+6.5)} {f(x-w-2)},{f(y+1.5)} Z")
+        tongue = (f"M {f(x-w*0.72)},{f(y+hh+2)} C {f(x-w*0.6)},{f(y+hh*0.58)} {f(x-w*0.12)},{f(y+hh*0.52)} {f(x)},{f(y+hh*0.62)} "
+                  f"C {f(x+w*0.12)},{f(y+hh*0.52)} {f(x+w*0.6)},{f(y+hh*0.58)} {f(x+w*0.72)},{f(y+hh+2)} Z")
+        c = nid(pen.p + "m")
+        body = (f'<path d="{d}" fill="#5c1a2b"/><clipPath id="{c}"><path d="{d}"/></clipPath><g clip-path="url(#{c})">'
+                f'<path d="{tongue}" fill="#d9607c"/><path d="{teeth}" fill="#fffaf5"/></g>'
+                f'<path d="{d}" fill="none" stroke="{ink}" stroke-width="1.6" stroke-linejoin="round"/>')
+        return piece(f"{pen.p}-mouth", "Mouth", body)
     if expr in ("neutral", "blink"):
         body = pen.line(f"M {f(x-w)},{f(y)} Q {f(x)},{f(y+w*0.55)} {f(x+w)},{f(y)}", max(S["sw"] * 0.8, 2), ink)
     elif expr == "happy":
@@ -359,7 +374,18 @@ def nose(pen, S):
     k = S["nose"]
     if not k:
         return ""
-    if k == "dot":
+    if k == "button":
+        # round rosy button nose: flat base, darker lower half, tiny light spot (two tones + highlight, no gloss)
+        y += 3
+        d = (f"M {f(x)},{f(y-5.5)} C {f(x+4.5)},{f(y-5.5)} {f(x+7.5)},{f(y-1.5)} {f(x+7.5)},{f(y+1.5)} "
+             f"C {f(x+7.5)},{f(y+5)} {f(x+4)},{f(y+6)} {f(x)},{f(y+6)} C {f(x-4)},{f(y+6)} {f(x-7.5)},{f(y+5)} {f(x-7.5)},{f(y+1.5)} "
+             f"C {f(x-7.5)},{f(y-1.5)} {f(x-4.5)},{f(y-5.5)} {f(x)},{f(y-5.5)} Z")
+        lower = (f"M {f(x-7.4)},{f(y+2)} C {f(x-4)},{f(y+3.6)} {f(x+4)},{f(y+3.6)} {f(x+7.4)},{f(y+2)} "
+                 f"C {f(x+7)},{f(y+5.2)} {f(x+4)},{f(y+6)} {f(x)},{f(y+6)} C {f(x-4)},{f(y+6)} {f(x-7)},{f(y+5.2)} {f(x-7.4)},{f(y+2)} Z")
+        b = (f'<path d="{d}" fill="#f0a191"/><path d="{lower}" fill="#df877a"/>'
+             f'<path d="{ell(x-2.8, y-1.6, 1.8, 1.2)}" fill="#fbcabd"/>'
+             f'<path d="{d}" fill="none" stroke="#d9786c" stroke-width="1.1"/>')
+    elif k == "dot":
         b = f'<path d="{ell(x, y, 3.2, 2.2)}" fill="{S["skin_sh"]}"/>'
     elif k == "hook":
         b = pen.line(f"M {f(x-1)},{f(y-5)} C {f(x+5)},{f(y-1)} {f(x+5)},{f(y+4)} {f(x)},{f(y+4)}", 1.9, ink)
@@ -513,6 +539,8 @@ def hair_paths(S):
 
 
 def bow(pen, S):
+    if S.get("no_bow"):
+        return ""
     h = S["head"]
     bx, by = CX - h.get("hair_rx", h["rx"]) * 0.62, h["cy"] - h["top"] * 0.92
     k = S["bowk"]

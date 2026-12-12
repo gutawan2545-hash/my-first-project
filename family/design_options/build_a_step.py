@@ -10,6 +10,9 @@ STEPS = {
     2: ("backup/ruoxi_vector_before_A_straight.py", "ทรงผมตรงยาว แสกกลาง",
         "แก้จุดเดียว: เปลี่ยนจากผมหน้าม้าเป็นผมยาวตรงแสกกลาง เปิดหน้าผาก ไรผมโค้งลงขมับ ปอยหน้าทิ้งตรงกรอบหน้าและยาวลงมาถึงเอวด้านหน้าไหล่ ตามทรงผมในภาพอ้างอิง · หน้า ตา ปาก แก้ม โบว์ และชุดยังเหมือนขั้นที่ 1",
         "A simple flat cartoon girl's straight bangs are replaced by long straight centre-parted hair with an open forehead and face-framing curtains to the waist."),
+    3: ("backup/ruoxi_vector_before_A_nose_mouth.py", "เอาโบว์ออก · จมูกกลมสีแดงระเรื่อ · ปากหัวเราะอ้าปาก",
+        "แก้ 3 จุด: เอาโบว์สีแดงออก · จมูกเปลี่ยนเป็นจมูกกลมสีชมพูอมแดง ครึ่งล่างเข้มกว่าเล็กน้อยและมีจุดแสงเล็ก ๆ · ปากขยับลงมาและเป็นปากหัวเราะอ้ากว้าง มีฟันบน ช่องปาก และลิ้น · หน้า ตา คิ้ว แก้ม ผม และชุดยังเหมือนขั้นที่ 2",
+        "The red bow is removed, the nose becomes a round rosy button nose, and the mouth is moved lower into a wide open laugh with teeth and tongue."),
 }
 STEP = int(sys.argv[1]) if len(sys.argv) > 1 else max(STEPS)
 BEFORE, TITLE, NOTE, SEARCH = STEPS[STEP]
