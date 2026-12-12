@@ -6,7 +6,11 @@ import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'ep-wedding-ring', 'characters'))
 import supporting as SP
-from supporting import fhead, mhead, fbody, mbody, SK_WARM, SK_FAIR, SK_MALE, SK_MALE_T, ear_stud, necklace, bracelet, watch_m
+from supporting import fhead, mhead, fbody, mbody, ear_stud, necklace, bracelet, watch_m
+# ผู้ใช้สั่ง: ทุกคนผิวขาวขึ้น หน้าสวยหล่อขึ้น (ฉบับก่อน family_r1.py)
+SK_F = ('#fdeadf', '#f3d0bd', '#e0ad98', '#fff6f0')      # หญิง ขาวอมชมพู
+SK_M = ('#fae4d4', '#edcab4', '#d6a891', '#fff3ea')      # ชาย ขาวอมพีช
+SK_W = SK_F; SK_FAIR = SK_F; SK_WARM = SK_F; SK_MALE = SK_M; SK_MALE_T = SK_M
 
 # ---------------------------------------------------------------- ทรงผมใหม่ของครอบครัวนี้
 def hair_ponytail_bangs(c, cl, cd, tie='#c8323f'):
@@ -49,7 +53,7 @@ def mhair_kid(c, cl):
             f'<path d="M -2,-62 C -6,-74 4,-78 6,-70 C 8,-76 16,-72 10,-62 Z" fill="{c}"/>'
             f'<path d="M -24,-48 C -14,-56 -2,-58 8,-57 C -2,-53 -12,-48 -18,-40 Z" fill="{cl}"/>')
 
-GLASSES_DAD = ('<g fill="none" stroke="#2a2630" stroke-width="2"><rect x="-23" y="-8" width="17" height="11" rx="2.5"/><rect x="6" y="-8" width="17" height="11" rx="2.5"/>'
+GLASSES_DAD = ('<g fill="none" stroke="#a8aeb8" stroke-width="1.4"><rect x="-23" y="-8" width="17" height="11" rx="2.5"/><rect x="6" y="-8" width="17" height="11" rx="2.5"/>'
                '<path d="M -6,-4 L 6,-4 M -23,-4 L -31,-6 M 23,-4 L 31,-6"/></g><path d="M -21,-6 L -14,-6 L -19,1 Z M 8,-6 L 15,-6 L 10,1 Z" fill="#ffffff" opacity=".25"/>')
 MUSTACHE = '<path d="M -10,17 C -6,14 -2,15 0,17 C 2,15 6,14 10,17 C 7,19 3,19 0,18 C -3,19 -7,19 -10,17 Z" fill="#2a2228"/>'
 SMIRK = '<path d="M -6,23.6 Q 0,25 6,22.4 L 8.4,20.2" fill="none" stroke="#a05a50" stroke-width="1.7" stroke-linecap="round"/>'
@@ -62,42 +66,42 @@ def snowflakes(y0, y1, col='#f4efe6'):
 # ---------------------------------------------------------------- ตัวละคร
 def c_xiaoyue():
     hb, hf = hair_ponytail_bangs('#22161a', '#5a3e3a', '#120a0e')
-    back, head = fhead('xyf', SK_WARM, 'oval', dict(iris='#4a2a1e', wing=2.4, lashes=3, r=5.0), dict(inner=-12.8, outer=-13.4, arch=1.8, t=2.0),
-                       'grin', '#d9707c', (hb, hf), blush_op=.55, extra=ear_stud('#ffd7de'))
+    back, head = fhead('xyf', SK_WARM, 'oval', dict(iris='#3e2218', wing=3.4, lashes=3, smoky='#e0a8b0', lift=.4, r=4.9), dict(inner=-12.6, outer=-13.6, arch=1.9, t=1.9),
+                       'small', '#e0707e', (hb, hf), blush_op=.5, extra=ear_stud('#ffd7de'))
     knit = snowflakes(76, 150) + '<path d="M -48,150 L 48,150 L 48,158 L -48,158 Z" fill="#c8323f"/><path d="M -48,64 L 48,64" stroke="#c8323f" stroke-width="3"/>'
     body = fbody(SK_WARM, ('#efe4d4', '#fbf4ea', '#d8c8b2'), ('#a8323e', '#c44a56', '#7e2230'), hem=330, flare=40, neckline='high', sleeves='long',
                  sleeve_col=('#efe4d4', '#fbf4ea', '#d8c8b2'), shoes='#3a2a2c', extra=knit + necklace(pendant=True))
-    return 'เสี่ยวเยว่ 小月', 'ลูกสาว 24 ปี ชอบของสวยงาม เครื่องสำอาง และอุปกรณ์อิเล็กทรอนิกส์ หางม้าสูงยางรัดแดง หน้าม้าซีทรู ตาโตสีหน้าชัด เสื้อไหมพรมสีครีมลายเกล็ดหิมะขอบแดง กระโปรงแดงเข้มยาวเหนือเข่า สร้อยจี้เล็ก', 'f', back, head, body, 1.0
+    return 'เสี่ยวเยว่ 小月', 'ลูกสาว 24 ปี ชอบของสวยงาม เครื่องสำอาง และอุปกรณ์อิเล็กทรอนิกส์ หางม้าสูงยางรัดแดง หน้าม้าซีทรู ผิวขาวอมชมพู ตาหวานคมมีอายแชโดว์ชมพูบาง ๆ ขนตางอน ปากเล็กฉ่ำ สีหน้าชัด เสื้อไหมพรมสีครีมลายเกล็ดหิมะขอบแดง กระโปรงแดงเข้มยาวเหนือเข่า สร้อยจี้เล็ก', 'f', back, head, body, 1.0
 
 def c_mom():
     hb, hf = hair_short_bob('#2a2024', '#4e4048', '#1a1216')
-    back, head = fhead('maf', SK_WARM, 'mature', dict(iris='#3e2418', h=.92, wing=1.6, lashes=1, under=True, r=4.5), dict(inner=-11.8, outer=-12.6, arch=1.5, t=1.9),
-                       'polite', '#b8606c', (hb, hf), blush_op=.35, extra=ear_stud())
+    back, head = fhead('maf', SK_WARM, 'mature', dict(iris='#3e2418', wing=2.6, lashes=2, smoky='#d8a8a8', r=4.7), dict(inner=-12, outer=-12.8, arch=1.7, t=1.8),
+                       'small', '#d06c7c', (hb, hf), blush_op=.35, extra=ear_stud())
     apron = ('<path d="M -30,150 L 30,150 L 38,330 L -38,330 Z" fill="#f2e8da"/><path d="M -30,150 L -20,150 L -28,330 L -38,330 Z" fill="#fffaf2"/>'
              '<rect x="-14" y="214" width="28" height="22" rx="3" fill="#e2d4c0"/><path d="M -30,150 L 30,150" stroke="#c8323f" stroke-width="4"/>'
              '<path d="M -22,80 L -30,150 M 22,80 L 30,150" stroke="#f2e8da" stroke-width="4"/>')
     body = fbody(SK_WARM, ('#7a2e3c', '#94404e', '#5a2030'), ('#3a3f5a', '#4e546e', '#2a2e44'), hem=440, flare=36, neckline='high', sleeves='three',
                  sleeve_col=('#7a2e3c', '#94404e', '#5a2030'), extra=apron + bracelet(-45.5, 172))
-    return 'คุณแม่ 妈妈', 'ราว 50 ใจดี ดูแลบ้าน ชอบของใช้ได้จริง เป็นคนจัดกิจกรรมจับฉลาก ผมบ็อบสั้นแสกข้าง ยิ้มอบอุ่น เสื้อแขนสามส่วนสีแดงไวน์ กระโปรงยาวสีกรมเทา ผ้ากันเปื้อนสีครีมขอบแดง', 'f', back, head, body, 1.0
+    return 'คุณแม่ 妈妈', 'ราว 50 ใจดี ดูแลบ้าน ชอบของใช้ได้จริง เป็นคนจัดกิจกรรมจับฉลาก หน้าสวยอ่อนกว่าวัย ผิวขาว ผมบ็อบสั้นแสกข้าง ยิ้มอบอุ่น ปากเล็ก เสื้อแขนสามส่วนสีแดงไวน์ กระโปรงยาวสีกรมเทา ผ้ากันเปื้อนสีครีมขอบแดง', 'f', back, head, body, 1.0
 
 def c_dad():
     hf = mhair_dad('#24202a', '#9a94a0')
-    back, head = mhead('bam', SK_MALE_T, 'square', dict(iris='#2a1a16', wing=0, lashes=0, crease=True, heavy=.25, r=4.2), dict(inner=-11.2, outer=-12.8, t=2.8),
-                       'm_stern', hf, extra=MUSTACHE + GLASSES_DAD)
+    back, head = mhead('bam', SK_MALE_T, 'normal', dict(iris='#2a1a16', wing=0, lashes=0, crease=True, r=4.4), dict(inner=-11.6, outer=-13.2, t=2.6),
+                       'm_smile', hf, extra=GLASSES_DAD)
     sweater = snowflakes(80, 200, '#e8e2d2') + '<path d="M -50,210 L 50,210 L 50,222 L -50,222 Z" fill="#c8323f"/>'
     body = mbody(SK_MALE_T, ('#4a4238', '#5e5446', '#352f28'), ('#2e5a48', '#3e7058', '#204236'), shirt='#efe8dc', lapels=False, shoes='#2a2420',
                  extra=sweater + watch_m())
-    return 'คุณพ่อ 爸爸', 'ราว 52 ชอบเครื่องมือช่างและซ่อมบ้าน จริงจังแต่ตลกโดยธรรมชาติ ผมสั้นหวีข้างจอนเทา แว่นกรอบเหลี่ยมสีเข้ม หนวดบาง เสื้อไหมพรมสีเขียวสนลายเกล็ดหิมะ กางเกงสีน้ำตาลกากี นาฬิกา อยากได้สว่านไฟฟ้า', 'm', back, head, body, 1.0
+    return 'คุณพ่อ 爸爸', 'ราว 52 ชอบเครื่องมือช่างและซ่อมบ้าน จริงจังแต่ตลกโดยธรรมชาติ หน้าหล่อแบบผู้ใหญ่ ผิวขาว ผมสั้นหวีข้างจอนเทา แว่นกรอบเหลี่ยมบางสีเงิน เสื้อไหมพรมสีเขียวสนลายเกล็ดหิมะ กางเกงสีน้ำตาลกากี นาฬิกา อยากได้สว่านไฟฟ้า', 'm', back, head, body, 1.0
 
 def c_gege():
     hf = mhair_messy('#1a161e', '#3e3846', '#0e0c12')
-    back, head = mhead('gem', SK_MALE, 'normal', dict(iris='#2e1c16', wing=0, lashes=0, crease=False, r=4.2, lift=.6), dict(inner=-12.8, outer=-11.6, t=2.4),
+    back, head = mhead('gem', SK_MALE, 'normal', dict(iris='#2a1814', wing=.8, lashes=0, crease=True, r=4.5, lift=.6), dict(inner=-12.4, outer=-12.8, t=2.6),
                        'none', hf, extra=SMIRK + ANTLERS)
     hood = ('<path d="M -30,48 C -40,40 -40,60 -24,66 L 24,66 C 40,60 40,40 30,48 C 20,56 -20,56 -30,48 Z" fill="#1e3a5a"/>'
             '<path d="M -6,60 L -8,110 M 6,60 L 8,110" stroke="#e8e2d2" stroke-width="2"/><circle cx="-8" cy="112" r="2.4" fill="#e8e2d2"/><circle cx="8" cy="112" r="2.4" fill="#e8e2d2"/>'
             '<rect x="-30" y="160" width="60" height="34" rx="6" fill="#244668"/>')
     body = mbody(SK_MALE, ('#2e3240', '#3e4456', '#20232e'), ('#2a4d72', '#3a6290', '#1c3654'), shirt='#2a4d72', lapels=False, shoes='#e8e6e2', extra=hood)
-    return 'พี่ชาย 哥哥', 'ราว 27 ชอบแกล้งคนในบ้าน ยิ้มมุมปากข้างเดียว ผมยุ่งปอยชี้ออกข้าง ใส่ที่คาดผมเขากวางเรนเดียร์ ฮู้ดดี้สีน้ำเงิน กางเกงยีนส์สีเข้ม รองเท้าผ้าใบขาว เป็นคนเอาสบู่ใส่กล่องมือถือ', 'm', back, head, body, 1.0
+    return 'พี่ชาย 哥哥', 'ราว 27 ชอบแกล้งคนในบ้าน หน้าหล่อ ผิวขาว ตาสองชั้น ยิ้มมุมปากข้างเดียว ผมยุ่งปอยชี้ออกข้าง ใส่ที่คาดผมเขากวางเรนเดียร์ ฮู้ดดี้สีน้ำเงิน กางเกงยีนส์สีเข้ม รองเท้าผ้าใบขาว เป็นคนเอาสบู่ใส่กล่องมือถือ', 'm', back, head, body, 1.0
 
 def c_didi():
     hf = mhair_kid('#1c1820', '#403a48')
