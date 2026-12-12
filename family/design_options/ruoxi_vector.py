@@ -154,7 +154,7 @@ OPTIONS = {
                   thr=12, shr=9, armr=10, foreR=8.5, elbow=(56, 292), wrist=(60, 350), hand=9.5, neck=(212, 9),
                   torso_r=(14, 6), bulge=0, hem="flat", foot=(36, 17)),
         eye=dict(kind="dot", ex=21, ey=10, rx=5.4, ry=7.6), mouth_y=37, mouth_w=9, cheek=(33, 28, 9.5, 5.5),
-        brow=dict(dy=-16, w=10, t=3), nose=None, hstyle="geo", bowk="geo",
+        brow=dict(dy=-16, w=10, t=3), nose=None, hstyle="geo", hcut="straight", bowk="geo",
     ),
     "B": dict(
         title="Soft Rounded Cartoon",
@@ -388,8 +388,32 @@ def hair_paths(S):
     """Returns (back, front, details_front, details_back) path data for the option's hairstyle."""
     h = S["head"]; B = S["body"]
     cx, cy, rx, top, bot = CX, h["cy"], h.get("hair_rx", h["rx"]), h["top"], h["bot"]
-    kind = S["hstyle"]
+    kind = S.get("hcut", S["hstyle"])
     hip = B["hip"]
+    if kind == "straight":
+        # Long straight hair, centre part, open forehead: curtains frame the face and fall over the shoulders.
+        fr = h["rx"]
+        R = fr + 10                     # crown radius (hugs the head)
+        yb = hip + 2                    # length: about the waist
+        back = (f"M {f(cx-R)},{f(cy)} A {f(R)} {f(R)} 0 0 1 {f(cx+R)},{f(cy)} "
+                f"L {f(cx+R+4)},{f(yb-8)} L {f(cx+R+1)},{f(yb)} L {f(cx-R-1)},{f(yb)} L {f(cx-R-4)},{f(yb-8)} Z")
+        top_y = cy - top - 7            # top of the hair at the parting
+        part = cy - top * 0.74          # where the parting meets the forehead
+        temple = cy - top * 0.2
+        jaw = cy + bot * 0.62
+        end = hip - 10
+        front = ""
+        for s in (1, -1):
+            o = R - 1                   # outer edge
+            i1 = fr - 7                 # inner edge over the cheek
+            i2 = fr - 13                # inner edge below the chin (falls in front of the shoulder)
+            front += (f"M {f(cx + s*1)},{f(top_y)} A {f(o)} {f(o)} 0 0 {1 if s > 0 else 0} {f(cx + s*o)},{f(cy)} "
+                      f"L {f(cx + s*(o+3))},{f(end-6)} L {f(cx + s*(o+1))},{f(end+4)} L {f(cx + s*i2)},{f(end)} "
+                      f"L {f(cx + s*i2)},{f(jaw+14)} C {f(cx + s*i2)},{f(jaw)} {f(cx + s*i1)},{f(jaw-6)} {f(cx + s*i1)},{f(jaw-18)} "
+                      f"L {f(cx + s*i1)},{f(temple+6)} C {f(cx + s*i1)},{f(temple-16)} {f(cx + s*(fr*0.42))},{f(part+5)} {f(cx + s*1)},{f(part)} Z ")
+        strands = (f"M {f(cx+R-6)},{f(cy+30)} L {f(cx+R-5)},{f(end-20)} M {f(cx-R+7)},{f(cy+20)} L {f(cx-R+6)},{f(end-30)} "
+                   f"M {f(cx+fr-1)},{f(jaw+30)} L {f(cx+fr)},{f(end-10)} M {f(cx-fr+2)},{f(jaw+20)} L {f(cx-fr+1)},{f(end-16)}")
+        return back, front, strands, ""
     if kind == "geo":
         R = rx + 10
         yb = hip + 6

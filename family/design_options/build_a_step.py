@@ -1,8 +1,19 @@
-"""Option A, step-by-step edits: before/after page (front view only)."""
+"""Option A, step-by-step edits: before/after page (front view only).
+usage: python3 build_a_step.py <step>   (the "before" is the backup taken before that step)"""
 import importlib.util, sys
 import ruoxi_vector as new
 
-spec = importlib.util.spec_from_file_location("old", "backup/ruoxi_vector_before_A_slim.py")
+STEPS = {
+    1: ("backup/ruoxi_vector_before_A_slim.py", "หน้าเรียวลง",
+        "แก้จุดเดียว: หน้าแคบลงเล็กน้อยและยาวขึ้นนิดหน่อย คางเรียวลงแต่ยังมน แก้มยังอิ่มและยังมีบลัชชมพู · ผม โบว์ และชุดยังเหมือนเดิม",
+        "A simple flat cartoon girl's face is made slightly slimmer and longer while keeping round pink cheeks."),
+    2: ("backup/ruoxi_vector_before_A_straight.py", "ทรงผมตรงยาว แสกกลาง",
+        "แก้จุดเดียว: เปลี่ยนจากผมหน้าม้าเป็นผมยาวตรงแสกกลาง เปิดหน้าผาก ไรผมโค้งลงขมับ ปอยหน้าทิ้งตรงกรอบหน้าและยาวลงมาถึงเอวด้านหน้าไหล่ ตามทรงผมในภาพอ้างอิง · หน้า ตา ปาก แก้ม โบว์ และชุดยังเหมือนขั้นที่ 1",
+        "A simple flat cartoon girl's straight bangs are replaced by long straight centre-parted hair with an open forehead and face-framing curtains to the waist."),
+}
+STEP = int(sys.argv[1]) if len(sys.argv) > 1 else max(STEPS)
+BEFORE, TITLE, NOTE, SEARCH = STEPS[STEP]
+spec = importlib.util.spec_from_file_location("old", BEFORE)
 old = importlib.util.module_from_spec(spec); spec.loader.exec_module(old)
 
 def svg(m, p, vb):
@@ -11,8 +22,8 @@ def svg(m, p, vb):
 
 FACE, FULL = "60 70 180 180", "0 0 300 600"
 html = f"""<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ruoxi Option A step 1</title>
-<meta name="claude:search" content="Before and after comparison of a simple flat cartoon girl with long black hair, straight bangs and a red bow: the face is made slightly slimmer and longer while keeping round pink cheeks. Front view only, face close-up and full body.">
+<title>Ruoxi Option A step {STEP}</title>
+<meta name="claude:search" content="Before and after comparison, front view only, face close-up and full body. {SEARCH}">
 <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{{color-scheme:light dark;--bg:light-dark(#f6ebe5,#1f1519);--ink:light-dark(#2b1d24,#f2e6ea);--mut:light-dark(#7a6670,#bfa9b2);--card:light-dark(#fffaf7,#2b1e24);--line:light-dark(#ead7cf,#3d2a32);--ac:light-dark(#8e1b3a,#e2708c)}}
@@ -24,14 +35,14 @@ figure{{margin:0}} .art{{background:#fff;border-radius:14px;overflow:hidden}} sv
 figcaption{{text-align:center;color:var(--mut);font-size:15px;margin-top:6px}} b{{color:var(--ink)}}
 .full .art{{max-width:300px;margin:0 auto}}
 </style></head><body><main>
-<h1>รั่วซี · Option A · ขั้นที่ 1: หน้าเรียวลง</h1>
-<p>กลับมาใช้ Option A แบบแรก มุมหน้าตรงอย่างเดียว · แก้จุดเดียว: หน้าแคบลงเล็กน้อยและยาวขึ้นนิดหน่อย คางเรียวลงแต่ยังมน แก้มยังอิ่มและยังมีบลัชชมพู · ผม โบว์ และชุดยังเหมือนเดิม</p>
+<h1>รั่วซี · Option A · ขั้นที่ {STEP}: {TITLE}</h1>
+<p>มุมหน้าตรงอย่างเดียว · {NOTE}</p>
 <section><h2>ใบหน้า</h2><div class="g">
 <figure><div class="art">{svg(old, "of", FACE)}</div><figcaption><b>ก่อน</b></figcaption></figure>
-<figure><div class="art">{svg(new, "nf", FACE)}</div><figcaption><b>หลัง</b> · หน้าเรียวลง</figcaption></figure></div></section>
+<figure><div class="art">{svg(new, "nf", FACE)}</div><figcaption><b>หลัง</b> · {TITLE}</figcaption></figure></div></section>
 <section class="full"><h2>เต็มตัว</h2><div class="g">
 <figure><div class="art">{svg(old, "ob", FULL)}</div><figcaption><b>ก่อน</b></figcaption></figure>
 <figure><div class="art">{svg(new, "nb", FULL)}</div><figcaption><b>หลัง</b></figcaption></figure></div></section>
 </main></body></html>"""
-open("a_step1.html", "w").write(html)
+open(f"a_step{STEP}.html", "w").write(html)
 print(len(html))
