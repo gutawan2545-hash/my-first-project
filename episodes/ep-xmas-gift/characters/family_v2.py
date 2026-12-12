@@ -205,7 +205,24 @@ GLASSES = ('<g fill="none" stroke="#9aa2ae" stroke-width="1.3"><path d="M -24,-7
            '<path d="M -22,-6 L -15,-6 L -20,1 Z M 7,-6 L 14,-6 L 9,1 Z" fill="#ffffff" opacity=".22"/>')
 
 # ================================================================ หัวตัวละคร (คืนค่า back, head)
+# ผู้ใช้สั่ง: หน้ารั่วซีให้เหมือนหน้าเจ้าสาวรอบ 2 ในคลิปงานแต่งทุกอย่าง (bride_v2) เอามงกุฎและผ้าคลุมออก ใส่โบแดงเล็กแทน
+import os as _os, sys as _sys, re as _re
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'ep-wedding-ring', 'characters'))
+import bride_v2 as _B2
+_HB = _re.search(r'<g id="b2back">(.*?)</g>', _B2.HEAD, _re.S).group(1)
+_HB = '\n'.join(l for l in _HB.split('\n') if 'fill="#ffffff"' not in l)          # เอาผ้าคลุมออก
+_HH = _re.search(r'<g id="b2head">(.*)</g>', _B2.HEAD, _re.S).group(1)
+_HH = _re.sub(r'\s*<!-- thin silver tiara.*?(?=<g>)', '\n', _HH, flags=_re.S)          # เอามงกุฎออก เหลือต่างหู
+RX_DEFS = (f'<clipPath id="rx2face"><path d="{_B2.FACE}"/></clipPath><clipPath id="rx2eyeL"><path d="{_B2.EYE_L}"/></clipPath>'
+           f'<clipPath id="rx2eyeR"><path d="{_B2.EYE_R}"/></clipPath>')
+RX_BOW = ('<g transform="translate(25,-50) rotate(18)"><path d="M 0,0 C -10,-8 -12,6 0,2 C 12,6 10,-8 0,0 Z" fill="#b8263a"/>'
+          '<path d="M 0,0 C -10,-8 -11,-1 -6,1 Z" fill="#d8404e"/><circle r="2.2" fill="#8e1a2c"/><path d="M -1,2 L -4,10 M 1,2 L 4,9" stroke="#b8263a" stroke-width="1.6"/></g>')
+
 def head_ruoxi(expr='smile'):
+    head = _HH.replace('b2face', 'rx2face').replace('b2eyeL', 'rx2eyeL').replace('b2eyeR', 'rx2eyeR') + RX_BOW
+    return f'<g>{_HB}</g>', f'<g>{head}</g>'
+
+def head_ruoxi_old(expr='smile'):
     sk = SK_F; hb, hf = hair_ruoxi(HAIR_BLACK)
     face = face_base('rxF', sk, 'ruoxi') + blush(sk, .4) + nose(sk)
     eyes = eye_pair('rxE', '#5a3428', '#2a1410', r=5.3, size=1.04, lift=.3, lashes_up=5, lashes_low=3, wing=4.6, shadow='#e9a6a8', aegyo='#fff1ec', crease='#e0a092')
@@ -246,7 +263,7 @@ def head_kid():
     return '', head
 
 # ================================================================ ลายถักไหมพรม (Fair Isle / Nordic)
-KNIT_DEFS = '''
+KNIT_DEFS = RX_DEFS + '''
 <pattern id="knitV" width="5" height="6" patternUnits="userSpaceOnUse"><path d="M .4,0 L 2.5,4 L 4.6,0" fill="none" stroke="#000" stroke-width=".7" opacity=".13"/></pattern>
 <pattern id="ribs" width="3.2" height="10" patternUnits="userSpaceOnUse"><rect width="1.4" height="10" fill="#000" opacity=".16"/></pattern>
 <pattern id="fiSnowG" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#1f4a38"/>
@@ -403,7 +420,7 @@ def c_ruoxi():
     body = body_female('rxB', SK_F, sweater=('#f3ebe0', '#fffaf3', '#dccfbe'), skirt=('#7c1e2e', '#95303f', '#5c1220'), skirt_hem=248,
                        socks=('#f1e8da', '#ddd0bc'), shoes='#141016', extra=neck + ear_)
     return dict(key='ruoxi', zh='林若曦', py='Lín Ruòxī', th='หลิน รั่วซี', role='ตัวละครหลักหญิง 姐姐 · 24 ปี', kind='f', back=back, head=head, body=body, scale=1.0,
-                note='สวยโดดเด่นแบบนางเอกการ์ตูนจีนร่วมสมัย หน้ารูปไข่ ผิวขาวอมชมพู ตาทรงสวยมีประกาย ขนตาบนยาวงอนเรียงสวยและขนตาล่างบาง ๆ คิ้วเรียว จมูกเล็ก ปากชมพูธรรมชาติฉ่ำ แก้มอมชมพู แต่งหน้า Soft Chinese Beauty มีถุงใต้ตาแบบ aegyo-sal · ผมดำยาวตรงถึงเอว แสกข้างเล็กน้อย ปอยกรอบหน้า โบแดงเล็กข้างหนึ่ง · เสื้อไหมพรมขาวครีมลายถักเกลียวตรงกลาง เหน็บในกระโปรงสั้น A-line สีแดง Burgundy ถุงเท้ายาวสีครีม รองเท้า Mary Jane สีดำ สร้อยจี้เพชรเม็ดเล็ก')
+                note='ใช้หน้าแบบเดียวกับเจ้าสาวรอบ 2 ในคลิปงานแต่งตามที่ผู้ใช้เลือก (ตาสองชั้นมีประกายสามจุด อายแชโดว์ชมพูน้ำตาลบาง ๆ ขนตาสามเส้น คิ้วตรงนุ่ม ไฝใต้ตา ปากเล็กอิ่มฉ่ำ ต่างหูเพชรหยดน้ำ) ไม่มีมงกุฎกับผ้าคลุม · เดิม: สวยโดดเด่นแบบนางเอกการ์ตูนจีนร่วมสมัย หน้ารูปไข่ ผิวขาวอมชมพู ตาทรงสวยมีประกาย ขนตาบนยาวงอนเรียงสวยและขนตาล่างบาง ๆ คิ้วเรียว จมูกเล็ก ปากชมพูธรรมชาติฉ่ำ แก้มอมชมพู แต่งหน้า Soft Chinese Beauty มีถุงใต้ตาแบบ aegyo-sal · ผมดำยาวตรงถึงเอว แสกข้างเล็กน้อย ปอยกรอบหน้า โบแดงเล็กข้างหนึ่ง · เสื้อไหมพรมขาวครีมลายถักเกลียวตรงกลาง เหน็บในกระโปรงสั้น A-line สีแดง Burgundy ถุงเท้ายาวสีครีม รองเท้า Mary Jane สีดำ สร้อยจี้เพชรเม็ดเล็ก')
 
 def c_xiaoyu():
     back, head = head_kid()

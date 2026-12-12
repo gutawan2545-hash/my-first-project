@@ -1,11 +1,14 @@
 """แผ่นตัวละครชุดใหม่ (Final Revision): A หน้าใกล้ทุกคน · B เต็มตัวทีละคน · C ภาพรวมครอบครัว 16:9 · E รายละเอียดลายถักเสื้อ
 รัน: python3 sheet_v2.py -> family_v2.html"""
-import re
+import re, os, sys
 import family_v2 as F
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'pipeline'))
+import cinelight as CL
+LIGHT = CL.Light(dir=(-.6, -.7))   # แสงขอบส้มทองตามระบบแสงของช่อง เหมือนในคลิปงานแต่ง
 
 def uniq(svg, suf):
     svg = re.sub(r'id="([^"]+)"', lambda m: f'id="{m.group(1)}{suf}"', svg)
-    return re.sub(r'url\(#([^)]+)\)', lambda m: f'url(#{m.group(1)}{suf})' if not m.group(1).startswith(('knitV', 'ribs', 'fi', 'cable')) else m.group(0), svg)
+    return re.sub(r'url\(#([^)]+)\)', lambda m: f'url(#{m.group(1)}{suf})' if not m.group(1).startswith(('knitV', 'ribs', 'fi', 'cable', 'clRim', 'rx2')) else m.group(0), svg)
 
 def assemble(c):
     head, back = c['head'], c['back']
@@ -13,13 +16,13 @@ def assemble(c):
     if k:
         head = f'<g transform="translate(0,46) scale({k}) translate(0,-46)">{head}</g>'
         back = f'<g transform="translate(0,46) scale({k}) translate(0,-46)">{back}</g>' if back else ''
-    return back + c['body'] + head
+    return f'<g filter="url(#clRim_sheet)">{back}{c["body"]}{head}</g>'
 
 CH = [f() for f in F.FAMILY]
 BYKEY = {c['key']: c for c in CH}
 LF = {'f': 470, 'm': 488}
 BG, FLOOR = '#1b1f2b', '#161a24'
-DEFS = f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{F.KNIT_DEFS}</defs></svg>'
+DEFS = CL.defs({'sheet': LIGHT}) + f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{F.KNIT_DEFS}</defs></svg>'
 
 def face_panel(c, suf, big=False):
     vb = '-62 -88 124 150' if not c.get('kidhead') else '-66 -98 132 160'
