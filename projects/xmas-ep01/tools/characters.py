@@ -322,8 +322,8 @@ def tartan(x0, y0, x1, y1, base='#8e1b24'):
     return ''.join(out)
 # ---------------------------------------------------------------- outdoor coats + scarves (option B)
 COATS = {  # id: coat colours (base, shade, light), trim, scarf (base, stripe), style
-    'xy': dict(col=('#d98fa3', '#b86f84', '#eaaabb'), trim='#f4ece2', scarf=('#f4ece2', '#b8232f'), style='wool'),
-    'mm': dict(col=('#6b4a8a', '#553a70', '#80609e'), trim='#c99a4a', scarf=('#b8232f', '#f4ece2'), style='wool'),
+    'xy': dict(col=('#f3eee6', '#d8cfc2', '#ffffff'), trim='#c99a4a', scarf=('#b8232f', '#f4ece2'), style='wool'),
+    'mm': dict(col=('#2a282f', '#1a191e', '#3d3a44'), trim='#c99a4a', scarf=('#b8232f', '#f4ece2'), style='wool'),
     'bb': dict(col=('#a8794e', '#8a5f3a', '#bd8f62'), trim='#5a3a2a', scarf=('#b8232f', '#1f4a3a'), style='wool'),
     'gg': dict(col=('#3a3d48', '#2c2f38', '#4a4e5a'), trim='#c99a4a', scarf=('#b8232f', '#f4ece2'), style='wool'),
     'dd': dict(col=('#2b3768', '#212a52', '#38467e'), trim='#c99a4a', scarf=None, style='puffer'),
@@ -496,7 +496,7 @@ def baba():
     hm, hs = head('bb', skin, sh, hw=58, jaw=6, eye_kw=dict(scale=1.0, flick=False, lid=2.8, lidtop=1.5), brows=brows, mouth=mouth, cheeks=0.35, extra=glasses)
     front = (P('M134 200 C122 150 150 108 200 108 C252 108 280 150 266 200 L262 188 C258 164 246 150 228 146 C210 142 188 140 168 146 C152 152 142 168 140 188 Z', hair) +
              '<path d="M170 128 Q196 116 230 124 M178 118 L166 146" stroke="#302f36" stroke-width="2.4" fill="none" stroke-linecap="round"></path>' +
-             antlers())
+             (antlers() if VIEW.get('outfit') != 'out' else ''))
     sil = ['M134 200 C122 150 150 108 200 108 C252 108 280 150 266 200 Z', nk, t, sl, l1, sh1, hd] + hs
     sil += CS
     sil_m = [sl, l1, sh1, hd]
