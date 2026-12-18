@@ -12,7 +12,8 @@ lineup = base64.b64encode(buf.getvalue()).decode()
 def jpeg(path, w=2560):
     im = Image.open(path).convert("RGB"); im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
     b = io.BytesIO(); im.save(b, "JPEG", quality=88); return base64.b64encode(b.getvalue()).decode()
-turn = jpeg(ROOT / "out/phase02-02-turnaround-xy.png")
+looks_xy = jpeg(ROOT / "out/phase02-02-looks-xy.png")
+looks_cast = jpeg(ROOT / "out/phase02-02-looks-cast.png")
 
 assets = json.loads((ROOT / "data/assets.json").read_text())
 items = assets["items"] if isinstance(assets, dict) else assets
@@ -69,18 +70,20 @@ ul{{padding-left:20px}} li{{margin:4px 0}}
 .ask{{margin-top:36px;padding:16px 18px;border:1px solid var(--purple);border-radius:12px;background:#221b3a}}
 @media (max-width:600px){{td:first-child{{white-space:normal}}}}
 </style></head><body><main>
-<h1>EP.01 · Phase 02 แผ่นที่ 2: Turnaround (เสี่ยวเยว่ นำร่อง) <span class="badge">รออนุมัติ</span></h1>
-<div class="sub">เรนเดอร์จริงจาก Remotion (<code>TurnaroundXY</code>, 3840×2160) ย่อแสดงผลที่ 2560 px</div>
-<figure><img src="data:image/jpeg;base64,{turn}" alt="Turnaround ของเสี่ยวเยว่ หน้าตรง 3/4 และด้านข้าง">
-<figcaption>เส้นประจุดด้านซ้าย = ระดับ ตา คาง ไหล่ เอว ชายกระโปรง ทุกมุมต้องตรงกัน · เส้นประทอง = หน่วยหัว</figcaption></figure>
-<h2>วิธีหมุนตัว (จะใช้แบบเดียวกันกับทุกตัว)</h2>
+<h1>EP.01 · Phase 02 แผ่นที่ 2: Look Poses (หน้าตรงอย่างเดียว) <span class="badge">รออนุมัติ</span></h1>
+<div class="sub">แทน Turnaround ตามคำสั่ง: ไม่ทำมุม 3/4 และด้านข้าง · เรนเดอร์จริงจาก Remotion (<code>LooksXY</code>, <code>LooksCast</code>, 3840×2160)</div>
+<figure><img src="data:image/jpeg;base64,{looks_xy}" alt="เสี่ยวเยว่ 5 ท่ามอง">
+<figcaption>เส้นประชมพู = กึ่งกลางหน้าเดิม ใช้ดูว่าหน้าขยับไปเท่าไร · ตัว ผม หมวก และรูปหน้าอยู่กับที่ทุกช่อง</figcaption></figure>
+<figure><img src="data:image/jpeg;base64,{looks_cast}" alt="ตัวละครทั้งหมด หันซ้ายนิด หน้าตรง หันขวานิด">
+<figcaption>ใช้ค่าขยับชุดเดียวกันทุกตัว (แมวใช้ค่าที่ย่อตามขนาดหน้า) · ทุกตัวกรอกตาอย่างเดียวได้ด้วย</figcaption></figure>
+<h2>ขยับเท่าไร (หน่วยเดียวกับตัวละคร หัวสูง 158)</h2>
 <ul>
-<li><b>หน้าตรง</b> ใช้ฉบับที่ผ่านแล้วตรง ๆ ไม่แก้</li>
-<li><b>มุม 3/4</b> หันไปทางซ้ายของจอ: ตา จมูก และปากเลื่อนเข้าหาด้านที่หัน ตาฝั่งไกลแคบลงราว 3/4 หูฝั่งไกลซ่อน ผมด้านหลังเห็นมากขึ้น ลำตัวแคบลงเล็กน้อย แขนฝั่งไกลหลบหลังลำตัว ปลายรองเท้าชี้ไปทางที่หัน</li>
-<li><b>ด้านข้าง 90°</b> หันซ้ายเต็มข้าง: เห็นตาข้างเดียว จมูกเป็นปุ่มเล็ก หูอยู่กลางหัวค่อนไปด้านหลัง ผมยาวทิ้งลงหลังทับไหล่ แขนห้อยกลางลำตัว ขาฝั่งไกลอยู่ด้านหลัง (สีเข้มกว่าเล็กน้อย)</li>
-<li>หางหมวกซานต้าพาดไปด้านหลังเสมอ เส้นขอบและเม็ดเกรนเหมือนหน้าตรง</li>
+<li><b>หันนิด:</b> ตาและคิ้ว 5 · จมูก 6.5 · ปาก 5.5 · แก้ม 4 ไปทางที่มอง · หูขยับสวนทาง 3 (ทำให้ดูเหมือนหัวหมุนนิดเดียว) · ตาดำมองไปทางเดียวกัน</li>
+<li><b>กรอกตา:</b> ขยับแค่ตาดำกับจุดประกายในตา 2.8 ทุกอย่างอยู่ที่เดิม</li>
+<li>ค่าเป็นตัวเลขต่อเนื่อง ตอนทำแอนิเมชันเลื่อนจาก 0 ไปซ้ายหรือขวาได้นุ่ม ๆ และใช้ครึ่งค่าได้ถ้าอยากให้ขยับน้อยกว่านี้</li>
+<li>ที่ค่า 0 ภาพตรงกับฉบับที่ผ่านแล้วทุกจุด (สคริปต์ตรวจให้ทุกครั้ง)</li>
 </ul>
-<div class="ask"><b>ขออนุมัติ:</b> มุม 3/4 และด้านข้างของเสี่ยวเยว่ ถ้าผ่าน จะทำแบบเดียวกันกับคุณพ่อ คุณแม่ พี่ชาย น้องชาย พนักงานร้าน และแมวต่อ</div>
+<div class="ask"><b>ขออนุมัติ:</b> ระยะขยับหน้าแบบนี้ ถ้าผ่านจะทำแผ่นที่ 3 สีหน้า (Expression) ต่อ</div>
 
 <h2 style="margin-top:56px">แผ่นที่ 1: Character Lineup</h2>
 <h1 style="display:none">EP.01 · Phase 02 แผ่นที่ 1: Character Lineup <span class="badge" style="background:#2f6b4f">อนุมัติแล้ว</span></h1>

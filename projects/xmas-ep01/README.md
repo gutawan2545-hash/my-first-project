@@ -9,7 +9,7 @@
 | Phase | งาน | สถานะ |
 |---|---|---|
 | 01 | Pre-production: Reference, Art Style, Style Guide, โครงสร้าง, Script DB, Asset Inventory | ได้คำตอบ 6 ข้อแล้ว (บันทึกใน `preview/phase02.html`) |
-| 02 | Character Design: Lineup, Front/3-4/Side, Expression, Mouth Shape, Costume | แผ่นที่ 1 Lineup อนุมัติแล้ว · แผ่นที่ 2 Turnaround กำลังทำ |
+| 02 | Character Design: Lineup, Look Poses (หน้าตรงอย่างเดียว), Expression, Mouth Shape, Costume | แผ่นที่ 1 Lineup อนุมัติแล้ว · แผ่นที่ 2 Look Poses **รออนุมัติ** |
 | 03 | Environment Design | – |
 | 04 | Prop Design | – |
 | 05 | Storyboard shot-by-shot | – |
@@ -30,6 +30,8 @@ REMOTION_CHROMIUM=/opt/pw-browsers/chromium npx remotion still StyleFrame out/st
 python3 -I tools/build_preview.py    # สร้าง preview/phase01.html
 python3 -I tools/characters.py       # สร้างตัวละคร + lineup (src/generated/characters.ts)
 REMOTION_CHROMIUM=/opt/pw-browsers/chromium npm run still:lineup
+python3 -I tools/look_sheet.py         # ท่ามองซ้าย/ขวา (src/generated/looks.ts)
+REMOTION_CHROMIUM=/opt/pw-browsers/chromium npm run still:looks
 python3 -I tools/build_phase02_preview.py  # สร้าง preview/phase02.html
 npx remotion studio                  # เปิดดู/แก้แบบสด
 ```
@@ -39,3 +41,8 @@ npx remotion studio                  # เปิดดู/แก้แบบส�
 - ภาพต้นฉบับที่ผ่านแล้วอยู่ใน `assets/reference/` ห้ามแก้มือ ก่อนแก้ให้สำรองเป็นเวอร์ชันใหม่
 - `src/generated/` ถูกสร้างโดยสคริปต์ ห้ามแก้มือ
 - คำอ่านไทย: วรรณยุกต์ 1 สามัญ · 2 จัตวา · 3 เอก · 4 โท · พินอินเขียนเสียงที่เปลี่ยนของ 一/不 แต่ไม่เขียนเสียงที่เปลี่ยนของวรรณยุกต์ 3
+
+## กฎตัวละครที่ผู้ใช้กำหนด
+- ตัวละครใช้มุมหน้าตรงอย่างเดียว ไม่มีมุม 3/4 และด้านข้าง
+- ถ้าจะให้ดูหันหรือมองซ้ายขวา ขยับแค่หู ตา จมูก ปาก (แก้มตาม) เล็กน้อย หรือกรอกตาอย่างเดียว ตัวและรูปหน้าอยู่กับที่ ค่าอยู่ใน `SHIFT` ของ `tools/characters.py`
+- ผู้ใหญ่สูงเท่ากันหมด 2.9 หัว น้องชาย 2.3 หัว แมวไม่เกินเข่า ทุกคนผมดำ ชุดธีมคริสต์มาส

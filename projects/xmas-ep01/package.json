@@ -7,7 +7,7 @@
     "studio": "remotion studio",
     "still:styleframe": "remotion still StyleFrame out/styleframe-s01.png --frame=0",
     "still:lineup": "remotion still CharacterLineup out/phase02-01-lineup.png --frame=0",
-    "still:turnaround-xy": "remotion still TurnaroundXY out/phase02-02-turnaround-xy.png --frame=0"
+    "still:looks": "remotion still LooksXY out/phase02-02-looks-xy.png --frame=0 && remotion still LooksCast out/phase02-02-looks-cast.png --frame=0"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.550",

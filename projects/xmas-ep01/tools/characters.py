@@ -14,6 +14,25 @@ OUT = '#4a3128'
 HEAD_TOP, CHIN = 106, 264
 UNIT = CHIN - HEAD_TOP
 
+# Look direction for front-only heads (the user chose: no 3/4 or side views).
+# look: -1 = toward viewer's left, +1 = toward viewer's right. Only ears, eyes, nose and mouth move, a little.
+# gaze: iris shift inside the eye (eyes-only glance). Set by the sheet builder; 0 = the approved front.
+VIEW = {'look': 0.0, 'gaze': 0.0}
+SHIFT = {'eyes': 5.0, 'nose': 6.5, 'mouth': 5.5, 'cheek': 4.0, 'ear': -3.0, 'gaze': 2.8}
+
+def tx(markup, dx):
+    return markup if not dx else f'<g transform="translate({dx:.2f} 0)">{markup}</g>'
+
+def shift_path(d, dx):
+    num = re.compile(r'[A-Za-z]|-?\d*\.?\d+')
+    out, i = [], 0
+    for t in num.findall(d):
+        if t.isalpha():
+            out.append(t); i = 0; continue
+        v = float(t) + (dx if i % 2 == 0 else 0)
+        out.append(f'{v:.2f}'.rstrip('0').rstrip('.')); i += 1
+    return ' '.join(out)
+
 def P(d, fill, extra=''):
     return f'<path d="{d}" fill="{fill}"{extra}></path>'
 
@@ -22,6 +41,17 @@ def circ(cx, cy, r):
     k = 0.5523 * r
     return (f'M{cx-r} {cy} C{cx-r} {cy-k} {cx-k} {cy-r} {cx} {cy-r} C{cx+k} {cy-r} {cx+r} {cy-k} {cx+r} {cy} '
             f'C{cx+r} {cy+k} {cx+k} {cy+r} {cx} {cy+r} C{cx-k} {cy+r} {cx-r} {cy+k} {cx-r} {cy} Z')
+
+def mirror_d(d):
+    """x -> 400 - x for a path's points."""
+    num = re.compile(r'[A-Za-z]|-?\d*\.?\d+')
+    out, i = [], 0
+    for t in num.findall(d):
+        if t.isalpha():
+            out.append(t); i = 0; continue
+        v = (400 - float(t)) if i % 2 == 0 else float(t)
+        out.append(f'{v:.2f}'.rstrip('0').rstrip('.')); i += 1
+    return ' '.join(out)
 
 def mirror(markup):
     return f'<g transform="translate(400 0) scale(-1 1)">{markup}</g>'
@@ -49,9 +79,10 @@ def ear(hw=56):
 EYE_SHAPE = 'M191 198 C187 186.5 170 184.5 163 194 C169 203.5 186 204.5 191 198 Z'
 def eyes(pid, scale=1.15, flick=True, lid=3.4, iris='#6b4128', iris2='#4a2b1b', sparkle=True, dy=8, lidtop=0):
     """Xiaoyue's eye, reused. flick=False for men. lidtop>0 lowers the upper lid (sleepy/smug)."""
+    g = VIEW['gaze'] * SHIFT['gaze'] / scale
     one = (P(EYE_SHAPE, '#fbf8f3') +
-           f'<g clip-path="url(#eye_{pid})"><circle cx="177.5" cy="195.5" r="7.6" fill="{iris}"></circle>'
-           f'<circle cx="177.5" cy="195.5" r="5.3" fill="{iris2}"></circle><circle cx="177.5" cy="195.8" r="3.4" fill="#1c130f"></circle>'
+           f'<g clip-path="url(#eye_{pid})"><g transform="translate(GAZE 0)"><circle cx="177.5" cy="195.5" r="7.6" fill="{iris}"></circle>'
+           f'<circle cx="177.5" cy="195.5" r="5.3" fill="{iris2}"></circle><circle cx="177.5" cy="195.8" r="3.4" fill="#1c130f"></circle></g>'
            + (f'<path d="M160 180 L194 180 L194 {189+lidtop} C186 {186+lidtop} 170 {186+lidtop} 160 {192+lidtop} Z" fill="SKIN"></path>' if lidtop else '') +
            '</g>'
            '<path d="M189 186.5 C182 181 170 181 165 186" fill="none" stroke="#e2b79a" stroke-width="1.2" stroke-linecap="round"></path>'
@@ -67,24 +98,27 @@ def eyes(pid, scale=1.15, flick=True, lid=3.4, iris='#6b4128', iris2='#4a2b1b', 
               f'<circle cx="{228+3.6*k:.1f}" cy="{195+dy-3.1*k+lidtop*0.6:.1f}" r="{2.6*k:.2f}"></circle>'
               f'<circle cx="{228-3.2*k:.1f}" cy="{195+dy+4.4*k:.1f}" r="{1.25*k:.2f}" opacity="0.85"></circle></g>')
     return (f'<defs><clipPath id="eye_{pid}"><path d="{EYE_SHAPE}"></path></clipPath></defs>'
-            f'<g transform="{T}">{one}</g><g transform="translate(400 0) scale(-1 1) {T}">{one}</g>{hl}')
+            f'<g transform="{T}">{one.replace("GAZE", f"{g:.2f}")}</g><g transform="translate(400 0) scale(-1 1) {T}">{one.replace("GAZE", f"{-g:.2f}")}</g>'
+            + tx(hl, VIEW['gaze'] * SHIFT['gaze']))
 
 def head(pid, skin, skin_sh, hw=56, jaw=0, eye_kw=None, brows='', mouth='', cheeks=0.85, extra='', ears=True):
     e1, e2 = ear(hw)
     eye_kw = eye_kw or {}
-    face = ((
+    lk = VIEW['look']
+    ex, nx, mx, cx_, ax = (SHIFT[k] * lk for k in ('eyes', 'nose', 'mouth', 'cheek', 'ear'))
+    face = (tx((
         P(e1, skin) + mirror(P(e1, skin)) +
         f'<path d="{e2}" fill="none" stroke="#e0b898" stroke-width="1.6" stroke-linecap="round"></path>' +
         mirror(f'<path d="{e2}" fill="none" stroke="#e0b898" stroke-width="1.6" stroke-linecap="round"></path>') +
         f'<path d="{e1[:-2]}" fill="none" stroke="{OUT}" stroke-width="1.8" stroke-linecap="round"></path>' +
-        mirror(f'<path d="{e1[:-2]}" fill="none" stroke="{OUT}" stroke-width="1.8" stroke-linecap="round"></path>')) if ears else '') + (
+        mirror(f'<path d="{e1[:-2]}" fill="none" stroke="{OUT}" stroke-width="1.8" stroke-linecap="round"></path>')) if ears else '', ax) + (
         P(face_path(hw, jaw), skin) +
         f'<path d="{face_line(hw, jaw)}" fill="none" stroke="{OUT}" stroke-width="1.8" stroke-linecap="round"></path>' +
-        eyes(pid, **eye_kw).replace('SKIN', skin) + brows +
-        f'<ellipse cx="{200-32+(56-hw)*0.3:.1f}" cy="229" rx="9" ry="6.4" fill="#f5a9aa" opacity="{cheeks}"></ellipse>'
-        f'<ellipse cx="{200+32-(56-hw)*0.3:.1f}" cy="229" rx="9" ry="6.4" fill="#f5a9aa" opacity="{cheeks}"></ellipse>'
-        '<circle cx="200" cy="223" r="3.3" fill="#e9968f"></circle>' + mouth + extra)
-    return face, [face_path(hw, jaw)] + ([e1] if ears else [])
+        tx(eyes(pid, **eye_kw).replace('SKIN', skin) + brows + extra, ex) +
+        f'<ellipse cx="{200-32+(56-hw)*0.3+cx_:.1f}" cy="229" rx="9" ry="6.4" fill="#f5a9aa" opacity="{cheeks}"></ellipse>'
+        f'<ellipse cx="{200+32-(56-hw)*0.3+cx_:.1f}" cy="229" rx="9" ry="6.4" fill="#f5a9aa" opacity="{cheeks}"></ellipse>'
+        f'<circle cx="{200+nx:.2f}" cy="223" r="3.3" fill="#e9968f"></circle>' + tx(mouth, mx)))
+    return face, [face_path(hw, jaw)] + ([shift_path(e1, ax)] if ears else [])
 
 def neck(skin_sh, w=11, bottom=273):
     d = f'M{200-w} 246 C{200-w} 256 {200-w} 264 {200-w-0.5} {bottom} C{200-w/2} {bottom+2.5} {200+w/2} {bottom+2.5} {200+w+0.5} {bottom} C{200+w} 264 {200+w} 256 {200+w} 246 Z'
@@ -404,6 +438,7 @@ def clerk():
 def delta():
     """Sitting front view, local origin = bottom centre. Sitting height 64 ≈ Xiaoyue's knee."""
     fur, lite, dark, cream, stripe = '#e08a3c', '#f0a65a', '#c06f2a', '#f7e3c4', '#b5622a'
+    lk, cg = VIEW['look'], VIEW['gaze'] * 1.5
     body = 'M-27 0 C-32 -16 -28 -34 -17 -42 L17 -42 C28 -34 32 -16 27 0 Z'
     headd = 'M-25 -46 C-25 -60 -14 -68 0 -68 C14 -68 25 -60 25 -46 C25 -34 14 -28 0 -28 C-14 -28 -25 -34 -25 -46 Z'
     earL = 'M-21 -58 C-22 -66 -16 -70 -10 -66 C-13 -63 -16 -60 -21 -58 Z'
@@ -419,13 +454,13 @@ def delta():
            P(earL, dark) + P('M21 -58 C22 -66 16 -70 10 -66 C13 -63 16 -60 21 -58 Z', dark) +
            P(headd, fur) + P('M-25 -46 C-25 -56 -19 -63 -10 -66 C-18 -58 -21 -50 -20 -40 C-22 -42 -25 -44 -25 -46 Z', lite) +
            ''.join(f'<path d="M{x} -67 L{x*0.7} -60" stroke="{stripe}" stroke-width="2.4" stroke-linecap="round"></path>' for x in (-5, 0, 5)) +
-           P('M-13 -38 C-13 -46 -4 -48 0 -44 C4 -48 13 -46 13 -38 C13 -32 6 -30 0 -32 C-6 -30 -13 -32 -13 -38 Z', cream) +
-           ''.join(f'<ellipse cx="{x}" cy="-48" rx="4.4" ry="4.6" fill="#dba23c"></ellipse><ellipse cx="{x}" cy="-47.6" rx="1.8" ry="3.2" fill="#1c130f"></ellipse>'
+           tx(P('M-13 -38 C-13 -46 -4 -48 0 -44 C4 -48 13 -46 13 -38 C13 -32 6 -30 0 -32 C-6 -30 -13 -32 -13 -38 Z', cream) +
+              P('M-2.4 -42 L2.4 -42 L0 -39.6 Z', '#c98377') +
+              '<path d="M-4.6 -37 Q-2.3 -34.6 0 -37 Q2.3 -34.6 4.6 -37" stroke="#7a4a3a" stroke-width="1.3" fill="none" stroke-linecap="round"></path>', 2.2 * lk) +
+           tx(''.join(f'<ellipse cx="{x}" cy="-48" rx="4.4" ry="4.6" fill="#dba23c"></ellipse><ellipse cx="{x+cg:.2f}" cy="-47.6" rx="1.8" ry="3.2" fill="#1c130f"></ellipse>'
                    f'<path d="M{x-4.6} -49.5 Q{x} -53.4 {x+4.6} -49.5" stroke="#5a3220" stroke-width="1.8" fill="none" stroke-linecap="round"></path>'
-                   f'<circle cx="{x+1.4}" cy="-49.4" r="1" fill="#fff"></circle>' for x in (-9.5, 9.5)) +
-           '<ellipse cx="-15" cy="-40" rx="4" ry="2.4" fill="#f5a9aa" opacity="0.7"></ellipse><ellipse cx="15" cy="-40" rx="4" ry="2.4" fill="#f5a9aa" opacity="0.7"></ellipse>' +
-           P('M-2.4 -42 L2.4 -42 L0 -39.6 Z', '#c98377') +
-           '<path d="M-4.6 -37 Q-2.3 -34.6 0 -37 Q2.3 -34.6 4.6 -37" stroke="#7a4a3a" stroke-width="1.3" fill="none" stroke-linecap="round"></path>' +
+                   f'<circle cx="{x+1.4+cg:.2f}" cy="-49.4" r="1" fill="#fff"></circle>' for x in (-9.5, 9.5)), 1.8 * lk) +
+           tx('<ellipse cx="-15" cy="-40" rx="4" ry="2.4" fill="#f5a9aa" opacity="0.7"></ellipse><ellipse cx="15" cy="-40" rx="4" ry="2.4" fill="#f5a9aa" opacity="0.7"></ellipse>', 1.4 * lk) +
            P('M-14 -30 C-6 -26 6 -26 14 -30 L13 -27 C6 -23 -6 -23 -13 -27 Z', '#b8232f') + '<circle cx="0" cy="-23.5" r="3.2" fill="#d4a64a"></circle><path d="M-1.5 -22.5 L1.5 -22.5" stroke="#8a6a2a" stroke-width="1"></path>' +
            P(hat, '#b8232f') + P('M2 -86 C8 -88 14 -86 16 -82 C12 -80 8 -78 6 -74 Z', '#8e1b24') + P(brim, '#f4ece2') +
            '<circle cx="17" cy="-88" r="4.2" fill="#f4ece2"></circle>')
