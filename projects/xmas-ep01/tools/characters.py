@@ -17,6 +17,12 @@ UNIT = CHIN - HEAD_TOP
 def P(d, fill, extra=''):
     return f'<path d="{d}" fill="{fill}"{extra}></path>'
 
+def circ(cx, cy, r):
+    """Circle as cubic Béziers (fit() rescales x/y pairs, so no arc commands in paths)."""
+    k = 0.5523 * r
+    return (f'M{cx-r} {cy} C{cx-r} {cy-k} {cx-k} {cy-r} {cx} {cy-r} C{cx+k} {cy-r} {cx+r} {cy-k} {cx+r} {cy} '
+            f'C{cx+r} {cy+k} {cx+k} {cy+r} {cx} {cy+r} C{cx-k} {cy+r} {cx-r} {cy+k} {cx-r} {cy} Z')
+
 def mirror(markup):
     return f'<g transform="translate(400 0) scale(-1 1)">{markup}</g>'
 
@@ -113,9 +119,45 @@ def assemble(pid, sil, back='', body='', headm='', front='', after='', light=Fal
     """sil = silhouette paths for the outline pass. Order: outline → back hair → body → head → front hair."""
     outline = f'<g fill="{OUT}" stroke="{OUT}" stroke-width="5.4" stroke-linejoin="round">' + ''.join(f'<path d="{d}"></path>' for d in sil) + '</g>'
     glow = '<path d="M120 300 C116 340 116 380 122 420 C124 450 130 470 150 470 L150 300 Z" fill="#ffcf8a" opacity="0.10" style="mix-blend-mode:screen"></path>' if light else ''
-    return f'<g id="char-{pid}"><g filter="url(#grain)">{outline}{back}{body}{headm}{front}{after}</g>{glow}</g>'
+    # invisible frame: the grain filter region is the bbox (strokes excluded), so give it room above the hair
+    frame = '<rect x="90" y="40" width="260" height="10" fill="#000" opacity="0"></rect>'
+    return f'<g id="char-{pid}"><g filter="url(#grain)">{frame}{outline}{back}{body}{headm}{front}{after}</g>{glow}</g>'
 
 XY_GROUND = 566
+
+# ---------------------------------------------------------------- Christmas knit details
+def zigzag(x0, x1, y, amp=3.5, step=8, color='#b8232f', w=2.2):
+    pts = ' '.join(f'{x} {y + (amp if i % 2 else -amp)}' for i, x in enumerate(range(x0, x1 + 1, step)))
+    return f'<path d="M{pts}" fill="none" stroke="{color}" stroke-width="{w}" stroke-linejoin="round"></path>'
+
+def diamonds(x0, x1, y, r=3.4, step=10, color='#b8232f'):
+    return ''.join(P(f'M{x} {y-r} L{x+r} {y} L{x} {y+r} L{x-r} {y} Z', color) for x in range(x0, x1 + 1, step))
+
+def flake(x, y, r=4, color='#f4ece2', w=1.3):
+    return (f'<path d="M{x-r} {y} L{x+r} {y} M{x} {y-r} L{x} {y+r} M{x-r*.7:.1f} {y-r*.7:.1f} L{x+r*.7:.1f} {y+r*.7:.1f} '
+            f'M{x-r*.7:.1f} {y+r*.7:.1f} L{x+r*.7:.1f} {y-r*.7:.1f}" stroke="{color}" stroke-width="{w}" stroke-linecap="round"></path>')
+
+def tree(x, y, h=12, color='#1f4a3a'):
+    return P(f'M{x} {y-h} L{x+h*0.55} {y} L{x-h*0.55} {y} Z', color)
+
+def holly(x, y, s=1.0):
+    leaf = f'M{x} {y} C{x-6*s} {y-8*s} {x-14*s} {y-8*s} {x-18*s} {y-3*s} C{x-12*s} {y-1*s} {x-6*s} {y+2*s} {x} {y} Z'
+    leaf2 = f'M{x} {y} C{x+6*s} {y-8*s} {x+14*s} {y-8*s} {x+18*s} {y-3*s} C{x+12*s} {y-1*s} {x+6*s} {y+2*s} {x} {y} Z'
+    return (P(leaf, '#2d6a4f') + P(leaf2, '#1f4a3a') +
+            f'<circle cx="{x-3*s:.1f}" cy="{y-2*s:.1f}" r="{3*s:.1f}" fill="#c4262f"></circle>'
+            f'<circle cx="{x+3*s:.1f}" cy="{y-2*s:.1f}" r="{3*s:.1f}" fill="#c4262f"></circle>'
+            f'<circle cx="{x:.1f}" cy="{y-6*s:.1f}" r="{3*s:.1f}" fill="#d8323b"></circle>')
+
+def tartan(x0, y0, x1, y1, base='#8e1b24'):
+    """Red/green tartan fill as stripes (caller clips or keeps inside a straight-sided shape)."""
+    out = [f'<rect x="{x0}" y="{y0}" width="{x1-x0}" height="{y1-y0}" fill="{base}"></rect>']
+    for x in range(x0 + 6, x1, 22):
+        out.append(f'<rect x="{x}" y="{y0}" width="9" height="{y1-y0}" fill="#1f4a3a" opacity="0.75"></rect>')
+    for y in range(y0 + 8, y1, 26):
+        out.append(f'<rect x="{x0}" y="{y}" width="{x1-x0}" height="9" fill="#1f4a3a" opacity="0.6"></rect>')
+    for x in range(x0 + 17, x1, 22):
+        out.append(f'<path d="M{x} {y0} L{x} {y1}" stroke="#c99a4a" stroke-width="1.2" opacity="0.8"></path>')
+    return ''.join(out)
 def fit(markup, og, hands, shoes, ng=XY_GROUND, top=272):
     """Stretch/squash everything below the collar (y>top) so the feet land on ng.
     Hands and shoes are moved, not resized."""
@@ -149,18 +191,22 @@ def mama():
     ground = 556
     back = P('M200 108 C148 108 124 148 124 204 C124 246 128 274 138 294 C148 306 166 304 172 292 L228 292 C234 304 252 306 262 294 C272 274 276 246 276 204 C276 148 252 108 200 108 Z', hair)
     t = torso(270, 400, 46, 60)
-    blouse_v = P('M178 272 L200 312 L222 272 C214 268 186 268 178 272 Z', '#f4ece2')
-    collar = P('M176 271 C184 282 192 288 200 290 L200 296 C190 294 180 286 172 276 Z', '#fbf6ee') + mirror(P('M176 271 C184 282 192 288 200 290 L200 296 C190 294 180 286 172 276 Z', '#fbf6ee'))
-    cardi_edge = '<path d="M186 276 L196 400 M214 276 L204 400" stroke="#c98a98" stroke-width="2.2" fill="none"></path>'
-    pearls = ''.join(f'<circle cx="{x}" cy="{y}" r="3" fill="#fbf8f2" stroke="#d9c89c" stroke-width="0.8"></circle>' for x, y in [(193, 330), (194, 352), (195, 374), (207, 330), (206, 352), (205, 374)])
-    hem_band = P('M142 388 L258 388 L258 400 L142 400 Z', '#d48f9e')
-    sl = sleeve(270, 372, 46, 60); cuff = P('M118 362 L148 362 L148 374 L118 374 Z', '#d48f9e')
+    crew = '<path d="M178 271 C186 281 214 281 222 271" fill="none" stroke="#f4ece2" stroke-width="6" stroke-linecap="round"></path>'
+    yoke = (P('M140 316 L260 316 L260 344 L140 344 Z', '#f4ece2') + diamonds(146, 256, 323, 3.2, 10, '#b8232f') +
+            ''.join(flake(x, 336.5, 3.6, '#1f4a3a', 1.3) for x in range(151, 256, 20)) +
+            ''.join(f'<circle cx="{x}" cy="336.5" r="1.8" fill="#b8232f"></circle>' for x in range(161, 250, 20)))
+    hearts = ''.join(flake(x, y, 3.6, '#fbf6ee', 1.2) for x, y in [(160, 300), (240, 300), (166, 364), (234, 366), (200, 378)])
+    brooch = holly(170, 296, 0.75)
+    hem_band = P('M142 386 L258 386 L258 400 L142 400 Z', '#b8232f') + zigzag(142, 258, 393, 2.5, 7, '#f4ece2', 1.6)
+    sl = sleeve(270, 372, 46, 60); cuff = P('M118 360 L148 360 L148 374 L118 374 Z', '#b8232f')
     hd = hand(133, 382)
     skirt = 'M146 396 L254 396 L272 520 L128 520 Z'
-    pleats = ''.join(f'<path d="M{x} 400 L{x+(x-200)*0.18} 518" stroke="#76659f" stroke-width="2" fill="none"></path>' for x in (162, 181, 200, 219, 238))
+    pleats = ''.join(f'<path d="M{x} 400 L{x+(x-200)*0.18} 518" stroke="#5e1018" stroke-width="2" fill="none" opacity="0.7"></path>' for x in (162, 181, 200, 219, 238))
+    skirt_art = (f'<defs><clipPath id="skirt_mm"><path d="{skirt}"></path></clipPath></defs>'
+                 f'<g clip-path="url(#skirt_mm)">{tartan(124, 396, 276, 522)}</g>')
     l1 = leg(518, 542, 176, 194); sh1 = shoe(184, ground, 16, 15)
     body = (P(l1, '#e9cdb8') + mirror(P(l1, '#e9cdb8')) + P(sh1, '#5a3a2a') + mirror(P(sh1, '#5a3a2a')) +
-            P(skirt, '#8a78b8') + pleats + P(t, '#e8a7b4') + blouse_v + collar + cardi_edge + pearls + hem_band +
+            skirt_art + pleats + P(t, '#e8a7b4') + yoke + hearts + brooch + hem_band + crew +
             P(sl, '#e8a7b4') + mirror(P(sl, '#e8a7b4')) + cuff + mirror(cuff) + P(hd, skin) + mirror(P(hd, skin)))
     nk, nks = neck(sh)
     body = P(nk, sh) + nks + body
@@ -172,33 +218,46 @@ def mama():
              P('M126 206 C116 236 122 270 140 292 C148 300 162 298 166 288 C150 274 142 246 144 214 Z', hair) +
              mirror(P('M126 206 C116 236 122 270 140 292 C148 300 162 298 166 288 C150 274 142 246 144 214 Z', hair)) +
              '<path d="M150 136 Q176 118 206 120 M140 160 Q164 140 190 138 M232 128 Q256 140 266 170" stroke="#302f36" stroke-width="2.4" fill="none" stroke-linecap="round"></path>' +
-             '<path d="M136 236 Q132 258 146 280 M264 236 Q268 258 254 280" stroke="#302f36" stroke-width="2.2" fill="none" stroke-linecap="round"></path>')
+             '<path d="M136 236 Q132 258 146 280 M264 236 Q268 258 254 280" stroke="#302f36" stroke-width="2.2" fill="none" stroke-linecap="round"></path>' +
+             holly(252, 150, 1.05))
     sil = ['M200 108 C148 108 124 148 124 204 C124 246 128 274 138 294 C148 306 166 304 172 292 L228 292 C234 304 252 306 262 294 C272 274 276 246 276 204 C276 148 252 108 200 108 Z',
            nk, t, sl, 'M282 0 Z', skirt, l1, sh1, hd] + hs
     sil_m = [sl, l1, sh1, hd]
     g = assemble('mm', sil, back, body, hm, front).replace('<path d="M282 0 Z"></path>', mirror(''.join(f'<path d="{d}"></path>' for d in sil_m)))
     return fit(g, ground, [hd], [sh1]), XY_GROUND
 
+def antlers():
+    """Reindeer-antler headband (front layer, own dark edge)."""
+    a = 'M164 128 C158 112 152 98 150 82 M153 100 C144 96 138 90 136 80 M156 112 C166 104 170 96 170 88'
+    def drawn(d, c, w):
+        return f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"></path>'
+    one = drawn(a, OUT, 11) + drawn(a, '#9a6a44', 6.5) + drawn('M160 124 C156 112 152 100 151 88', '#b8875c', 2)
+    band = 'M142 160 C146 120 254 120 258 160'
+    return (mirror(one) + one + drawn(band, OUT, 9) + drawn(band, '#b8232f', 5.5) +
+            '<circle cx="164" cy="128" r="4.5" fill="#c99a4a" stroke="#4a3128" stroke-width="1.4"></circle>'
+            '<circle cx="236" cy="128" r="4.5" fill="#c99a4a" stroke="#4a3128" stroke-width="1.4"></circle>')
+
 def baba():
     skin, sh = '#f3d6bd', '#e3bd9e'
     hair = '#1d1c21'
     ground = 627
     t = torso(272, 430, 52, 67)
-    vest_v = P('M176 274 L200 330 L224 274 C214 270 186 270 176 274 Z', '#f4ece2')
-    collar = P('M178 272 L190 292 L200 282 Z', '#fbf6ee') + mirror(P('M178 272 L190 292 L200 282 Z', '#fbf6ee'))
-    cable = ''.join(f'<path d="M{x} 334 Q{x+5} 352 {x} 370 Q{x-5} 388 {x} 406" stroke="#c99a4a" stroke-width="1.8" fill="none" opacity="0.7"></path>' for x in (160, 240))
-    vest_rib = P('M135 412 L265 412 L264 430 L136 430 Z', '#173a2d')
-    vbtn = ''.join(f'<circle cx="{200+(y-330)*0.0}" cy="{y}" r="2.6" fill="#c99a4a"></circle>' for y in (346, 372, 398))
-    pen = P('M222 296 L226 296 L226 318 L222 318 Z', '#3a6aa8') + P('M221 294 L227 294 L227 298 L221 298 Z', '#c99a4a')
-    sl = sleeve(272, 418, 52, 67, 30); cuff = P('M113 408 L144 408 L144 420 L113 420 Z', '#e6dccd')
+    crew = '<path d="M176 273 C186 284 214 284 224 273" fill="none" stroke="#b8232f" stroke-width="6" stroke-linecap="round"></path>'
+    band = (P('M133 320 L267 320 L267 356 L133 356 Z', '#f4ece2') + zigzag(133, 267, 326, 3, 8, '#b8232f', 2.2) +
+            ''.join(tree(x, 351, 15) for x in range(145, 260, 22)) + zigzag(133, 267, 352.5, 2, 8, '#b8232f', 1.6))
+    flakes_ = ''.join(flake(x, y, 4.2) for x, y in [(152, 300), (248, 300), (158, 384), (200, 374), (242, 386), (178, 400), (222, 402)])
+    stars = ''.join(P(f'M{x} {y-5} L{x+1.6} {y-1.6} L{x+5} {y} L{x+1.6} {y+1.6} L{x} {y+5} L{x-1.6} {y+1.6} L{x-5} {y} L{x-1.6} {y-1.6} Z', '#c99a4a') for x, y in [(200, 300)])
+    vest_rib = P('M135 414 L265 414 L264 430 L136 430 Z', '#b8232f')
+    sl = sleeve(272, 418, 52, 67, 30); cuff = P('M113 406 L144 406 L144 420 L113 420 Z', '#b8232f')
+    sl_band = P('M115 330 L143 330 L143 344 L115 344 Z', '#f4ece2') + zigzag(115, 143, 337, 2.5, 7, '#b8232f', 1.8)
     hd = hand(129, 428, 1.05)
     l1 = leg(428, ground - 15, 140, 198); sh1 = shoe(171, ground, 21, 17)
     crease = '<path d="M168 440 L167 600 M232 440 L233 600" stroke="#4a2f22" stroke-width="1.6" opacity="0.6" fill="none"></path>'
     belt = P('M135 424 L265 424 L265 434 L135 434 Z', '#3a2a1e')
     nk, nks = neck(sh, 13)
     body = (P(nk, sh) + nks + P(l1, '#5a3a2a') + mirror(P(l1, '#5a3a2a')) + crease + belt + P(sh1, '#2e2420') + mirror(P(sh1, '#2e2420')) +
-            P(sl, '#f4ece2') + mirror(P(sl, '#f4ece2')) + cuff + mirror(cuff) + P(hd, skin) + mirror(P(hd, skin)) +
-            P(t, '#1f4a3a') + vest_v + collar + cable + vest_rib + vbtn + pen)
+            P(sl, '#1f4a3a') + mirror(P(sl, '#1f4a3a')) + cuff + mirror(cuff) + P(hd, skin) + mirror(P(hd, skin)) +
+            P(t, '#1f4a3a') + band + flakes_ + stars + vest_rib + crew)
     brows = '<path d="M161 176 Q172 171.5 183 174.5 M217 174.5 Q228 171.5 239 176" fill="none" stroke="#2e2a2c" stroke-width="4.4" stroke-linecap="round"></path>'
     mous = P('M184 233 Q192 227.5 200 230.5 Q208 227.5 216 233 Q208 237.5 200 235 Q192 237.5 184 233 Z', '#1d1c21')
     mouth = '<path d="M189 240 Q200 248 211 240" fill="none" stroke="#b05a55" stroke-width="3" stroke-linecap="round"></path>' + mous
@@ -207,7 +266,8 @@ def baba():
                '<path d="M157 192 L166 190" stroke="#ffffff" stroke-width="2" opacity="0.5" stroke-linecap="round"></path>')
     hm, hs = head('bb', skin, sh, hw=58, jaw=6, eye_kw=dict(scale=1.0, flick=False, lid=2.8, lidtop=1.5), brows=brows, mouth=mouth, cheeks=0.35, extra=glasses)
     front = (P('M134 200 C122 150 150 108 200 108 C252 108 280 150 266 200 L262 188 C258 164 246 150 228 146 C210 142 188 140 168 146 C152 152 142 168 140 188 Z', hair) +
-             '<path d="M170 128 Q196 116 230 124 M178 118 L166 146" stroke="#302f36" stroke-width="2.4" fill="none" stroke-linecap="round"></path>')
+             '<path d="M170 128 Q196 116 230 124 M178 118 L166 146" stroke="#302f36" stroke-width="2.4" fill="none" stroke-linecap="round"></path>' +
+             antlers())
     sil = ['M134 200 C122 150 150 108 200 108 C252 108 280 150 266 200 Z', nk, t, sl, l1, sh1, hd] + hs
     sil_m = [sl, l1, sh1, hd]
     g = assemble('bb', sil, '', body, hm, front).replace('stroke-linejoin="round">', 'stroke-linejoin="round">' + mirror(''.join(f'<path d="{d}"></path>' for d in sil_m)), 1)
@@ -219,13 +279,27 @@ def gege():
     ground = 643
     t = torso(272, 440, 54, 69)
     hood = P('M160 268 C164 250 236 250 240 268 C232 282 168 282 160 268 Z', '#6f5f9a')
-    strings = '<path d="M190 280 L188 322 M210 280 L212 322" stroke="#f4ece2" stroke-width="2.4" stroke-linecap="round"></path><circle cx="188" cy="324" r="2.6" fill="#f4ece2"></circle><circle cx="212" cy="324" r="2.6" fill="#f4ece2"></circle>'
-    pocket = P('M160 380 L240 380 L250 424 L150 424 Z', '#7a6aa8') + '<path d="M160 380 L150 424 M240 380 L250 424" stroke="#6f5f9a" stroke-width="2"></path>'
-    patch = (P('M222 312 C222 302 238 302 238 312 C238 322 230 328 230 328 C230 328 222 322 222 312 Z', '#8a5a3a') +
-             '<path d="M224 305 L219 296 L223 298 M236 305 L241 296 L237 298" stroke="#c99a4a" stroke-width="2" fill="none" stroke-linecap="round"></path>'
-             '<circle cx="230" cy="320" r="2.4" fill="#b8232f"></circle>')
-    rib = P('M134 428 L266 428 L266 442 L134 442 Z', '#6f5f9a')
-    sl = sleeve(272, 424, 54, 69, 31); cuff = P('M110 412 L141 412 L141 426 L110 426 Z', '#6f5f9a')
+    # big reindeer face, ugly-Christmas-sweater style
+    ant = 'M188 330 C182 320 178 312 176 302 M179 314 C172 312 168 306 166 300 M182 320 C188 314 190 308 189 302'
+    antl = (f'<path d="{ant}" fill="none" stroke="#c99a4a" stroke-width="4.2" stroke-linecap="round"></path>' +
+            mirror(f'<path d="{ant}" fill="none" stroke="#c99a4a" stroke-width="4.2" stroke-linecap="round"></path>'))
+    deer = (antl +
+            P('M176 334 C170 330 164 334 166 340 C170 342 176 340 180 337 Z', '#7a4a30') + mirror(P('M176 334 C170 330 164 334 166 340 C170 342 176 340 180 337 Z', '#7a4a30')) +
+            P('M182 336 C182 324 218 324 218 336 C218 358 210 378 200 378 C190 378 182 358 182 336 Z', '#8a5a3a') +
+            P('M188 362 C188 354 212 354 212 362 C212 374 206 380 200 380 C194 380 188 374 188 362 Z', '#c99a6a') +
+            '<circle cx="192" cy="344" r="3.6" fill="#f4ece2"></circle><circle cx="208" cy="344" r="3.6" fill="#f4ece2"></circle>'
+            '<circle cx="192.6" cy="344.6" r="2" fill="#1c130f"></circle><circle cx="208.6" cy="344.6" r="2" fill="#1c130f"></circle>'
+            '<circle cx="200" cy="362" r="6.4" fill="#e0303a"></circle><circle cx="198" cy="359.6" r="1.8" fill="#ffd0d0"></circle>'
+            '<path d="M195 372 Q200 375 205 372" stroke="#5a3220" stroke-width="1.6" fill="none" stroke-linecap="round"></path>')
+    band = (P('M131 398 L269 398 L269 420 L131 420 Z', '#f4ece2') + diamonds(137, 263, 404, 3, 9, '#b8232f') +
+            ''.join(tree(x, 418, 10, '#1f4a3a') for x in range(140, 262, 14)))
+    flakes_ = ''.join(flake(x, y, 4) for x, y in [(150, 310), (250, 310), (152, 350), (248, 352), (164, 382), (236, 382)])
+    strings = ''
+    pocket = ''
+    patch = deer + band + flakes_
+    rib = P('M134 428 L266 428 L266 442 L134 442 Z', '#1f4a3a')
+    sl = sleeve(272, 424, 54, 69, 31); cuff = P('M110 412 L141 412 L141 426 L110 426 Z', '#1f4a3a')
+    sl_band = P('M112 344 L140 344 L140 358 L112 358 Z', '#f4ece2') + zigzag(112, 140, 351, 2.5, 7, '#b8232f', 1.8)
     hd = hand(126, 434, 1.05)
     l1 = leg(440, ground - 16, 138, 198); sh1 = shoe(169, ground, 22, 18)
     seam = '<path d="M150 450 L152 620 M250 450 L248 620" stroke="#1b2644" stroke-width="2" opacity="0.6" fill="none"></path>'
@@ -245,6 +319,16 @@ def gege():
     sil_m = [sl, l1, sh1, hd]
     g = assemble('gg', sil, '', body, hm, front).replace('stroke-linejoin="round">', 'stroke-linejoin="round">' + mirror(''.join(f'<path d="{d}"></path>' for d in sil_m)), 1)
     return fit(g, ground, [hd], [sh1]), XY_GROUND
+
+ELF_CONE = 'M146 136 C148 96 188 66 232 60 C262 56 286 70 302 98 C288 86 270 84 258 92 C248 102 252 122 254 136 Z'
+ELF_BRIM = 'M130 166 C126 110 274 110 270 166 C252 146 148 146 130 166 Z'
+ELF_CONE_ART = (P(ELF_CONE, '#1f4a3a') + P('M160 132 C164 100 192 76 226 68 C200 84 182 104 176 132 Z', '#2d6a52') +
+                P('M234 62 C254 60 272 66 286 80 C272 76 258 78 248 86 Z', '#173a2d') +
+                '<circle cx="300" cy="107" r="9" fill="#d4a64a"></circle><circle cx="297" cy="104" r="2.6" fill="#f6dc95"></circle>'
+                '<path d="M296 112 L304 112" stroke="#8a6a2a" stroke-width="1.6"></path>')
+ELF_BRIM_ART = (P(ELF_BRIM, '#b8232f') +
+                '<path d="M136 158 C134 122 266 122 264 158" fill="none" stroke="#f4ece2" stroke-width="2.4" stroke-dasharray="7 5" stroke-linecap="round"></path>'
+                '<path d="M140 149 C140 126 260 126 260 149" fill="none" stroke="#c99a4a" stroke-width="3" stroke-dasharray="0 12" stroke-linecap="round"></path>')
 
 def didi():
     skin, sh = '#fbe4d0', '#efcab0'
@@ -274,37 +358,45 @@ def didi():
     mouth = P('M190 236 Q200 238 210 236 Q208 250 200 250 Q192 250 190 236 Z', '#8a2f36') + P('M194 245 Q200 242 206 245 Q204 250 200 250 Q196 250 194 245 Z', '#e07a80')
     hm, hs = head('dd', skin, sh, hw=55, jaw=2, eye_kw=dict(scale=1.22, flick=False, lid=3.0), brows=brows, mouth=mouth, cheeks=0.8)
     front = (P('M130 206 C118 146 148 104 200 104 C254 104 284 146 270 206 L262 192 L256 166 L244 156 L238 168 L224 150 L212 166 L200 150 L188 166 L176 152 L164 168 L156 158 L144 170 L138 196 Z', hair) +
-             P('M188 108 C186 90 196 80 206 78 C202 88 202 98 206 108 Z', hair) + P('M206 106 C214 90 228 86 236 90 C226 94 218 100 214 110 Z', hair))
-    sil = ['M130 206 C118 146 148 104 200 104 C254 104 284 146 270 206 Z', 'M188 108 C186 90 196 80 206 78 C202 88 202 98 206 108 Z', 'M206 106 C214 90 228 86 236 90 C226 94 218 100 214 110 Z', nk, t, sl, l1, sh1, hd] + hs
+             ELF_CONE_ART + ELF_BRIM_ART)
+    sil = ['M130 206 C118 146 148 104 200 104 C254 104 284 146 270 206 Z', ELF_CONE, ELF_BRIM, circ(300, 107, 9), nk, t, sl, l1, sh1, hd] + hs
     sil_m = [sl, l1, sh1, hd]
     g = assemble('dd', sil, '', body, hm, front).replace('stroke-linejoin="round">', 'stroke-linejoin="round">' + mirror(''.join(f'<path d="{d}"></path>' for d in sil_m)), 1)
     return g, ground
+
+SANTA_CONE = 'M144 136 C150 96 190 70 236 72 C266 74 284 94 290 116 C278 106 264 102 254 106 C258 116 258 126 256 136 Z'
+SANTA_BRIM = 'M128 170 C122 108 278 108 272 170 C254 148 146 148 128 170 Z'
 
 def clerk():
     skin, sh = '#e9c4a2', '#d8ab86'
     hair = '#1d1c21'
     ground = 612
     t = torso(272, 424, 50, 64)
-    apron = P('M160 300 L240 300 L246 470 L154 470 Z', '#26345a')
-    straps = '<path d="M164 302 L176 272 M236 302 L224 272" stroke="#26345a" stroke-width="5" stroke-linecap="round"></path>'
-    apocket = P('M168 380 L232 380 L232 414 L168 414 Z', '#1d2948') + '<path d="M200 380 L200 414" stroke="#26345a" stroke-width="2"></path>'
-    tools = (P('M176 366 L180 366 L180 388 L176 388 Z', '#c99a4a') + P('M184 360 L188 360 L188 386 L184 386 Z', '#b8232f') +
+    apron = (P('M160 300 L240 300 L246 470 L154 470 Z', '#b8232f') + P('M160 300 L240 300 L240.4 310 L159.6 310 Z', '#f4ece2') +
+             P('M154.6 458 L245.4 458 L246 470 L154 470 Z', '#f4ece2') + zigzag(156, 244, 452, 2.5, 8, '#1f4a3a', 1.8))
+    straps = '<path d="M164 302 L176 272 M236 302 L224 272" stroke="#f4ece2" stroke-width="5" stroke-linecap="round"></path>'
+    apocket = P('M168 380 L232 380 L232 414 L168 414 Z', '#8e1b24') + '<path d="M200 380 L200 414" stroke="#b8232f" stroke-width="2"></path>'
+    tools = (P('M176 366 L180 366 L180 388 L176 388 Z', '#c99a4a') + P('M184 360 L188 360 L188 386 L184 386 Z', '#f4ece2') +
              '<rect x="214" y="372" width="14" height="12" rx="3" fill="#d4a64a"></rect>')
-    tag = '<rect x="206" y="318" width="26" height="12" rx="2" fill="#c99a4a"></rect><rect x="209" y="322" width="16" height="2" fill="#26345a"></rect>'
+    tag = ('<rect x="204" y="318" width="30" height="13" rx="2" fill="#c99a4a"></rect><rect x="208" y="322.5" width="15" height="2" fill="#8e1b24"></rect>' +
+           holly(176, 330, 0.7))
     sl = sleeve(272, 340, 50, 64, 30)
     arm = 'M118 334 L146 334 L146 410 L120 410 Z'
     hd = hand(132, 418, 1.0)
     l1 = leg(424, ground - 15, 144, 198); sh1 = shoe(172, ground, 21, 16)
     nk, nks = neck(sh, 13)
     body = (P(nk, sh) + nks + P(l1, '#b49a72') + mirror(P(l1, '#b49a72')) + P(sh1, '#4a3a2e') + mirror(P(sh1, '#4a3a2e')) +
-            P(arm, skin) + mirror(P(arm, skin)) + P(sl, '#9aa3b5') + mirror(P(sl, '#9aa3b5')) + P(hd, skin) + mirror(P(hd, skin)) +
-            P(t, '#9aa3b5') + P('M176 272 C186 282 214 282 224 272', 'none', ' stroke="#838ca0" stroke-width="3"') + apron + straps + apocket + tools + tag)
+            P(arm, skin) + mirror(P(arm, skin)) + P(sl, '#1f4a3a') + mirror(P(sl, '#1f4a3a')) + P(hd, skin) + mirror(P(hd, skin)) +
+            P(t, '#1f4a3a') + P('M176 272 C186 282 214 282 224 272', 'none', ' stroke="#173a2d" stroke-width="3"') + apron + straps + apocket + tools + tag)
     brows = '<path d="M161 176 Q172 172 183 175 M217 175 Q228 172 239 176" fill="none" stroke="#1f1b1c" stroke-width="4" stroke-linecap="round"></path>'
     mouth = '<path d="M193 239 Q200 244 207 239" fill="none" stroke="#a8554f" stroke-width="3" stroke-linecap="round"></path>'
     pencil = P('M262 178 L290 160 L293 164 L265 182 Z', '#d4a64a') + P('M290 160 L297 157 L293 164 Z', '#3a2a24')
     hm, hs = head('cl', skin, sh, hw=57, jaw=5, eye_kw=dict(scale=1.0, flick=False, lid=2.8, iris='#4a3020'), brows=brows, mouth=mouth, cheeks=0.35)
-    front = P('M132 198 C122 146 152 108 200 108 C250 108 280 146 268 198 L262 186 C258 166 246 152 230 148 C212 144 190 144 172 148 C154 152 144 166 140 186 Z', hair) + pencil
-    sil = ['M132 198 C122 146 152 108 200 108 C250 108 280 146 268 198 Z', nk, t, sl, arm, l1, sh1, hd, 'M262 178 L290 160 L297 157 L293 164 L265 182 Z'] + hs
+    front = (P('M132 198 C122 146 152 108 200 108 C250 108 280 146 268 198 L262 186 C258 166 246 152 230 148 C212 144 190 144 172 148 C154 152 144 166 140 186 Z', hair) + pencil +
+             P(SANTA_CONE, '#b8232f') + P('M236 74 C262 76 280 92 286 112 C276 102 264 98 254 100 Z', '#8e1b24') +
+             P(SANTA_BRIM, '#f4ece2') + '<path d="M136 160 C134 126 266 126 264 160" stroke="#dcd2c2" stroke-width="2" fill="none" stroke-linecap="round"></path>' +
+             '<circle cx="288" cy="118" r="11" fill="#f4ece2"></circle><circle cx="285" cy="114" r="4" fill="#ffffff" opacity="0.7"></circle>')
+    sil = ['M132 198 C122 146 152 108 200 108 C250 108 280 146 268 198 Z', SANTA_CONE, SANTA_BRIM, circ(288, 118, 11), nk, t, sl, arm, l1, sh1, hd, 'M262 178 L290 160 L297 157 L293 164 L265 182 Z'] + hs
     sil_m = [sl, arm, l1, sh1, hd]
     g = assemble('cl', sil, '', body, hm, front).replace('stroke-linejoin="round">', 'stroke-linejoin="round">' + mirror(''.join(f'<path d="{d}"></path>' for d in sil_m)), 1)
     return fit(g, ground, [hd], [sh1]), XY_GROUND
@@ -316,7 +408,9 @@ def delta():
     headd = 'M-25 -46 C-25 -60 -14 -68 0 -68 C14 -68 25 -60 25 -46 C25 -34 14 -28 0 -28 C-14 -28 -25 -34 -25 -46 Z'
     earL = 'M-21 -58 C-22 -66 -16 -70 -10 -66 C-13 -63 -16 -60 -21 -58 Z'
     tail = 'M22 -3 C38 -2 40 8 26 9 C10 10 -6 8 -20 4 C-6 4 10 3 22 -3 Z'
-    sil = [tail, body, headd, earL, 'M21 -58 C22 -66 16 -70 10 -66 C13 -63 16 -60 21 -58 Z']
+    hat = 'M-13 -64 C-10 -78 2 -88 15 -88 C19 -84 18 -78 14 -72 C14 -69 13 -66 12 -64 Z'
+    brim = 'M-16 -63 C-16 -69 15 -69 15 -63 C15 -60 -16 -60 -16 -63 Z'
+    sil = [tail, body, headd, earL, 'M21 -58 C22 -66 16 -70 10 -66 C13 -63 16 -60 21 -58 Z', hat, brim, circ(17, -88, 4.2)]
     outline = f'<g fill="{OUT}" stroke="{OUT}" stroke-width="3.2" stroke-linejoin="round">' + ''.join(f'<path d="{d}"></path>' for d in sil) + '</g>'
     art = (P(tail, fur) + '<path d="M30 -1 Q33 4 29 7 M20 0 Q22 5 19 8" stroke="' + stripe + '" stroke-width="2" fill="none"></path>' +
            P(body, fur) + P('M-12 -40 C-14 -24 -12 -8 -8 0 L8 0 C12 -8 14 -24 12 -40 Z', cream) +
@@ -332,7 +426,9 @@ def delta():
            '<ellipse cx="-15" cy="-40" rx="4" ry="2.4" fill="#f5a9aa" opacity="0.7"></ellipse><ellipse cx="15" cy="-40" rx="4" ry="2.4" fill="#f5a9aa" opacity="0.7"></ellipse>' +
            P('M-2.4 -42 L2.4 -42 L0 -39.6 Z', '#c98377') +
            '<path d="M-4.6 -37 Q-2.3 -34.6 0 -37 Q2.3 -34.6 4.6 -37" stroke="#7a4a3a" stroke-width="1.3" fill="none" stroke-linecap="round"></path>' +
-           P('M-14 -30 C-6 -26 6 -26 14 -30 L13 -27 C6 -23 -6 -23 -13 -27 Z', '#b8232f') + '<circle cx="0" cy="-23.5" r="3.2" fill="#d4a64a"></circle><path d="M-1.5 -22.5 L1.5 -22.5" stroke="#8a6a2a" stroke-width="1"></path>')
+           P('M-14 -30 C-6 -26 6 -26 14 -30 L13 -27 C6 -23 -6 -23 -13 -27 Z', '#b8232f') + '<circle cx="0" cy="-23.5" r="3.2" fill="#d4a64a"></circle><path d="M-1.5 -22.5 L1.5 -22.5" stroke="#8a6a2a" stroke-width="1"></path>' +
+           P(hat, '#b8232f') + P('M2 -86 C8 -88 14 -86 16 -82 C12 -80 8 -78 6 -74 Z', '#8e1b24') + P(brim, '#f4ece2') +
+           '<circle cx="17" cy="-88" r="4.2" fill="#f4ece2"></circle>')
     return f'<g id="char-dt"><g filter="url(#grain)">{outline}{art}</g></g>'
 
 # ---------------------------------------------------------------- lineup sheet
