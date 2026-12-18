@@ -10,7 +10,7 @@
 |---|---|---|
 | 01 | Pre-production: Reference, Art Style, Style Guide, โครงสร้าง, Script DB, Asset Inventory | ได้คำตอบ 6 ข้อแล้ว (บันทึกใน `preview/phase02.html`) |
 | 02 | Character Design: Lineup, Look Poses (หน้าตรงอย่างเดียว), Expression, Mouth Shape, Costume | แผ่นที่ 1 Lineup อนุมัติแล้ว · แผ่นที่ 2 Look Poses อนุมัติแล้ว · แผ่นที่ 3 Expressions อนุมัติแล้ว · แผ่นที่ 4 Mouth Shapes อนุมัติแล้ว · แผ่นที่ 5 Costume (ชุดนอกบ้าน) อนุมัติแล้ว · **Phase 02 อนุมัติครบแล้ว** |
-| 03 | Environment Design | ตัวประกอบ CH-EX แบบ B (เต็มตัว หน้าเรียบ) · แผ่นที่ 1 ห้องนั่งเล่น ENV-02 อนุมัติแล้ว · แผ่นที่ 2 ห้องนอนพี่ชาย ENV-07 อนุมัติแล้ว · แผ่นที่ 3 ร้านเครื่องมือช่าง ENV-03 + ตัวประกอบ อนุมัติแล้ว · แผ่นที่ 4 ร้านเครื่องสำอาง ENV-04 **รออนุมัติ** |
+| 03 | Environment Design | ตัวประกอบ CH-EX แบบ B (เต็มตัว หน้าเรียบ) · แผ่นที่ 1 ห้องนั่งเล่น ENV-02 อนุมัติแล้ว · แผ่นที่ 2 ห้องนอนพี่ชาย ENV-07 อนุมัติแล้ว · แผ่นที่ 3 ร้านเครื่องมือช่าง ENV-03 + ตัวประกอบ อนุมัติแล้ว · แผ่นที่ 4 ร้านเครื่องสำอาง ENV-04 อนุมัติแล้ว · แผ่นที่ 5 ร้านตุ๊กตา ENV-05 **รออนุมัติ** |
 | 04 | Prop Design | – |
 | 05 | Storyboard shot-by-shot | – |
 | 06 | Animatic | – |
@@ -48,6 +48,8 @@ python3 -I tools/env_toolshop.py      # ร้านเครื่องมื�
 REMOTION_CHROMIUM=/opt/pw-browsers/chromium npm run still:env-toolshop
 python3 -I tools/env_cosmetics.py     # ร้านเครื่องสำอาง ENV-04 (src/generated/env_cosmetics.ts)
 REMOTION_CHROMIUM=/opt/pw-browsers/chromium npm run still:env-cosmetics
+python3 -I tools/env_dollshop.py      # ร้านตุ๊กตา ENV-05 (src/generated/env_dollshop.ts)
+REMOTION_CHROMIUM=/opt/pw-browsers/chromium npm run still:env-dollshop
 python3 -I tools/build_phase03_preview.py  # สร้าง preview/phase03.html
 npx remotion studio                  # เปิดดู/แก้แบบสด
 ```
