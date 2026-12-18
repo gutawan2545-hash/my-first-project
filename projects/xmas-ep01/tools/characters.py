@@ -1,0 +1,400 @@
+"""Phase 02 character builder — the family + clerk + Delta, drawn on Xiaoyue's approved construction.
+
+Every human uses Xiaoyue's head system (face centre x=200, chin y=264, hair top y≈106, head unit 158),
+her eye drawing, ears, cheeks, outline (#4a3128 silhouette only) and grain filter.
+Xiaoyue herself is NOT redrawn: the lineup uses assets/characters/xiaoyue/xiaoyue-front.svg as approved.
+
+Run: python3 -I tools/characters.py
+Out: assets/characters/<id>/<id>-front.svg, assets/characters/lineup.svg, src/generated/characters.ts
+"""
+import json, pathlib, re
+
+root = pathlib.Path(__file__).resolve().parent.parent
+OUT = '#4a3128'
+HEAD_TOP, CHIN = 106, 264
+UNIT = CHIN - HEAD_TOP
+
+def P(d, fill, extra=''):
+    return f'<path d="{d}" fill="{fill}"{extra}></path>'
+
+def mirror(markup):
+    return f'<g transform="translate(400 0) scale(-1 1)">{markup}</g>'
+
+# ---------------------------------------------------------------- head kit
+def face_path(hw=56, jaw=0):
+    """Xiaoyue's oval (hw=56, jaw=0). jaw>0 widens the chin for men."""
+    L, R = 200 - hw, 200 + hw
+    cx = 16 + jaw            # chin corner offset from centre
+    return (f'M200 118 C{200+hw-20} 118 {R} 146 {R} 188 C{R} 226 {R-15+jaw/2} 252 {200+cx} 261 '
+            f'C{200+cx-5.5} 263 205 264 200 264 C195 264 {200-cx+5.5} 263 {200-cx} 261 '
+            f'C{L+15-jaw/2} 252 {L} 226 {L} 188 C{L} 146 {L+20} 118 200 118 Z')
+
+def face_line(hw=56, jaw=0):
+    L, R = 200 - hw, 200 + hw
+    cx = 16 + jaw
+    return (f'M{L} 192 C{L+1} 228 {L+16-jaw/2} 252 {200-cx} 261 C{200-cx+5.5} 263 195 264 200 264 '
+            f'C205 264 {200+cx-5.5} 263 {200+cx} 261 C{R-16+jaw/2} 252 {R-1} 228 {R} 192')
+
+def ear(hw=56):
+    dx = -(hw - 56)
+    return (f'M{151+dx} 198 C{135+dx} 192 {124+dx} 203 {126+dx} 215 C{128+dx} 228 {138+dx} 234 {151+dx} 230 Z',
+            f'M{137+dx} 209 C{132+dx} 213 {132+dx} 221 {137+dx} 224')
+
+EYE_SHAPE = 'M191 198 C187 186.5 170 184.5 163 194 C169 203.5 186 204.5 191 198 Z'
+def eyes(pid, scale=1.15, flick=True, lid=3.4, iris='#6b4128', iris2='#4a2b1b', sparkle=True, dy=8, lidtop=0):
+    """Xiaoyue's eye, reused. flick=False for men. lidtop>0 lowers the upper lid (sleepy/smug)."""
+    one = (P(EYE_SHAPE, '#fbf8f3') +
+           f'<g clip-path="url(#eye_{pid})"><circle cx="177.5" cy="195.5" r="7.6" fill="{iris}"></circle>'
+           f'<circle cx="177.5" cy="195.5" r="5.3" fill="{iris2}"></circle><circle cx="177.5" cy="195.8" r="3.4" fill="#1c130f"></circle>'
+           + (f'<path d="M160 180 L194 180 L194 {189+lidtop} C186 {186+lidtop} 170 {186+lidtop} 160 {192+lidtop} Z" fill="SKIN"></path>' if lidtop else '') +
+           '</g>'
+           '<path d="M189 186.5 C182 181 170 181 165 186" fill="none" stroke="#e2b79a" stroke-width="1.2" stroke-linecap="round"></path>'
+           '<path d="M164.5 196.8 C170.5 203.5 185 204.5 190 200" fill="none" stroke="#9a6a58" stroke-width="1.1" stroke-linecap="round" opacity="0.75"></path>'
+           + (f'<path d="M191.8 198.4 C187 {186+lidtop} 170 {184+lidtop} 162.4 {193.6}" fill="none" stroke="#221815" stroke-width="{lid}" stroke-linecap="round"></path>')
+           + ('<path d="M164 192.5 L156.5 189.5" fill="none" stroke="#221815" stroke-width="2.6" stroke-linecap="round"></path>' if flick else ''))
+    T = f'translate(-5.5 {dy}) translate(177.5 195) scale({scale}) translate(-177.5 -195)'
+    hl = ''
+    if sparkle:
+        k = scale / 1.15
+        hl = (f'<g fill="#ffffff"><circle cx="{172+3.6*k:.1f}" cy="{195+dy-3.1*k+lidtop*0.6:.1f}" r="{2.6*k:.2f}"></circle>'
+              f'<circle cx="{172-3.2*k:.1f}" cy="{195+dy+4.4*k:.1f}" r="{1.25*k:.2f}" opacity="0.85"></circle>'
+              f'<circle cx="{228+3.6*k:.1f}" cy="{195+dy-3.1*k+lidtop*0.6:.1f}" r="{2.6*k:.2f}"></circle>'
+              f'<circle cx="{228-3.2*k:.1f}" cy="{195+dy+4.4*k:.1f}" r="{1.25*k:.2f}" opacity="0.85"></circle></g>')
+    return (f'<defs><clipPath id="eye_{pid}"><path d="{EYE_SHAPE}"></path></clipPath></defs>'
+            f'<g transform="{T}">{one}</g><g transform="translate(400 0) scale(-1 1) {T}">{one}</g>{hl}')
+
+def head(pid, skin, skin_sh, hw=56, jaw=0, eye_kw=None, brows='', mouth='', cheeks=0.85, extra='', ears=True):
+    e1, e2 = ear(hw)
+    eye_kw = eye_kw or {}
+    face = ((
+        P(e1, skin) + mirror(P(e1, skin)) +
+        f'<path d="{e2}" fill="none" stroke="#e0b898" stroke-width="1.6" stroke-linecap="round"></path>' +
+        mirror(f'<path d="{e2}" fill="none" stroke="#e0b898" stroke-width="1.6" stroke-linecap="round"></path>') +
+        f'<path d="{e1[:-2]}" fill="none" stroke="{OUT}" stroke-width="1.8" stroke-linecap="round"></path>' +
+        mirror(f'<path d="{e1[:-2]}" fill="none" stroke="{OUT}" stroke-width="1.8" stroke-linecap="round"></path>')) if ears else '') + (
+        P(face_path(hw, jaw), skin) +
+        f'<path d="{face_line(hw, jaw)}" fill="none" stroke="{OUT}" stroke-width="1.8" stroke-linecap="round"></path>' +
+        eyes(pid, **eye_kw).replace('SKIN', skin) + brows +
+        f'<ellipse cx="{200-32+(56-hw)*0.3:.1f}" cy="229" rx="9" ry="6.4" fill="#f5a9aa" opacity="{cheeks}"></ellipse>'
+        f'<ellipse cx="{200+32-(56-hw)*0.3:.1f}" cy="229" rx="9" ry="6.4" fill="#f5a9aa" opacity="{cheeks}"></ellipse>'
+        '<circle cx="200" cy="223" r="3.3" fill="#e9968f"></circle>' + mouth + extra)
+    return face, [face_path(hw, jaw)] + ([e1] if ears else [])
+
+def neck(skin_sh, w=11, bottom=273):
+    d = f'M{200-w} 246 C{200-w} 256 {200-w} 264 {200-w-0.5} {bottom} C{200-w/2} {bottom+2.5} {200+w/2} {bottom+2.5} {200+w+0.5} {bottom} C{200+w} 264 {200+w} 256 {200+w} 246 Z'
+    shade = f'<path d="M{200-w} 257 L{200+w} 257 L{200+w} 267 C{200+w/2} 270.5 {200-w/2} 270.5 {200-w} 267 Z" fill="#e6c0a4"></path>'
+    return d, shade
+
+# ---------------------------------------------------------------- body kit
+def torso(top, hem, sh, ch):
+    return (f'M{200-sh} {top+8} C{200-sh-10} {top+12} {200-ch} {top+24} {200-ch} {top+44} '
+            f'C{200-ch} {top+70} {200-ch+1} {hem-30} {200-ch+2} {hem} L{200+ch-2} {hem} '
+            f'C{200+ch-1} {hem-30} {200+ch} {top+70} {200+ch} {top+44} C{200+ch} {top+24} {200+sh+10} {top+12} {200+sh} {top+8} '
+            f'C{200+22} {top-2} {200-22} {top-2} {200-sh} {top+8} Z')
+
+def sleeve(top, cuff, sh, ch, w=30):
+    o, i = 200 - ch - 21, 200 - ch - 21 + w
+    return (f'M{200-sh+6} {top+8} C{o+8} {top+12} {o+4} {top+30} {o+1} {top+60} '
+            f'C{o-1} {cuff-24} {o} {cuff-8} {o+1} {cuff} L{i} {cuff} C{i} {cuff-30} {i-1} {top+60} {i} {top+30} '
+            f'C{i+2} {top+20} {200-sh+2} {top+12} {200-sh+6} {top+14} Z')
+
+def hand(x, y, s=1.0):
+    return (f'M{x-10*s} {y-8*s} C{x-17*s} {y} {x-16*s} {y+20*s} {x-1*s} {y+25*s} '
+            f'C{x+14*s} {y+27*s} {x+20*s} {y+14*s} {x+13*s} {y-2*s} C{x+12*s} {y-9*s} {x-6*s} {y-12*s} {x-10*s} {y-8*s} Z')
+
+def leg(top, bottom, x_out, x_in):
+    return f'M{x_out} {top} L{x_in} {top} L{x_in-1} {bottom} L{x_out+3} {bottom} Z'
+
+def shoe(x, ground, w=19, h=17, toe=1):
+    return (f'M{x-w*0.75} {ground-h} L{x+w*0.65} {ground-h} C{x+w*1.05} {ground-h*0.7} {x+w*1.15} {ground} {x+w*0.6} {ground} '
+            f'L{x-w*0.9} {ground} C{x-w*1.2} {ground} {x-w*1.15} {ground-h*0.6} {x-w*0.75} {ground-h} Z')
+
+def assemble(pid, sil, back='', body='', headm='', front='', after='', light=False):
+    """sil = silhouette paths for the outline pass. Order: outline → back hair → body → head → front hair."""
+    outline = f'<g fill="{OUT}" stroke="{OUT}" stroke-width="5.4" stroke-linejoin="round">' + ''.join(f'<path d="{d}"></path>' for d in sil) + '</g>'
+    glow = '<path d="M120 300 C116 340 116 380 122 420 C124 450 130 470 150 470 L150 300 Z" fill="#ffcf8a" opacity="0.10" style="mix-blend-mode:screen"></path>' if light else ''
+    return f'<g id="char-{pid}"><g filter="url(#grain)">{outline}{back}{body}{headm}{front}{after}</g>{glow}</g>'
+
+XY_GROUND = 566
+def fit(markup, og, hands, shoes, ng=XY_GROUND, top=272):
+    """Stretch/squash everything below the collar (y>top) so the feet land on ng.
+    Hands and shoes are moved, not resized."""
+    f = (ng - top) / (og - top)
+    Y = lambda y: y if y <= top else top + (y - top) * f
+    num = re.compile(r'[A-Za-z]|-?\d*\.?\d+')
+    def path(d, dy=None):
+        out, i = [], 0
+        for t in num.findall(d):
+            if t.isalpha():
+                out.append(t); i = 0; continue
+            v = float(t)
+            if i % 2 == 1:
+                v = v + dy if dy is not None else Y(v)
+            out.append(f'{v:.2f}'.rstrip('0').rstrip('.')); i += 1
+        return ' '.join(out)
+    moves = {h: Y(float(num.findall(h)[2])) - float(num.findall(h)[2]) for h in hands}
+    moves.update({sh: ng - og for sh in shoes})
+    markup = re.sub(r'd="([^"]*)"', lambda m: f'd="{path(m.group(1), moves.get(m.group(1)))}"', markup)
+    def rect(m):
+        y, h = float(m.group(2)), float(m.group(4))
+        return f'<rect{m.group(1)}y="{Y(y):.2f}"{m.group(3)}height="{Y(y+h)-Y(y):.2f}"'
+    markup = re.sub(r'<rect([^>]*?)y="([\d.]+)"([^>]*?)height="([\d.]+)"', rect, markup)
+    markup = re.sub(r' cy="([\d.]+)"', lambda m: f' cy="{Y(float(m.group(1))):.2f}"', markup)
+    return markup
+
+# ---------------------------------------------------------------- characters
+def mama():
+    skin, sh = '#f8e0cc', '#ecc9ae'
+    hair, hair_hi = '#1d1c21', '#302f36'
+    ground = 556
+    back = P('M200 108 C148 108 124 148 124 204 C124 246 128 274 138 294 C148 306 166 304 172 292 L228 292 C234 304 252 306 262 294 C272 274 276 246 276 204 C276 148 252 108 200 108 Z', hair)
+    t = torso(270, 400, 46, 60)
+    blouse_v = P('M178 272 L200 312 L222 272 C214 268 186 268 178 272 Z', '#f4ece2')
+    collar = P('M176 271 C184 282 192 288 200 290 L200 296 C190 294 180 286 172 276 Z', '#fbf6ee') + mirror(P('M176 271 C184 282 192 288 200 290 L200 296 C190 294 180 286 172 276 Z', '#fbf6ee'))
+    cardi_edge = '<path d="M186 276 L196 400 M214 276 L204 400" stroke="#c98a98" stroke-width="2.2" fill="none"></path>'
+    pearls = ''.join(f'<circle cx="{x}" cy="{y}" r="3" fill="#fbf8f2" stroke="#d9c89c" stroke-width="0.8"></circle>' for x, y in [(193, 330), (194, 352), (195, 374), (207, 330), (206, 352), (205, 374)])
+    hem_band = P('M142 388 L258 388 L258 400 L142 400 Z', '#d48f9e')
+    sl = sleeve(270, 372, 46, 60); cuff = P('M118 362 L148 362 L148 374 L118 374 Z', '#d48f9e')
+    hd = hand(133, 382)
+    skirt = 'M146 396 L254 396 L272 520 L128 520 Z'
+    pleats = ''.join(f'<path d="M{x} 400 L{x+(x-200)*0.18} 518" stroke="#76659f" stroke-width="2" fill="none"></path>' for x in (162, 181, 200, 219, 238))
+    l1 = leg(518, 542, 176, 194); sh1 = shoe(184, ground, 16, 15)
+    body = (P(l1, '#e9cdb8') + mirror(P(l1, '#e9cdb8')) + P(sh1, '#5a3a2a') + mirror(P(sh1, '#5a3a2a')) +
+            P(skirt, '#8a78b8') + pleats + P(t, '#e8a7b4') + blouse_v + collar + cardi_edge + pearls + hem_band +
+            P(sl, '#e8a7b4') + mirror(P(sl, '#e8a7b4')) + cuff + mirror(cuff) + P(hd, skin) + mirror(P(hd, skin)))
+    nk, nks = neck(sh)
+    body = P(nk, sh) + nks + body
+    brows = '<path d="M163.5 176 Q172 171 180.5 175 M219.5 175 Q228 171 236.5 176" fill="none" stroke="#3a2a24" stroke-width="2.8" stroke-linecap="round"></path>'
+    lips = P('M191.5 238 Q195.5 235 200 237 Q204.5 235 208.5 238 Q200 246.5 191.5 238 Z', '#b8232f')
+    studs = '<circle cx="133.5" cy="229" r="2.6" fill="#d4a64a"></circle><circle cx="266.5" cy="229" r="2.6" fill="#d4a64a"></circle>'
+    hm, hs = head('mm', skin, sh, eye_kw=dict(scale=1.08), brows=brows, mouth=lips, ears=False)
+    front = (P('M126 214 C118 160 146 110 194 108 C246 106 282 150 274 214 L266 206 C262 180 250 162 230 154 C214 150 196 152 184 158 C170 150 156 156 146 170 C138 182 134 196 132 210 Z', hair) +
+             P('M126 206 C116 236 122 270 140 292 C148 300 162 298 166 288 C150 274 142 246 144 214 Z', hair) +
+             mirror(P('M126 206 C116 236 122 270 140 292 C148 300 162 298 166 288 C150 274 142 246 144 214 Z', hair)) +
+             '<path d="M150 136 Q176 118 206 120 M140 160 Q164 140 190 138 M232 128 Q256 140 266 170" stroke="#302f36" stroke-width="2.4" fill="none" stroke-linecap="round"></path>' +
+             '<path d="M136 236 Q132 258 146 280 M264 236 Q268 258 254 280" stroke="#302f36" stroke-width="2.2" fill="none" stroke-linecap="round"></path>')
+    sil = ['M200 108 C148 108 124 148 124 204 C124 246 128 274 138 294 C148 306 166 304 172 292 L228 292 C234 304 252 306 262 294 C272 274 276 246 276 204 C276 148 252 108 200 108 Z',
+           nk, t, sl, 'M282 0 Z', skirt, l1, sh1, hd] + hs
+    sil_m = [sl, l1, sh1, hd]
+    g = assemble('mm', sil, back, body, hm, front).replace('<path d="M282 0 Z"></path>', mirror(''.join(f'<path d="{d}"></path>' for d in sil_m)))
+    return fit(g, ground, [hd], [sh1]), XY_GROUND
+
+def baba():
+    skin, sh = '#f3d6bd', '#e3bd9e'
+    hair = '#1d1c21'
+    ground = 627
+    t = torso(272, 430, 52, 67)
+    vest_v = P('M176 274 L200 330 L224 274 C214 270 186 270 176 274 Z', '#f4ece2')
+    collar = P('M178 272 L190 292 L200 282 Z', '#fbf6ee') + mirror(P('M178 272 L190 292 L200 282 Z', '#fbf6ee'))
+    cable = ''.join(f'<path d="M{x} 334 Q{x+5} 352 {x} 370 Q{x-5} 388 {x} 406" stroke="#c99a4a" stroke-width="1.8" fill="none" opacity="0.7"></path>' for x in (160, 240))
+    vest_rib = P('M135 412 L265 412 L264 430 L136 430 Z', '#173a2d')
+    vbtn = ''.join(f'<circle cx="{200+(y-330)*0.0}" cy="{y}" r="2.6" fill="#c99a4a"></circle>' for y in (346, 372, 398))
+    pen = P('M222 296 L226 296 L226 318 L222 318 Z', '#3a6aa8') + P('M221 294 L227 294 L227 298 L221 298 Z', '#c99a4a')
+    sl = sleeve(272, 418, 52, 67, 30); cuff = P('M113 408 L144 408 L144 420 L113 420 Z', '#e6dccd')
+    hd = hand(129, 428, 1.05)
+    l1 = leg(428, ground - 15, 140, 198); sh1 = shoe(171, ground, 21, 17)
+    crease = '<path d="M168 440 L167 600 M232 440 L233 600" stroke="#4a2f22" stroke-width="1.6" opacity="0.6" fill="none"></path>'
+    belt = P('M135 424 L265 424 L265 434 L135 434 Z', '#3a2a1e')
+    nk, nks = neck(sh, 13)
+    body = (P(nk, sh) + nks + P(l1, '#5a3a2a') + mirror(P(l1, '#5a3a2a')) + crease + belt + P(sh1, '#2e2420') + mirror(P(sh1, '#2e2420')) +
+            P(sl, '#f4ece2') + mirror(P(sl, '#f4ece2')) + cuff + mirror(cuff) + P(hd, skin) + mirror(P(hd, skin)) +
+            P(t, '#1f4a3a') + vest_v + collar + cable + vest_rib + vbtn + pen)
+    brows = '<path d="M161 176 Q172 171.5 183 174.5 M217 174.5 Q228 171.5 239 176" fill="none" stroke="#2e2a2c" stroke-width="4.4" stroke-linecap="round"></path>'
+    mous = P('M184 233 Q192 227.5 200 230.5 Q208 227.5 216 233 Q208 237.5 200 235 Q192 237.5 184 233 Z', '#1d1c21')
+    mouth = '<path d="M189 240 Q200 248 211 240" fill="none" stroke="#b05a55" stroke-width="3" stroke-linecap="round"></path>' + mous
+    glasses = ('<g fill="none" stroke="#3a2a24" stroke-width="2"><rect x="153" y="188" width="38" height="29" rx="11"></rect>'
+               '<rect x="209" y="188" width="38" height="29" rx="11"></rect><path d="M191 199 Q200 195 209 199 M153 196 L141 192 M247 196 L259 192"></path></g>'
+               '<path d="M157 192 L166 190" stroke="#ffffff" stroke-width="2" opacity="0.5" stroke-linecap="round"></path>')
+    hm, hs = head('bb', skin, sh, hw=58, jaw=6, eye_kw=dict(scale=1.0, flick=False, lid=2.8, lidtop=1.5), brows=brows, mouth=mouth, cheeks=0.35, extra=glasses)
+    front = (P('M134 200 C122 150 150 108 200 108 C252 108 280 150 266 200 L262 188 C258 164 246 150 228 146 C210 142 188 140 168 146 C152 152 142 168 140 188 Z', hair) +
+             '<path d="M170 128 Q196 116 230 124 M178 118 L166 146" stroke="#302f36" stroke-width="2.4" fill="none" stroke-linecap="round"></path>')
+    sil = ['M134 200 C122 150 150 108 200 108 C252 108 280 150 266 200 Z', nk, t, sl, l1, sh1, hd] + hs
+    sil_m = [sl, l1, sh1, hd]
+    g = assemble('bb', sil, '', body, hm, front).replace('stroke-linejoin="round">', 'stroke-linejoin="round">' + mirror(''.join(f'<path d="{d}"></path>' for d in sil_m)), 1)
+    return fit(g, ground, [hd], [sh1]), XY_GROUND
+
+def gege():
+    skin, sh = '#f6dcc6', '#e8c4a8'
+    hair = '#1d1c21'
+    ground = 643
+    t = torso(272, 440, 54, 69)
+    hood = P('M160 268 C164 250 236 250 240 268 C232 282 168 282 160 268 Z', '#6f5f9a')
+    strings = '<path d="M190 280 L188 322 M210 280 L212 322" stroke="#f4ece2" stroke-width="2.4" stroke-linecap="round"></path><circle cx="188" cy="324" r="2.6" fill="#f4ece2"></circle><circle cx="212" cy="324" r="2.6" fill="#f4ece2"></circle>'
+    pocket = P('M160 380 L240 380 L250 424 L150 424 Z', '#7a6aa8') + '<path d="M160 380 L150 424 M240 380 L250 424" stroke="#6f5f9a" stroke-width="2"></path>'
+    patch = (P('M222 312 C222 302 238 302 238 312 C238 322 230 328 230 328 C230 328 222 322 222 312 Z', '#8a5a3a') +
+             '<path d="M224 305 L219 296 L223 298 M236 305 L241 296 L237 298" stroke="#c99a4a" stroke-width="2" fill="none" stroke-linecap="round"></path>'
+             '<circle cx="230" cy="320" r="2.4" fill="#b8232f"></circle>')
+    rib = P('M134 428 L266 428 L266 442 L134 442 Z', '#6f5f9a')
+    sl = sleeve(272, 424, 54, 69, 31); cuff = P('M110 412 L141 412 L141 426 L110 426 Z', '#6f5f9a')
+    hd = hand(126, 434, 1.05)
+    l1 = leg(440, ground - 16, 138, 198); sh1 = shoe(169, ground, 22, 18)
+    seam = '<path d="M150 450 L152 620 M250 450 L248 620" stroke="#1b2644" stroke-width="2" opacity="0.6" fill="none"></path>'
+    sole = P(f'M147 {ground-4} L191 {ground-4} L191 {ground} L147 {ground} Z', '#d9d4cc')
+    nk, nks = neck(sh, 13)
+    body = (P(nk, sh) + nks + P(l1, '#26345a') + mirror(P(l1, '#26345a')) + seam + P(sh1, '#f4f1ec') + mirror(P(sh1, '#f4f1ec')) + sole + mirror(sole) +
+            P(sl, '#8a78b8') + mirror(P(sl, '#8a78b8')) + cuff + mirror(cuff) + P(hd, skin) + mirror(P(hd, skin)) +
+            P(t, '#8a78b8') + hood + strings + pocket + patch + rib)
+    brows = ('<path d="M161 177 Q172 172.5 183 175.5" fill="none" stroke="#1d1c21" stroke-width="4.2" stroke-linecap="round"></path>'
+             '<path d="M217 173 Q228 167 239 171" fill="none" stroke="#1d1c21" stroke-width="4.2" stroke-linecap="round"></path>')
+    mouth = '<path d="M191 240 Q201 244 210 235" fill="none" stroke="#b5615c" stroke-width="3" stroke-linecap="round"></path>'
+    hm, hs = head('gg', skin, sh, hw=57, jaw=5, eye_kw=dict(scale=1.05, flick=False, lid=3.0, lidtop=3), brows=brows, mouth=mouth, cheeks=0.4)
+    front = (P('M128 204 C116 142 150 100 202 100 C256 100 288 142 274 204 L266 192 C262 170 252 154 238 146 L230 162 L216 144 L202 160 L188 144 L176 160 L164 148 C150 162 140 178 136 196 Z', hair) +
+             P('M206 104 C214 84 232 76 244 82 C234 88 224 96 218 108 Z', hair) +
+             P('M128 204 C122 190 122 176 126 166 L136 196 Z', hair) + mirror(P('M128 204 C122 190 122 176 126 166 L136 196 Z', hair)))
+    sil = ['M128 204 C116 142 150 100 202 100 C256 100 288 142 274 204 Z', 'M206 104 C214 84 232 76 244 82 C234 88 224 96 218 108 Z', nk, t, sl, l1, sh1, hd] + hs
+    sil_m = [sl, l1, sh1, hd]
+    g = assemble('gg', sil, '', body, hm, front).replace('stroke-linejoin="round">', 'stroke-linejoin="round">' + mirror(''.join(f'<path d="{d}"></path>' for d in sil_m)), 1)
+    return fit(g, ground, [hd], [sh1]), XY_GROUND
+
+def didi():
+    skin, sh = '#fbe4d0', '#efcab0'
+    hair = '#1d1c21'
+    ground = 508
+    t = torso(270, 384, 44, 57)
+    flakes = ''.join(
+        f'<path d="M{x-4} {y} L{x+4} {y} M{x} {y-4} L{x} {y+4} M{x-3} {y-3} L{x+3} {y+3} M{x-3} {y+3} L{x+3} {y-3}" stroke="#f4ece2" stroke-width="1.3" stroke-linecap="round"></path>'
+        for x, y in [(168, 322), (200, 342), (232, 318), (180, 364), (222, 362)])
+    band = P('M144 298 L256 298 L256 306 L144 306 Z', '#f4ece2')
+    rib = P('M144 374 L256 374 L256 386 L144 386 Z', '#9b1d27')
+    scarf = (P('M168 266 C180 280 220 280 232 266 L238 280 C220 296 180 296 162 280 Z', '#1f4a3a') +
+             P('M206 284 L222 284 L226 336 L208 336 Z', '#1f4a3a') +
+             ''.join(f'<path d="M{a} {b} L{c} {b}" stroke="#c99a4a" stroke-width="3.4"></path>' for a, b, c in [(207, 300, 223), (208, 316, 225)]) +
+             '<path d="M170 274 L176 287 M190 279 L191 292 M210 279 L209 292 M230 274 L224 287" stroke="#c99a4a" stroke-width="3.4"></path>' +
+             '<path d="M209 336 L209 344 M214 336 L214 345 M219 336 L219 344 M224 336 L224 343" stroke="#c99a4a" stroke-width="2" stroke-linecap="round"></path>')
+    sl = sleeve(270, 368, 44, 57, 28); cuff = P('M122 358 L150 358 L150 370 L122 370 Z', '#9b1d27')
+    hd = hand(136, 378, 0.95)
+    l1 = leg(384, ground - 16, 148, 197); sh1 = shoe(172, ground, 19, 17)
+    stripe = '<path d="M150 392 L152 488 M250 392 L248 488" stroke="#c99a4a" stroke-width="3" fill="none"></path>'
+    sole = P(f'M155 {ground-4} L192 {ground-4} L192 {ground} L155 {ground} Z', '#b8232f')
+    nk, nks = neck(sh, 11)
+    body = (P(nk, sh) + nks + P(l1, '#2f3a4a') + mirror(P(l1, '#2f3a4a')) + stripe + P(sh1, '#f4f1ec') + mirror(P(sh1, '#f4f1ec')) + sole + mirror(sole) +
+            P(sl, '#b8232f') + mirror(P(sl, '#b8232f')) + cuff + mirror(cuff) + P(hd, skin) + mirror(P(hd, skin)) +
+            P(t, '#b8232f') + band + flakes + rib + scarf)
+    brows = '<path d="M162 174 Q172 168 182 172 M218 172 Q228 168 238 174" fill="none" stroke="#2a2226" stroke-width="3.6" stroke-linecap="round"></path>'
+    mouth = P('M190 236 Q200 238 210 236 Q208 250 200 250 Q192 250 190 236 Z', '#8a2f36') + P('M194 245 Q200 242 206 245 Q204 250 200 250 Q196 250 194 245 Z', '#e07a80')
+    hm, hs = head('dd', skin, sh, hw=55, jaw=2, eye_kw=dict(scale=1.22, flick=False, lid=3.0), brows=brows, mouth=mouth, cheeks=0.8)
+    front = (P('M130 206 C118 146 148 104 200 104 C254 104 284 146 270 206 L262 192 L256 166 L244 156 L238 168 L224 150 L212 166 L200 150 L188 166 L176 152 L164 168 L156 158 L144 170 L138 196 Z', hair) +
+             P('M188 108 C186 90 196 80 206 78 C202 88 202 98 206 108 Z', hair) + P('M206 106 C214 90 228 86 236 90 C226 94 218 100 214 110 Z', hair))
+    sil = ['M130 206 C118 146 148 104 200 104 C254 104 284 146 270 206 Z', 'M188 108 C186 90 196 80 206 78 C202 88 202 98 206 108 Z', 'M206 106 C214 90 228 86 236 90 C226 94 218 100 214 110 Z', nk, t, sl, l1, sh1, hd] + hs
+    sil_m = [sl, l1, sh1, hd]
+    g = assemble('dd', sil, '', body, hm, front).replace('stroke-linejoin="round">', 'stroke-linejoin="round">' + mirror(''.join(f'<path d="{d}"></path>' for d in sil_m)), 1)
+    return g, ground
+
+def clerk():
+    skin, sh = '#e9c4a2', '#d8ab86'
+    hair = '#1d1c21'
+    ground = 612
+    t = torso(272, 424, 50, 64)
+    apron = P('M160 300 L240 300 L246 470 L154 470 Z', '#26345a')
+    straps = '<path d="M164 302 L176 272 M236 302 L224 272" stroke="#26345a" stroke-width="5" stroke-linecap="round"></path>'
+    apocket = P('M168 380 L232 380 L232 414 L168 414 Z', '#1d2948') + '<path d="M200 380 L200 414" stroke="#26345a" stroke-width="2"></path>'
+    tools = (P('M176 366 L180 366 L180 388 L176 388 Z', '#c99a4a') + P('M184 360 L188 360 L188 386 L184 386 Z', '#b8232f') +
+             '<rect x="214" y="372" width="14" height="12" rx="3" fill="#d4a64a"></rect>')
+    tag = '<rect x="206" y="318" width="26" height="12" rx="2" fill="#c99a4a"></rect><rect x="209" y="322" width="16" height="2" fill="#26345a"></rect>'
+    sl = sleeve(272, 340, 50, 64, 30)
+    arm = 'M118 334 L146 334 L146 410 L120 410 Z'
+    hd = hand(132, 418, 1.0)
+    l1 = leg(424, ground - 15, 144, 198); sh1 = shoe(172, ground, 21, 16)
+    nk, nks = neck(sh, 13)
+    body = (P(nk, sh) + nks + P(l1, '#b49a72') + mirror(P(l1, '#b49a72')) + P(sh1, '#4a3a2e') + mirror(P(sh1, '#4a3a2e')) +
+            P(arm, skin) + mirror(P(arm, skin)) + P(sl, '#9aa3b5') + mirror(P(sl, '#9aa3b5')) + P(hd, skin) + mirror(P(hd, skin)) +
+            P(t, '#9aa3b5') + P('M176 272 C186 282 214 282 224 272', 'none', ' stroke="#838ca0" stroke-width="3"') + apron + straps + apocket + tools + tag)
+    brows = '<path d="M161 176 Q172 172 183 175 M217 175 Q228 172 239 176" fill="none" stroke="#1f1b1c" stroke-width="4" stroke-linecap="round"></path>'
+    mouth = '<path d="M193 239 Q200 244 207 239" fill="none" stroke="#a8554f" stroke-width="3" stroke-linecap="round"></path>'
+    pencil = P('M262 178 L290 160 L293 164 L265 182 Z', '#d4a64a') + P('M290 160 L297 157 L293 164 Z', '#3a2a24')
+    hm, hs = head('cl', skin, sh, hw=57, jaw=5, eye_kw=dict(scale=1.0, flick=False, lid=2.8, iris='#4a3020'), brows=brows, mouth=mouth, cheeks=0.35)
+    front = P('M132 198 C122 146 152 108 200 108 C250 108 280 146 268 198 L262 186 C258 166 246 152 230 148 C212 144 190 144 172 148 C154 152 144 166 140 186 Z', hair) + pencil
+    sil = ['M132 198 C122 146 152 108 200 108 C250 108 280 146 268 198 Z', nk, t, sl, arm, l1, sh1, hd, 'M262 178 L290 160 L297 157 L293 164 L265 182 Z'] + hs
+    sil_m = [sl, arm, l1, sh1, hd]
+    g = assemble('cl', sil, '', body, hm, front).replace('stroke-linejoin="round">', 'stroke-linejoin="round">' + mirror(''.join(f'<path d="{d}"></path>' for d in sil_m)), 1)
+    return fit(g, ground, [hd], [sh1]), XY_GROUND
+
+def delta():
+    """Sitting front view, local origin = bottom centre. Sitting height 64 ≈ Xiaoyue's knee."""
+    fur, lite, dark, cream, stripe = '#e08a3c', '#f0a65a', '#c06f2a', '#f7e3c4', '#b5622a'
+    body = 'M-27 0 C-32 -16 -28 -34 -17 -42 L17 -42 C28 -34 32 -16 27 0 Z'
+    headd = 'M-25 -46 C-25 -60 -14 -68 0 -68 C14 -68 25 -60 25 -46 C25 -34 14 -28 0 -28 C-14 -28 -25 -34 -25 -46 Z'
+    earL = 'M-21 -58 C-22 -66 -16 -70 -10 -66 C-13 -63 -16 -60 -21 -58 Z'
+    tail = 'M22 -3 C38 -2 40 8 26 9 C10 10 -6 8 -20 4 C-6 4 10 3 22 -3 Z'
+    sil = [tail, body, headd, earL, 'M21 -58 C22 -66 16 -70 10 -66 C13 -63 16 -60 21 -58 Z']
+    outline = f'<g fill="{OUT}" stroke="{OUT}" stroke-width="3.2" stroke-linejoin="round">' + ''.join(f'<path d="{d}"></path>' for d in sil) + '</g>'
+    art = (P(tail, fur) + '<path d="M30 -1 Q33 4 29 7 M20 0 Q22 5 19 8" stroke="' + stripe + '" stroke-width="2" fill="none"></path>' +
+           P(body, fur) + P('M-12 -40 C-14 -24 -12 -8 -8 0 L8 0 C12 -8 14 -24 12 -40 Z', cream) +
+           ''.join(f'<path d="M{s*29} {y} Q{s*22} {y-2} {s*19} {y+4}" stroke="{stripe}" stroke-width="2.6" fill="none" stroke-linecap="round"></path>' for s in (-1, 1) for y in (-30, -20, -10)) +
+           P('M-14 -6 C-14 -1 -6 0 -4 -3 C-4 -8 -12 -10 -14 -6 Z', cream) + P('M14 -6 C14 -1 6 0 4 -3 C4 -8 12 -10 14 -6 Z', cream) +
+           P(earL, dark) + P('M21 -58 C22 -66 16 -70 10 -66 C13 -63 16 -60 21 -58 Z', dark) +
+           P(headd, fur) + P('M-25 -46 C-25 -56 -19 -63 -10 -66 C-18 -58 -21 -50 -20 -40 C-22 -42 -25 -44 -25 -46 Z', lite) +
+           ''.join(f'<path d="M{x} -67 L{x*0.7} -60" stroke="{stripe}" stroke-width="2.4" stroke-linecap="round"></path>' for x in (-5, 0, 5)) +
+           P('M-13 -38 C-13 -46 -4 -48 0 -44 C4 -48 13 -46 13 -38 C13 -32 6 -30 0 -32 C-6 -30 -13 -32 -13 -38 Z', cream) +
+           ''.join(f'<ellipse cx="{x}" cy="-48" rx="4.4" ry="4.6" fill="#dba23c"></ellipse><ellipse cx="{x}" cy="-47.6" rx="1.8" ry="3.2" fill="#1c130f"></ellipse>'
+                   f'<path d="M{x-4.6} -49.5 Q{x} -53.4 {x+4.6} -49.5" stroke="#5a3220" stroke-width="1.8" fill="none" stroke-linecap="round"></path>'
+                   f'<circle cx="{x+1.4}" cy="-49.4" r="1" fill="#fff"></circle>' for x in (-9.5, 9.5)) +
+           '<ellipse cx="-15" cy="-40" rx="4" ry="2.4" fill="#f5a9aa" opacity="0.7"></ellipse><ellipse cx="15" cy="-40" rx="4" ry="2.4" fill="#f5a9aa" opacity="0.7"></ellipse>' +
+           P('M-2.4 -42 L2.4 -42 L0 -39.6 Z', '#c98377') +
+           '<path d="M-4.6 -37 Q-2.3 -34.6 0 -37 Q2.3 -34.6 4.6 -37" stroke="#7a4a3a" stroke-width="1.3" fill="none" stroke-linecap="round"></path>' +
+           P('M-14 -30 C-6 -26 6 -26 14 -30 L13 -27 C6 -23 -6 -23 -13 -27 Z', '#b8232f') + '<circle cx="0" cy="-23.5" r="3.2" fill="#d4a64a"></circle><path d="M-1.5 -22.5 L1.5 -22.5" stroke="#8a6a2a" stroke-width="1"></path>')
+    return f'<g id="char-dt"><g filter="url(#grain)">{outline}{art}</g></g>'
+
+# ---------------------------------------------------------------- lineup sheet
+def main():
+    defs = re.search(r'<defs>.*?</defs>', (root/'assets/reference/scene01-approved-v5.svg').read_text(), re.S).group(0)
+    xy = (root/'assets/characters/xiaoyue/xiaoyue-front.svg').read_text()
+    xy_inner = re.search(r'</defs>(.*)</svg>', xy, re.S).group(1)
+    chars = {'bb': baba(), 'mm': mama(), 'gg': gege(), 'xy': (xy_inner, 566), 'dd': didi(), 'cl': clerk()}
+    for cid, (g, ground) in chars.items():
+        if cid == 'xy':
+            continue
+        d = root/f'assets/characters/{cid}'; d.mkdir(parents=True, exist_ok=True)
+        (d/f'{cid}-front.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="90 40 260 {ground-30}" width="520" height="{2*(ground-30)}">{defs}{g}</svg>')
+    dl = root/'assets/characters/dt'; dl.mkdir(parents=True, exist_ok=True)
+    (dl/'dt-front.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-45 -80 90 95" width="360" height="380">{defs}{delta()}</svg>')
+
+    S = 1.32; GROUND = 905
+    INFO = {  # id: (hanzi, pinyin, thai, age, scale-to-sheet, x)
+        'bb': ('爸爸', 'Bàba', 'คุณพ่อ', '53 ปี', 1.0, 320),
+        'mm': ('妈妈', 'Māma', 'คุณแม่', '50 ปี', 1.0, 585),
+        'gg': ('哥哥', 'Gēge', 'พี่ชาย', '27 ปี', 1.0, 850),
+        'xy': ('小月', 'Xiǎoyuè', 'เสี่ยวเยว่', '24 ปี', 1.0, 1115),
+        'dd': ('弟弟', 'Dìdi', 'น้องชาย', '12 ปี', 0.9, 1375),
+        'cl': ('店员', 'diànyuán', 'พนักงานร้าน', 'ตัวละครรอง', 1.0, 1720),
+    }
+    unit_px = UNIT * S
+    guides = ''.join(
+        f'<line x1="70" x2="1860" y1="{GROUND - i*unit_px:.1f}" y2="{GROUND - i*unit_px:.1f}" stroke="#c99a4a" stroke-width="1.2" stroke-dasharray="6 8" opacity="0.55"/>'
+        f'<text x="1878" y="{GROUND - i*unit_px + 6:.1f}" fill="#f2c46d" font-size="20" font-family="EP Pinyin, sans-serif">{i}</text>' for i in range(1, 4))
+    guides += f'<line x1="70" x2="1860" y1="{GROUND}" y2="{GROUND}" stroke="#f4ece2" stroke-width="2"/>'
+    body, labels = '', ''
+    for cid, (hz, py, th, age, k, x) in INFO.items():
+        g, ground = chars[cid]
+        sc = S * k
+        tx, ty = x - 200 * sc, GROUND - ground * sc
+        body += f'<ellipse cx="{x}" cy="{GROUND+4}" rx="{70*sc:.0f}" ry="9" fill="#0b1020" opacity="0.45"/>'
+        body += f'<g transform="translate({tx:.1f} {ty:.1f}) scale({sc:.3f})">{g}</g>'
+        heads = (ground - HEAD_TOP) * sc / unit_px
+        labels += (f'<text x="{x}" y="{GROUND+62}" text-anchor="middle" fill="#f4ece2" font-size="40" font-family="EP Hanzi, sans-serif">{hz}</text>'
+                   f'<text x="{x}" y="{GROUND+94}" text-anchor="middle" fill="#f2c46d" font-size="22" font-family="EP Pinyin, sans-serif">{py}</text>'
+                   f'<text x="{x}" y="{GROUND+124}" text-anchor="middle" fill="#d8d2e6" font-size="22" font-family="EP Thai, sans-serif">{th} · {age} · สูง {heads:.1f} หัว</text>')
+    # Delta: real cat size, sitting height ≈ knee of Xiaoyue
+    dsc = S * 0.92
+    body += f'<ellipse cx="135" cy="{GROUND+3}" rx="{34*dsc:.0f}" ry="7" fill="#0b1020" opacity="0.45"/><g transform="translate(135 {GROUND}) scale({dsc:.3f})">{delta()}</g>'
+    labels += (f'<text x="135" y="{GROUND+62}" text-anchor="middle" fill="#f4ece2" font-size="34" font-family="EP Hanzi, sans-serif">德尔塔</text>'
+               f'<text x="135" y="{GROUND+94}" text-anchor="middle" fill="#f2c46d" font-size="22" font-family="EP Pinyin, sans-serif">Dé\'ěrtǎ</text>'
+               f'<text x="135" y="{GROUND+124}" text-anchor="middle" fill="#d8d2e6" font-size="22" font-family="EP Thai, sans-serif">เดลต้า · แมว</text>')
+    knee = GROUND - (566 - 505) * S
+    body += f'<line x1="95" x2="1060" y1="{knee:.1f}" y2="{knee:.1f}" stroke="#f6a9bf" stroke-width="1.4" stroke-dasharray="3 6" opacity="0.7"/>' \
+            f'<text x="1050" y="{knee-8:.1f}" text-anchor="end" fill="#f6a9bf" font-size="18" font-family="EP Thai, sans-serif">ระดับเข่าเสี่ยวเยว่</text>'
+    divider = f'<line x1="1545" x2="1545" y1="220" y2="{GROUND+120}" stroke="#33406c" stroke-width="2" stroke-dasharray="4 8"/>' \
+              f'<text x="1720" y="214" text-anchor="middle" fill="#9aa3c0" font-size="22" font-family="EP Thai, sans-serif">ตัวละครรอง (ฉาก 03A)</text>'
+    title = ('<text x="70" y="86" fill="#f4ece2" font-size="46" font-family="EP Thai Bold, sans-serif">Character Lineup · EP.01</text>'
+             '<text x="70" y="128" fill="#b9b3c9" font-size="24" font-family="EP Thai, sans-serif">มุมหน้าตรง ชุดคริสต์มาสในบ้าน · เส้นประ = หน่วยหัวของเสี่ยวเยว่ · Phase 02 แผ่นที่ 1 · รออนุมัติ</text>')
+    bg = '<rect width="1920" height="1080" fill="#161d36"/><rect width="1920" height="1080" filter="url(#paper)" opacity="0.25" style="mix-blend-mode:multiply"/>'
+    sheet = bg + title + guides + divider + body + labels
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">{defs}{sheet}</svg>'
+    (root/'assets/characters/lineup.svg').write_text(svg)
+    (root/'src/generated/characters.ts').write_text(
+        '// Generated by tools/characters.py — do not edit by hand.\n'
+        f'export const LINEUP_SHEET = {json.dumps(defs + sheet)};\n')
+    print('ok', {k: v[1] for k, v in chars.items()})
+
+if __name__ == '__main__':
+    main()

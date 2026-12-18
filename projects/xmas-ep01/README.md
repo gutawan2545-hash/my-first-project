@@ -8,8 +8,8 @@
 ## ขั้นตอนการผลิต (ต้องได้รับอนุมัติก่อนขึ้น Phase ถัดไปทุกครั้ง)
 | Phase | งาน | สถานะ |
 |---|---|---|
-| 01 | Pre-production: Reference, Art Style, Style Guide, โครงสร้าง, Script DB, Asset Inventory | **รออนุมัติ** |
-| 02 | Character Design: Lineup, Front/3-4/Side, Expression, Mouth Shape, Costume | เตรียมแผนแล้ว ยังไม่เริ่ม |
+| 01 | Pre-production: Reference, Art Style, Style Guide, โครงสร้าง, Script DB, Asset Inventory | ได้คำตอบ 6 ข้อแล้ว (บันทึกใน `preview/phase02.html`) |
+| 02 | Character Design: Lineup, Front/3-4/Side, Expression, Mouth Shape, Costume | แผ่นที่ 1 Lineup **รออนุมัติ** (`preview/phase02.html`) |
 | 03 | Environment Design | – |
 | 04 | Prop Design | – |
 | 05 | Storyboard shot-by-shot | – |
@@ -28,6 +28,9 @@ python3 -I tools/asset_inventory.py  # สร้าง data/assets.json
 REMOTION_CHROMIUM=/opt/pw-browsers/chromium npx remotion still StyleFrame out/styleframe-s01-l01.png --frame=0
 REMOTION_CHROMIUM=/opt/pw-browsers/chromium npx remotion still StyleFrame out/styleframe-s01-l03.png --frame=0 --props='{"lineId":"S01-L03"}'
 python3 -I tools/build_preview.py    # สร้าง preview/phase01.html
+python3 -I tools/characters.py       # สร้างตัวละคร + lineup (src/generated/characters.ts)
+REMOTION_CHROMIUM=/opt/pw-browsers/chromium npm run still:lineup
+python3 -I tools/build_phase02_preview.py  # สร้าง preview/phase02.html
 npx remotion studio                  # เปิดดู/แก้แบบสด
 ```
 ตั้ง `REMOTION_CHROMIUM` เฉพาะเครื่องที่มี Chromium อยู่แล้ว (เครื่องอื่นไม่ต้องตั้ง Remotion จะดาวน์โหลดเอง)

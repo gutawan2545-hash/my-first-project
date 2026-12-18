@@ -6,7 +6,7 @@
   "scripts": {
     "studio": "remotion studio",
     "still:styleframe": "remotion still StyleFrame out/styleframe-s01.png --frame=0",
-    "still:lineup": "remotion still XiaoyueSheet out/xiaoyue-sheet.png --frame=0"
+    "still:lineup": "remotion still CharacterLineup out/phase02-01-lineup.png --frame=0"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.550",

@@ -1,0 +1,95 @@
+"""สร้าง preview/phase02.html: Phase 02 แผ่นที่ 1 (Character Lineup) + บันทึกการตัดสินใจ
+ต้องเรนเดอร์ out/phase02-01-lineup.png ก่อน (npm run still:lineup)"""
+import base64, io, json, pathlib
+from PIL import Image
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+src = ROOT / "out/phase02-01-lineup.png"
+im = Image.open(src).convert("RGB").resize((2560, 1440), Image.LANCZOS)
+buf = io.BytesIO(); im.save(buf, "JPEG", quality=88)
+lineup = base64.b64encode(buf.getvalue()).decode()
+
+assets = json.loads((ROOT / "data/assets.json").read_text())
+items = assets["items"] if isinstance(assets, dict) else assets
+chars = [a for a in items if a["id"].startswith("CH-") or a["id"].startswith("CO-")]
+
+DECISIONS = [
+    ("สัดส่วนตัวละคร", "คงไว้ราว 2.9 หัว ตามเสี่ยวเยว่ที่ผ่านแล้ว"),
+    ("พื้นที่ซับ", "แบบ A: ตัวละครอยู่เหนือเส้น 70% ของความสูงจอ ซับ 4 บรรทัดอยู่ใต้เส้นนั้น"),
+    ("พนักงานร้าน 店员", "เพิ่มเป็นตัวละคร (ฉาก 03A)"),
+    ("อายุครอบครัว", "พี่ชาย 27 · น้องชาย 12 · แม่ 50 · พ่อ 53"),
+    ("ชุด", "แบบ B: เพิ่มเสื้อโค้ทและผ้าพันคอเมื่ออยู่นอกบ้าน"),
+    ("ฉาก 03E", "พี่ชายสลับของขวัญในห้องนอนของตัวเอง"),
+    ("ฉาก 07", "ถ่ายรูปครอบครัวด้วยมือถือตั้งเวลาบนขาตั้ง"),
+    ("ส่วนสูง", "ผู้ใหญ่ทุกคนสูงเท่าเสี่ยวเยว่ (2.9 หัว) ยกเว้นน้องชาย (2.3 หัว) และแมว (ไม่เกินเข่า)"),
+    ("สีผม", "ทุกคนผมสีดำ รวมถึงคุณแม่ (เอาผมขาวที่ขมับของคุณพ่อออกแล้ว)"),
+]
+
+NEXT = [
+    ("2", "Turnaround: หน้าตรง / 3/4 / ด้านข้าง ของทุกตัว"),
+    ("3", "Expression: ดีใจ ตกใจ สงสัย ผิดหวัง เขิน ยิ้มเยาะ ฯลฯ"),
+    ("4", "Mouth Shape: ปากสำหรับลิปซิงก์ภาษาจีน"),
+    ("5", "Christmas Costume: ชุดในบ้าน + โค้ท/ผ้าพันคอ (แบบ B)"),
+]
+
+rows = "".join(f"<tr><td>{k}</td><td>{v}</td></tr>" for k, v in DECISIONS)
+nxt = "".join(f"<li><b>แผ่น {n}</b> {t}</li>" for n, t in NEXT)
+arows = "".join(
+    f"<tr><td><code>{a['id']}</code></td><td>{a.get('name','')}</td>"
+    f"<td><span class='st {a.get('status','')}'>{a.get('status','')}</span></td></tr>"
+    for a in chars)
+
+html = f"""<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EP.01 Phase 02 — Character Lineup</title>
+<style>
+:root{{--bg:#141a2e;--card:#1d2540;--ink:#eef1f6;--mute:#a9b1c9;--pink:#e8a7b4;--purple:#8a78b8;--gold:#c99a4a}}
+*{{box-sizing:border-box}}
+body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Thai","IBM Plex Sans Thai",system-ui,sans-serif}}
+main{{max-width:1180px;margin:0 auto;padding:32px 20px 60px}}
+h1{{font-size:28px;margin:0 0 4px}} h2{{font-size:20px;margin:36px 0 12px;color:var(--pink)}}
+.sub{{color:var(--mute)}}
+.badge{{display:inline-block;background:var(--purple);color:#fff;border-radius:99px;padding:2px 12px;font-size:13px;margin-left:8px;vertical-align:middle}}
+figure{{margin:20px 0 0;background:#000;border-radius:12px;overflow:hidden}}
+figure img{{display:block;width:100%;height:auto}}
+figcaption{{padding:10px 14px;background:var(--card);color:var(--mute);font-size:14px}}
+table{{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden}}
+td,th{{padding:9px 12px;border-bottom:1px solid #2a3355;text-align:left;vertical-align:top}}
+td:first-child{{white-space:nowrap;color:var(--gold);width:1%}}
+.wrap{{overflow-x:auto}}
+.st{{font-size:12px;padding:1px 8px;border-radius:99px;background:#33405f}}
+.st.approved{{background:#2f6b4f}} .st.draft{{background:#6b4a8a}} .st.question{{background:#8e1b24}}
+ul{{padding-left:20px}} li{{margin:4px 0}}
+.ask{{margin-top:36px;padding:16px 18px;border:1px solid var(--purple);border-radius:12px;background:#221b3a}}
+@media (max-width:600px){{td:first-child{{white-space:normal}}}}
+</style></head><body><main>
+<h1>EP.01 · Phase 02 แผ่นที่ 1: Character Lineup <span class="badge">รออนุมัติ</span></h1>
+<div class="sub">圣诞节，你收到了什么礼物？ · เรนเดอร์จริงจาก Remotion (<code>CharacterLineup</code>, 3840×2160) ย่อแสดงผลที่ 2560 px</div>
+
+<figure><img src="data:image/jpeg;base64,{lineup}" alt="Character lineup ของ EP.01 ทั้ง 7 ตัว">
+<figcaption>เส้นประแนวนอน = หน่วยหัวของเสี่ยวเยว่ · เส้นประชมพู = ระดับเข่าเสี่ยวเยว่ (แมวต้องไม่สูงเกิน) · เสี่ยวเยว่คือตัวที่ผ่านแล้ว ตัวอื่นใช้หน้า ตา และลายเส้นชุดเดียวกัน</figcaption></figure>
+
+<h2>สิ่งที่ปรับตามคำสั่งล่าสุด</h2>
+<ul>
+<li>คุณพ่อ คุณแม่ พี่ชาย และพนักงานร้าน สูง 2.9 หัว เท่าเสี่ยวเยว่ เท้าอยู่บนเส้นพื้นเดียวกัน</li>
+<li>น้องชาย 2.3 หัว · แมวเดลต้าสูงต่ำกว่าเส้นเข่า</li>
+<li>ผมทุกคนเป็นสีดำโทนเดียวกับเสี่ยวเยว่ คุณแม่ผมดำ คุณพ่อไม่มีผมขาวที่ขมับ หนวดสีดำ</li>
+</ul>
+
+<h2>บันทึกการตัดสินใจจาก Phase 01</h2>
+<div class="wrap"><table>{rows}</table></div>
+<p class="sub">คำถามที่ยังเปิดอยู่ 1 ข้อ: <b>CH-EX ตัวประกอบฉากหลัง</b> (คนเดินในสวนสนุก ลูกค้าในร้าน) จะถามตอนทำ Phase 03 ฉาก</p>
+
+<h2>รายการตัวละครและชุดใน Asset Inventory</h2>
+<div class="wrap"><table><tr><th>ID</th><th>รายการ</th><th>สถานะ</th></tr>{arows}</table></div>
+
+<h2>แผ่นถัดไปของ Phase 02 (ยังไม่เริ่ม)</h2>
+<ul>{nxt}</ul>
+
+<div class="ask"><b>ขออนุมัติ:</b> สัดส่วน หน้าตา สีผม และชุดของทั้ง 7 ตัวในแผ่นนี้ ถ้าผ่านแล้วจะทำแผ่นที่ 2 (Turnaround) ต่อ</div>
+</main></body></html>"""
+
+out = ROOT / "preview/phase02.html"
+out.write_text(html, encoding="utf-8")
+print(out, len(html) // 1024, "KB", len(chars), "asset rows")
