@@ -6,6 +6,7 @@ import {CharacterLineup} from './compositions/CharacterLineup';
 import {LooksCast, LooksXY} from './compositions/Looks';
 import {ExprFamily, ExprOthers, ExprXY} from './compositions/Expressions';
 import {MouthsCast, MouthsXY} from './compositions/Mouths';
+import {CostumeOut} from './compositions/Costumes';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -19,6 +20,7 @@ export const RemotionRoot: React.FC = () => (
       <Still id="ExprOthers" component={ExprOthers} width={VIDEO.width} height={VIDEO.height} />
       <Still id="MouthsXY" component={MouthsXY} width={VIDEO.width} height={VIDEO.height} />
       <Still id="MouthsCast" component={MouthsCast} width={VIDEO.width} height={VIDEO.height} />
+      <Still id="CostumeOut" component={CostumeOut} width={VIDEO.width} height={VIDEO.height} />
     <Composition id="StyleFrameMotionTest" component={StyleFrame} width={VIDEO.width} height={VIDEO.height}
       fps={VIDEO.fps} durationInFrames={30} defaultProps={{lineId: 'S01-L03'}} />
   </>

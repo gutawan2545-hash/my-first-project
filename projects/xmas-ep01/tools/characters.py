@@ -17,7 +17,7 @@ UNIT = CHIN - HEAD_TOP
 # Look direction for front-only heads (the user chose: no 3/4 or side views).
 # look: -1 = toward viewer's left, +1 = toward viewer's right. Only ears, eyes, nose and mouth move, a little.
 # gaze: iris shift inside the eye (eyes-only glance). Set by the sheet builder; 0 = the approved front.
-VIEW = {'look': 0.0, 'gaze': 0.0, 'expr': 'base', 'mouth': None}
+VIEW = {'look': 0.0, 'gaze': 0.0, 'expr': 'base', 'mouth': None, 'outfit': 'home'}
 SHIFT = {'eyes': 5.0, 'nose': 6.5, 'mouth': 5.5, 'cheek': 4.0, 'ear': -3.0, 'gaze': 2.8}
 
 def tx(markup, dx):
@@ -320,6 +320,64 @@ def tartan(x0, y0, x1, y1, base='#8e1b24'):
     for x in range(x0 + 17, x1, 22):
         out.append(f'<path d="M{x} {y0} L{x} {y1}" stroke="#c99a4a" stroke-width="1.2" opacity="0.8"></path>')
     return ''.join(out)
+# ---------------------------------------------------------------- outdoor coats + scarves (option B)
+COATS = {  # id: coat colours (base, shade, light), trim, scarf (base, stripe), style
+    'xy': dict(col=('#d98fa3', '#b86f84', '#eaaabb'), trim='#f4ece2', scarf=('#f4ece2', '#b8232f'), style='wool'),
+    'mm': dict(col=('#6b4a8a', '#553a70', '#80609e'), trim='#c99a4a', scarf=('#b8232f', '#f4ece2'), style='wool'),
+    'bb': dict(col=('#a8794e', '#8a5f3a', '#bd8f62'), trim='#5a3a2a', scarf=('#b8232f', '#1f4a3a'), style='wool'),
+    'gg': dict(col=('#3a3d48', '#2c2f38', '#4a4e5a'), trim='#c99a4a', scarf=('#b8232f', '#f4ece2'), style='wool'),
+    'dd': dict(col=('#2b3768', '#212a52', '#38467e'), trim='#c99a4a', scarf=None, style='puffer'),
+}
+
+def coat(cid, top, hem, sh, ch, cuff, w, hands=(), skin='#fbe7d3', split=False):
+    """Open-front coat over the indoor outfit: sleeves, re-drawn hands, two front panels with lapels, scarf.
+    Returns (silhouette paths incl. mirrored, art)."""
+    c = COATS[cid]; base, dark, light = c['col']
+    S = sh + 6; C = ch + 5
+    panel = (f'M{200-13} {top+1} C{200-30} {top-1} {200-S} {top+4} {200-S} {top+10} '
+             f'C{200-C-8} {top+16} {200-C} {top+30} {200-C} {top+50} '
+             f'C{200-C} {top+86} {200-C-4} {hem-40} {200-C-9} {hem} L{200-6} {hem+2} L{200-6} {top+74} Z')
+    sl = sleeve(top, cuff + 2, S - 6, C, w + 6)
+    o = 200 - C - 21
+    cuff_band = P(f'M{o-0.5} {cuff-11} L{o+w+6.5} {cuff-11} L{o+w+6.5} {cuff+2} L{o+1} {cuff+2} Z', dark)
+    lapel = P(f'M{200-14} {top+2} L{200-40} {top+30} L{200-7} {top+74} L{200-6} {top+60} Z', dark)
+    lapel_hi = f'<path d="M{200-36} {top+31} L{200-9} {top+71}" stroke="{light}" stroke-width="2" stroke-linecap="round" opacity="0.8"></path>'
+    side = P(f'M{200-C} {top+50} C{200-C} {top+86} {200-C-4} {hem-40} {200-C-9} {hem} L{200-C+5} {hem} C{200-C+7} {hem-40} {200-C+6} {top+86} {200-C+6} {top+52} Z', dark, ' opacity="0.7"')
+    art_l = side + lapel + lapel_hi
+    if c['style'] == 'puffer':
+        quilt = ''.join(f'<path d="M{200-C+2} {y} Q{200-C/2-3} {y+4} {200-7} {y}" stroke="{dark}" stroke-width="2.4" fill="none" stroke-linecap="round"></path>'
+                        for y in range(top + 40, hem - 4, 22))
+        squilt = ''.join(f'<path d="M{o+2} {y} Q{o+(w+6)/2} {y+3} {o+w+5} {y}" stroke="{dark}" stroke-width="2.2" fill="none" stroke-linecap="round"></path>'
+                         for y in range(top + 40, cuff - 14, 22))
+        hem_band = P(f'M{200-C-8} {hem-9} L{200-6} {hem-7} L{200-6} {hem+2} L{200-C-9} {hem} Z', dark)
+        zip_ = f'<path d="M{200-7.5} {top+74} L{200-7.5} {hem}" stroke="{c["trim"]}" stroke-width="1.8"></path>'
+        art_l = art_l + quilt + hem_band + zip_
+        sl_art = P(sl, base) + squilt + cuff_band
+    else:
+        buttons = ''.join(f'<circle cx="{200-17}" cy="{y}" r="3.2" fill="{c["trim"]}"></circle><circle cx="{200-17.8}" cy="{y-0.8}" r="1" fill="#ffffff" opacity="0.5"></circle>'
+                          for y in (top + 88, top + 116))
+        pocket = (P(f'M{200-C+8} {hem-58} L{200-24} {hem-58} L{200-24} {hem-50} L{200-C+8} {hem-50} Z', dark) +
+                  f'<path d="M{200-C+9} {hem-49} L{200-25} {hem-49}" stroke="{light}" stroke-width="1.4" opacity="0.6"></path>')
+        belt = P(f'M{200-C-1} {top+116} L{200-6} {top+118} L{200-6} {top+128} L{200-C-1.5} {top+126} Z', dark)
+        art_l = art_l + buttons + pocket + belt
+        sl_art = P(sl, base) + cuff_band
+    hands_art = ''.join(P(h, skin) + mirror(P(h, skin)) for h in hands)
+    art = (hands_art + sl_art + mirror(sl_art) + P(panel, base) + mirror(P(panel, base)) + art_l + mirror(art_l))
+    sil = [panel, mirror_d(panel), sl, mirror_d(sl)]
+    if c['scarf']:
+        sb, ss = c['scarf']
+        wrap = f'M{170} {top-6} C{182} {top+8} {218} {top+8} {230} {top-6} L{237} {top+8} C{220} {top+26} {180} {top+26} {163} {top+8} Z'
+        tail = f'M{205} {top+18} L{222} {top+16} L{227} {top+78} L{209} {top+80} Z'
+        stripes = ''.join(f'<path d="M{a} {b} L{a+17} {b-1}" stroke="{ss}" stroke-width="3.4"></path>' for a, b in [(206, top+34), (207.5, top+48), (209, top+62)])
+        wstripe = f'<path d="M{168} {top+1} C{182} {top+15} {218} {top+15} {233} {top+1}" stroke="{ss}" stroke-width="3" fill="none"></path>'
+        fringe = ''.join(f'<path d="M{x} {top+80} L{x} {top+88}" stroke="{sb}" stroke-width="2.2" stroke-linecap="round"></path>' for x in (211, 215.5, 220, 224.5))
+        fold = f'<path d="M{186} {top+20} Q{200} {top+24} {214} {top+19}" stroke="#000" stroke-opacity="0.18" stroke-width="2" fill="none"></path>'
+        scarf_art = P(tail, sb) + stripes + fringe + P(wrap, sb) + wstripe + fold
+        sil += [wrap, tail]
+    else:
+        scarf_art = ''
+    return (sil, art, scarf_art) if split else (sil, art + scarf_art)
+
 def fit(markup, og, hands, shoes, ng=XY_GROUND, top=272):
     """Stretch/squash everything below the collar (y>top) so the feet land on ng.
     Hands and shoes are moved, not resized."""
@@ -375,6 +433,10 @@ def mama():
     brows = '<path d="M163.5 176 Q172 171 180.5 175 M219.5 175 Q228 171 236.5 176" fill="none" stroke="#3a2a24" stroke-width="2.8" stroke-linecap="round"></path>'
     lips = P('M191.5 238 Q195.5 235 200 237 Q204.5 235 208.5 238 Q200 246.5 191.5 238 Z', '#b8232f')
     studs = '<circle cx="133.5" cy="229" r="2.6" fill="#d4a64a"></circle><circle cx="266.5" cy="229" r="2.6" fill="#d4a64a"></circle>'
+    CS = []
+    if VIEW.get('outfit') == 'out':
+        CS, cart = coat('mm', 270, 470, 46, 60, 372, 30, [hd], skin)
+        body += cart
     hm, hs = head('mm', skin, sh, eye_kw=dict(scale=1.08), brows=brows, mouth=lips, ears=False)
     front = (P('M126 214 C118 160 146 110 194 108 C246 106 282 150 274 214 L266 206 C262 180 250 162 230 154 C214 150 196 152 184 158 C170 150 156 156 146 170 C138 182 134 196 132 210 Z', hair) +
              P('M126 206 C116 236 122 270 140 292 C148 300 162 298 166 288 C150 274 142 246 144 214 Z', hair) +
@@ -384,6 +446,7 @@ def mama():
              holly(252, 150, 1.05))
     sil = ['M200 108 C148 108 124 148 124 204 C124 246 128 274 138 294 C148 306 166 304 172 292 L228 292 C234 304 252 306 262 294 C272 274 276 246 276 204 C276 148 252 108 200 108 Z',
            nk, t, sl, 'M282 0 Z', skirt, l1, sh1, hd] + hs
+    sil += CS
     sil_m = [sl, l1, sh1, hd]
     g = assemble('mm', sil, back, body, hm, front).replace('<path d="M282 0 Z"></path>', mirror(''.join(f'<path d="{d}"></path>' for d in sil_m)))
     return fit(g, ground, [hd], [sh1]), XY_GROUND
@@ -426,11 +489,16 @@ def baba():
     glasses = ('<g fill="none" stroke="#3a2a24" stroke-width="2"><rect x="153" y="188" width="38" height="29" rx="11"></rect>'
                '<rect x="209" y="188" width="38" height="29" rx="11"></rect><path d="M191 199 Q200 195 209 199 M153 196 L141 192 M247 196 L259 192"></path></g>'
                '<path d="M157 192 L166 190" stroke="#ffffff" stroke-width="2" opacity="0.5" stroke-linecap="round"></path>')
+    CS = []
+    if VIEW.get('outfit') == 'out':
+        CS, cart = coat('bb', 272, 505, 52, 67, 418, 30, [hd], skin)
+        body += cart
     hm, hs = head('bb', skin, sh, hw=58, jaw=6, eye_kw=dict(scale=1.0, flick=False, lid=2.8, lidtop=1.5), brows=brows, mouth=mouth, cheeks=0.35, extra=glasses)
     front = (P('M134 200 C122 150 150 108 200 108 C252 108 280 150 266 200 L262 188 C258 164 246 150 228 146 C210 142 188 140 168 146 C152 152 142 168 140 188 Z', hair) +
              '<path d="M170 128 Q196 116 230 124 M178 118 L166 146" stroke="#302f36" stroke-width="2.4" fill="none" stroke-linecap="round"></path>' +
              antlers())
     sil = ['M134 200 C122 150 150 108 200 108 C252 108 280 150 266 200 Z', nk, t, sl, l1, sh1, hd] + hs
+    sil += CS
     sil_m = [sl, l1, sh1, hd]
     g = assemble('bb', sil, '', body, hm, front).replace('stroke-linejoin="round">', 'stroke-linejoin="round">' + mirror(''.join(f'<path d="{d}"></path>' for d in sil_m)), 1)
     return fit(g, ground, [hd], [sh1]), XY_GROUND
@@ -473,11 +541,16 @@ def gege():
     brows = ('<path d="M161 177 Q172 172.5 183 175.5" fill="none" stroke="#1d1c21" stroke-width="4.2" stroke-linecap="round"></path>'
              '<path d="M217 173 Q228 167 239 171" fill="none" stroke="#1d1c21" stroke-width="4.2" stroke-linecap="round"></path>')
     mouth = '<path d="M191 240 Q201 244 210 235" fill="none" stroke="#b5615c" stroke-width="3" stroke-linecap="round"></path>'
+    CS = []
+    if VIEW.get('outfit') == 'out':
+        CS, cart = coat('gg', 272, 520, 54, 69, 424, 31, [hd], skin)
+        body += cart
     hm, hs = head('gg', skin, sh, hw=57, jaw=5, eye_kw=dict(scale=1.05, flick=False, lid=3.0, lidtop=3), brows=brows, mouth=mouth, cheeks=0.4)
     front = (P('M128 204 C116 142 150 100 202 100 C256 100 288 142 274 204 L266 192 C262 170 252 154 238 146 L230 162 L216 144 L202 160 L188 144 L176 160 L164 148 C150 162 140 178 136 196 Z', hair) +
              P('M206 104 C214 84 232 76 244 82 C234 88 224 96 218 108 Z', hair) +
              P('M128 204 C122 190 122 176 126 166 L136 196 Z', hair) + mirror(P('M128 204 C122 190 122 176 126 166 L136 196 Z', hair)))
     sil = ['M128 204 C116 142 150 100 202 100 C256 100 288 142 274 204 Z', 'M206 104 C214 84 232 76 244 82 C234 88 224 96 218 108 Z', nk, t, sl, l1, sh1, hd] + hs
+    sil += CS
     sil_m = [sl, l1, sh1, hd]
     g = assemble('gg', sil, '', body, hm, front).replace('stroke-linejoin="round">', 'stroke-linejoin="round">' + mirror(''.join(f'<path d="{d}"></path>' for d in sil_m)), 1)
     return fit(g, ground, [hd], [sh1]), XY_GROUND
@@ -518,10 +591,15 @@ def didi():
             P(t, '#b8232f') + band + flakes + rib + scarf)
     brows = '<path d="M162 174 Q172 168 182 172 M218 172 Q228 168 238 174" fill="none" stroke="#2a2226" stroke-width="3.6" stroke-linecap="round"></path>'
     mouth = P('M190 236 Q200 238 210 236 Q208 250 200 250 Q192 250 190 236 Z', '#8a2f36') + P('M194 245 Q200 242 206 245 Q204 250 200 250 Q196 250 194 245 Z', '#e07a80')
+    CS = []
+    if VIEW.get('outfit') == 'out':
+        CS, cart = coat('dd', 270, 398, 44, 57, 368, 28, [hd], skin)
+        body += cart + scarf
     hm, hs = head('dd', skin, sh, hw=55, jaw=2, eye_kw=dict(scale=1.22, flick=False, lid=3.0), brows=brows, mouth=mouth, cheeks=0.8)
     front = (P('M130 206 C118 146 148 104 200 104 C254 104 284 146 270 206 L262 192 L256 166 L244 156 L238 168 L224 150 L212 166 L200 150 L188 166 L176 152 L164 168 L156 158 L144 170 L138 196 Z', hair) +
              ELF_CONE_ART + ELF_BRIM_ART)
     sil = ['M130 206 C118 146 148 104 200 104 C254 104 284 146 270 206 Z', ELF_CONE, ELF_BRIM, circ(300, 107, 9), nk, t, sl, l1, sh1, hd] + hs
+    sil += CS
     sil_m = [sl, l1, sh1, hd]
     g = assemble('dd', sil, '', body, hm, front).replace('stroke-linejoin="round">', 'stroke-linejoin="round">' + mirror(''.join(f'<path d="{d}"></path>' for d in sil_m)), 1)
     return g, ground

@@ -15,6 +15,7 @@ def jpeg(path, w=2560):
 looks_xy = jpeg(ROOT / "out/phase02-02-looks-xy.png")
 looks_cast = jpeg(ROOT / "out/phase02-02-looks-cast.png")
 expr = {n: jpeg(ROOT / f"out/phase02-03-expr-{n}.png") for n in ("xy", "family", "others")}
+costume = jpeg(ROOT / "out/phase02-05-costume-out.png")
 mouths = {n: jpeg(ROOT / f"out/phase02-04-mouths-{n}.png") for n in ("xy", "cast")}
 skirt_fix = jpeg(ROOT / "assets/reference/fix-skirt-clip-before-after.png", 1220)
 VIS = json.loads((ROOT / "data/visemes.json").read_text())
@@ -75,7 +76,20 @@ ul{{padding-left:20px}} li{{margin:4px 0}}
 .ask{{margin-top:36px;padding:16px 18px;border:1px solid var(--purple);border-radius:12px;background:#221b3a}}
 @media (max-width:600px){{td:first-child{{white-space:normal}}}}
 </style></head><body><main>
-<h1>EP.01 · Phase 02 แผ่นที่ 4: Mouth Shapes <span class="badge">รออนุมัติ</span></h1>
+<h1>EP.01 · Phase 02 แผ่นที่ 5: Christmas Costume <span class="badge">รออนุมัติ</span></h1>
+<div class="sub">ชุดนอกบ้านแบบ B: ใส่โค้ตกับผ้าพันคอทับชุดคริสต์มาสในบ้านที่ผ่านแล้ว (ชุดในบ้านดูแผ่นที่ 1) · เรนเดอร์จริงจาก Remotion (<code>CostumeOut</code>, 3840×2160)</div>
+<figure><img src="data:image/jpeg;base64,{costume}" alt="ชุดนอกบ้านของเสี่ยวเยว่ น้องชาย คุณแม่ คุณพ่อ และพี่ชาย"></figure>
+<h2>ใครใส่ชุดไหน ฉากไหน</h2>
+<div class="wrap"><table>
+<tr><td>ชุดนอกบ้าน (โค้ต + ผ้าพันคอ)</td><td>S01 เสี่ยวเยว่กับน้องชาย · S03A เสี่ยวเยว่ที่ร้าน · S03B น้องชาย · S03C คุณแม่ · S03D คุณพ่อ</td></tr>
+<tr><td>ชุดคริสต์มาสในบ้าน (แผ่นที่ 1)</td><td>S02 และ S04–S07 · S03E พี่ชายในห้องนอน · S08 เสี่ยวเยว่</td></tr>
+<tr><td>พนักงานร้าน</td><td>ชุดผ้ากันเปื้อนเดิม เพราะอยู่ในร้าน</td></tr>
+<tr><td>พี่ชาย</td><td>ในบทไม่ได้ออกนอกบ้าน ทำโค้ตไว้สำรอง</td></tr>
+</table></div>
+<p class="sub">เปิดหน้าโค้ตให้เห็นลายเสื้อไหมพรมคริสต์มาสตรงกลาง · หมวกและที่คาดผมคริสต์มาสยังอยู่ · เสื้อผ้าทุกชิ้นเป็นบล็อกสี 2–3 ระดับ มีเม็ดเกรน ไม่มีเส้นรอบทุกชิ้น · สีชมพูและม่วงอยู่ที่โค้ตของเสี่ยวเยว่และคุณแม่</p>
+<div class="ask"><b>ขออนุมัติ:</b> ชุดนอกบ้านทั้ง 5 ตัว ถ้าผ่านจะสรุปปิด Phase 02 แล้วเริ่ม Phase 03 Environment Design</div>
+
+<h2 style="margin-top:56px">แผ่นที่ 4: Mouth Shapes <span class="badge" style="background:#2f6b4f">อนุมัติแล้ว</span></h2>
 <div class="sub">รูปปากสำหรับลิปซิงก์ภาษาจีน 9 แบบ · หน้าตรง เปลี่ยนแค่ปาก · เรนเดอร์จริงจาก Remotion (<code>MouthsXY</code>, <code>MouthsCast</code>, 3840×2160)</div>
 <figure><img src="data:image/jpeg;base64,{mouths['xy']}" alt="รูปปาก 9 แบบของเสี่ยวเยว่"></figure>
 <figure><img src="data:image/jpeg;base64,{mouths['cast']}" alt="รูปปาก 9 แบบของทุกตัวที่พูด"><figcaption>แมวไม่พูด จึงไม่มีรูปปากชุดนี้</figcaption></figure>
@@ -85,7 +99,7 @@ ul{{padding-left:20px}} li{{margin:4px 0}}
 <h2>แก้บั๊กเล็กที่เจอระหว่างทำ (กระทบงานที่ผ่านแล้ว 1 จุด)</h2>
 <p class="sub">ตัวช่วยยืดตัวละครอ่านชื่อชิ้นส่วนผิด ทำให้การตัดขอบบางชิ้นไม่ทำงาน แก้แล้ว ผลที่เห็นคือกระโปรงลายสก็อตของคุณแม่บานเต็มทรงตามเส้นขอบแล้ว (ซ้าย: เดิม · ขวา: ใหม่) ส่วนตาของคุณพ่อและพนักงานต่างกันไม่กี่พิกเซล มองไม่เห็น · ถ้าอยากได้แบบเดิมบอกได้เลย</p>
 <figure style="max-width:610px"><img src="data:image/jpeg;base64,{skirt_fix}" alt="กระโปรงคุณแม่ก่อนและหลังแก้"></figure>
-<div class="ask"><b>ขออนุมัติ:</b> รูปปากทั้ง 9 แบบ (และกระโปรงคุณแม่ที่แก้แล้ว) ถ้าผ่านจะทำแผ่นที่ 5 Christmas Costume ชุดในบ้าน + โค้ทและผ้าพันคอนอกบ้าน (แบบ B) ต่อ</div>
+
 
 <h2 style="margin-top:56px">แผ่นที่ 3: Expressions <span class="badge" style="background:#2f6b4f">อนุมัติแล้ว</span></h2>
 <div class="sub">หน้าตรงอย่างเดียว · เปลี่ยนแค่ตา คิ้ว ปาก และแก้ม · เรนเดอร์จริงจาก Remotion (<code>ExprXY</code>, <code>ExprFamily</code>, <code>ExprOthers</code>, 3840×2160)</div>
