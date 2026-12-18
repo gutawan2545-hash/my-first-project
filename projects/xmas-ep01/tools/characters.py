@@ -278,7 +278,7 @@ def gege():
     hair = '#1d1c21'
     ground = 643
     t = torso(272, 440, 54, 69)
-    hood = P('M160 268 C164 250 236 250 240 268 C232 282 168 282 160 268 Z', '#6f5f9a')
+    hood = P('M160 268 C164 250 236 250 240 268 C232 282 168 282 160 268 Z', '#2f5196')
     # big reindeer face, ugly-Christmas-sweater style
     ant = 'M188 330 C182 320 178 312 176 302 M179 314 C172 312 168 306 166 300 M182 320 C188 314 190 308 189 302'
     antl = (f'<path d="{ant}" fill="none" stroke="#c99a4a" stroke-width="4.2" stroke-linecap="round"></path>' +
@@ -306,8 +306,8 @@ def gege():
     sole = P(f'M147 {ground-4} L191 {ground-4} L191 {ground} L147 {ground} Z', '#d9d4cc')
     nk, nks = neck(sh, 13)
     body = (P(nk, sh) + nks + P(l1, '#26345a') + mirror(P(l1, '#26345a')) + seam + P(sh1, '#f4f1ec') + mirror(P(sh1, '#f4f1ec')) + sole + mirror(sole) +
-            P(sl, '#8a78b8') + mirror(P(sl, '#8a78b8')) + cuff + mirror(cuff) + P(hd, skin) + mirror(P(hd, skin)) +
-            P(t, '#8a78b8') + hood + strings + pocket + patch + rib)
+            P(sl, '#3d64b0') + mirror(P(sl, '#3d64b0')) + cuff + mirror(cuff) + P(hd, skin) + mirror(P(hd, skin)) +
+            P(t, '#3d64b0') + hood + strings + pocket + patch + rib)
     brows = ('<path d="M161 177 Q172 172.5 183 175.5" fill="none" stroke="#1d1c21" stroke-width="4.2" stroke-linecap="round"></path>'
              '<path d="M217 173 Q228 167 239 171" fill="none" stroke="#1d1c21" stroke-width="4.2" stroke-linecap="round"></path>')
     mouth = '<path d="M191 240 Q201 244 210 235" fill="none" stroke="#b5615c" stroke-width="3" stroke-linecap="round"></path>'
