@@ -9,6 +9,11 @@ im = Image.open(src).convert("RGB").resize((2560, 1440), Image.LANCZOS)
 buf = io.BytesIO(); im.save(buf, "JPEG", quality=88)
 lineup = base64.b64encode(buf.getvalue()).decode()
 
+def jpeg(path, w=2560):
+    im = Image.open(path).convert("RGB"); im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+    b = io.BytesIO(); im.save(b, "JPEG", quality=88); return base64.b64encode(b.getvalue()).decode()
+turn = jpeg(ROOT / "out/phase02-02-turnaround-xy.png")
+
 assets = json.loads((ROOT / "data/assets.json").read_text())
 items = assets["items"] if isinstance(assets, dict) else assets
 chars = [a for a in items if a["id"].startswith("CH-") or a["id"].startswith("CO-")]
@@ -64,7 +69,21 @@ ul{{padding-left:20px}} li{{margin:4px 0}}
 .ask{{margin-top:36px;padding:16px 18px;border:1px solid var(--purple);border-radius:12px;background:#221b3a}}
 @media (max-width:600px){{td:first-child{{white-space:normal}}}}
 </style></head><body><main>
-<h1>EP.01 · Phase 02 แผ่นที่ 1: Character Lineup <span class="badge" style="background:#2f6b4f">อนุมัติแล้ว</span></h1>
+<h1>EP.01 · Phase 02 แผ่นที่ 2: Turnaround (เสี่ยวเยว่ นำร่อง) <span class="badge">รออนุมัติ</span></h1>
+<div class="sub">เรนเดอร์จริงจาก Remotion (<code>TurnaroundXY</code>, 3840×2160) ย่อแสดงผลที่ 2560 px</div>
+<figure><img src="data:image/jpeg;base64,{turn}" alt="Turnaround ของเสี่ยวเยว่ หน้าตรง 3/4 และด้านข้าง">
+<figcaption>เส้นประจุดด้านซ้าย = ระดับ ตา คาง ไหล่ เอว ชายกระโปรง ทุกมุมต้องตรงกัน · เส้นประทอง = หน่วยหัว</figcaption></figure>
+<h2>วิธีหมุนตัว (จะใช้แบบเดียวกันกับทุกตัว)</h2>
+<ul>
+<li><b>หน้าตรง</b> ใช้ฉบับที่ผ่านแล้วตรง ๆ ไม่แก้</li>
+<li><b>มุม 3/4</b> หันไปทางซ้ายของจอ: ตา จมูก และปากเลื่อนเข้าหาด้านที่หัน ตาฝั่งไกลแคบลงราว 3/4 หูฝั่งไกลซ่อน ผมด้านหลังเห็นมากขึ้น ลำตัวแคบลงเล็กน้อย แขนฝั่งไกลหลบหลังลำตัว ปลายรองเท้าชี้ไปทางที่หัน</li>
+<li><b>ด้านข้าง 90°</b> หันซ้ายเต็มข้าง: เห็นตาข้างเดียว จมูกเป็นปุ่มเล็ก หูอยู่กลางหัวค่อนไปด้านหลัง ผมยาวทิ้งลงหลังทับไหล่ แขนห้อยกลางลำตัว ขาฝั่งไกลอยู่ด้านหลัง (สีเข้มกว่าเล็กน้อย)</li>
+<li>หางหมวกซานต้าพาดไปด้านหลังเสมอ เส้นขอบและเม็ดเกรนเหมือนหน้าตรง</li>
+</ul>
+<div class="ask"><b>ขออนุมัติ:</b> มุม 3/4 และด้านข้างของเสี่ยวเยว่ ถ้าผ่าน จะทำแบบเดียวกันกับคุณพ่อ คุณแม่ พี่ชาย น้องชาย พนักงานร้าน และแมวต่อ</div>
+
+<h2 style="margin-top:56px">แผ่นที่ 1: Character Lineup</h2>
+<h1 style="display:none">EP.01 · Phase 02 แผ่นที่ 1: Character Lineup <span class="badge" style="background:#2f6b4f">อนุมัติแล้ว</span></h1>
 <div class="sub">圣诞节，你收到了什么礼物？ · เรนเดอร์จริงจาก Remotion (<code>CharacterLineup</code>, 3840×2160) ย่อแสดงผลที่ 2560 px</div>
 
 <figure><img src="data:image/jpeg;base64,{lineup}" alt="Character lineup ของ EP.01 ทั้ง 7 ตัว">
