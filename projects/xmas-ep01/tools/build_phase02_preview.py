@@ -14,6 +14,7 @@ def jpeg(path, w=2560):
     b = io.BytesIO(); im.save(b, "JPEG", quality=88); return base64.b64encode(b.getvalue()).decode()
 looks_xy = jpeg(ROOT / "out/phase02-02-looks-xy.png")
 looks_cast = jpeg(ROOT / "out/phase02-02-looks-cast.png")
+expr = {n: jpeg(ROOT / f"out/phase02-03-expr-{n}.png") for n in ("xy", "family", "others")}
 
 assets = json.loads((ROOT / "data/assets.json").read_text())
 items = assets["items"] if isinstance(assets, dict) else assets
@@ -70,7 +71,25 @@ ul{{padding-left:20px}} li{{margin:4px 0}}
 .ask{{margin-top:36px;padding:16px 18px;border:1px solid var(--purple);border-radius:12px;background:#221b3a}}
 @media (max-width:600px){{td:first-child{{white-space:normal}}}}
 </style></head><body><main>
-<h1>EP.01 · Phase 02 แผ่นที่ 2: Look Poses (หน้าตรงอย่างเดียว) <span class="badge">รออนุมัติ</span></h1>
+<h1>EP.01 · Phase 02 แผ่นที่ 3: Expressions <span class="badge">รออนุมัติ</span></h1>
+<div class="sub">หน้าตรงอย่างเดียว · เปลี่ยนแค่ตา คิ้ว ปาก และแก้ม · เรนเดอร์จริงจาก Remotion (<code>ExprXY</code>, <code>ExprFamily</code>, <code>ExprOthers</code>, 3840×2160)</div>
+<figure><img src="data:image/jpeg;base64,{expr['xy']}" alt="สีหน้า 7 แบบของเสี่ยวเยว่"><figcaption>ช่องแรก "ปกติ" คือฉบับที่ผ่านแล้ว ไม่แก้</figcaption></figure>
+<figure><img src="data:image/jpeg;base64,{expr['family']}" alt="สีหน้าของคุณพ่อ คุณแม่ พี่ชาย"></figure>
+<figure><img src="data:image/jpeg;base64,{expr['others']}" alt="สีหน้าของน้องชาย พนักงานร้าน และแมว"><figcaption>แมวไม่พูด แสดงอารมณ์ด้วยตา เปลือกตา และปากเท่านั้น</figcaption></figure>
+<h2>7 สีหน้าที่ใช้ในเรื่อง</h2>
+<div class="wrap"><table>
+<tr><td>ปกติ</td><td>ฉบับที่ผ่านแล้วของแต่ละตัว</td></tr>
+<tr><td>ดีใจ</td><td>ตาเปิด คิ้วยกนิด ปากอ้ายิ้มเห็นลิ้น · ตอนได้ของขวัญ</td></tr>
+<tr><td>ตกใจ</td><td>ตาโตขึ้น ตาดำเล็กลง คิ้วยกสูง ปากรูปตัว O · ตอนแกะกล่องเจอของผิดคาด</td></tr>
+<tr><td>สงสัย</td><td>คิ้วข้างหนึ่งต่ำ อีกข้างยก ตาเหลือบ ปากเบี้ยว · ตอนถามว่าใครให้อะไร</td></tr>
+<tr><td>ผิดหวัง</td><td>เปลือกตาตก คิ้วหัวตั้ง ปากคว่ำ · ตอนของขวัญถูกสลับ</td></tr>
+<tr><td>เขิน / ซึ้ง</td><td>ตาหลับยิ้ม แก้มแดงขึ้นมีขีดเขิน ปากยิ้มเล็ก · ตอนได้ของที่ชอบหรือขอบคุณ</td></tr>
+<tr><td>เจ้าเล่ห์</td><td>เปลือกตาครึ่ง คิ้วยกข้างเดียว ยิ้มมุมปาก · ตอนพี่ชายแกล้งสลับของขวัญ</td></tr>
+</table></div>
+<p class="sub">คุณพ่อมีหนวดและแว่นทุกสีหน้า คุณแม่ใช้สีลิปเดิม · ทุกสีหน้าใช้ร่วมกับการหันนิดหรือกรอกตาจากแผ่นที่ 2 ได้</p>
+<div class="ask"><b>ขออนุมัติ:</b> สีหน้าทั้ง 7 แบบ ถ้าผ่านจะทำแผ่นที่ 4 รูปปากสำหรับลิปซิงก์ (Mouth Shape) ต่อ</div>
+
+<h2 style="margin-top:56px">แผ่นที่ 2: Look Poses (หน้าตรงอย่างเดียว) <span class="badge" style="background:#2f6b4f">อนุมัติแล้ว</span></h2>
 <div class="sub">แทน Turnaround ตามคำสั่ง: ไม่ทำมุม 3/4 และด้านข้าง · เรนเดอร์จริงจาก Remotion (<code>LooksXY</code>, <code>LooksCast</code>, 3840×2160)</div>
 <figure><img src="data:image/jpeg;base64,{looks_xy}" alt="เสี่ยวเยว่ 5 ท่ามอง">
 <figcaption>เส้นประชมพู = กึ่งกลางหน้าเดิม ใช้ดูว่าหน้าขยับไปเท่าไร · ตัว ผม หมวก และรูปหน้าอยู่กับที่ทุกช่อง</figcaption></figure>
@@ -83,7 +102,6 @@ ul{{padding-left:20px}} li{{margin:4px 0}}
 <li>ค่าเป็นตัวเลขต่อเนื่อง ตอนทำแอนิเมชันเลื่อนจาก 0 ไปซ้ายหรือขวาได้นุ่ม ๆ และใช้ครึ่งค่าได้ถ้าอยากให้ขยับน้อยกว่านี้</li>
 <li>ที่ค่า 0 ภาพตรงกับฉบับที่ผ่านแล้วทุกจุด (สคริปต์ตรวจให้ทุกครั้ง)</li>
 </ul>
-<div class="ask"><b>ขออนุมัติ:</b> ระยะขยับหน้าแบบนี้ ถ้าผ่านจะทำแผ่นที่ 3 สีหน้า (Expression) ต่อ</div>
 
 <h2 style="margin-top:56px">แผ่นที่ 1: Character Lineup</h2>
 <h1 style="display:none">EP.01 · Phase 02 แผ่นที่ 1: Character Lineup <span class="badge" style="background:#2f6b4f">อนุมัติแล้ว</span></h1>

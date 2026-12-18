@@ -9,7 +9,7 @@
 | Phase | งาน | สถานะ |
 |---|---|---|
 | 01 | Pre-production: Reference, Art Style, Style Guide, โครงสร้าง, Script DB, Asset Inventory | ได้คำตอบ 6 ข้อแล้ว (บันทึกใน `preview/phase02.html`) |
-| 02 | Character Design: Lineup, Look Poses (หน้าตรงอย่างเดียว), Expression, Mouth Shape, Costume | แผ่นที่ 1 Lineup อนุมัติแล้ว · แผ่นที่ 2 Look Poses **รออนุมัติ** |
+| 02 | Character Design: Lineup, Look Poses (หน้าตรงอย่างเดียว), Expression, Mouth Shape, Costume | แผ่นที่ 1 Lineup อนุมัติแล้ว · แผ่นที่ 2 Look Poses อนุมัติแล้ว · แผ่นที่ 3 Expressions **รออนุมัติ** |
 | 03 | Environment Design | – |
 | 04 | Prop Design | – |
 | 05 | Storyboard shot-by-shot | – |
@@ -32,6 +32,8 @@ python3 -I tools/characters.py       # สร้างตัวละคร + li
 REMOTION_CHROMIUM=/opt/pw-browsers/chromium npm run still:lineup
 python3 -I tools/look_sheet.py         # ท่ามองซ้าย/ขวา (src/generated/looks.ts)
 REMOTION_CHROMIUM=/opt/pw-browsers/chromium npm run still:looks
+python3 -I tools/expression_sheet.py   # สีหน้า 7 แบบ (src/generated/expressions.ts)
+REMOTION_CHROMIUM=/opt/pw-browsers/chromium npm run still:expr
 python3 -I tools/build_phase02_preview.py  # สร้าง preview/phase02.html
 npx remotion studio                  # เปิดดู/แก้แบบสด
 ```

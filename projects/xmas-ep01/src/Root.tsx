@@ -4,6 +4,7 @@ import {VIDEO} from './style/tokens';
 import {StyleFrame} from './compositions/StyleFrame';
 import {CharacterLineup} from './compositions/CharacterLineup';
 import {LooksCast, LooksXY} from './compositions/Looks';
+import {ExprFamily, ExprOthers, ExprXY} from './compositions/Expressions';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -12,6 +13,9 @@ export const RemotionRoot: React.FC = () => (
     <Still id="CharacterLineup" component={CharacterLineup} width={VIDEO.width} height={VIDEO.height} />
       <Still id="LooksXY" component={LooksXY} width={VIDEO.width} height={VIDEO.height} />
       <Still id="LooksCast" component={LooksCast} width={VIDEO.width} height={VIDEO.height} />
+      <Still id="ExprXY" component={ExprXY} width={VIDEO.width} height={VIDEO.height} />
+      <Still id="ExprFamily" component={ExprFamily} width={VIDEO.width} height={VIDEO.height} />
+      <Still id="ExprOthers" component={ExprOthers} width={VIDEO.width} height={VIDEO.height} />
     <Composition id="StyleFrameMotionTest" component={StyleFrame} width={VIDEO.width} height={VIDEO.height}
       fps={VIDEO.fps} durationInFrames={30} defaultProps={{lineId: 'S01-L03'}} />
   </>

@@ -17,7 +17,7 @@ UNIT = CHIN - HEAD_TOP
 # Look direction for front-only heads (the user chose: no 3/4 or side views).
 # look: -1 = toward viewer's left, +1 = toward viewer's right. Only ears, eyes, nose and mouth move, a little.
 # gaze: iris shift inside the eye (eyes-only glance). Set by the sheet builder; 0 = the approved front.
-VIEW = {'look': 0.0, 'gaze': 0.0}
+VIEW = {'look': 0.0, 'gaze': 0.0, 'expr': 'base'}
 SHIFT = {'eyes': 5.0, 'nose': 6.5, 'mouth': 5.5, 'cheek': 4.0, 'ear': -3.0, 'gaze': 2.8}
 
 def tx(markup, dx):
@@ -77,19 +77,27 @@ def ear(hw=56):
             f'M{137+dx} 209 C{132+dx} 213 {132+dx} 221 {137+dx} 224')
 
 EYE_SHAPE = 'M191 198 C187 186.5 170 184.5 163 194 C169 203.5 186 204.5 191 198 Z'
-def eyes(pid, scale=1.15, flick=True, lid=3.4, iris='#6b4128', iris2='#4a2b1b', sparkle=True, dy=8, lidtop=0):
+def eyes(pid, scale=1.15, flick=True, lid=3.4, iris='#6b4128', iris2='#4a2b1b', sparkle=True, dy=8, lidtop=0, mode='open'):
     """Xiaoyue's eye, reused. flick=False for men. lidtop>0 lowers the upper lid (sleepy/smug)."""
     g = VIEW['gaze'] * SHIFT['gaze'] / scale
+    T = f'translate(-5.5 {dy}) translate(177.5 195) scale({scale}) translate(-177.5 -195)'
+    if mode == 'closed':
+        # happy / shy closed eye: an upward arc on the lash line (+ the flick for women)
+        arc = (f'<path d="M163 197 Q177 185 191.5 197" fill="none" stroke="#221815" stroke-width="{lid}" stroke-linecap="round"></path>'
+               + ('<path d="M164.5 194 L157 191" fill="none" stroke="#221815" stroke-width="2.4" stroke-linecap="round"></path>' if flick else ''))
+        return f'<g transform="{T}">{arc}</g><g transform="translate(400 0) scale(-1 1) {T}">{arc}</g>'
+    ir = 0.78 if mode == 'wide' else 1.0
+    if mode == 'wide':
+        T = f'translate(-5.5 {dy}) translate(177.5 195) scale({scale} {scale*1.18:.3f}) translate(-177.5 -195)'
     one = (P(EYE_SHAPE, '#fbf8f3') +
-           f'<g clip-path="url(#eye_{pid})"><g transform="translate(GAZE 0)"><circle cx="177.5" cy="195.5" r="7.6" fill="{iris}"></circle>'
-           f'<circle cx="177.5" cy="195.5" r="5.3" fill="{iris2}"></circle><circle cx="177.5" cy="195.8" r="3.4" fill="#1c130f"></circle></g>'
+           f'<g clip-path="url(#eye_{pid})"><g transform="translate(GAZE 0)"><circle cx="177.5" cy="195.5" r="{7.6*ir:.2f}" fill="{iris}"></circle>'
+           f'<circle cx="177.5" cy="195.5" r="{5.3*ir:.2f}" fill="{iris2}"></circle><circle cx="177.5" cy="195.8" r="{3.4*ir:.2f}" fill="#1c130f"></circle></g>'
            + (f'<path d="M160 180 L194 180 L194 {189+lidtop} C186 {186+lidtop} 170 {186+lidtop} 160 {192+lidtop} Z" fill="SKIN"></path>' if lidtop else '') +
            '</g>'
            '<path d="M189 186.5 C182 181 170 181 165 186" fill="none" stroke="#e2b79a" stroke-width="1.2" stroke-linecap="round"></path>'
            '<path d="M164.5 196.8 C170.5 203.5 185 204.5 190 200" fill="none" stroke="#9a6a58" stroke-width="1.1" stroke-linecap="round" opacity="0.75"></path>'
            + (f'<path d="M191.8 198.4 C187 {186+lidtop} 170 {184+lidtop} 162.4 {193.6}" fill="none" stroke="#221815" stroke-width="{lid}" stroke-linecap="round"></path>')
            + ('<path d="M164 192.5 L156.5 189.5" fill="none" stroke="#221815" stroke-width="2.6" stroke-linecap="round"></path>' if flick else ''))
-    T = f'translate(-5.5 {dy}) translate(177.5 195) scale({scale}) translate(-177.5 -195)'
     hl = ''
     if sparkle:
         k = scale / 1.15
@@ -104,6 +112,8 @@ def eyes(pid, scale=1.15, flick=True, lid=3.4, iris='#6b4128', iris2='#4a2b1b', 
 def head(pid, skin, skin_sh, hw=56, jaw=0, eye_kw=None, brows='', mouth='', cheeks=0.85, extra='', ears=True):
     e1, e2 = ear(hw)
     eye_kw = eye_kw or {}
+    gz0 = VIEW['gaze']
+    brows, mouth, eye_kw, cheeks, xtra = apply_expr(VIEW['expr'], brows, mouth, eye_kw, cheeks)
     lk = VIEW['look']
     ex, nx, mx, cx_, ax = (SHIFT[k] * lk for k in ('eyes', 'nose', 'mouth', 'cheek', 'ear'))
     face = (tx((
@@ -117,8 +127,74 @@ def head(pid, skin, skin_sh, hw=56, jaw=0, eye_kw=None, brows='', mouth='', chee
         tx(eyes(pid, **eye_kw).replace('SKIN', skin) + brows + extra, ex) +
         f'<ellipse cx="{200-32+(56-hw)*0.3+cx_:.1f}" cy="229" rx="9" ry="6.4" fill="#f5a9aa" opacity="{cheeks}"></ellipse>'
         f'<ellipse cx="{200+32-(56-hw)*0.3+cx_:.1f}" cy="229" rx="9" ry="6.4" fill="#f5a9aa" opacity="{cheeks}"></ellipse>'
-        f'<circle cx="{200+nx:.2f}" cy="223" r="3.3" fill="#e9968f"></circle>' + tx(mouth, mx)))
+        f'<circle cx="{200+nx:.2f}" cy="223" r="3.3" fill="#e9968f"></circle>' + tx(mouth, mx) + tx(xtra, cx_)))
+    VIEW['gaze'] = gz0
     return face, [face_path(hw, jaw)] + ([shift_path(e1, ax)] if ears else [])
+
+# ---------------------------------------------------------------- expressions (front only)
+# name: (label, eye mode, lidtop, gaze, brow L, brow R, mouth, cheek boost, blush lines)
+EXPRS = {
+    'base':     ('ปกติ', None, None, 0, None, None, None, 0, False),
+    'happy':    ('ดีใจ', 'open', 0, 0, 'up', 'up', 'laugh', 0.1, False),
+    'surprise': ('ตกใจ', 'wide', 0, 0, 'high', 'high', 'o', 0, False),
+    'confused': ('สงสัย', 'open', 0, 0.7, 'down', 'high', 'side', 0, False),
+    'sad':      ('ผิดหวัง', 'open', 4.5, 0, 'sad', 'sad', 'frown', 0, False),
+    'shy':      ('เขิน / ซึ้ง', 'closed', 0, 0, 'soft', 'soft', 'small', 0.2, True),
+    'smug':     ('เจ้าเล่ห์', 'open', 3.6, -0.6, 'flat', 'up', 'smirk', 0, False),
+}
+# left-brow shapes as (y start/outer, y control, y end/inner) for Xiaoyue's brow (y 177/172/176); right brow is mirrored
+BROWS = {'up': (172, 166, 171), 'high': (168, 159, 166), 'sad': (176, 172, 168.5), 'soft': (176.5, 172.5, 173.5),
+         'flat': (176, 175, 176), 'down': (172, 173, 178)}
+
+def _brow(base, kind, side):
+    col = re.search(r'stroke="([^"]+)"', base).group(1)
+    w = re.search(r'stroke-width="([\d.]+)"', base).group(1)
+    nums = [float(v) for v in re.findall(r'-?\d+\.?\d*', re.search(r'd="([^"]+)"', base).group(1))]
+    x0, y0, x1 = nums[0], nums[1], nums[4]
+    dy = y0 - 177
+    a, c, b = BROWS[kind]
+    d = f'M{x0} {a+dy:.1f} Q{(x0+x1)/2:.1f} {c+dy:.1f} {x1} {b+dy:.1f}'
+    if side == 'R':
+        d = mirror_d(d)
+    return f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linecap="round"></path>'
+
+def _mouth(kind, color):
+    S = lambda d, w=3: f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{w}" stroke-linecap="round"></path>'
+    return {
+        'laugh': P('M187 235 Q200 238 213 235 Q211 252 200 252 Q189 252 187 235 Z', '#8a2f36') +
+                 P('M193 246 Q200 242 207 246 Q205 252 200 252 Q195 252 193 246 Z', '#e07a80'),
+        'o': '<ellipse cx="200" cy="243" rx="5.2" ry="6.6" fill="#8a2f36"></ellipse><ellipse cx="200" cy="246" rx="3.2" ry="2.6" fill="#e07a80"></ellipse>',
+        'side': S('M192.5 242.5 Q198 240.5 207.5 238.5'),
+        'frown': S('M192 244 Q200 237.5 208 244'),
+        'small': S('M195 240 Q200 243.5 205 240', 2.8),
+        'smirk': S('M191 240 Q201 244 210 235'),
+    }[kind]
+
+def apply_expr(name, brows, mouth, eye_kw, cheeks):
+    """Swap brows / eyes / mouth for an expression. Returns (brows, mouth, eye_kw, cheeks, extra)."""
+    if name == 'base':
+        return brows, mouth, eye_kw, cheeks, ''
+    label, mode, lidtop, gaze, bl, br, mk, boost, lines = EXPRS[name]
+    paths = re.findall(r'<path [^>]*></path>', brows)
+    if len(paths) == 1:   # one path holding both brows: split into L and R
+        d = re.search(r'd="([^"]+)"', paths[0]).group(1)
+        dl = d[:d.index('M', 1)].strip()
+        paths = [paths[0].replace(d, dl)]
+    new_brows = _brow(paths[0], bl, 'L') + _brow(paths[0], br, 'R')
+    color = (re.search(r'stroke="(#[0-9a-fA-F]+)"', mouth) or re.search(r'fill="(#[0-9a-fA-F]+)"', mouth)).group(1)
+    if color.lower() in ('#8a2f36',):   # Didi's base is an open grin: use his lip tone for lines
+        color = '#a8554f'
+    keep = ''.join(re.findall(r'<path d="[^"]*" fill="#1d1c21"></path>', mouth))   # Dad's moustache stays
+    new_mouth = _mouth(mk, color) + keep
+    kw = dict(eye_kw)
+    kw['mode'] = mode
+    kw['lidtop'] = max(kw.get('lidtop', 0), lidtop) if mode == 'open' else 0
+    VIEW['gaze'] = gaze
+    extra = ''
+    if lines:
+        extra = ''.join(f'<path d="M{x} 224 L{x-3} 233" stroke="#e98a8f" stroke-width="1.6" stroke-linecap="round"></path>'
+                        for x in (161, 167, 173, 227, 233, 239))
+    return new_brows, new_mouth, kw, min(1.0, cheeks + boost if cheeks > 0.5 else cheeks + boost + 0.25 * lines), extra
 
 def neck(skin_sh, w=11, bottom=273):
     d = f'M{200-w} 246 C{200-w} 256 {200-w} 264 {200-w-0.5} {bottom} C{200-w/2} {bottom+2.5} {200+w/2} {bottom+2.5} {200+w+0.5} {bottom} C{200+w} 264 {200+w} 256 {200+w} 246 Z'
@@ -435,6 +511,40 @@ def clerk():
     g = assemble('cl', sil, '', body, hm, front).replace('stroke-linejoin="round">', 'stroke-linejoin="round">' + mirror(''.join(f'<path d="{d}"></path>' for d in sil_m)), 1)
     return fit(g, ground, [hd], [sh1]), XY_GROUND
 
+def cat_eyes(expr, cg, fur):
+    """Delta's eyes per expression (front only)."""
+    lid = lambda x, d: f'<path d="{d}" stroke="#5a3220" stroke-width="1.8" fill="none" stroke-linecap="round"></path>'
+    out = ''
+    for x in (-9.5, 9.5):
+        if expr in ('happy', 'shy'):
+            out += f'<path d="M{x-4.6} -46.5 Q{x} -52.5 {x+4.6} -46.5" stroke="#5a3220" stroke-width="2.2" fill="none" stroke-linecap="round"></path>'
+            continue
+        big = expr == 'surprise'
+        rx, ry = (5.2, 5.8) if big else (4.4, 4.6)
+        pr = (1.5, 1.9) if big else (1.8, 3.2)
+        g = cg + (1.4 if expr == 'confused' else 0) + (-1.2 if expr == 'smug' else 0)
+        out += (f'<ellipse cx="{x}" cy="-48" rx="{rx}" ry="{ry}" fill="#dba23c"></ellipse>'
+                f'<ellipse cx="{x+g:.2f}" cy="-47.6" rx="{pr[0]}" ry="{pr[1]}" fill="#1c130f"></ellipse>')
+        hl = f'<circle cx="{x+1.4+g:.2f}" cy="-49.4" r="1" fill="#fff"></circle>'
+        if expr in ('sad', 'smug'):   # heavy lid: fur over the top half
+            out += P(f'M{x-5.6} -54 L{x+5.6} -54 L{x+5.6} -48 Q{x} -46.6 {x-5.6} -48 Z', fur) + lid(x, f'M{x-4.8} -48 Q{x} -46.4 {x+4.8} -48')
+        elif expr == 'confused' and x > 0:
+            out += P(f'M{x-5.6} -54 L{x+5.6} -54 L{x+5.6} -49.5 Q{x} -48 {x-5.6} -49.5 Z', fur) + lid(x, f'M{x-4.8} -49.5 Q{x} -48 {x+4.8} -49.5')
+        else:
+            out += lid(x, f'M{x-rx-0.2:g} -{49.5 + (1.4 if big else 0):g} Q{x} -{53.4 + (2 if big else 0):g} {x+rx+0.2:g} -{49.5 + (1.4 if big else 0):g}')
+        out += hl if expr not in ('sad', 'smug') else ''
+    return out
+
+def cat_mouth(expr):
+    S = lambda d, w=1.3: f'<path d="{d}" stroke="#7a4a3a" stroke-width="{w}" fill="none" stroke-linecap="round"></path>'
+    return {
+        'happy': S('M-4.6 -37 Q-2.3 -34.6 0 -37 Q2.3 -34.6 4.6 -37') + P('M-2.2 -36 Q0 -31.5 2.2 -36 Z', '#e07a80'),
+        'surprise': '<ellipse cx="0" cy="-35" rx="1.9" ry="2.4" fill="#7a4a3a"></ellipse>',
+        'confused': S('M-3.6 -35.8 Q0 -37 3.8 -36.4'),
+        'sad': S('M-4 -35 Q0 -38 4 -35'),
+        'smug': S('M-4.6 -37 Q-2.3 -34.6 0 -37 Q2.8 -35.4 5 -38.2'),
+    }.get(expr, S('M-4.6 -37 Q-2.3 -34.6 0 -37 Q2.3 -34.6 4.6 -37'))
+
 def delta():
     """Sitting front view, local origin = bottom centre. Sitting height 64 ≈ Xiaoyue's knee."""
     fur, lite, dark, cream, stripe = '#e08a3c', '#f0a65a', '#c06f2a', '#f7e3c4', '#b5622a'
@@ -456,11 +566,9 @@ def delta():
            ''.join(f'<path d="M{x} -67 L{x*0.7} -60" stroke="{stripe}" stroke-width="2.4" stroke-linecap="round"></path>' for x in (-5, 0, 5)) +
            tx(P('M-13 -38 C-13 -46 -4 -48 0 -44 C4 -48 13 -46 13 -38 C13 -32 6 -30 0 -32 C-6 -30 -13 -32 -13 -38 Z', cream) +
               P('M-2.4 -42 L2.4 -42 L0 -39.6 Z', '#c98377') +
-              '<path d="M-4.6 -37 Q-2.3 -34.6 0 -37 Q2.3 -34.6 4.6 -37" stroke="#7a4a3a" stroke-width="1.3" fill="none" stroke-linecap="round"></path>', 2.2 * lk) +
-           tx(''.join(f'<ellipse cx="{x}" cy="-48" rx="4.4" ry="4.6" fill="#dba23c"></ellipse><ellipse cx="{x+cg:.2f}" cy="-47.6" rx="1.8" ry="3.2" fill="#1c130f"></ellipse>'
-                   f'<path d="M{x-4.6} -49.5 Q{x} -53.4 {x+4.6} -49.5" stroke="#5a3220" stroke-width="1.8" fill="none" stroke-linecap="round"></path>'
-                   f'<circle cx="{x+1.4+cg:.2f}" cy="-49.4" r="1" fill="#fff"></circle>' for x in (-9.5, 9.5)), 1.8 * lk) +
-           tx('<ellipse cx="-15" cy="-40" rx="4" ry="2.4" fill="#f5a9aa" opacity="0.7"></ellipse><ellipse cx="15" cy="-40" rx="4" ry="2.4" fill="#f5a9aa" opacity="0.7"></ellipse>', 1.4 * lk) +
+              cat_mouth(VIEW['expr']), 2.2 * lk) +
+           tx(cat_eyes(VIEW['expr'], cg, fur), 1.8 * lk) +
+           tx(f'<ellipse cx="-15" cy="-40" rx="4" ry="2.4" fill="#f5a9aa" opacity="{0.95 if VIEW["expr"] in ("shy", "happy") else 0.7}"></ellipse><ellipse cx="15" cy="-40" rx="4" ry="2.4" fill="#f5a9aa" opacity="{0.95 if VIEW["expr"] in ("shy", "happy") else 0.7}"></ellipse>', 1.4 * lk) +
            P('M-14 -30 C-6 -26 6 -26 14 -30 L13 -27 C6 -23 -6 -23 -13 -27 Z', '#b8232f') + '<circle cx="0" cy="-23.5" r="3.2" fill="#d4a64a"></circle><path d="M-1.5 -22.5 L1.5 -22.5" stroke="#8a6a2a" stroke-width="1"></path>' +
            P(hat, '#b8232f') + P('M2 -86 C8 -88 14 -86 16 -82 C12 -80 8 -78 6 -74 Z', '#8e1b24') + P(brim, '#f4ece2') +
            '<circle cx="17" cy="-88" r="4.2" fill="#f4ece2"></circle>')
