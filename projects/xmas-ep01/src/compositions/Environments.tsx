@@ -2,6 +2,7 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {useEpisodeFonts} from '../components/Fonts';
 import {ENV_LIVING, ENV_LIVING_CAST} from '../generated/env_living';
+import {ENV_BEDROOM, ENV_BEDROOM_CAST} from '../generated/env_bedroom';
 
 // Phase 03: environment plates (front view, gouache texture, real light sources).
 const Plate: React.FC<{html: string}> = ({html}) => {
@@ -14,3 +15,5 @@ const Plate: React.FC<{html: string}> = ({html}) => {
 };
 export const EnvLiving: React.FC = () => <Plate html={ENV_LIVING} />;
 export const EnvLivingCast: React.FC = () => <Plate html={ENV_LIVING_CAST} />;
+export const EnvBedroom: React.FC = () => <Plate html={ENV_BEDROOM} />;
+export const EnvBedroomCast: React.FC = () => <Plate html={ENV_BEDROOM_CAST} />;

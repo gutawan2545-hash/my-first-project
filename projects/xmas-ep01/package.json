@@ -11,7 +11,8 @@
     "still:expr": "remotion still ExprXY out/phase02-03-expr-xy.png --frame=0 && remotion still ExprFamily out/phase02-03-expr-family.png --frame=0 && remotion still ExprOthers out/phase02-03-expr-others.png --frame=0",
     "still:mouths": "remotion still MouthsXY out/phase02-04-mouths-xy.png --frame=0 && remotion still MouthsCast out/phase02-04-mouths-cast.png --frame=0",
     "still:costume": "remotion still CostumeOut out/phase02-05-costume-out.png --frame=0",
-    "still:env-living": "remotion still EnvLiving out/phase03-01-living.png --frame=0 && remotion still EnvLivingCast out/phase03-01-living-cast.png --frame=0"
+    "still:env-living": "remotion still EnvLiving out/phase03-01-living.png --frame=0 && remotion still EnvLivingCast out/phase03-01-living-cast.png --frame=0",
+    "still:env-bedroom": "remotion still EnvBedroom out/phase03-02-bedroom.png --frame=0 && remotion still EnvBedroomCast out/phase03-02-bedroom-cast.png --frame=0"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.550",

@@ -11,12 +11,14 @@ def jpeg(path, w=2560):
 
 living = jpeg(ROOT / "out/phase03-01-living.png")
 living_cast = jpeg(ROOT / "out/phase03-01-living-cast.png")
+bedroom = jpeg(ROOT / "out/phase03-02-bedroom.png")
+bedroom_cast = jpeg(ROOT / "out/phase03-02-bedroom-cast.png")
 
 ENVS = [
-    ("ENV-02", "ห้องนั่งเล่น + ต้นคริสต์มาส", "S02, S04–S07", "รออนุมัติ"),
+    ("ENV-02", "ห้องนั่งเล่น + ต้นคริสต์มาส", "S02, S04–S07", "อนุมัติแล้ว"),
     ("ENV-01", "สวนสนุกคริสต์มาส + ม้าหมุน", "S01, S05, S08", "มีจาก Style Frame ที่ผ่านแล้ว · จะเติมตัวประกอบ"),
-    ("ENV-07", "ห้องนอนพี่ชาย", "S03E", "ถัดไป"),
-    ("ENV-03", "ร้านเครื่องมือช่าง", "S03A", "–"),
+    ("ENV-07", "ห้องนอนพี่ชาย", "S03E", "รออนุมัติ"),
+    ("ENV-03", "ร้านเครื่องมือช่าง", "S03A", "ถัดไป"),
     ("ENV-04", "ร้านเครื่องสำอาง", "S03B", "–"),
     ("ENV-05", "ร้านตุ๊กตา", "S03C", "–"),
     ("ENV-06", "ร้านเสื้อผ้า", "S03D", "–"),
@@ -44,7 +46,22 @@ code{{background:#26304f;padding:1px 6px;border-radius:5px;font-size:13px}}
 ul{{padding-left:20px}} li{{margin:4px 0}}
 .ask{{margin-top:36px;padding:16px 18px;border:1px solid var(--purple);border-radius:12px;background:#221b3a}}
 </style></head><body><main>
-<h1>EP.01 · Phase 03 แผ่นที่ 1: ห้องนั่งเล่น (ENV-02) <span class="badge">รออนุมัติ</span></h1>
+<h1>EP.01 · Phase 03 แผ่นที่ 2: ห้องนอนพี่ชาย (ENV-07) <span class="badge">รออนุมัติ</span></h1>
+<div class="sub">ใช้ในฉาก S03E พี่ชายแอบสลับของขวัญ · เทคนิคเดียวกับห้องนั่งเล่นที่ผ่านแล้ว · เรนเดอร์จริงจาก Remotion (<code>EnvBedroom</code>, <code>EnvBedroomCast</code>, 3840×2160)</div>
+<figure><img src="data:image/jpeg;base64,{bedroom}" alt="ห้องนอนพี่ชาย ฉากเปล่า"><figcaption>ฉากเปล่า</figcaption></figure>
+<figure><img src="data:image/jpeg;base64,{bedroom_cast}" alt="ห้องนอนพี่ชายพร้อมพี่ชายยืนเทียบขนาด"><figcaption>พี่ชายยืนเทียบขนาด (ตำแหน่งเท้าเดียวกับห้องนั่งเล่น)</figcaption></figure>
+<h2>ในฉากมีอะไร</h2>
+<ul>
+<li><b>อารมณ์:</b> ดึกกว่าและแอบ ๆ กว่าห้องนั่งเล่น ห้องมืดลงนิด แสงหลักมาจากโคมไฟโต๊ะ ประตูแง้มไว้ให้แสงอุ่นจากทางเดินลอดเข้ามา หน้าต่างเป็นแสงเย็น</li>
+<li><b>ผนังและหน้าต่าง:</b> ผนังสีน้ำเงินกรมหม่น · ม่านสีม่วงลาเวนเดอร์ · นอกหน้าต่างเป็นตึกในเมืองตอนกลางคืน หิมะตก</li>
+<li><b>เตียง:</b> หัวเตียงสีม่วง ไฟประดับสีม่วงสลับขาวอุ่น ผ้าห่มสีน้ำเงินลายเกล็ดหิมะ (โทนเดียวกับเสื้อพี่ชาย)</li>
+<li><b>โต๊ะทำงาน:</b> โคมไฟแดง แล็ปท็อป แก้วกาแฟ ต้นคริสต์มาสจิ๋ว ม้วนกระดาษห่อของขวัญพิงโต๊ะ · เหนือโต๊ะมีบอร์ดโน้ตกับชั้นหนังสือ</li>
+<li><b>ตู้เสื้อผ้าและประตู:</b> ตู้ไม้มีพวงหรีดเล็ก ฮู้ดสีน้ำเงินแขวน · ประตูแง้มทางขวา</li>
+<li><b>ยังไม่ใส่:</b> กล่องมือถือเก่า สบู่ และกล่องของขวัญ เพราะเป็นพร็อพใน Phase 04</li>
+</ul>
+<div class="ask"><b>ขออนุมัติ:</b> ห้องนอนพี่ชาย ENV-07 · ถ้าผ่านจะทำแผ่นที่ 3 ร้านเครื่องมือช่าง (ENV-03) ที่มีพนักงานร้านและตัวประกอบลูกค้าต่อ</div>
+
+<h2 style="margin-top:56px">แผ่นที่ 1: ห้องนั่งเล่น (ENV-02) <span class="badge" style="background:#2f6b4f">อนุมัติแล้ว</span></h2>
 <div class="sub">ใช้ในฉาก S02 และ S04–S07 · มุมหน้าตรง · เทคนิคเดียวกับ Scene 01 ที่ผ่านแล้ว (พื้นผิวสีกวอช เม็ดเกรน กระดาษ) · เรนเดอร์จริงจาก Remotion (<code>EnvLiving</code>, <code>EnvLivingCast</code>, 3840×2160)</div>
 <figure><img src="data:image/jpeg;base64,{living}" alt="ห้องนั่งเล่นคริสต์มาส ฉากเปล่า"><figcaption>ฉากเปล่า</figcaption></figure>
 <figure><img src="data:image/jpeg;base64,{living_cast}" alt="ห้องนั่งเล่นพร้อมครอบครัวยืนเทียบขนาด"><figcaption>วางครอบครัวและเดลต้าเทียบขนาด (ตำแหน่งเท้าเดียวกับ Style Frame) · ตำแหน่งจริงจะจัดใน Storyboard</figcaption></figure>
@@ -62,7 +79,7 @@ ul{{padding-left:20px}} li{{margin:4px 0}}
 <div class="wrap"><table>{rows}</table></div>
 <h2>การตัดสินใจ</h2>
 <div class="wrap"><table><tr><td>ตัวประกอบ CH-EX</td><td>แบบ B: วาดเต็มตัวลายเส้นเดียวกับตัวหลัก หน้าเรียบ ไม่พูด (S01 สวนสนุก, S03 ร้านค้า)</td></tr></table></div>
-<div class="ask"><b>ขออนุมัติ:</b> ห้องนั่งเล่น ENV-02 · ถ้าผ่านจะทำแผ่นที่ 2 ห้องนอนพี่ชาย (ENV-07) ต่อ</div>
+
 </main></body></html>"""
 out = ROOT / "preview/phase03.html"
 out.write_text(html)
