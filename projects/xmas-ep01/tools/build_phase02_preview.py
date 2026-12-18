@@ -15,6 +15,10 @@ def jpeg(path, w=2560):
 looks_xy = jpeg(ROOT / "out/phase02-02-looks-xy.png")
 looks_cast = jpeg(ROOT / "out/phase02-02-looks-cast.png")
 expr = {n: jpeg(ROOT / f"out/phase02-03-expr-{n}.png") for n in ("xy", "family", "others")}
+mouths = {n: jpeg(ROOT / f"out/phase02-04-mouths-{n}.png") for n in ("xy", "cast")}
+skirt_fix = jpeg(ROOT / "assets/reference/fix-skirt-clip-before-after.png", 1220)
+VIS = json.loads((ROOT / "data/visemes.json").read_text())
+vrows = "".join(f"<tr><td>{v['label']}</td><td>{v['pinyin']}</td></tr>" for v in VIS.values())
 
 assets = json.loads((ROOT / "data/assets.json").read_text())
 items = assets["items"] if isinstance(assets, dict) else assets
@@ -49,7 +53,7 @@ arows = "".join(
 html = f"""<!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EP.01 Phase 02 — Character Lineup</title>
+<title>EP.01 Phase 02 — Character Design</title>
 <style>
 :root{{--bg:#141a2e;--card:#1d2540;--ink:#eef1f6;--mute:#a9b1c9;--pink:#e8a7b4;--purple:#8a78b8;--gold:#c99a4a}}
 *{{box-sizing:border-box}}
@@ -71,7 +75,19 @@ ul{{padding-left:20px}} li{{margin:4px 0}}
 .ask{{margin-top:36px;padding:16px 18px;border:1px solid var(--purple);border-radius:12px;background:#221b3a}}
 @media (max-width:600px){{td:first-child{{white-space:normal}}}}
 </style></head><body><main>
-<h1>EP.01 · Phase 02 แผ่นที่ 3: Expressions <span class="badge">รออนุมัติ</span></h1>
+<h1>EP.01 · Phase 02 แผ่นที่ 4: Mouth Shapes <span class="badge">รออนุมัติ</span></h1>
+<div class="sub">รูปปากสำหรับลิปซิงก์ภาษาจีน 9 แบบ · หน้าตรง เปลี่ยนแค่ปาก · เรนเดอร์จริงจาก Remotion (<code>MouthsXY</code>, <code>MouthsCast</code>, 3840×2160)</div>
+<figure><img src="data:image/jpeg;base64,{mouths['xy']}" alt="รูปปาก 9 แบบของเสี่ยวเยว่"></figure>
+<figure><img src="data:image/jpeg;base64,{mouths['cast']}" alt="รูปปาก 9 แบบของทุกตัวที่พูด"><figcaption>แมวไม่พูด จึงไม่มีรูปปากชุดนี้</figcaption></figure>
+<h2>เสียงพินอินที่ใช้แต่ละรูปปาก</h2>
+<div class="wrap"><table>{vrows}</table></div>
+<p class="sub">ช่องปาก ฟัน และลิ้นถูกตัดให้อยู่ในรูปปากเสมอ · สีปากตามแต่ละคน (คุณแม่ใช้สีลิปเดิม คุณพ่อมีหนวดทับ) · ใช้ร่วมกับสีหน้าแผ่นที่ 3 และการหันนิดแผ่นที่ 2 ได้ · ตอนทำแอนิเมชันจะสลับรูปปากตามเสียงพากย์ทีละพยางค์</p>
+<h2>แก้บั๊กเล็กที่เจอระหว่างทำ (กระทบงานที่ผ่านแล้ว 1 จุด)</h2>
+<p class="sub">ตัวช่วยยืดตัวละครอ่านชื่อชิ้นส่วนผิด ทำให้การตัดขอบบางชิ้นไม่ทำงาน แก้แล้ว ผลที่เห็นคือกระโปรงลายสก็อตของคุณแม่บานเต็มทรงตามเส้นขอบแล้ว (ซ้าย: เดิม · ขวา: ใหม่) ส่วนตาของคุณพ่อและพนักงานต่างกันไม่กี่พิกเซล มองไม่เห็น · ถ้าอยากได้แบบเดิมบอกได้เลย</p>
+<figure style="max-width:610px"><img src="data:image/jpeg;base64,{skirt_fix}" alt="กระโปรงคุณแม่ก่อนและหลังแก้"></figure>
+<div class="ask"><b>ขออนุมัติ:</b> รูปปากทั้ง 9 แบบ (และกระโปรงคุณแม่ที่แก้แล้ว) ถ้าผ่านจะทำแผ่นที่ 5 Christmas Costume ชุดในบ้าน + โค้ทและผ้าพันคอนอกบ้าน (แบบ B) ต่อ</div>
+
+<h2 style="margin-top:56px">แผ่นที่ 3: Expressions <span class="badge" style="background:#2f6b4f">อนุมัติแล้ว</span></h2>
 <div class="sub">หน้าตรงอย่างเดียว · เปลี่ยนแค่ตา คิ้ว ปาก และแก้ม · เรนเดอร์จริงจาก Remotion (<code>ExprXY</code>, <code>ExprFamily</code>, <code>ExprOthers</code>, 3840×2160)</div>
 <figure><img src="data:image/jpeg;base64,{expr['xy']}" alt="สีหน้า 7 แบบของเสี่ยวเยว่"><figcaption>ช่องแรก "ปกติ" คือฉบับที่ผ่านแล้ว ไม่แก้</figcaption></figure>
 <figure><img src="data:image/jpeg;base64,{expr['family']}" alt="สีหน้าของคุณพ่อ คุณแม่ พี่ชาย"></figure>
@@ -87,7 +103,7 @@ ul{{padding-left:20px}} li{{margin:4px 0}}
 <tr><td>เจ้าเล่ห์</td><td>เปลือกตาครึ่ง คิ้วยกข้างเดียว ยิ้มมุมปาก · ตอนพี่ชายแกล้งสลับของขวัญ</td></tr>
 </table></div>
 <p class="sub">คุณพ่อมีหนวดและแว่นทุกสีหน้า คุณแม่ใช้สีลิปเดิม · ทุกสีหน้าใช้ร่วมกับการหันนิดหรือกรอกตาจากแผ่นที่ 2 ได้</p>
-<div class="ask"><b>ขออนุมัติ:</b> สีหน้าทั้ง 7 แบบ ถ้าผ่านจะทำแผ่นที่ 4 รูปปากสำหรับลิปซิงก์ (Mouth Shape) ต่อ</div>
+
 
 <h2 style="margin-top:56px">แผ่นที่ 2: Look Poses (หน้าตรงอย่างเดียว) <span class="badge" style="background:#2f6b4f">อนุมัติแล้ว</span></h2>
 <div class="sub">แทน Turnaround ตามคำสั่ง: ไม่ทำมุม 3/4 และด้านข้าง · เรนเดอร์จริงจาก Remotion (<code>LooksXY</code>, <code>LooksCast</code>, 3840×2160)</div>

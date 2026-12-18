@@ -1,0 +1,38 @@
+{
+ "rest": {
+  "label": "ปิด",
+  "pinyin": "b p m · พัก/เงียบ"
+ },
+ "a": {
+  "label": "A",
+  "pinyin": "a ang an ai ao(ต้น) ia"
+ },
+ "e": {
+  "label": "E",
+  "pinyin": "e en eng er ei ie"
+ },
+ "i": {
+  "label": "I",
+  "pinyin": "i yi in ing (ยิ้มกว้าง)"
+ },
+ "o": {
+  "label": "O",
+  "pinyin": "o ou ong uo ao(ท้าย)"
+ },
+ "u": {
+  "label": "U",
+  "pinyin": "u ü wu yu un ün"
+ },
+ "s": {
+  "label": "S",
+  "pinyin": "z c s zh ch sh j q x r (ฟันชิด)"
+ },
+ "f": {
+  "label": "F",
+  "pinyin": "f (ฟันบนแตะริมฝีปากล่าง)"
+ },
+ "l": {
+  "label": "L",
+  "pinyin": "d t n l g k h (ปลายลิ้น)"
+ }
+}

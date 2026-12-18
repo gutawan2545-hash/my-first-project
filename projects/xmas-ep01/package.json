@@ -8,7 +8,8 @@
     "still:styleframe": "remotion still StyleFrame out/styleframe-s01.png --frame=0",
     "still:lineup": "remotion still CharacterLineup out/phase02-01-lineup.png --frame=0",
     "still:looks": "remotion still LooksXY out/phase02-02-looks-xy.png --frame=0 && remotion still LooksCast out/phase02-02-looks-cast.png --frame=0",
-    "still:expr": "remotion still ExprXY out/phase02-03-expr-xy.png --frame=0 && remotion still ExprFamily out/phase02-03-expr-family.png --frame=0 && remotion still ExprOthers out/phase02-03-expr-others.png --frame=0"
+    "still:expr": "remotion still ExprXY out/phase02-03-expr-xy.png --frame=0 && remotion still ExprFamily out/phase02-03-expr-family.png --frame=0 && remotion still ExprOthers out/phase02-03-expr-others.png --frame=0",
+    "still:mouths": "remotion still MouthsXY out/phase02-04-mouths-xy.png --frame=0 && remotion still MouthsCast out/phase02-04-mouths-cast.png --frame=0"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.550",

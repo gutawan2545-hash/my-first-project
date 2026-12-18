@@ -7,7 +7,7 @@ Xiaoyue herself is NOT redrawn: the lineup uses assets/characters/xiaoyue/xiaoyu
 Run: python3 -I tools/characters.py
 Out: assets/characters/<id>/<id>-front.svg, assets/characters/lineup.svg, src/generated/characters.ts
 """
-import json, pathlib, re
+import json, pathlib, re, zlib
 
 root = pathlib.Path(__file__).resolve().parent.parent
 OUT = '#4a3128'
@@ -17,7 +17,7 @@ UNIT = CHIN - HEAD_TOP
 # Look direction for front-only heads (the user chose: no 3/4 or side views).
 # look: -1 = toward viewer's left, +1 = toward viewer's right. Only ears, eyes, nose and mouth move, a little.
 # gaze: iris shift inside the eye (eyes-only glance). Set by the sheet builder; 0 = the approved front.
-VIEW = {'look': 0.0, 'gaze': 0.0, 'expr': 'base'}
+VIEW = {'look': 0.0, 'gaze': 0.0, 'expr': 'base', 'mouth': None}
 SHIFT = {'eyes': 5.0, 'nose': 6.5, 'mouth': 5.5, 'cheek': 4.0, 'ear': -3.0, 'gaze': 2.8}
 
 def tx(markup, dx):
@@ -114,6 +114,7 @@ def head(pid, skin, skin_sh, hw=56, jaw=0, eye_kw=None, brows='', mouth='', chee
     eye_kw = eye_kw or {}
     gz0 = VIEW['gaze']
     brows, mouth, eye_kw, cheeks, xtra = apply_expr(VIEW['expr'], brows, mouth, eye_kw, cheeks)
+    mouth = apply_mouth(mouth)
     lk = VIEW['look']
     ex, nx, mx, cx_, ax = (SHIFT[k] * lk for k in ('eyes', 'nose', 'mouth', 'cheek', 'ear'))
     face = (tx((
@@ -169,6 +170,57 @@ def _mouth(kind, color):
         'small': S('M195 240 Q200 243.5 205 240', 2.8),
         'smirk': S('M191 240 Q201 244 210 235'),
     }[kind]
+
+# ---------------------------------------------------------------- lip-sync mouth shapes (visemes)
+# key: (label, pinyin sounds it covers)
+VISEMES = {
+    'rest': ('ปิด', 'b p m · พัก/เงียบ'),
+    'a':    ('A', 'a ang an ai ao(ต้น) ia'),
+    'e':    ('E', 'e en eng er ei ie'),
+    'i':    ('I', 'i yi in ing (ยิ้มกว้าง)'),
+    'o':    ('O', 'o ou ong uo ao(ท้าย)'),
+    'u':    ('U', 'u ü wu yu un ün'),
+    's':    ('S', 'z c s zh ch sh j q x r (ฟันชิด)'),
+    'f':    ('F', 'f (ฟันบนแตะริมฝีปากล่าง)'),
+    'l':    ('L', 'd t n l g k h (ปลายลิ้น)'),
+}
+DARK, TONGUE, TEETH = '#8a2f36', '#e07a80', '#fbf8f3'
+
+def lip_color(mouth):
+    c = (re.search(r'stroke="(#[0-9a-fA-F]+)"', mouth) or re.search(r'fill="(#[0-9a-fA-F]+)"', mouth)).group(1)
+    return '#a8554f' if c.lower() == DARK else c
+
+def viseme(kind, lip):
+    S = lambda d, w=2.8, c=lip: f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"></path>'
+    def opening(d, teeth_top=None, tongue=None, teeth_low=None):
+        clip = f'vm{zlib.crc32((kind + d).encode()) % 10**6}'
+        inner = P(d, DARK) + (P(tongue, TONGUE) if tongue else '') + (P(teeth_top, TEETH) if teeth_top else '') + (P(teeth_low, TEETH) if teeth_low else '')
+        return (f'<defs><clipPath id="{clip}"><path d="{d}"></path></clipPath></defs><g clip-path="url(#{clip})">{inner}</g>' + S(d, 1.8))
+    return {
+        'rest': S('M193 240.5 Q200 242.5 207 240.5'),
+        'a': opening('M188.5 236 Q200 234 211.5 236 Q211 255 200 255 Q189 255 188.5 236 Z',
+                     teeth_top='M186 230 L214 230 L214 238.6 Q200 237.4 186 238.6 Z', tongue='M190 255 Q190 246 200 246 Q210 246 210 255 Z'),
+        'e': opening('M188.5 238 Q200 235.6 211.5 238 Q209.5 249 200 249 Q190.5 249 188.5 238 Z',
+                     teeth_top='M186 232 L214 232 L214 240.4 Q200 239.2 186 240.4 Z', tongue='M191 250 Q192 244 200 244 Q208 244 209 250 Z'),
+        'i': opening('M186.5 239 Q200 236.2 213.5 239 Q208 246.5 200 246.5 Q192 246.5 186.5 239 Z',
+                     teeth_top='M184 233 L216 233 L216 242 Q200 240.6 184 242 Z', teeth_low='M184 250 L216 250 L216 245 Q200 243.6 184 245 Z'),
+        'o': opening('M200 235 C205.5 235 207.5 239.5 207.5 243.5 C207.5 248.5 204.5 251.5 200 251.5 C195.5 251.5 192.5 248.5 192.5 243.5 C192.5 239.5 194.5 235 200 235 Z',
+                     tongue='M193 252 Q194 247 200 247 Q206 247 207 252 Z'),
+        'u': opening('M200 239 C203 239 204.4 241.2 204.4 243.6 C204.4 246.2 202.6 248 200 248 C197.4 248 195.6 246.2 195.6 243.6 C195.6 241.2 197 239 200 239 Z')
+             + S('M200 237.4 C204.6 237.4 206.4 240.6 206.4 243.6 C206.4 247.2 203.8 249.8 200 249.8 C196.2 249.8 193.6 247.2 193.6 243.6 C193.6 240.6 195.4 237.4 200 237.4 Z', 1.6),
+        's': opening('M189.5 239 Q200 236.8 210.5 239 Q206.5 245.5 200 245.5 Q193.5 245.5 189.5 239 Z',
+                     teeth_top='M186 234 L214 234 L214 242.2 Q200 241.2 186 242.2 Z', teeth_low='M186 250 L214 250 L214 242.8 Q200 241.8 186 242.8 Z'),
+        'f': P('M191.5 239 Q200 237 208.5 239 L208 242.6 Q200 241.6 192 242.6 Z', TEETH) + S('M191.5 239 Q200 237 208.5 239', 1.6)
+             + S('M192 244 Q200 246.2 208 244', 3),
+        'l': opening('M189.5 238 Q200 236 210.5 238 Q208.5 247 200 247 Q191.5 247 189.5 238 Z',
+                     teeth_top='M186 232 L214 232 L214 239.8 Q200 238.8 186 239.8 Z', tongue='M193 248 L193 243 Q194 238.6 200 238.6 Q206 238.6 207 243 L207 248 Z'),
+    }[kind]
+
+def apply_mouth(mouth):
+    if not VIEW.get('mouth'):
+        return mouth
+    keep = ''.join(re.findall(r'<path d="[^"]*" fill="#1d1c21"></path>', mouth))   # Dad's moustache stays on top
+    return viseme(VIEW['mouth'], lip_color(mouth)) + keep
 
 def apply_expr(name, brows, mouth, eye_kw, cheeks):
     """Swap brows / eyes / mouth for an expression. Returns (brows, mouth, eye_kw, cheeks, extra)."""
@@ -286,7 +338,7 @@ def fit(markup, og, hands, shoes, ng=XY_GROUND, top=272):
         return ' '.join(out)
     moves = {h: Y(float(num.findall(h)[2])) - float(num.findall(h)[2]) for h in hands}
     moves.update({sh: ng - og for sh in shoes})
-    markup = re.sub(r'd="([^"]*)"', lambda m: f'd="{path(m.group(1), moves.get(m.group(1)))}"', markup)
+    markup = re.sub(r'(?<![\w-])d="([^"]*)"', lambda m: f'd="{path(m.group(1), moves.get(m.group(1)))}"', markup)
     def rect(m):
         y, h = float(m.group(2)), float(m.group(4))
         return f'<rect{m.group(1)}y="{Y(y):.2f}"{m.group(3)}height="{Y(y+h)-Y(y):.2f}"'
