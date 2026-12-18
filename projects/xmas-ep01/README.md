@@ -1,0 +1,38 @@
+# EP.01 圣诞节，你收到了什么礼物？ — คริสต์มาสนี้ ใครได้ของขวัญอะไร?
+
+การ์ตูน 2D สอนภาษาจีน HSK 1–3 สำหรับคนไทย · 3840×2160 · 30 fps · Remotion (React + TypeScript) · ยาวราว 13:40
+
+โปรเจกต์นี้แยกจากช่อง Odd Hours กฎใน `../../CLAUDE.md` (เฟรม 9:16 ตัวละครเจม/ตะวัน ฯลฯ) ไม่ใช้กับโปรเจกต์นี้
+มาตรฐานของโปรเจกต์นี้อยู่ใน Style Guide (`preview/phase01.html`) และ `src/style/tokens.ts`
+
+## ขั้นตอนการผลิต (ต้องได้รับอนุมัติก่อนขึ้น Phase ถัดไปทุกครั้ง)
+| Phase | งาน | สถานะ |
+|---|---|---|
+| 01 | Pre-production: Reference, Art Style, Style Guide, โครงสร้าง, Script DB, Asset Inventory | **รออนุมัติ** |
+| 02 | Character Design: Lineup, Front/3-4/Side, Expression, Mouth Shape, Costume | เตรียมแผนแล้ว ยังไม่เริ่ม |
+| 03 | Environment Design | – |
+| 04 | Prop Design | – |
+| 05 | Storyboard shot-by-shot | – |
+| 06 | Animatic | – |
+| 07 | Final Animation | – |
+| 08 | Final QC + Render MP4 | – |
+
+กฎ: จบแต่ละ Phase ต้องมี Preview ที่เปิดดูได้จริง และห้ามรายงานว่างานเสร็จถ้ายังไม่ได้เรนเดอร์และตรวจภาพจริง
+
+## คำสั่ง
+```bash
+npm install
+python3 -I tools/extract_assets.py   # แยกฉาก/ตัวละคร/เอฟเฟกต์จาก assets/reference/scene01-approved-v5.svg
+python3 -I tools/script_db.py        # สร้าง data/script.json
+python3 -I tools/asset_inventory.py  # สร้าง data/assets.json
+REMOTION_CHROMIUM=/opt/pw-browsers/chromium npx remotion still StyleFrame out/styleframe-s01-l01.png --frame=0
+REMOTION_CHROMIUM=/opt/pw-browsers/chromium npx remotion still StyleFrame out/styleframe-s01-l03.png --frame=0 --props='{"lineId":"S01-L03"}'
+python3 -I tools/build_preview.py    # สร้าง preview/phase01.html
+npx remotion studio                  # เปิดดู/แก้แบบสด
+```
+ตั้ง `REMOTION_CHROMIUM` เฉพาะเครื่องที่มี Chromium อยู่แล้ว (เครื่องอื่นไม่ต้องตั้ง Remotion จะดาวน์โหลดเอง)
+
+## ข้อตกลง
+- ภาพต้นฉบับที่ผ่านแล้วอยู่ใน `assets/reference/` ห้ามแก้มือ ก่อนแก้ให้สำรองเป็นเวอร์ชันใหม่
+- `src/generated/` ถูกสร้างโดยสคริปต์ ห้ามแก้มือ
+- คำอ่านไทย: วรรณยุกต์ 1 สามัญ · 2 จัตวา · 3 เอก · 4 โท · พินอินเขียนเสียงที่เปลี่ยนของ 一/不 แต่ไม่เขียนเสียงที่เปลี่ยนของวรรณยุกต์ 3

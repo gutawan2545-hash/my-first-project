@@ -1,0 +1,470 @@
+[
+ {
+  "category": "ตัวละคร",
+  "id": "CH-XY",
+  "name": "小月 เสี่ยวเยว่ (นางเอก 24 ปี)",
+  "scenes": "S01–S08",
+  "status": "approved",
+  "phase": "02",
+  "note": "ผ่านแล้วเฉพาะมุมหน้าตรงในชุดคริสต์มาส ยังต้องทำมุม 3/4 มุมข้าง สีหน้า และรูปปาก"
+ },
+ {
+  "category": "ตัวละคร",
+  "id": "CH-DD",
+  "name": "弟弟 น้องชาย",
+  "scenes": "S01–S07",
+  "status": "todo",
+  "phase": "02",
+  "note": "ร่าเริง ตื่นเต้นกับของขวัญ ยังไม่ได้กำหนดอายุ (ดูข้อเสนอใน Phase 02)"
+ },
+ {
+  "category": "ตัวละคร",
+  "id": "CH-GG",
+  "name": "哥哥 พี่ชาย",
+  "scenes": "S02–S07",
+  "status": "todo",
+  "phase": "02",
+  "note": "ขี้เล่น ชอบแกล้งน้อง ต้องมีหน้าเจ้าเล่ห์ (S02, S03E)"
+ },
+ {
+  "category": "ตัวละคร",
+  "id": "CH-MM",
+  "name": "妈妈 คุณแม่",
+  "scenes": "S02–S07",
+  "status": "todo",
+  "phase": "02",
+  "note": "อบอุ่น ชอบเครื่องสำอาง"
+ },
+ {
+  "category": "ตัวละคร",
+  "id": "CH-BB",
+  "name": "爸爸 คุณพ่อ",
+  "scenes": "S02–S07",
+  "status": "todo",
+  "phase": "02",
+  "note": "สุขุม ชอบเครื่องมือช่าง ต้องค่อย ๆ หุบยิ้มได้ (S06D)"
+ },
+ {
+  "category": "ตัวละคร",
+  "id": "CH-DT",
+  "name": "德尔塔 เดลต้า แมวส้มอ้วนลายทาง",
+  "scenes": "S02, S03E, S06B, S07",
+  "status": "todo",
+  "phase": "02",
+  "note": "ไม่พูด แสดงออกด้วยสีหน้ากับท่าทาง ต้องมีท่านอนหงายในกล่อง และหันมามองกล้อง"
+ },
+ {
+  "category": "ตัวละคร",
+  "id": "CH-CL",
+  "name": "店员 พนักงานร้านเครื่องมือช่าง",
+  "scenes": "S03A",
+  "status": "question",
+  "phase": "02",
+  "note": "มีบทพูด 2 ประโยค แต่ไม่อยู่ในรายชื่อตัวละคร ต้องออกแบบเพิ่ม"
+ },
+ {
+  "category": "ตัวละคร",
+  "id": "CH-EX",
+  "name": "ตัวประกอบ: คนเดินสวนสนุก ลูกค้า พนักงานร้าน",
+  "scenes": "S01, S03",
+  "status": "question",
+  "phase": "02",
+  "note": "ไม่มีในบท จะใส่เป็นเงาเบลอไกล ๆ ไหม หรือไม่ใส่เลย"
+ },
+ {
+  "category": "ชุด",
+  "id": "CO-XY-XMAS",
+  "name": "เสี่ยวเยว่: เสื้อไหมพรมเบอร์กันดี กระโปรงเอครีม หมวกซานต้า",
+  "scenes": "S01, S04–S08",
+  "status": "approved",
+  "phase": "02",
+  "note": ""
+ },
+ {
+  "category": "ชุด",
+  "id": "CO-FAM-XMAS",
+  "name": "ชุดคืนคริสต์มาสของทุกคนในบ้าน",
+  "scenes": "S04–S07",
+  "status": "todo",
+  "phase": "02",
+  "note": "ต่างกัน แต่โทนสีเข้ากัน"
+ },
+ {
+  "category": "ชุด",
+  "id": "CO-FAM-HOME",
+  "name": "ชุดอยู่บ้านวันก่อนคริสต์มาส",
+  "scenes": "S02",
+  "status": "question",
+  "phase": "02",
+  "note": "ใช้ชุดคริสต์มาสเลย หรือทำชุดอยู่บ้านแยก"
+ },
+ {
+  "category": "ชุด",
+  "id": "CO-OUT",
+  "name": "ชุดออกไปข้างนอก/ช็อปปิ้ง (เสื้อโค้ต ผ้าพันคอ)",
+  "scenes": "S01, S03",
+  "status": "question",
+  "phase": "02",
+  "note": "น้องชายที่สวนสนุก S01 และทุกคนตอนช็อปปิ้ง S03"
+ },
+ {
+  "category": "ฉาก",
+  "id": "ENV-01",
+  "name": "สวนสนุกคริสต์มาส + ม้าหมุน (หัวค่ำ)",
+  "scenes": "S01, S05 (ภาพจินตนาการ), S08",
+  "status": "draft",
+  "phase": "03",
+  "note": "มีแบบร่างแล้ว ยังต้องแก้สัดส่วนม้าหมุนกับคน มุมมองม้าหมุน และแสงจากเสาไฟ"
+ },
+ {
+  "category": "ฉาก",
+  "id": "ENV-02",
+  "name": "ห้องนั่งเล่น + ต้นคริสต์มาส (แดง ทอง ชมพู ม่วง)",
+  "scenes": "S02, S04–S07",
+  "status": "todo",
+  "phase": "03",
+  "note": "มีสองเวอร์ชัน: วันก่อนคริสต์มาส กับคืนคริสต์มาสที่มีของขวัญ 5 กล่องใต้ต้นไม้"
+ },
+ {
+  "category": "ฉาก",
+  "id": "ENV-03",
+  "name": "ร้านเครื่องมือช่าง",
+  "scenes": "S03A",
+  "status": "todo",
+  "phase": "03",
+  "note": ""
+ },
+ {
+  "category": "ฉาก",
+  "id": "ENV-04",
+  "name": "ร้านเครื่องสำอาง",
+  "scenes": "S03B",
+  "status": "todo",
+  "phase": "03",
+  "note": ""
+ },
+ {
+  "category": "ฉาก",
+  "id": "ENV-05",
+  "name": "ร้านตุ๊กตา",
+  "scenes": "S03C",
+  "status": "todo",
+  "phase": "03",
+  "note": ""
+ },
+ {
+  "category": "ฉาก",
+  "id": "ENV-06",
+  "name": "ร้านเสื้อผ้า",
+  "scenes": "S03D",
+  "status": "todo",
+  "phase": "03",
+  "note": ""
+ },
+ {
+  "category": "ฉาก",
+  "id": "ENV-07",
+  "name": "จุดที่พี่ชายแอบสลับของในกล่อง",
+  "scenes": "S03E",
+  "status": "question",
+  "phase": "03",
+  "note": "บทไม่ได้ระบุสถานที่ ขอเสนอห้องนอนพี่ชาย หรือมุมหนึ่งของห้องนั่งเล่น"
+ },
+ {
+  "category": "ฉาก",
+  "id": "ENV-08",
+  "name": "พื้นหลังภาพจินตนาการ (ประกายแสง/ฟองฝัน)",
+  "scenes": "S01, S05",
+  "status": "todo",
+  "phase": "03/07",
+  "note": ""
+ },
+ {
+  "category": "พร็อพ",
+  "id": "PR-CAROUSEL",
+  "name": "ม้าหมุนวินเทจ ไฟสีทอง",
+  "scenes": "S01, S08",
+  "status": "draft",
+  "phase": "04",
+  "note": "เป็นส่วนหนึ่งของ ENV-01 แยกเป็นชิ้นเพื่อให้หมุนได้"
+ },
+ {
+  "category": "พร็อพ",
+  "id": "PR-GIFT",
+  "name": "กล่องของขวัญมีหมายเลข 1–5 ห่อต่างกันตามคนห่อ",
+  "scenes": "S04–S06",
+  "status": "todo",
+  "phase": "04",
+  "note": ""
+ },
+ {
+  "category": "พร็อพ",
+  "id": "PR-DRINK",
+  "name": "แก้วเครื่องดื่มร้อน ×2",
+  "scenes": "S01",
+  "status": "todo",
+  "phase": "04",
+  "note": ""
+ },
+ {
+  "category": "พร็อพ",
+  "id": "PR-CUP-S07",
+  "name": "แก้วช็อกโกแลตร้อน ×5 + เค้กคริสต์มาส",
+  "scenes": "S07",
+  "status": "todo",
+  "phase": "04",
+  "note": ""
+ },
+ {
+  "category": "พร็อพ",
+  "id": "PR-PHONE-NEW",
+  "name": "มือถือเครื่องใหม่ (ในจินตนาการ)",
+  "scenes": "S01, S05",
+  "status": "todo",
+  "phase": "04",
+  "note": ""
+ },
+ {
+  "category": "พร็อพ",
+  "id": "PR-PHONE-BOX",
+  "name": "กล่องมือถือเก่า",
+  "scenes": "S03E, S05",
+  "status": "todo",
+  "phase": "04",
+  "note": ""
+ },
+ {
+  "category": "พร็อพ",
+  "id": "PR-SOAP",
+  "name": "สบู่ก้อนสีขาว",
+  "scenes": "S03E, S05, S07",
+  "status": "todo",
+  "phase": "04",
+  "note": ""
+ },
+ {
+  "category": "พร็อพ",
+  "id": "PR-LIPSTICK",
+  "name": "ชุดลิปสติกสีแดง",
+  "scenes": "S03B, S06A",
+  "status": "todo",
+  "phase": "04",
+  "note": ""
+ },
+ {
+  "category": "พร็อพ",
+  "id": "PR-BEAR",
+  "name": "ตุ๊กตาหมีสีชมพูตัวใหญ่",
+  "scenes": "S03C, S06C",
+  "status": "todo",
+  "phase": "04",
+  "note": "พี่ชายกอดไว้ตลอดฉาก 06C"
+ },
+ {
+  "category": "พร็อพ",
+  "id": "PR-DRILL",
+  "name": "สว่านไฟฟ้า + ป้ายราคา 1000/500 บาท",
+  "scenes": "S03A, S06D",
+  "status": "todo",
+  "phase": "04",
+  "note": ""
+ },
+ {
+  "category": "พร็อพ",
+  "id": "PR-SOCKS",
+  "name": "ถุงเท้าคริสต์มาส 1 คู่",
+  "scenes": "S03D, S06B, S07",
+  "status": "todo",
+  "phase": "04",
+  "note": ""
+ },
+ {
+  "category": "พร็อพ",
+  "id": "PR-NESTBOX",
+  "name": "ชุดกล่องซ้อน 5–6 ขนาด",
+  "scenes": "S03D, S06B",
+  "status": "todo",
+  "phase": "04",
+  "note": "ทำเป็นชุดที่ปรับขนาดได้ ใช้ในฉากตัดต่อตลก"
+ },
+ {
+  "category": "พร็อพ",
+  "id": "PR-CATBOX",
+  "name": "กล่องกระดาษที่เดลต้านอน",
+  "scenes": "S06B, S07",
+  "status": "todo",
+  "phase": "04",
+  "note": ""
+ },
+ {
+  "category": "พร็อพ",
+  "id": "PR-LOTS",
+  "name": "ฉลากหมายเลข 1–5 + ภาชนะจับฉลาก",
+  "scenes": "S04",
+  "status": "todo",
+  "phase": "04",
+  "note": ""
+ },
+ {
+  "category": "พร็อพ",
+  "id": "PR-TREE",
+  "name": "ต้นคริสต์มาสในบ้าน",
+  "scenes": "S02, S04–S07",
+  "status": "todo",
+  "phase": "04",
+  "note": ""
+ },
+ {
+  "category": "พร็อพ",
+  "id": "PR-DECOR",
+  "name": "ของตกแต่ง: พวงมาลัย ลูกบอล ดาว โบ ริบบิ้น holly ไฟประดับ ถุงเท้าแขวน",
+  "scenes": "ทุกฉาก",
+  "status": "todo",
+  "phase": "04",
+  "note": "ต้องมีสีชมพูและม่วงในบ้าน"
+ },
+ {
+  "category": "พร็อพ",
+  "id": "PR-CAMERA",
+  "name": "กล้องหรือมือถือตั้งเวลาถ่ายรูปครอบครัว",
+  "scenes": "S07",
+  "status": "question",
+  "phase": "04",
+  "note": "บทมีแค่เสียงชัตเตอร์ ให้ใช้อะไรถ่าย"
+ },
+ {
+  "category": "พร็อพ",
+  "id": "PR-MONEY",
+  "name": "ธนบัตร 500 บาท (ภาพประกอบ)",
+  "scenes": "S02, S03A, S08",
+  "status": "todo",
+  "phase": "04",
+  "note": "ทำเป็นภาพเรียบ ๆ ไม่ลอกธนบัตรจริง"
+ },
+ {
+  "category": "พร็อพ",
+  "id": "PR-BAGS",
+  "name": "ถุงช็อปปิ้งของแต่ละร้าน",
+  "scenes": "S03",
+  "status": "todo",
+  "phase": "04",
+  "note": ""
+ },
+ {
+  "category": "Motion Graphics",
+  "id": "MG-SUB4",
+  "name": "ระบบซับ 4 บรรทัด + Semantic Color",
+  "scenes": "ทุกฉาก",
+  "status": "draft",
+  "phase": "01→07",
+  "note": "ต้นแบบเรนเดอร์ได้แล้ว รออนุมัติ"
+ },
+ {
+  "category": "Motion Graphics",
+  "id": "MG-TAG",
+  "name": "ป้ายชื่อผู้พูด",
+  "scenes": "ทุกฉาก",
+  "status": "draft",
+  "phase": "07",
+  "note": ""
+ },
+ {
+  "category": "Motion Graphics",
+  "id": "MG-VOCAB",
+  "name": "การ์ดคำศัพท์ (ภาพ + 汉字 + พินอิน + คำแปล)",
+  "scenes": "S05, S08",
+  "status": "todo",
+  "phase": "07",
+  "note": ""
+ },
+ {
+  "category": "Motion Graphics",
+  "id": "MG-PATTERN",
+  "name": "การ์ดรูปประโยค 这不是……，这是……",
+  "scenes": "S05",
+  "status": "todo",
+  "phase": "07",
+  "note": ""
+ },
+ {
+  "category": "Motion Graphics",
+  "id": "MG-NUM",
+  "name": "ตัวเลข 一 二 三 四 五 + กระดานผลจับฉลาก",
+  "scenes": "S04",
+  "status": "todo",
+  "phase": "07",
+  "note": ""
+ },
+ {
+  "category": "Motion Graphics",
+  "id": "MG-DREAM",
+  "name": "ฟองจินตนาการ + เอฟเฟกต์แตกสลาย",
+  "scenes": "S01, S05",
+  "status": "todo",
+  "phase": "07",
+  "note": ""
+ },
+ {
+  "category": "Motion Graphics",
+  "id": "MG-EVR",
+  "name": "เฟรม Expectation vs Reality",
+  "scenes": "S05",
+  "status": "todo",
+  "phase": "07",
+  "note": ""
+ },
+ {
+  "category": "Motion Graphics",
+  "id": "MG-QUIZ",
+  "name": "การ์ดควิซ A/B/C + นับถอยหลัง 5 วินาที + เฉลย",
+  "scenes": "S08",
+  "status": "todo",
+  "phase": "07",
+  "note": ""
+ },
+ {
+  "category": "Motion Graphics",
+  "id": "MG-END",
+  "name": "ฉากปิด ชวนคอมเมนต์",
+  "scenes": "S08",
+  "status": "todo",
+  "phase": "07",
+  "note": ""
+ },
+ {
+  "category": "เสียง",
+  "id": "VO",
+  "name": "เสียงพากย์จีนกลาง 6 เสียง (เสี่ยวเยว่ น้องชาย พี่ชาย แม่ พ่อ พนักงานร้าน)",
+  "scenes": "ทุกฉาก",
+  "status": "todo",
+  "phase": "06–07",
+  "note": "รวม 85 ประโยค"
+ },
+ {
+  "category": "เสียง",
+  "id": "SFX-CAT",
+  "name": "เสียงแมว (ร้องเหมียว 1 ครั้ง ครางในลำคอ)",
+  "scenes": "S07",
+  "status": "todo",
+  "phase": "07",
+  "note": ""
+ },
+ {
+  "category": "เสียง",
+  "id": "SFX",
+  "name": "กล่องดนตรีม้าหมุน เดินบนหิมะ กระดิ่งร้าน กระดาษห่อของ เปิดกล่อง ชัตเตอร์ ประกาย ภาพแตก เสียงตลก คลิก UI นาฬิกานับถอยหลัง",
+  "scenes": "ทุกฉาก",
+  "status": "todo",
+  "phase": "07",
+  "note": ""
+ },
+ {
+  "category": "เสียง",
+  "id": "BGM",
+  "name": "ดนตรีบรรเลงคริสต์มาส 6 แบบ: สวนสนุก บ้านอบอุ่น ช็อปปิ้ง เงียบตลก ลุ้นเปิดกล่อง ทบทวนบทเรียน",
+  "scenes": "ทุกฉาก",
+  "status": "todo",
+  "phase": "07",
+  "note": "แต่งเอง หรือใช้เพลงสาธารณสมบัติที่อัดใหม่/มีสิทธิ์ใช้งาน"
+ }
+]

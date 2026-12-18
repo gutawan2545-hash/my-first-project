@@ -1,0 +1,1275 @@
+{
+ "episode": "EP.01",
+ "title_zh": "圣诞节，你收到了什么礼物？",
+ "title_th": "คริสต์มาสนี้ ใครได้ของขวัญอะไร?",
+ "speakers": {
+  "xiaoyue": {
+   "hanzi": "小月",
+   "pinyin": "Xiǎoyuè",
+   "thai": "เสี่ยวเยว่"
+  },
+  "didi": {
+   "hanzi": "弟弟",
+   "pinyin": "Dìdi",
+   "thai": "น้องชาย"
+  },
+  "gege": {
+   "hanzi": "哥哥",
+   "pinyin": "Gēge",
+   "thai": "พี่ชาย"
+  },
+  "mama": {
+   "hanzi": "妈妈",
+   "pinyin": "Māma",
+   "thai": "คุณแม่"
+  },
+  "baba": {
+   "hanzi": "爸爸",
+   "pinyin": "Bàba",
+   "thai": "คุณพ่อ"
+  },
+  "clerk": {
+   "hanzi": "店员",
+   "pinyin": "diànyuán",
+   "thai": "พนักงานร้าน"
+  },
+  "family": {
+   "hanzi": "全家",
+   "pinyin": "quánjiā",
+   "thai": "ทุกคน"
+  }
+ },
+ "scene_timing": {
+  "S01": [
+   "00:00",
+   "01:10"
+  ],
+  "S02": [
+   "01:10",
+   "02:30"
+  ],
+  "S03": [
+   "02:30",
+   "04:10"
+  ],
+  "S04": [
+   "04:10",
+   "05:20"
+  ],
+  "S05": [
+   "05:20",
+   "06:50"
+  ],
+  "S06": [
+   "06:50",
+   "09:40"
+  ],
+  "S07": [
+   "09:40",
+   "11:20"
+  ],
+  "S08": [
+   "11:20",
+   "13:40"
+  ]
+ },
+ "lines": [
+  {
+   "id": "S01-L01",
+   "scene": "S01",
+   "speaker": "xiaoyue",
+   "speaker_hanzi": "小月",
+   "hanzi": "哇！这里真漂亮！",
+   "pinyin": "Wā! Zhèlǐ zhēn piàoliang!",
+   "thai_phonetic": "วา! เจ้อหลี่ เจิน เพี่ยวเลี่ยง!",
+   "thai": "ว้าว! ที่นี่สวยจังเลย!",
+   "segments": [
+    {
+     "hanzi": "哇！",
+     "pinyin": "Wā!",
+     "thai_phonetic": "วา!",
+     "color": "accent"
+    },
+    {
+     "hanzi": "这里",
+     "pinyin": "Zhèlǐ",
+     "thai_phonetic": "เจ้อหลี่",
+     "color": "place"
+    },
+    {
+     "hanzi": "真漂亮！",
+     "pinyin": "zhēn piàoliang!",
+     "thai_phonetic": "เจิน เพี่ยวเลี่ยง!",
+     "color": "feel"
+    }
+   ]
+  },
+  {
+   "id": "S01-L02",
+   "scene": "S01",
+   "speaker": "didi",
+   "speaker_hanzi": "弟弟",
+   "hanzi": "姐姐，你喜欢圣诞节吗？",
+   "pinyin": "Jiějie, nǐ xǐhuan Shèngdànjié ma?",
+   "thai_phonetic": "เจี่ยเจีย หนี่ สี่ฮวน เซิ่งตั้นเจี๋ย มะ?",
+   "thai": "พี่สาว พี่ชอบวันคริสต์มาสไหม?",
+   "segments": [
+    {
+     "hanzi": "姐姐，",
+     "pinyin": "Jiějie,",
+     "thai_phonetic": "เจี่ยเจีย",
+     "color": "accent"
+    },
+    {
+     "hanzi": "你",
+     "pinyin": "nǐ",
+     "thai_phonetic": "หนี่",
+     "color": "person"
+    },
+    {
+     "hanzi": "喜欢",
+     "pinyin": "xǐhuan",
+     "thai_phonetic": "สี่ฮวน",
+     "color": "feel"
+    },
+    {
+     "hanzi": "圣诞节",
+     "pinyin": "Shèngdànjié",
+     "thai_phonetic": "เซิ่งตั้นเจี๋ย",
+     "color": "thing"
+    },
+    {
+     "hanzi": "吗？",
+     "pinyin": "ma?",
+     "thai_phonetic": "มะ?",
+     "color": "grammar"
+    }
+   ]
+  },
+  {
+   "id": "S01-L03",
+   "scene": "S01",
+   "speaker": "xiaoyue",
+   "speaker_hanzi": "小月",
+   "hanzi": "当然喜欢！我最喜欢收礼物了。",
+   "pinyin": "Dāngrán xǐhuan! Wǒ zuì xǐhuan shōu lǐwù le.",
+   "thai_phonetic": "ตางหราน สี่ฮวน! หว่อ จุ้ย สี่ฮวน โซว หลี่วู่ เลอ",
+   "thai": "ชอบอยู่แล้ว! พี่ชอบได้รับของขวัญที่สุดเลย",
+   "segments": [
+    {
+     "hanzi": "当然",
+     "pinyin": "Dāngrán",
+     "thai_phonetic": "ตางหราน",
+     "color": "accent"
+    },
+    {
+     "hanzi": "喜欢！",
+     "pinyin": "xǐhuan!",
+     "thai_phonetic": "สี่ฮวน!",
+     "color": "feel"
+    },
+    {
+     "hanzi": "我",
+     "pinyin": "Wǒ",
+     "thai_phonetic": "หว่อ",
+     "color": "person"
+    },
+    {
+     "hanzi": "最喜欢",
+     "pinyin": "zuì xǐhuan",
+     "thai_phonetic": "จุ้ย สี่ฮวน",
+     "color": "feel"
+    },
+    {
+     "hanzi": "收礼物",
+     "pinyin": "shōu lǐwù",
+     "thai_phonetic": "โซว หลี่วู่",
+     "color": "thing"
+    },
+    {
+     "hanzi": "了。",
+     "pinyin": "le.",
+     "thai_phonetic": "เลอ",
+     "color": "grammar"
+    }
+   ]
+  },
+  {
+   "id": "S01-L04",
+   "scene": "S01",
+   "speaker": "didi",
+   "speaker_hanzi": "弟弟",
+   "hanzi": "你想要什么礼物？",
+   "pinyin": "Nǐ xiǎng yào shénme lǐwù?",
+   "thai_phonetic": "หนี่ เสี่ยงเย่า เสินเมอ หลี่วู่?",
+   "thai": "พี่อยากได้ของขวัญอะไร?",
+   "segments": [
+    {
+     "hanzi": "你",
+     "pinyin": "Nǐ",
+     "thai_phonetic": "หนี่",
+     "color": "person"
+    },
+    {
+     "hanzi": "想要",
+     "pinyin": "xiǎng yào",
+     "thai_phonetic": "เสี่ยงเย่า",
+     "color": "feel"
+    },
+    {
+     "hanzi": "什么",
+     "pinyin": "shénme",
+     "thai_phonetic": "เสินเมอ",
+     "color": "grammar"
+    },
+    {
+     "hanzi": "礼物？",
+     "pinyin": "lǐwù?",
+     "thai_phonetic": "หลี่วู่?",
+     "color": "thing"
+    }
+   ]
+  },
+  {
+   "id": "S01-L05",
+   "scene": "S01",
+   "speaker": "xiaoyue",
+   "speaker_hanzi": "小月",
+   "hanzi": "我想要一部新手机。",
+   "pinyin": "Wǒ xiǎng yào yí bù xīn shǒujī.",
+   "thai_phonetic": "หว่อ เสี่ยงเย่า อี๋ปู้ ซิน โส่วจี",
+   "thai": "พี่อยากได้มือถือเครื่องใหม่",
+   "segments": [
+    {
+     "hanzi": "我",
+     "pinyin": "Wǒ",
+     "thai_phonetic": "หว่อ",
+     "color": "person"
+    },
+    {
+     "hanzi": "想要",
+     "pinyin": "xiǎng yào",
+     "thai_phonetic": "เสี่ยงเย่า",
+     "color": "feel"
+    },
+    {
+     "hanzi": "一部",
+     "pinyin": "yí bù",
+     "thai_phonetic": "อี๋ปู้",
+     "color": "accent"
+    },
+    {
+     "hanzi": "新手机。",
+     "pinyin": "xīn shǒujī.",
+     "thai_phonetic": "ซิน โส่วจี",
+     "color": "thing"
+    }
+   ]
+  },
+  {
+   "id": "S01-L06",
+   "scene": "S01",
+   "speaker": "didi",
+   "speaker_hanzi": "弟弟",
+   "hanzi": "可是，你有钱吗？",
+   "pinyin": "Kěshì, nǐ yǒu qián ma?",
+   "thai_phonetic": "เข่อซื่อ หนี่ โหย่ว เฉียน มะ?",
+   "thai": "แต่ว่า พี่มีเงินไหม?",
+   "segments": [
+    {
+     "hanzi": "可是，",
+     "pinyin": "Kěshì,",
+     "thai_phonetic": "เข่อซื่อ",
+     "color": "accent"
+    },
+    {
+     "hanzi": "你",
+     "pinyin": "nǐ",
+     "thai_phonetic": "หนี่",
+     "color": "person"
+    },
+    {
+     "hanzi": "有钱",
+     "pinyin": "yǒu qián",
+     "thai_phonetic": "โหย่ว เฉียน",
+     "color": "thing"
+    },
+    {
+     "hanzi": "吗？",
+     "pinyin": "ma?",
+     "thai_phonetic": "มะ?",
+     "color": "grammar"
+    }
+   ]
+  },
+  {
+   "id": "S01-L07",
+   "scene": "S01",
+   "speaker": "xiaoyue",
+   "speaker_hanzi": "小月",
+   "hanzi": "没有。",
+   "pinyin": "Méiyǒu.",
+   "thai_phonetic": "เหมยโหย่ว",
+   "thai": "ไม่มี",
+   "segments": [
+    {
+     "hanzi": "没有。",
+     "pinyin": "Méiyǒu.",
+     "thai_phonetic": "เหมยโหย่ว",
+     "color": "grammar"
+    }
+   ]
+  },
+  {
+   "id": "S02-L01",
+   "scene": "S02",
+   "speaker": "mama",
+   "speaker_hanzi": "妈妈",
+   "hanzi": "明天就是圣诞节了！",
+   "pinyin": "Míngtiān jiù shì Shèngdànjié le!",
+   "thai_phonetic": "หมิงเทียน จิ้วซื่อ เซิ่งตั้นเจี๋ย เลอ!",
+   "thai": "พรุ่งนี้ก็วันคริสต์มาสแล้ว!"
+  },
+  {
+   "id": "S02-L02",
+   "scene": "S02",
+   "speaker": "mama",
+   "speaker_hanzi": "妈妈",
+   "hanzi": "今年我们来交换礼物吧！",
+   "pinyin": "Jīnnián wǒmen lái jiāohuàn lǐwù ba!",
+   "thai_phonetic": "จินเหนียน หว่อเมิน ไหล เจียวฮ่วน หลี่วู่ ปะ!",
+   "thai": "ปีนี้เรามาแลกของขวัญกันเถอะ!"
+  },
+  {
+   "id": "S02-L03",
+   "scene": "S02",
+   "speaker": "gege",
+   "speaker_hanzi": "哥哥",
+   "hanzi": "好啊！多少钱？",
+   "pinyin": "Hǎo a! Duōshao qián?",
+   "thai_phonetic": "ห่าว อา! ตัวเส่า เฉียน?",
+   "thai": "ได้เลย! เท่าไหร่ล่ะ?"
+  },
+  {
+   "id": "S02-L04",
+   "scene": "S02",
+   "speaker": "mama",
+   "speaker_hanzi": "妈妈",
+   "hanzi": "每个人五百泰铢。",
+   "pinyin": "Měi ge rén wǔbǎi tàizhū.",
+   "thai_phonetic": "เหม่ยเกอเหริน อู่ไป่ ไท่จู",
+   "thai": "คนละห้าร้อยบาท"
+  },
+  {
+   "id": "S02-L05",
+   "scene": "S02",
+   "speaker": "didi",
+   "speaker_hanzi": "弟弟",
+   "hanzi": "五百泰铢？可以多一点吗？",
+   "pinyin": "Wǔbǎi tàizhū? Kěyǐ duō yìdiǎn ma?",
+   "thai_phonetic": "อู่ไป่ ไท่จู? เข่ออี่ ตัว อี้เตี่ยน มะ?",
+   "thai": "ห้าร้อยบาทเหรอ? เพิ่มอีกหน่อยได้ไหม?"
+  },
+  {
+   "id": "S02-L06",
+   "scene": "S02",
+   "speaker": "baba",
+   "speaker_hanzi": "爸爸",
+   "hanzi": "不可以。",
+   "pinyin": "Bù kěyǐ.",
+   "thai_phonetic": "ปู้ เข่ออี่",
+   "thai": "ไม่ได้"
+  },
+  {
+   "id": "S02-L07",
+   "scene": "S02",
+   "speaker": "xiaoyue",
+   "speaker_hanzi": "小月",
+   "hanzi": "我们怎么交换礼物？",
+   "pinyin": "Wǒmen zěnme jiāohuàn lǐwù?",
+   "thai_phonetic": "หว่อเมิน เจิ่นเมอ เจียวฮ่วน หลี่วู่?",
+   "thai": "เราจะแลกของขวัญกันยังไง?"
+  },
+  {
+   "id": "S02-L08",
+   "scene": "S02",
+   "speaker": "mama",
+   "speaker_hanzi": "妈妈",
+   "hanzi": "每个人准备一份礼物，然后抽号码。",
+   "pinyin": "Měi ge rén zhǔnbèi yí fèn lǐwù, ránhòu chōu hàomǎ.",
+   "thai_phonetic": "เหม่ยเกอเหริน จุ่นเป้ย อี๋เฟิ่น หลี่วู่ หรานโฮ่ว โชว เฮ่าหม่า",
+   "thai": "ทุกคนเตรียมของขวัญคนละชิ้น แล้วจับหมายเลข"
+  },
+  {
+   "id": "S02-L09",
+   "scene": "S02",
+   "speaker": "gege",
+   "speaker_hanzi": "哥哥",
+   "hanzi": "什么礼物都可以吗？",
+   "pinyin": "Shénme lǐwù dōu kěyǐ ma?",
+   "thai_phonetic": "เสินเมอ หลี่วู่ โตว เข่ออี่ มะ?",
+   "thai": "ของขวัญอะไรก็ได้เหรอ?"
+  },
+  {
+   "id": "S02-L10",
+   "scene": "S02",
+   "speaker": "mama",
+   "speaker_hanzi": "妈妈",
+   "hanzi": "都可以。",
+   "pinyin": "Dōu kěyǐ.",
+   "thai_phonetic": "โตว เข่ออี่",
+   "thai": "อะไรก็ได้"
+  },
+  {
+   "id": "S03A-L01",
+   "scene": "S03A",
+   "speaker": "xiaoyue",
+   "speaker_hanzi": "小月",
+   "hanzi": "你好，请问这个多少钱？",
+   "pinyin": "Nǐ hǎo, qǐngwèn zhège duōshao qián?",
+   "thai_phonetic": "หนี่ห่าว ฉิ่งเวิ่น เจ้อเกอ ตัวเส่า เฉียน?",
+   "thai": "สวัสดีค่ะ ขอถามหน่อย อันนี้ราคาเท่าไหร่คะ?"
+  },
+  {
+   "id": "S03A-L02",
+   "scene": "S03A",
+   "speaker": "clerk",
+   "speaker_hanzi": "店员",
+   "hanzi": "一千泰铢。",
+   "pinyin": "Yìqiān tàizhū.",
+   "thai_phonetic": "อี้เชียน ไท่จู",
+   "thai": "หนึ่งพันบาทครับ"
+  },
+  {
+   "id": "S03A-L03",
+   "scene": "S03A",
+   "speaker": "xiaoyue",
+   "speaker_hanzi": "小月",
+   "hanzi": "太贵了！有便宜一点的吗？",
+   "pinyin": "Tài guì le! Yǒu piányi yìdiǎn de ma?",
+   "thai_phonetic": "ไท่ กุ้ย เลอ! โหย่ว เผียนอี อี้เตี่ยน เตอ มะ?",
+   "thai": "แพงไปค่ะ! มีถูกกว่านี้หน่อยไหมคะ?"
+  },
+  {
+   "id": "S03A-L04",
+   "scene": "S03A",
+   "speaker": "clerk",
+   "speaker_hanzi": "店员",
+   "hanzi": "这个五百泰铢。",
+   "pinyin": "Zhège wǔbǎi tàizhū.",
+   "thai_phonetic": "เจ้อเกอ อู่ไป่ ไท่จู",
+   "thai": "อันนี้ห้าร้อยบาทครับ"
+  },
+  {
+   "id": "S03A-L05",
+   "scene": "S03A",
+   "speaker": "xiaoyue",
+   "speaker_hanzi": "小月",
+   "hanzi": "好，我要这个。",
+   "pinyin": "Hǎo, wǒ yào zhège.",
+   "thai_phonetic": "ห่าว หว่อ เย่า เจ้อเกอ",
+   "thai": "โอเค เอาอันนี้ค่ะ"
+  },
+  {
+   "id": "S03B-L01",
+   "scene": "S03B",
+   "speaker": "didi",
+   "speaker_hanzi": "弟弟",
+   "hanzi": "这个颜色真好看！",
+   "pinyin": "Zhège yánsè zhēn hǎokàn!",
+   "thai_phonetic": "เจ้อเกอ เหยียนเซ่อ เจิน ห่าวค่าน!",
+   "thai": "สีนี้สวยจริง ๆ!"
+  },
+  {
+   "id": "S03B-L02",
+   "scene": "S03B",
+   "speaker": "didi",
+   "speaker_hanzi": "弟弟",
+   "hanzi": "我要买这个。",
+   "pinyin": "Wǒ yào mǎi zhège.",
+   "thai_phonetic": "หว่อ เย่า ไหม่ เจ้อเกอ",
+   "thai": "ผมจะซื้ออันนี้"
+  },
+  {
+   "id": "S03C-L01",
+   "scene": "S03C",
+   "speaker": "mama",
+   "speaker_hanzi": "妈妈",
+   "hanzi": "哇，好可爱啊！",
+   "pinyin": "Wā, hǎo kě'ài a!",
+   "thai_phonetic": "วา ห่าว เข่ออ้าย อา!",
+   "thai": "ว้าย น่ารักจังเลย!"
+  },
+  {
+   "id": "S03C-L02",
+   "scene": "S03C",
+   "speaker": "mama",
+   "speaker_hanzi": "妈妈",
+   "hanzi": "这个礼物不错。",
+   "pinyin": "Zhège lǐwù búcuò.",
+   "thai_phonetic": "เจ้อเกอ หลี่วู่ ปู๋ชั่ว",
+   "thai": "ของขวัญชิ้นนี้ไม่เลวเลย"
+  },
+  {
+   "id": "S03D-L01",
+   "scene": "S03D",
+   "speaker": "baba",
+   "speaker_hanzi": "爸爸",
+   "hanzi": "冬天很冷，袜子很实用。",
+   "pinyin": "Dōngtiān hěn lěng, wàzi hěn shíyòng.",
+   "thai_phonetic": "ตงเทียน เหิ่น เหลิ่ง ว่าจือ เหิ่น สือย่ง",
+   "thai": "หน้าหนาวอากาศหนาว ถุงเท้าใช้งานได้จริง"
+  },
+  {
+   "id": "S03E-L01",
+   "scene": "S03E",
+   "speaker": "gege",
+   "speaker_hanzi": "哥哥",
+   "hanzi": "这个放在这里……",
+   "pinyin": "Zhège fàng zài zhèlǐ……",
+   "thai_phonetic": "เจ้อเกอ ฟ่าง ไจ้ เจ้อหลี่……",
+   "thai": "อันนี้ใส่ไว้ตรงนี้……"
+  },
+  {
+   "id": "S03E-L02",
+   "scene": "S03E",
+   "speaker": "gege",
+   "speaker_hanzi": "哥哥",
+   "hanzi": "完美！",
+   "pinyin": "Wánměi!",
+   "thai_phonetic": "หวานเหม่ย!",
+   "thai": "เพอร์เฟกต์!"
+  },
+  {
+   "id": "S04-L01",
+   "scene": "S04",
+   "speaker": "family",
+   "speaker_hanzi": "全家",
+   "hanzi": "圣诞快乐！",
+   "pinyin": "Shèngdàn kuàilè!",
+   "thai_phonetic": "เซิ่งตั้น ไคว่เล่อ!",
+   "thai": "สุขสันต์วันคริสต์มาส!"
+  },
+  {
+   "id": "S04-L02",
+   "scene": "S04",
+   "speaker": "mama",
+   "speaker_hanzi": "妈妈",
+   "hanzi": "准备好了吗？",
+   "pinyin": "Zhǔnbèi hǎo le ma?",
+   "thai_phonetic": "จุ่นเป้ย ห่าว เลอ มะ?",
+   "thai": "เตรียมพร้อมหรือยัง?"
+  },
+  {
+   "id": "S04-L03",
+   "scene": "S04",
+   "speaker": "didi",
+   "speaker_hanzi": "弟弟",
+   "hanzi": "准备好了！",
+   "pinyin": "Zhǔnbèi hǎo le!",
+   "thai_phonetic": "จุ่นเป้ย ห่าว เลอ!",
+   "thai": "พร้อมแล้ว!"
+  },
+  {
+   "id": "S04-L04",
+   "scene": "S04",
+   "speaker": "mama",
+   "speaker_hanzi": "妈妈",
+   "hanzi": "谁先来？",
+   "pinyin": "Shéi xiān lái?",
+   "thai_phonetic": "เสย เซียน ไหล?",
+   "thai": "ใครจะเริ่มก่อน?"
+  },
+  {
+   "id": "S04-L05",
+   "scene": "S04",
+   "speaker": "xiaoyue",
+   "speaker_hanzi": "小月",
+   "hanzi": "我先来！我先来！",
+   "pinyin": "Wǒ xiān lái! Wǒ xiān lái!",
+   "thai_phonetic": "หว่อ เซียน ไหล! หว่อ เซียน ไหล!",
+   "thai": "หนูก่อน! หนูก่อน!"
+  },
+  {
+   "id": "S04-L06",
+   "scene": "S04",
+   "speaker": "xiaoyue",
+   "speaker_hanzi": "小月",
+   "hanzi": "我抽到了一号！",
+   "pinyin": "Wǒ chōudào le yī hào!",
+   "thai_phonetic": "หว่อ โชวเต้า เลอ อี เฮ่า!",
+   "thai": "หนูจับได้หมายเลขหนึ่ง!"
+  },
+  {
+   "id": "S05-L01",
+   "scene": "S05",
+   "speaker": "xiaoyue",
+   "speaker_hanzi": "小月",
+   "hanzi": "这是什么？",
+   "pinyin": "Zhè shì shénme?",
+   "thai_phonetic": "เจ้อ ซื่อ เสินเมอ?",
+   "thai": "นี่คืออะไรนะ?"
+  },
+  {
+   "id": "S05-L02",
+   "scene": "S05",
+   "speaker": "xiaoyue",
+   "speaker_hanzi": "小月",
+   "hanzi": "天啊！是手机！",
+   "pinyin": "Tiān a! Shì shǒujī!",
+   "thai_phonetic": "เทียน อา! ซื่อ โส่วจี!",
+   "thai": "ตายแล้ว! มือถือ!"
+  },
+  {
+   "id": "S05-L03",
+   "scene": "S05",
+   "speaker": "xiaoyue",
+   "speaker_hanzi": "小月",
+   "hanzi": "我太开心了！",
+   "pinyin": "Wǒ tài kāixīn le!",
+   "thai_phonetic": "หว่อ ไท่ ไคซิน เลอ!",
+   "thai": "ดีใจสุด ๆ เลย!"
+  },
+  {
+   "id": "S05-L04",
+   "scene": "S05",
+   "speaker": "xiaoyue",
+   "speaker_hanzi": "小月",
+   "hanzi": "啊？",
+   "pinyin": "Á?",
+   "thai_phonetic": "อ๋า?",
+   "thai": "ห๊ะ?"
+  },
+  {
+   "id": "S05-L05",
+   "scene": "S05",
+   "speaker": "xiaoyue",
+   "speaker_hanzi": "小月",
+   "hanzi": "这不是手机！这是肥皂！",
+   "pinyin": "Zhè bú shì shǒujī! Zhè shì féizào!",
+   "thai_phonetic": "เจ้อ ปู๋ซื่อ โส่วจี! เจ้อ ซื่อ เฝยเจ้า!",
+   "thai": "นี่ไม่ใช่มือถือ! นี่มันสบู่!"
+  },
+  {
+   "id": "S05-L06",
+   "scene": "S05",
+   "speaker": "gege",
+   "speaker_hanzi": "哥哥",
+   "hanzi": "哈哈哈！你喜欢吗？",
+   "pinyin": "Hāhāhā! Nǐ xǐhuan ma?",
+   "thai_phonetic": "ฮาฮาฮา! หนี่ สี่ฮวน มะ?",
+   "thai": "ฮ่าฮ่าฮ่า! ชอบไหมล่ะ?"
+  },
+  {
+   "id": "S05-L07",
+   "scene": "S05",
+   "speaker": "xiaoyue",
+   "speaker_hanzi": "小月",
+   "hanzi": "我不喜欢！",
+   "pinyin": "Wǒ bù xǐhuan!",
+   "thai_phonetic": "หว่อ ปู้ สี่ฮวน!",
+   "thai": "ไม่ชอบ!"
+  },
+  {
+   "id": "S05-L08",
+   "scene": "S05",
+   "speaker": "gege",
+   "speaker_hanzi": "哥哥",
+   "hanzi": "可是，肥皂很实用啊！",
+   "pinyin": "Kěshì, féizào hěn shíyòng a!",
+   "thai_phonetic": "เข่อซื่อ เฝยเจ้า เหิ่น สือย่ง อา!",
+   "thai": "แต่สบู่มันใช้ประโยชน์ได้นะ!"
+  },
+  {
+   "id": "S05-L09",
+   "scene": "S05",
+   "speaker": "xiaoyue",
+   "speaker_hanzi": "小月",
+   "hanzi": "那你自己用吧！",
+   "pinyin": "Nà nǐ zìjǐ yòng ba!",
+   "thai_phonetic": "น่า หนี่ จื้อจี่ ย่ง ปะ!",
+   "thai": "งั้นพี่ก็เอาไปใช้เองสิ!"
+  },
+  {
+   "id": "S06A-L01",
+   "scene": "S06A",
+   "speaker": "mama",
+   "speaker_hanzi": "妈妈",
+   "hanzi": "哇！是口红！",
+   "pinyin": "Wā! Shì kǒuhóng!",
+   "thai_phonetic": "วา! ซื่อ โข่วหง!",
+   "thai": "ว้าว! ลิปสติก!"
+  },
+  {
+   "id": "S06A-L02",
+   "scene": "S06A",
+   "speaker": "mama",
+   "speaker_hanzi": "妈妈",
+   "hanzi": "这个口红真好看！",
+   "pinyin": "Zhège kǒuhóng zhēn hǎokàn!",
+   "thai_phonetic": "เจ้อเกอ โข่วหง เจิน ห่าวค่าน!",
+   "thai": "ลิปสติกแท่งนี้สวยจริง ๆ!"
+  },
+  {
+   "id": "S06A-L03",
+   "scene": "S06A",
+   "speaker": "didi",
+   "speaker_hanzi": "弟弟",
+   "hanzi": "妈妈，你喜欢吗？",
+   "pinyin": "Māma, nǐ xǐhuan ma?",
+   "thai_phonetic": "มามา หนี่ สี่ฮวน มะ?",
+   "thai": "แม่ครับ แม่ชอบไหม?"
+  },
+  {
+   "id": "S06A-L04",
+   "scene": "S06A",
+   "speaker": "mama",
+   "speaker_hanzi": "妈妈",
+   "hanzi": "我很喜欢，谢谢你！",
+   "pinyin": "Wǒ hěn xǐhuan, xièxie nǐ!",
+   "thai_phonetic": "หว่อ เหิ่น สี่ฮวน เซี่ยเซีย หนี่!",
+   "thai": "แม่ชอบมาก ขอบใจนะลูก!"
+  },
+  {
+   "id": "S06A-L05",
+   "scene": "S06A",
+   "speaker": "didi",
+   "speaker_hanzi": "弟弟",
+   "hanzi": "不客气！",
+   "pinyin": "Bú kèqi!",
+   "thai_phonetic": "ปู๋ เค่อชี!",
+   "thai": "ไม่เป็นไรครับ!"
+  },
+  {
+   "id": "S06A-L06",
+   "scene": "S06A",
+   "speaker": "mama",
+   "speaker_hanzi": "妈妈",
+   "hanzi": "好看吗？",
+   "pinyin": "Hǎokàn ma?",
+   "thai_phonetic": "ห่าวค่าน มะ?",
+   "thai": "สวยไหม?"
+  },
+  {
+   "id": "S06A-L07",
+   "scene": "S06A",
+   "speaker": "baba",
+   "speaker_hanzi": "爸爸",
+   "hanzi": "很好看！",
+   "pinyin": "Hěn hǎokàn!",
+   "thai_phonetic": "เหิ่น ห่าวค่าน!",
+   "thai": "สวยมาก!"
+  },
+  {
+   "id": "S06B-L01",
+   "scene": "S06B",
+   "speaker": "didi",
+   "speaker_hanzi": "弟弟",
+   "hanzi": "好大的礼物！",
+   "pinyin": "Hǎo dà de lǐwù!",
+   "thai_phonetic": "ห่าว ต้า เตอ หลี่วู่!",
+   "thai": "ของขวัญใหญ่จัง!"
+  },
+  {
+   "id": "S06B-L02",
+   "scene": "S06B",
+   "speaker": "didi",
+   "speaker_hanzi": "弟弟",
+   "hanzi": "里面有什么？",
+   "pinyin": "Lǐmiàn yǒu shénme?",
+   "thai_phonetic": "หลี่เมี่ยน โหย่ว เสินเมอ?",
+   "thai": "ข้างในมีอะไรนะ?"
+  },
+  {
+   "id": "S06B-L03",
+   "scene": "S06B",
+   "speaker": "didi",
+   "speaker_hanzi": "弟弟",
+   "hanzi": "还有一个？",
+   "pinyin": "Hái yǒu yí ge?",
+   "thai_phonetic": "ไห โหย่ว อี๋เกอ?",
+   "thai": "มีอีกกล่องเหรอ?"
+  },
+  {
+   "id": "S06B-L04",
+   "scene": "S06B",
+   "speaker": "didi",
+   "speaker_hanzi": "弟弟",
+   "hanzi": "又是一个盒子！",
+   "pinyin": "Yòu shì yí ge hézi!",
+   "thai_phonetic": "โย่ว ซื่อ อี๋เกอ เหอจือ!",
+   "thai": "กล่องอีกแล้ว!"
+  },
+  {
+   "id": "S06B-L05",
+   "scene": "S06B",
+   "speaker": "didi",
+   "speaker_hanzi": "弟弟",
+   "hanzi": "到底有多少个盒子啊？",
+   "pinyin": "Dàodǐ yǒu duōshao ge hézi a?",
+   "thai_phonetic": "เต้าตี่ โหย่ว ตัวเส่า เกอ เหอจือ อา?",
+   "thai": "ตกลงมีกี่กล่องกันแน่เนี่ย?"
+  },
+  {
+   "id": "S06B-L06",
+   "scene": "S06B",
+   "speaker": "didi",
+   "speaker_hanzi": "弟弟",
+   "hanzi": "袜子？只有一双袜子？",
+   "pinyin": "Wàzi? Zhǐ yǒu yì shuāng wàzi?",
+   "thai_phonetic": "ว่าจือ? จื่อโหย่ว อี้ ซวง ว่าจือ?",
+   "thai": "ถุงเท้า? มีแค่ถุงเท้าคู่เดียวเองเหรอ?"
+  },
+  {
+   "id": "S06B-L07",
+   "scene": "S06B",
+   "speaker": "baba",
+   "speaker_hanzi": "爸爸",
+   "hanzi": "很暖和，对吧？",
+   "pinyin": "Hěn nuǎnhuo, duì ba?",
+   "thai_phonetic": "เหิ่น หน่วนฮัว ตุ้ย ปะ?",
+   "thai": "อุ่นดีนะ ใช่ไหมล่ะ?"
+  },
+  {
+   "id": "S06C-L01",
+   "scene": "S06C",
+   "speaker": "gege",
+   "speaker_hanzi": "哥哥",
+   "hanzi": "这次一定是好东西！",
+   "pinyin": "Zhè cì yídìng shì hǎo dōngxi!",
+   "thai_phonetic": "เจ้อชื่อ อี๋ติ้ง ซื่อ ห่าว ตงซี!",
+   "thai": "รอบนี้ต้องเป็นของดีแน่ ๆ!"
+  },
+  {
+   "id": "S06C-L02",
+   "scene": "S06C",
+   "speaker": "gege",
+   "speaker_hanzi": "哥哥",
+   "hanzi": "粉红色的小熊？",
+   "pinyin": "Fěnhóngsè de xiǎoxióng?",
+   "thai_phonetic": "เฝิ่นหงเซ่อ เตอ เสี่ยวสยง?",
+   "thai": "หมีน้อยสีชมพูเหรอ?"
+  },
+  {
+   "id": "S06C-L03",
+   "scene": "S06C",
+   "speaker": "xiaoyue",
+   "speaker_hanzi": "小月",
+   "hanzi": "哇！太适合你了！",
+   "pinyin": "Wā! Tài shìhé nǐ le!",
+   "thai_phonetic": "วา! ไท่ ซื่อเหอ หนี่ เลอ!",
+   "thai": "ว้าว! เหมาะกับพี่สุด ๆ เลย!"
+  },
+  {
+   "id": "S06C-L04",
+   "scene": "S06C",
+   "speaker": "mama",
+   "speaker_hanzi": "妈妈",
+   "hanzi": "可爱吧？",
+   "pinyin": "Kě'ài ba?",
+   "thai_phonetic": "เข่ออ้าย ปะ?",
+   "thai": "น่ารักใช่ไหมล่ะ?"
+  },
+  {
+   "id": "S06C-L05",
+   "scene": "S06C",
+   "speaker": "gege",
+   "speaker_hanzi": "哥哥",
+   "hanzi": "嗯……还可以。",
+   "pinyin": "Ng…… hái kěyǐ.",
+   "thai_phonetic": "อืม…… ไห เข่ออี่",
+   "thai": "อืม…… ก็พอได้"
+  },
+  {
+   "id": "S06D-L01",
+   "scene": "S06D",
+   "speaker": "baba",
+   "speaker_hanzi": "爸爸",
+   "hanzi": "哇！是电钻！",
+   "pinyin": "Wā! Shì diànzuàn!",
+   "thai_phonetic": "วา! ซื่อ เตี้ยนจ้วน!",
+   "thai": "ว้าว! สว่านไฟฟ้า!"
+  },
+  {
+   "id": "S06D-L02",
+   "scene": "S06D",
+   "speaker": "baba",
+   "speaker_hanzi": "爸爸",
+   "hanzi": "这个礼物太棒了！",
+   "pinyin": "Zhège lǐwù tài bàng le!",
+   "thai_phonetic": "เจ้อเกอ หลี่วู่ ไท่ ป้าง เลอ!",
+   "thai": "ของขวัญชิ้นนี้เยี่ยมไปเลย!"
+  },
+  {
+   "id": "S06D-L03",
+   "scene": "S06D",
+   "speaker": "xiaoyue",
+   "speaker_hanzi": "小月",
+   "hanzi": "这是我买的！",
+   "pinyin": "Zhè shì wǒ mǎi de!",
+   "thai_phonetic": "เจ้อ ซื่อ หว่อ ไหม่ เตอ!",
+   "thai": "อันนี้หนูซื้อเองค่ะ!"
+  },
+  {
+   "id": "S06D-L04",
+   "scene": "S06D",
+   "speaker": "baba",
+   "speaker_hanzi": "爸爸",
+   "hanzi": "谢谢你，我非常喜欢！",
+   "pinyin": "Xièxie nǐ, wǒ fēicháng xǐhuan!",
+   "thai_phonetic": "เซี่ยเซีย หนี่ หว่อ เฟยฉาง สี่ฮวน!",
+   "thai": "ขอบใจนะลูก พ่อชอบมากเลย!"
+  },
+  {
+   "id": "S06D-L05",
+   "scene": "S06D",
+   "speaker": "xiaoyue",
+   "speaker_hanzi": "小月",
+   "hanzi": "爸爸，你可以帮我修桌子吗？",
+   "pinyin": "Bàba, nǐ kěyǐ bāng wǒ xiū zhuōzi ma?",
+   "thai_phonetic": "ป้าปา หนี่ เข่ออี่ ปาง หว่อ ซิว จัวจือ มะ?",
+   "thai": "พ่อคะ ช่วยซ่อมโต๊ะให้หนูได้ไหมคะ?"
+  },
+  {
+   "id": "S06D-L06",
+   "scene": "S06D",
+   "speaker": "baba",
+   "speaker_hanzi": "爸爸",
+   "hanzi": "原来是这样啊……",
+   "pinyin": "Yuánlái shì zhèyàng a……",
+   "thai_phonetic": "หยวนไหล ซื่อ เจ้อย่าง อา……",
+   "thai": "อ๋อ…… ที่แท้ก็อย่างนี้นี่เอง……"
+  },
+  {
+   "id": "S07-L01",
+   "scene": "S07",
+   "speaker": "mama",
+   "speaker_hanzi": "妈妈",
+   "hanzi": "今天开心吗？",
+   "pinyin": "Jīntiān kāixīn ma?",
+   "thai_phonetic": "จินเทียน ไคซิน มะ?",
+   "thai": "วันนี้สนุกไหม?"
+  },
+  {
+   "id": "S07-L02",
+   "scene": "S07",
+   "speaker": "didi",
+   "speaker_hanzi": "弟弟",
+   "hanzi": "很开心，但是我想要别的礼物。",
+   "pinyin": "Hěn kāixīn, dànshì wǒ xiǎng yào bié de lǐwù.",
+   "thai_phonetic": "เหิ่น ไคซิน ตั้นซื่อ หว่อ เสี่ยงเย่า เปี๋ยเตอ หลี่วู่",
+   "thai": "สนุกมากครับ แต่ผมอยากได้ของขวัญอย่างอื่น"
+  },
+  {
+   "id": "S07-L03",
+   "scene": "S07",
+   "speaker": "xiaoyue",
+   "speaker_hanzi": "小月",
+   "hanzi": "我也是！",
+   "pinyin": "Wǒ yě shì!",
+   "thai_phonetic": "หว่อ เหย่ ซื่อ!",
+   "thai": "หนูก็เหมือนกัน!"
+  },
+  {
+   "id": "S07-L04",
+   "scene": "S07",
+   "speaker": "gege",
+   "speaker_hanzi": "哥哥",
+   "hanzi": "你们的礼物不是很好吗？",
+   "pinyin": "Nǐmen de lǐwù bú shì hěn hǎo ma?",
+   "thai_phonetic": "หนี่เมิน เตอ หลี่วู่ ปู๋ซื่อ เหิ่น ห่าว มะ?",
+   "thai": "ของขวัญของพวกเธอก็ดีออกไม่ใช่เหรอ?"
+  },
+  {
+   "id": "S07-L05",
+   "scene": "S07",
+   "speaker": "gege",
+   "speaker_hanzi": "哥哥",
+   "hanzi": "好吧，好吧。",
+   "pinyin": "Hǎo ba, hǎo ba.",
+   "thai_phonetic": "ห่าว ปะ ห่าว ปะ",
+   "thai": "ก็ได้ ๆ"
+  },
+  {
+   "id": "S07-L06",
+   "scene": "S07",
+   "speaker": "baba",
+   "speaker_hanzi": "爸爸",
+   "hanzi": "礼物不一定要很贵。",
+   "pinyin": "Lǐwù bù yídìng yào hěn guì.",
+   "thai_phonetic": "หลี่วู่ ปู้ อี๋ติ้ง เย่า เหิ่น กุ้ย",
+   "thai": "ของขวัญไม่จำเป็นต้องแพงหรอก"
+  },
+  {
+   "id": "S07-L07",
+   "scene": "S07",
+   "speaker": "mama",
+   "speaker_hanzi": "妈妈",
+   "hanzi": "一家人在一起，最重要。",
+   "pinyin": "Yì jiā rén zài yìqǐ, zuì zhòngyào.",
+   "thai_phonetic": "อี้เจียเหริน ไจ้ อี้ฉี่ จุ้ย จ้งเย่า",
+   "thai": "ครอบครัวได้อยู่ด้วยกัน สำคัญที่สุด"
+  },
+  {
+   "id": "S07-L08",
+   "scene": "S07",
+   "speaker": "didi",
+   "speaker_hanzi": "弟弟",
+   "hanzi": "你们看！德尔塔！",
+   "pinyin": "Nǐmen kàn! Dé'ěrtǎ!",
+   "thai_phonetic": "หนี่เมิน ค่าน! เต๋อเอ่อร์ถ่า!",
+   "thai": "ดูสิ! เดลต้า!"
+  },
+  {
+   "id": "S07-L09",
+   "scene": "S07",
+   "speaker": "xiaoyue",
+   "speaker_hanzi": "小月",
+   "hanzi": "它才是今天最开心的！",
+   "pinyin": "Tā cái shì jīntiān zuì kāixīn de!",
+   "thai_phonetic": "ทา ไฉซื่อ จินเทียน จุ้ย ไคซิน เตอ!",
+   "thai": "เจ้านี่แหละที่มีความสุขที่สุดวันนี้!"
+  },
+  {
+   "id": "S07-L10",
+   "scene": "S07",
+   "speaker": "mama",
+   "speaker_hanzi": "妈妈",
+   "hanzi": "来，我们一起拍照吧！",
+   "pinyin": "Lái, wǒmen yìqǐ pāizhào ba!",
+   "thai_phonetic": "ไหล หว่อเมิน อี้ฉี่ ไพเจ้า ปะ!",
+   "thai": "มา เรามาถ่ายรูปด้วยกันเถอะ!"
+  },
+  {
+   "id": "S07-L11",
+   "scene": "S07",
+   "speaker": "family",
+   "speaker_hanzi": "全家",
+   "hanzi": "一、二、三，圣诞快乐！",
+   "pinyin": "Yī, èr, sān, Shèngdàn kuàilè!",
+   "thai_phonetic": "อี เอ้อร์ ซาน เซิ่งตั้น ไคว่เล่อ!",
+   "thai": "หนึ่ง สอง สาม สุขสันต์วันคริสต์มาส!"
+  },
+  {
+   "id": "S08-L01",
+   "scene": "S08",
+   "speaker": "xiaoyue",
+   "speaker_hanzi": "小月",
+   "hanzi": "你们还记得今天的礼物吗？",
+   "pinyin": "Nǐmen hái jìde jīntiān de lǐwù ma?",
+   "thai_phonetic": "หนี่เมิน ไห จี้เตอ จินเทียน เตอ หลี่วู่ มะ?",
+   "thai": "ทุกคนยังจำของขวัญวันนี้ได้ไหม?"
+  },
+  {
+   "id": "S08-L02",
+   "scene": "S08",
+   "speaker": "xiaoyue",
+   "speaker_hanzi": "小月",
+   "hanzi": "我们一起来复习吧！",
+   "pinyin": "Wǒmen yìqǐ lái fùxí ba!",
+   "thai_phonetic": "หว่อเมิน อี้ฉี่ ไหล ฟู่สี ปะ!",
+   "thai": "มาทบทวนไปด้วยกันเถอะ!"
+  },
+  {
+   "id": "S08-L03",
+   "scene": "S08",
+   "speaker": "xiaoyue",
+   "speaker_hanzi": "小月",
+   "hanzi": "明年圣诞节，你想要什么礼物呢？",
+   "pinyin": "Míngnián Shèngdànjié, nǐ xiǎng yào shénme lǐwù ne?",
+   "thai_phonetic": "หมิงเหนียน เซิ่งตั้นเจี๋ย หนี่ เสี่ยงเย่า เสินเมอ หลี่วู่ เนอ?",
+   "thai": "คริสต์มาสปีหน้า เธออยากได้ของขวัญอะไรล่ะ?"
+  },
+  {
+   "id": "S08-L04",
+   "scene": "S08",
+   "speaker": "xiaoyue",
+   "speaker_hanzi": "小月",
+   "hanzi": "欢迎在评论区告诉我！",
+   "pinyin": "Huānyíng zài pínglùnqū gàosu wǒ!",
+   "thai_phonetic": "ฮวนหยิง ไจ้ ผิงลุ่นชวี เก้าซู หว่อ!",
+   "thai": "บอกฉันในช่องคอมเมนต์ได้เลยนะ!"
+  },
+  {
+   "id": "S08-L05",
+   "scene": "S08",
+   "speaker": "xiaoyue",
+   "speaker_hanzi": "小月",
+   "hanzi": "我们下次见，圣诞快乐！",
+   "pinyin": "Wǒmen xià cì jiàn, Shèngdàn kuàilè!",
+   "thai_phonetic": "หว่อเมิน เซี่ยชื่อ เจี้ยน เซิ่งตั้น ไคว่เล่อ!",
+   "thai": "แล้วพบกันใหม่ สุขสันต์วันคริสต์มาส!"
+  }
+ ],
+ "vocab": [
+  {
+   "hanzi": "礼物",
+   "pinyin": "lǐwù",
+   "thai_phonetic": "หลี่วู่",
+   "thai": "ของขวัญ"
+  },
+  {
+   "hanzi": "手机",
+   "pinyin": "shǒujī",
+   "thai_phonetic": "โส่วจี",
+   "thai": "โทรศัพท์มือถือ"
+  },
+  {
+   "hanzi": "肥皂",
+   "pinyin": "féizào",
+   "thai_phonetic": "เฝยเจ้า",
+   "thai": "สบู่"
+  },
+  {
+   "hanzi": "口红",
+   "pinyin": "kǒuhóng",
+   "thai_phonetic": "โข่วหง",
+   "thai": "ลิปสติก"
+  },
+  {
+   "hanzi": "袜子",
+   "pinyin": "wàzi",
+   "thai_phonetic": "ว่าจือ",
+   "thai": "ถุงเท้า"
+  },
+  {
+   "hanzi": "小熊",
+   "pinyin": "xiǎoxióng",
+   "thai_phonetic": "เสี่ยวสยง",
+   "thai": "หมีน้อย"
+  },
+  {
+   "hanzi": "电钻",
+   "pinyin": "diànzuàn",
+   "thai_phonetic": "เตี้ยนจ้วน",
+   "thai": "สว่านไฟฟ้า"
+  },
+  {
+   "hanzi": "盒子",
+   "pinyin": "hézi",
+   "thai_phonetic": "เหอจือ",
+   "thai": "กล่อง"
+  },
+  {
+   "hanzi": "圣诞节",
+   "pinyin": "Shèngdànjié",
+   "thai_phonetic": "เซิ่งตั้นเจี๋ย",
+   "thai": "วันคริสต์มาส"
+  }
+ ],
+ "pattern": {
+  "hanzi": "这不是……，这是……",
+  "pinyin": "Zhè bú shì……, zhè shì……",
+  "thai_phonetic": "เจ้อ ปู๋ซื่อ…… เจ้อ ซื่อ……",
+  "thai": "นี่ไม่ใช่…… นี่คือ……"
+ },
+ "review_sentences": [
+  {
+   "hanzi": "你想要什么礼物？",
+   "pinyin": "Nǐ xiǎng yào shénme lǐwù?",
+   "thai_phonetic": "หนี่ เสี่ยงเย่า เสินเมอ หลี่วู่?",
+   "thai": "อยากได้ของขวัญอะไร?"
+  },
+  {
+   "hanzi": "这个多少钱？",
+   "pinyin": "Zhège duōshao qián?",
+   "thai_phonetic": "เจ้อเกอ ตัวเส่า เฉียน?",
+   "thai": "อันนี้ราคาเท่าไหร่?"
+  },
+  {
+   "hanzi": "太贵了！",
+   "pinyin": "Tài guì le!",
+   "thai_phonetic": "ไท่ กุ้ย เลอ!",
+   "thai": "แพงเกินไป!"
+  },
+  {
+   "hanzi": "我很喜欢。",
+   "pinyin": "Wǒ hěn xǐhuan.",
+   "thai_phonetic": "หว่อ เหิ่น สี่ฮวน",
+   "thai": "ฉันชอบมาก"
+  },
+  {
+   "hanzi": "我不喜欢。",
+   "pinyin": "Wǒ bù xǐhuan.",
+   "thai_phonetic": "หว่อ ปู้ สี่ฮวน",
+   "thai": "ฉันไม่ชอบ"
+  },
+  {
+   "hanzi": "圣诞快乐！",
+   "pinyin": "Shèngdàn kuàilè!",
+   "thai_phonetic": "เซิ่งตั้น ไคว่เล่อ!",
+   "thai": "สุขสันต์วันคริสต์มาส!"
+  }
+ ],
+ "numbers": [
+  {
+   "hanzi": "一",
+   "pinyin": "yī",
+   "thai_phonetic": "อี"
+  },
+  {
+   "hanzi": "二",
+   "pinyin": "èr",
+   "thai_phonetic": "เอ้อร์"
+  },
+  {
+   "hanzi": "三",
+   "pinyin": "sān",
+   "thai_phonetic": "ซาน"
+  },
+  {
+   "hanzi": "四",
+   "pinyin": "sì",
+   "thai_phonetic": "ซื่อ"
+  },
+  {
+   "hanzi": "五",
+   "pinyin": "wǔ",
+   "thai_phonetic": "อู่"
+  }
+ ],
+ "quiz": [
+  {
+   "question": {
+    "hanzi": "小月收到了什么礼物？",
+    "pinyin": "Xiǎoyuè shōudào le shénme lǐwù?",
+    "thai_phonetic": "เสี่ยวเยวี่ย โซวเต้า เลอ เสินเมอ หลี่วู่?",
+    "thai": "เสี่ยวเยว่ได้รับของขวัญอะไร?"
+   },
+   "choices": {
+    "A": "手机",
+    "B": "肥皂",
+    "C": "口红"
+   },
+   "answer": "B"
+  },
+  {
+   "question": {
+    "hanzi": "每个人有多少钱？",
+    "pinyin": "Měi ge rén yǒu duōshao qián?",
+    "thai_phonetic": "เหม่ยเกอเหริน โหย่ว ตัวเส่า เฉียน?",
+    "thai": "แต่ละคนมีเงินเท่าไหร่?"
+   },
+   "choices": {
+    "A": "一百泰铢",
+    "B": "五百泰铢",
+    "C": "一千泰铢"
+   },
+   "answer": "B"
+  },
+  {
+   "question": {
+    "hanzi": "爸爸收到了什么礼物？",
+    "pinyin": "Bàba shōudào le shénme lǐwù?",
+    "thai_phonetic": "ป้าปา โซวเต้า เลอ เสินเมอ หลี่วู่?",
+    "thai": "คุณพ่อได้รับของขวัญอะไร?"
+   },
+   "choices": {
+    "A": "电钻",
+    "B": "小熊",
+    "C": "袜子"
+   },
+   "answer": "A"
+  }
+ ]
+}
