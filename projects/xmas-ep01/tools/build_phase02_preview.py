@@ -76,7 +76,7 @@ ul{{padding-left:20px}} li{{margin:4px 0}}
 .ask{{margin-top:36px;padding:16px 18px;border:1px solid var(--purple);border-radius:12px;background:#221b3a}}
 @media (max-width:600px){{td:first-child{{white-space:normal}}}}
 </style></head><body><main>
-<h1>EP.01 · Phase 02 แผ่นที่ 5: Christmas Costume <span class="badge">รออนุมัติ</span></h1>
+<h1>EP.01 · Phase 02 แผ่นที่ 5: Christmas Costume <span class="badge" style="background:#2f6b4f">อนุมัติแล้ว</span></h1>
 <div class="sub">ชุดนอกบ้านแบบ B: ใส่โค้ตกับผ้าพันคอทับชุดคริสต์มาสในบ้านที่ผ่านแล้ว (ชุดในบ้านดูแผ่นที่ 1) · เรนเดอร์จริงจาก Remotion (<code>CostumeOut</code>, 3840×2160)</div>
 <figure><img src="data:image/jpeg;base64,{costume}" alt="ชุดนอกบ้านของเสี่ยวเยว่ น้องชาย คุณแม่ คุณพ่อ และพี่ชาย"></figure>
 <h2>ใครใส่ชุดไหน ฉากไหน</h2>
@@ -87,7 +87,7 @@ ul{{padding-left:20px}} li{{margin:4px 0}}
 <tr><td>พี่ชาย</td><td>ในบทไม่ได้ออกนอกบ้าน ทำโค้ตไว้สำรอง</td></tr>
 </table></div>
 <p class="sub">เปิดหน้าโค้ตให้เห็นลายเสื้อไหมพรมคริสต์มาสตรงกลาง · หมวกและที่คาดผมคริสต์มาสยังอยู่ · เสื้อผ้าทุกชิ้นเป็นบล็อกสี 2–3 ระดับ มีเม็ดเกรน ไม่มีเส้นรอบทุกชิ้น · แก้ตามที่ขอ (รอบ 2): โค้ตเสี่ยวเยว่เป็นสีขาว (ผ้าพันคอเปลี่ยนเป็นแดงแถบขาวเพื่อไม่ให้กลืนกับโค้ต) · โค้ตคุณแม่เป็นสีดำ · คุณพ่อถอดที่คาดเขากวางเมื่ออยู่นอกบ้าน (ในบ้านยังใส่เหมือนเดิม)</p>
-<div class="ask"><b>ขออนุมัติ:</b> ชุดนอกบ้านทั้ง 5 ตัว ถ้าผ่านจะสรุปปิด Phase 02 แล้วเริ่ม Phase 03 Environment Design</div>
+<div class="ask"><b>Phase 02 อนุมัติครบทั้ง 5 แผ่นแล้ว</b> · ขั้นต่อไป Phase 03 Environment Design</div>
 
 <h2 style="margin-top:56px">แผ่นที่ 4: Mouth Shapes <span class="badge" style="background:#2f6b4f">อนุมัติแล้ว</span></h2>
 <div class="sub">รูปปากสำหรับลิปซิงก์ภาษาจีน 9 แบบ · หน้าตรง เปลี่ยนแค่ปาก · เรนเดอร์จริงจาก Remotion (<code>MouthsXY</code>, <code>MouthsCast</code>, 3840×2160)</div>

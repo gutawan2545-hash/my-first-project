@@ -9,7 +9,7 @@
 | Phase | งาน | สถานะ |
 |---|---|---|
 | 01 | Pre-production: Reference, Art Style, Style Guide, โครงสร้าง, Script DB, Asset Inventory | ได้คำตอบ 6 ข้อแล้ว (บันทึกใน `preview/phase02.html`) |
-| 02 | Character Design: Lineup, Look Poses (หน้าตรงอย่างเดียว), Expression, Mouth Shape, Costume | แผ่นที่ 1 Lineup อนุมัติแล้ว · แผ่นที่ 2 Look Poses อนุมัติแล้ว · แผ่นที่ 3 Expressions อนุมัติแล้ว · แผ่นที่ 4 Mouth Shapes อนุมัติแล้ว · แผ่นที่ 5 Costume (ชุดนอกบ้าน) **รออนุมัติ** |
+| 02 | Character Design: Lineup, Look Poses (หน้าตรงอย่างเดียว), Expression, Mouth Shape, Costume | แผ่นที่ 1 Lineup อนุมัติแล้ว · แผ่นที่ 2 Look Poses อนุมัติแล้ว · แผ่นที่ 3 Expressions อนุมัติแล้ว · แผ่นที่ 4 Mouth Shapes อนุมัติแล้ว · แผ่นที่ 5 Costume (ชุดนอกบ้าน) อนุมัติแล้ว · **Phase 02 อนุมัติครบแล้ว** |
 | 03 | Environment Design | – |
 | 04 | Prop Design | – |
 | 05 | Storyboard shot-by-shot | – |
