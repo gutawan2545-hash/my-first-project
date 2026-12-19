@@ -224,7 +224,7 @@ def mix(scenes=None):
     with wave.open(str(wav), 'wb') as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((np.clip(out, -1, 1) * 32767).astype('<i2').tobytes())
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(wav), '-b:a', '192k', str(AUD / 'mix_animatic.mp3')], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(wav), '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', str(SR), '-b:a', '192k', str(AUD / 'mix_animatic.mp3')], check=True)   # master to -16 LUFS
     wav.unlink()
     for name, x in (('voice', voice), ('music', music), ('fx', fx)):
         nz = x[np.abs(x).max(1) > 1e-4]
