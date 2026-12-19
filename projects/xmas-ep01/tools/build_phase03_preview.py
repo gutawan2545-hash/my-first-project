@@ -30,7 +30,7 @@ park_cast = jpeg(ROOT / "out/phase03-08-park-cast.png")
 
 ENVS = [
     ("ENV-02", "ห้องนั่งเล่น + ต้นคริสต์มาส", "S02, S04–S07", "อนุมัติแล้ว"),
-    ("ENV-01", "สวนสนุกคริสต์มาส + ม้าหมุน", "S01, S05, S08", "รออนุมัติ"),
+    ("ENV-01", "สวนสนุกคริสต์มาส + ม้าหมุน", "S01, S05, S08", "อนุมัติแล้ว"),
     ("ENV-07", "ห้องนอนพี่ชาย", "S03E", "อนุมัติแล้ว"),
     ("ENV-03", "ร้านเครื่องมือช่าง", "S03A", "อนุมัติแล้ว"),
     ("ENV-04", "ร้านเครื่องสำอาง", "S03B", "อนุมัติแล้ว"),
@@ -60,7 +60,8 @@ code{{background:#26304f;padding:1px 6px;border-radius:5px;font-size:13px}}
 ul{{padding-left:20px}} li{{margin:4px 0}}
 .ask{{margin-top:36px;padding:16px 18px;border:1px solid var(--purple);border-radius:12px;background:#221b3a}}
 </style></head><body><main>
-<h1>EP.01 · Phase 03 แผ่นที่ 8: สวนสนุกคริสต์มาส (ENV-01) ออกแบบใหม่ <span class="badge">รออนุมัติ</span></h1>
+<h1>EP.01 · Phase 03 แผ่นที่ 8: สวนสนุกคริสต์มาส (ENV-01) ออกแบบใหม่ <span class="badge" style="background:#2f6b4f">อนุมัติแล้ว</span></h1>
+<div class="ask" style="border-color:#2f6b4f;background:#16302a;margin:12px 0 0"><b>Phase 03 อนุมัติครบทั้ง 8 ฉากแล้ว</b> · ต่อด้วย Phase 04 พร็อพ</div>
 <div class="sub">ใช้ในฉาก S01 และ S08 · ทำใหม่ทั้งฉากตามที่ขอ กลางคืนเหมือนเดิม · เรนเดอร์จริงจาก Remotion (<code>EnvPark</code>, <code>EnvParkCast</code>, 3840×2160)</div>
 <figure><img src="data:image/jpeg;base64,{park}" alt="สวนสนุกคริสต์มาสแบบใหม่ ฉากเปล่า"><figcaption>ฉากเปล่า</figcaption></figure>
 <figure><img src="data:image/jpeg;base64,{park_cast}" alt="สวนสนุกแบบใหม่พร้อมเสี่ยวเยว่ น้องชาย และตัวประกอบ"><figcaption>เทียบขนาด: เสี่ยวเยว่กับน้องชายในชุดนอกบ้านยืนบนทางเดิน · ตัวประกอบ 3 คนอยู่ไกลออกไป · ตำแหน่งจริงจะจัดใน Storyboard</figcaption></figure>
@@ -75,7 +76,6 @@ ul{{padding-left:20px}} li{{margin:4px 0}}
 <li><b>แสง:</b> มาจากไฟจริงในฉาก (ม้าหมุน เสาไฟ ร้าน ต้นคริสต์มาส สายไฟ) โทนขาวอุ่นกับพีช ไม่ติดเหลือง · ช่วงหน้าม้าหมุนเว้นโล่งไว้ให้ตัวละครยืน</li>
 <li><b>ฉบับเดิม</b> (จาก Style Frame) เก็บสำรองไว้ใน <code>assets/environments/_superseded/</code></li>
 </ul>
-<div class="ask"><b>ขออนุมัติ:</b> สวนสนุก ENV-01 แบบใหม่ · ถ้าผ่าน ฉากครบทั้ง 8 ฉากของ Phase 03 แล้ว จะไปต่อ Phase 04 พร็อพ</div>
 
 <h2 style="margin-top:56px">แผ่นที่ 7: พื้นหลังภาพจินตนาการ (ENV-08) <span class="badge" style="background:#2f6b4f">อนุมัติแล้ว</span></h2>
 <div class="sub">ใช้ใน S01 (我想要一部新手机。) และ S05 (天啊！是手机！) ตอนเสี่ยวเยว่นึกถึงมือถือเครื่องใหม่ · เรนเดอร์จริงจาก Remotion (<code>EnvDream</code>, <code>EnvDreamCast</code>, <code>EnvDreamBubble</code>, 3840×2160)</div>

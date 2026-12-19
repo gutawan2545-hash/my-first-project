@@ -1,0 +1,64 @@
+"""สร้าง preview/phase04.html: Phase 04 Prop Design (ทีละแผ่น รออนุมัติทีละแผ่น)
+ต้องเรนเดอร์ก่อน: npm run still:props-gifts"""
+import base64, io, pathlib
+from PIL import Image
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+def jpeg(path, w=2560):
+    im = Image.open(path).convert("RGB"); im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+    b = io.BytesIO(); im.save(b, "JPEG", quality=88); return base64.b64encode(b.getvalue()).decode()
+
+gifts = jpeg(ROOT / "out/phase04-01-gifts.png")
+gifts_scale = jpeg(ROOT / "out/phase04-01-gifts-scale.png")
+
+SHEETS = [
+    ("แผ่นที่ 1", "ของขวัญหลัก: PR-PHONE-NEW, PR-PHONE-BOX, PR-SOAP, PR-LIPSTICK, PR-BEAR, PR-DRILL, PR-SOCKS", "รออนุมัติ"),
+    ("แผ่นที่ 2", "กล่องและการจับฉลาก: PR-GIFT (กล่อง 1–5), PR-NESTBOX, PR-CATBOX, PR-LOTS, PR-BAGS", "ถัดไป"),
+    ("แผ่นที่ 3", "ของกินและของใช้: PR-DRINK, PR-CUP-S07 + เค้ก, PR-CAMERA, PR-MONEY", "–"),
+    ("แผ่นที่ 4", "ของชิ้นใหญ่และของตกแต่ง: PR-CAROUSEL (แยกชิ้นหมุนได้), PR-TREE, PR-DECOR", "–"),
+]
+rows = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in SHEETS)
+
+html = f"""<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EP.01 Phase 04 — Prop Design</title>
+<style>
+:root{{--bg:#141a2e;--card:#1d2540;--ink:#eef1f6;--mute:#a9b1c9;--pink:#e8a7b4;--purple:#8a78b8;--gold:#c99a4a}}
+*{{box-sizing:border-box}}
+body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Thai","IBM Plex Sans Thai",system-ui,sans-serif}}
+main{{max-width:1180px;margin:0 auto;padding:32px 20px 60px}}
+h1{{font-size:28px;margin:0 0 4px}} h2{{font-size:20px;margin:36px 0 12px;color:var(--pink)}}
+.sub{{color:var(--mute);font-size:14px}}
+.badge{{display:inline-block;background:var(--purple);color:#fff;border-radius:99px;padding:2px 12px;font-size:13px;margin-left:8px;vertical-align:middle}}
+figure{{margin:20px 0;background:#000;border-radius:12px;overflow:hidden}} figure img{{display:block;width:100%;height:auto}}
+figcaption{{padding:8px 14px;font-size:13px;color:var(--mute);background:var(--card)}}
+.wrap{{overflow-x:auto}} table{{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden}}
+td{{padding:8px 12px;border-top:1px solid #2a3354;vertical-align:top}} td:first-child{{white-space:nowrap;color:var(--gold)}}
+code{{background:#26304f;padding:1px 6px;border-radius:5px;font-size:13px}}
+ul{{padding-left:20px}} li{{margin:4px 0}}
+.ask{{margin-top:36px;padding:16px 18px;border:1px solid var(--purple);border-radius:12px;background:#221b3a}}
+</style></head><body><main>
+<h1>EP.01 · Phase 04 แผ่นที่ 1: ของขวัญหลักของเรื่อง <span class="badge">รออนุมัติ</span></h1>
+<div class="sub">เรนเดอร์จริงจาก Remotion (<code>PropsGifts</code>, <code>PropsGiftsScale</code>, 3840×2160) · พร็อพทุกชิ้นอยู่ในไลบรารี <code>tools/props.py</code> ใช้ซ้ำในฉากได้</div>
+<figure><img src="data:image/jpeg;base64,{gifts}" alt="ของขวัญหลัก 8 ช่อง"><figcaption>ขยายให้เห็นรายละเอียด</figcaption></figure>
+<figure><img src="data:image/jpeg;base64,{gifts_scale}" alt="เทียบขนาดพร็อพกับเสี่ยวเยว่และพี่ชาย"><figcaption>เทียบขนาดกับเสี่ยวเยว่และพี่ชาย บนพื้นเดียวกัน</figcaption></figure>
+<h2>ในแผ่นนี้มีอะไร</h2>
+<ul>
+<li><b>มือถือเครื่องใหม่ (S01, S05):</b> กรอบสีม่วงลาเวนเดอร์ จอวอลเปเปอร์ม่วงชมพูโทนเดียวกับภาพจินตนาการ มีเวลา 12:25 · ตอนอยู่ในฝันมีแสงฟุ้งกับประกายสี่แฉกรอบ ๆ</li>
+<li><b>กล่องมือถือเก่า (S03E, S05):</b> กล่องสีครีมมีรูปมือถือ ดูเก่า: มุมถลอก มีเทปแปะ รอยพับ ไม่มีโลโก้ยี่ห้อ · แบบเปิดฝาเห็นสบู่วางอยู่ข้างใน ใช้ตอนเฉลยใน S05</li>
+<li><b>สบู่ก้อนสีขาว (S03E, S05, S07):</b> ก้อนมนสีขาว มีวงรีนูนตรงกลาง ฟองเล็ก ๆ ใส่หรือไม่ใส่ก็ได้</li>
+<li><b>ชุดลิปสติกสีแดง (S03B, S06A):</b> กล่องชมพูขอบแดงเลือดหมู มีหน้าต่างเห็นลิปสติก โบสีทอง · ลิปสติกแท่งทองเปิดฝา สีแดง สำหรับช็อตใกล้ตอนคุณแม่ทาใน S06A</li>
+<li><b>ตุ๊กตาหมีสีชมพู (S03C, S06C):</b> ตัวใหญ่ราวลำตัวพี่ชาย ให้กอดได้ทั้งฉาก 06C · โบแดงที่คอ หัวใจที่พุง ตาลูกปัดดำ แก้มแดง</li>
+<li><b>สว่าน (S03A, S06D):</b> ตัวแรกสีแดงใหญ่ ป้าย <b>฿1,000</b> (แพงไป) · ตัวที่เสี่ยวเยว่ซื้อสีเขียวเทอร์ควอยซ์เล็กกว่า ป้าย <b>฿500</b> · ตอนให้คุณพ่อใน S06D ใช้ตัวสีเขียว</li>
+<li><b>ถุงเท้าคริสต์มาส 1 คู่ (S03D, S06B, S07):</b> สีแดง ขอบขาว ส้นและปลายเท้าสีเขียว ลายต้นสนกับดาว มีป้ายห้อย</li>
+<li><b>สเกล:</b> ของทุกชิ้นขยายราว 1.35 เท่าของขนาดจริง เพราะตัวละครหัวโตตัวสั้น ถ้าย่อตามจริงมือถือจะเล็กจนมองไม่เห็นในมือ</li>
+</ul>
+<div class="ask"><b>ขออนุมัติ:</b> Phase 04 แผ่นที่ 1 ของขวัญหลัก · ถ้าผ่านจะทำแผ่นที่ 2 กล่องของขวัญ 1–5 กล่องซ้อน กล่องแมว ฉลากจับหมายเลข และถุงช็อปปิ้ง</div>
+<h2>แผนของ Phase 04</h2>
+<div class="wrap"><table>{rows}</table></div>
+</main></body></html>"""
+out = ROOT / "preview/phase04.html"
+out.write_text(html)
+print(out, f"{out.stat().st_size // 1024} KB")
