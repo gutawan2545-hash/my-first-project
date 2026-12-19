@@ -21,7 +21,9 @@
     "still:env-park": "remotion still EnvPark out/phase03-08-park.png --frame=0 && remotion still EnvParkCast out/phase03-08-park-cast.png --frame=0",
     "still:props-gifts": "remotion still PropsGifts out/phase04-01-gifts.png --frame=0 && remotion still PropsGiftsScale out/phase04-01-gifts-scale.png --frame=0",
     "still:props-boxes": "remotion still PropsBoxes out/phase04-02-boxes.png --frame=0 && remotion still PropsBoxesScale out/phase04-02-boxes-scale.png --frame=0",
-    "still:props-food": "remotion still PropsFood out/phase04-03-food.png --frame=0 && remotion still PropsFoodScale out/phase04-03-food-scale.png --frame=0"
+    "still:props-food": "remotion still PropsFood out/phase04-03-food.png --frame=0 && remotion still PropsFoodScale out/phase04-03-food-scale.png --frame=0",
+    "still:props-set": "remotion still PropsCarousel out/phase04-04-carousel.png --frame=0 && remotion still PropsCarouselLayers out/phase04-04-carousel-layers.png --frame=0 && remotion still PropsDecor out/phase04-04-decor.png --frame=0",
+    "render:carousel-spin": "remotion render PropsCarouselSpin out/phase04-04-carousel-spin.mp4 --scale=0.25 --crf=23"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.550",
