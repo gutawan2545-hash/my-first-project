@@ -52,12 +52,12 @@ def fig(cid, expr='base', look=0.0, gaze=0.0, out=True, blink=False, mouth=None)
         ch.VIEW.update(gaze=0.0)
         if expr == 'base' and (look or gaze):     # with an expression only the gaze moves (the approved art has one look rig)
             svg = xy_look(svg, look, gaze)
+        if out:                                   # outfit first: a mouth shape may repeat the outline anchor xy_out uses
+            svg = xy_out(svg)
         if mouth:
             svg = rig.xy_mouth(svg, expr, mouth)
         if blink:
             svg = rig.xy_blink(svg, f'xyb{_n[0]}')
-        if out:
-            svg = xy_out(svg)
         return uniq(rig.xy_tag(svg), f's{_n[0]}'), 566
     ch.VIEW.update(expr=expr, look=look, gaze=gaze, outfit='out' if out else 'home', blink=blink, mouth=mouth)
     g, gr = {'dd': ch.didi, 'gg': ch.gege, 'mm': ch.mama, 'bb': ch.baba, 'cl': ch.clerk}[cid]()

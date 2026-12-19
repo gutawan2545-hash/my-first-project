@@ -4,7 +4,7 @@ import {useEpisodeFonts} from '../components/Fonts';
 import {Subtitle4} from '../components/Subtitle4';
 import {AF_DEFS, AF_FRAMES} from '../generated/animatic_frames';
 import {AN_FRAMES, AN_LINES, AN_SHOTS, type AnShot} from '../generated/animatic';
-import {RIG, type RigInst} from '../generated/rig';
+import {RIG, RIG_AMB, type RigInst} from '../generated/rig';
 
 // Phase 06 animatic: clean storyboard plates (AnimaticFrames, frame i = shot i) re-timed to the scratch VO,
 // with simple camera moves, transitions, the 4-line subtitles and a small cue HUD (shot, timecode, SFX/BGM).
@@ -74,6 +74,62 @@ const layer = (origin: [number, number], transform: string, children: React.Reac
     transformOrigin: `${origin[0]}px ${origin[1]}px`, transform}}>{children}</div>
 );
 
+// ---------------- moving set pieces + snow (park)
+// The Ferris wheel turns (one turn in 75 s, cabins stay upright) and the carousel spins (its 120-frame loop = 4 s for a
+// third of a turn). Both run on episode time so they never jump at a cut. In front of them the scene is put back per
+// pixel: out = in * a + b (tools/rig_post.py), drawn with multiply + plus-lighter.
+const WHEEL_TURN_S = 75;
+const SetPieces: React.FC<{s: Shot; tg: number}> = ({s, tg}) => {
+  const amb = RIG[s.shot].amb!;
+  const [cx0, cy0, cw] = amb.cam;
+  const k = 1920 / cw;
+  const A = RIG_AMB;
+  const box = (name: string, dx = 0, dy = 0, extra: React.CSSProperties = {}, key?: string) => {
+    const [x, y, w, h] = A.spr[name];
+    return <Img key={key ?? name} src={staticFile(`rig/_amb/${name}.webp`)} style={{position: 'absolute',
+      left: (x + dx - cx0) * k, top: (y + dy - cy0) * k, width: w * k, height: h * k, ...extra}} />;
+  };
+  const th = TAU * tg / WHEEL_TURN_S;
+  const [wx, wy, R] = A.wheel;
+  const full: React.CSSProperties = {position: 'absolute', left: 0, top: 0, width: 1920, height: 1080};
+  return (
+    <div style={{...full, isolation: 'isolate'}}>
+      <Img src={staticFile(`rig/${s.shot}/amb-bg.jpg`)} style={full} />
+      {amb.parts.includes('wheel') ? <>
+        {box('turn', 0, 0, {transform: `rotate(${th}rad)`})}
+        {Array.from({length: 12}, (_, c) => {
+          const a = TAU * c / 12 + A.cabinOff + th;
+          return box(`cab${c % 4}`, wx + R * Math.cos(a), wy + R * Math.sin(a), {}, `cab-${c}`);
+        })}
+      </> : null}
+      {amb.parts.includes('car') ? box(`car${Math.floor(tg * 30) % A.car}`, 0, 0, {}, 'car') : null}
+      <Img src={staticFile(`rig/${s.shot}/amb-a.png`)} style={{...full, mixBlendMode: 'multiply'}} />
+      <Img src={staticFile(`rig/${s.shot}/amb-b.webp`)} style={{...full, mixBlendMode: 'plus-lighter'}} />
+    </div>
+  );
+};
+
+// falling snow in two depths: small sharp flakes behind the cast, a few big soft ones in front
+const Snow: React.FC<{tg: number; big: boolean}> = ({tg, big}) => {
+  const n = big ? 22 : 120;
+  return (
+    <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, pointerEvents: 'none'}}>
+      {Array.from({length: n}, (_, i) => {
+        const r0 = rnd(i * 7.1 + (big ? 300 : 0));
+        const r1 = rnd(i * 3.3 + 11.7 + (big ? 300 : 0));
+        const r2 = rnd(i * 5.9 + 2.2 + (big ? 300 : 0));
+        const size = big ? 7 + r2 * 8 : 2.4 + r2 * 3;
+        const speed = big ? 70 + r1 * 40 : 30 + r1 * 40;       // px per second
+        const y = ((r0 * 1160 + speed * tg) % 1160) - 40;
+        const x = (r1 * 2000 - 40 + 24 * Math.sin(tg * (0.5 + r2) + i)) % 2000;
+        const op = big ? 0.3 + 0.2 * r0 : 0.55 + 0.4 * r0;
+        return <div key={i} style={{position: 'absolute', left: x, top: y, width: size, height: size, borderRadius: '50%',
+          background: '#ffffff', opacity: op, filter: big ? 'blur(2.5px)' : undefined}} />;
+      })}
+    </div>
+  );
+};
+
 const RigStage: React.FC<{s: Shot}> = ({s}) => {
   const f = useCurrentFrame();
   const {fps, width} = useVideoConfig();
@@ -83,7 +139,9 @@ const RigStage: React.FC<{s: Shot}> = ({s}) => {
   const talkers = r.inst.filter((i) => i.lips);
   return (
     <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transformOrigin: '0 0', transform: `scale(${width / 1920})`}}>
-      <Img src={staticFile(`rig/${s.shot}/plate.jpg`)} style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080}} />
+      {r.amb ? <SetPieces s={s} tg={s.start + t} /> :
+        <Img src={staticFile(`rig/${s.shot}/plate.jpg`)} style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080}} />}
+      {r.amb ? <Snow tg={s.start + t} big={false} /> : null}
       {r.inst.map((i) => {
         const ph = seed * 0.01 + i.iid * 1.37;
         if (i.kind === 'cat') {
@@ -124,6 +182,7 @@ const RigStage: React.FC<{s: Shot}> = ({s}) => {
           </>)}
         </>, `h${i.iid}`);
       }).flatMap((el, n) => [el, <React.Fragment key={`o${n}`}>{spr(s.shot, r.inst[n], 'occ')}</React.Fragment>])}
+      {r.amb ? <Snow tg={s.start + t} big /> : null}
     </div>
   );
 };
@@ -155,16 +214,10 @@ const Plate: React.FC<{s: Shot; inTr: string}> = ({s, inTr}) => {
           {RIG[s.shot] ? <RigStage s={s} /> : <Img src={staticFile(`animatic/sb/${s.shot}.jpg`)} style={{width: '100%', height: '100%'}} />}
         </AbsoluteFill>
       </AbsoluteFill>
-      {s.vo ? <Sequence from={Math.round(s.vo_at * fps)} layout="none"><Audio src={staticFile(s.vo)} /></Sequence> : null}
       {line ? <Subtitle4 line={line} speaker={s.speaker ?? undefined} opacity={subOp} /> : null}
       <div style={{position: 'absolute', left: 40, top: 34, display: 'flex', gap: 16, fontFamily: 'EP Pinyin', fontSize: 40, color: '#fff'}}>
         <span style={{background: 'rgba(12,16,38,.72)', padding: '6px 18px', borderRadius: 12}}>{s.shot}</span>
         <span style={{background: 'rgba(12,16,38,.72)', padding: '6px 18px', borderRadius: 12}}>{tc}</span>
-      </div>
-      <div style={{position: 'absolute', right: 40, top: 34, maxWidth: 1500, background: 'rgba(12,16,38,.72)', padding: '8px 20px', borderRadius: 12,
-        fontFamily: 'EP Thai', fontSize: 34, color: '#f4ece2', lineHeight: 1.35}}>
-        <div><b style={{color: '#f2c46d'}}>SFX</b> {s.sfx}</div>
-        <div><b style={{color: '#9cc8ff'}}>BGM</b> {s.bgm}</div>
       </div>
     </AbsoluteFill>
   );
@@ -175,6 +228,8 @@ export const Animatic: React.FC = () => {
   const {fps} = useVideoConfig();
   return (
     <AbsoluteFill style={{background: '#000'}}>
+      {/* voice + music + effects, mixed by tools/sound.py */}
+      <Audio src={staticFile('audio/mix_animatic.mp3')} />
       {AN_SHOTS.map((s, i) => (
         <Sequence key={s.shot} from={Math.round(s.start * fps)} durationInFrames={Math.round(s.dur * fps)}>
           <Plate s={s} inTr={i > 0 ? AN_SHOTS[i - 1].trans : 'black'} />

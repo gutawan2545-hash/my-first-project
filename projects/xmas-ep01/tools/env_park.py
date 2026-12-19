@@ -53,32 +53,54 @@ def sky():
     out += P(f'M0 620 C300 600 600 626 960 610 C1300 596 1600 622 1920 606 L1920 {HZ+20} L0 {HZ+20} Z', '#334075')
     return out
 
-def ferris():
-    cx, cy, R = 330, 360, 250
+WHEEL = (330, 360, 250)       # Ferris wheel centre and rim radius (world units)
+CABINS = [('#e8a7b4', '#c27f92'), ('#b9a6d6', '#9c88bf'), (CREAM, CREAM_D), ('#b8232f', '#951b26')]
+
+def ferris_legs():
+    cx, cy, R = WHEEL
     out = ''
-    # A-frame legs
-    for dx in (-120, 120):
+    for dx in (-120, 120):   # A-frame legs
         out += P(f'M{cx-6} {cy} L{cx+dx-14} {HZ} L{cx+dx+8} {HZ} L{cx+6} {cy} Z', '#3f4a78')
-    out += f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="#4a5688" stroke-width="10"></circle>'
+    return out
+
+def ferris_turn(theta=0.0):
+    """The turning part: rims, spokes, hub and rim bulbs (drawn at angle 0, turned as a whole)."""
+    cx, cy, R = WHEEL
+    out = f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="#4a5688" stroke-width="10"></circle>'
     out += f'<circle cx="{cx}" cy="{cy}" r="{R-26}" fill="none" stroke="#4a5688" stroke-width="4"></circle>'
     for k in range(16):
-        a = 2 * math.pi * k / 16
+        a = 2 * math.pi * k / 16 + theta
         out += f'<path d="M{cx} {cy} L{cx + R*math.cos(a):.0f} {cy + R*math.sin(a):.0f}" stroke="#4a5688" stroke-width="3"></path>'
     out += f'<circle cx="{cx}" cy="{cy}" r="22" fill="{GOLD}"></circle><circle cx="{cx}" cy="{cy}" r="9" fill="#fff1dc"></circle>'
     for k in range(32):   # rim bulbs
-        a = 2 * math.pi * k / 32
+        a = 2 * math.pi * k / 32 + theta
         out += bulb(cx + R*math.cos(a), cy + R*math.sin(a), 4, ['#fff1dc', '#f6c6d2', '#fff1dc', '#d8c8f0'][k % 4], 12, 0.5)
-    cols = [('#e8a7b4', '#c27f92'), ('#b9a6d6', '#9c88bf'), (CREAM, CREAM_D), ('#b8232f', '#951b26')]
-    for k in range(12):   # hanging cabins (always upright)
-        a = 2 * math.pi * k / 12 + 0.13
-        x, y = cx + R*math.cos(a), cy + R*math.sin(a)
-        c, cs = cols[k % 4]
-        out += f'<path d="M{x:.0f} {y:.0f} L{x:.0f} {y+12:.0f}" stroke="#4a5688" stroke-width="3"></path>'
-        out += P(f'M{x-22:.0f} {y+12:.0f} L{x+22:.0f} {y+12:.0f} L{x+26:.0f} {y+22:.0f} L{x-26:.0f} {y+22:.0f} Z', cs)
-        out += rect(x - 22, y + 22, 44, 34, c, ' rx="6"') + rect(x - 14, y + 28, 28, 14, '#f6dfc4', ' opacity="0.85" rx="3"') + rect(x + 8, y + 22, 14, 34, cs, ' rx="4"')
-    # ticket booth at its foot
-    out += rect(cx - 60, HZ - 90, 120, 90, BURG) + P(f'M{cx-74} {HZ-90} L{cx} {HZ-130} L{cx+74} {HZ-90} Z', CREAM) + rect(cx - 36, HZ - 70, 72, 36, '#f6dfc4') + glow(cx, HZ - 52, 60, 0.4, 'lampGlow')
     return out
+
+def cabin(x, y, c, cs):
+    """One hanging cabin; (x, y) is the point where it hangs from the rim. Always upright."""
+    out = f'<path d="M{x:.0f} {y:.0f} L{x:.0f} {y+12:.0f}" stroke="#4a5688" stroke-width="3"></path>'
+    out += P(f'M{x-22:.0f} {y+12:.0f} L{x+22:.0f} {y+12:.0f} L{x+26:.0f} {y+22:.0f} L{x-26:.0f} {y+22:.0f} Z', cs)
+    out += rect(x - 22, y + 22, 44, 34, c, ' rx="6"') + rect(x - 14, y + 28, 28, 14, '#f6dfc4', ' opacity="0.85" rx="3"') + rect(x + 8, y + 22, 14, 34, cs, ' rx="4"')
+    return out
+
+def cabin_angle(k, theta=0.0):
+    return 2 * math.pi * k / 12 + 0.13 + theta
+
+def ferris_cabins(theta=0.0):
+    cx, cy, R = WHEEL
+    out = ''
+    for k in range(12):   # hanging cabins (always upright)
+        a = cabin_angle(k, theta)
+        out += cabin(cx + R*math.cos(a), cy + R*math.sin(a), *CABINS[k % 4])
+    return out
+
+def ferris_booth():
+    cx, cy, R = WHEEL
+    return rect(cx - 60, HZ - 90, 120, 90, BURG) + P(f'M{cx-74} {HZ-90} L{cx} {HZ-130} L{cx+74} {HZ-90} Z', CREAM) + rect(cx - 36, HZ - 70, 72, 36, '#f6dfc4') + glow(cx, HZ - 52, 60, 0.4, 'lampGlow')
+
+def ferris():
+    return ferris_legs() + ferris_turn() + ferris_cabins() + ferris_booth()
 
 def big_tree():
     cx, top, base = 760, 170, HZ + 10
@@ -283,9 +305,43 @@ DEFS = ('<radialGradient id="moonGlow"><stop offset="0" stop-color="#cfe0ff" sto
         '<radialGradient id="parkWarm" cx="0.55" cy="0.5" r="0.55"><stop offset="0" stop-color="#ffc9b8" stop-opacity="0.18"></stop><stop offset="1" stop-color="#ffc9b8" stop-opacity="0"></stop></radialGradient>'
         '<filter id="soft2" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="0.9"></feGaussianBlur></filter>')
 
+# Motion mode (Phase 06 rig): the Ferris wheel's turning part and the carousel become placeholders §A:wheel§ / §A:car§
+# that the rig fills with moving layers, and the baked snow is left out (it falls as an animated layer instead).
+AMB = False
+CAR_AT = (1250, 600)                      # PR-CAROUSEL deck centre in the park
+AMB_D = {'wheel': ('circle', WHEEL[0], WHEEL[1], WHEEL[2] + 70),       # area each moving part can cover
+         'car': ('rect', 820, 0, 860, 870)}
+
+def amb_static(name):
+    if name == 'wheel':
+        return f'<g filter="url(#gouacheFine)">{ferris_turn()}{ferris_cabins()}</g>'
+    import prop_carousel as pc
+    return f'<g filter="url(#gouacheFine)"><g transform="translate({CAR_AT[0]} {CAR_AT[1]})">{pc.assembled(0.0, 0)}</g></g>'
+
+def amb_behind(name):
+    """Everything drawn behind a moving set piece (no overlays): what the rig shows through it."""
+    gf = lambda m: f'<g filter="url(#gouacheFine)">{m}</g>'
+    out = rect(0, 0, W, HZ, '#1b2446') + rect(0, HZ, W, H - HZ, '#dfe4ee')
+    out += f'<g filter="url(#gouache)">{sky()}{ground()}</g>' + gf(ferris_legs())
+    if name == 'car':
+        out += gf(ferris_booth() + big_tree() + hut(1500, '热饮', '#b8232f', CREAM) + hut(1720, '糖果', '#e8a7b4', CREAM))
+    return out
+
 def scene(people=''):
     base = rect(0, 0, W, HZ, '#1b2446') + rect(0, HZ, W, H - HZ, '#dfe4ee')
     far = sky()
+    if AMB:
+        gf = lambda m: f'<g filter="url(#gouacheFine)">{m}</g>'
+        mids = (gf(ferris_legs()) + '§A:wheel§'
+                + gf(ferris_booth() + big_tree() + hut(1500, '热饮', '#b8232f', CREAM) + hut(1720, '糖果', '#e8a7b4', CREAM))
+                + '§A:car§')
+        return (base + f'<g filter="url(#gouache)">{far}{ground()}</g>' + mids
+                + lamp(560, HZ + 20, 260) + lamp(1722, HZ + 70, 300)
+                + string_lights()
+                + people
+                + f'<g filter="url(#gouacheFine)">{foreground()}</g>'
+                + lighting()
+                + f'<rect width="{W}" height="{H}" filter="url(#paper)" opacity="0.35" style="mix-blend-mode:multiply"></rect>')
     mid = ferris() + big_tree() + hut(1500, '热饮', '#b8232f', CREAM) + hut(1720, '糖果', '#e8a7b4', CREAM)
     return (base + f'<g filter="url(#gouache)">{far}{ground()}</g>'
             + f'<g filter="url(#gouacheFine)">{mid}{carousel()}</g>'

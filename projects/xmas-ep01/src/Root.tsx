@@ -3,7 +3,7 @@ import {Composition, Still} from 'remotion';
 import {Storyboard, SB_COUNT} from './compositions/Storyboard';
 import {Animatic, AnimaticFrames, AF_COUNT, ANIMATIC_FRAMES} from './compositions/Animatic';
 import {VIDEO} from './style/tokens';
-import {RigW, RigM, RIG_W_COUNT, RIG_M_COUNT} from './compositions/RigJobs';
+import {RigW, RigM, RigA, RIG_W_COUNT, RIG_M_COUNT, RIG_A_COUNT} from './compositions/RigJobs';
 import {StyleFrame} from './compositions/StyleFrame';
 import {CharacterLineup} from './compositions/CharacterLineup';
 import {LooksCast, LooksXY} from './compositions/Looks';
@@ -57,6 +57,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="Animatic" component={Animatic} width={VIDEO.width} height={VIDEO.height} fps={VIDEO.fps} durationInFrames={ANIMATIC_FRAMES} />
       <Composition id="RigW" component={RigW} width={1920} height={1080} fps={VIDEO.fps} durationInFrames={RIG_W_COUNT} />
       <Composition id="RigM" component={RigM} width={1920} height={1080} fps={VIDEO.fps} durationInFrames={RIG_M_COUNT} />
+      <Composition id="RigA" component={RigA} width={2600} height={2620} fps={VIDEO.fps} durationInFrames={RIG_A_COUNT} />
       <Composition id="Storyboard1080" component={Storyboard} width={1920} height={1080} fps={VIDEO.fps} durationInFrames={SB_COUNT} />
       <Composition id="Storyboard" component={Storyboard} width={VIDEO.width} height={VIDEO.height} fps={VIDEO.fps} durationInFrames={SB_COUNT} />
       <Composition id="PropsCarouselSpin" component={PropsCarouselSpin} width={VIDEO.width} height={VIDEO.height} fps={VIDEO.fps} durationInFrames={135} />
