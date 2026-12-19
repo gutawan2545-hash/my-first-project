@@ -1,5 +1,5 @@
 """สร้าง preview/phase04.html: Phase 04 Prop Design (ทีละแผ่น รออนุมัติทีละแผ่น)
-ต้องเรนเดอร์ก่อน: npm run still:props-gifts"""
+ต้องเรนเดอร์ก่อน: npm run still:props-gifts และ still:props-boxes"""
 import base64, io, pathlib
 from PIL import Image
 
@@ -11,11 +11,13 @@ def jpeg(path, w=2560):
 
 gifts = jpeg(ROOT / "out/phase04-01-gifts.png")
 gifts_scale = jpeg(ROOT / "out/phase04-01-gifts-scale.png")
+boxes = jpeg(ROOT / "out/phase04-02-boxes.png")
+boxes_scale = jpeg(ROOT / "out/phase04-02-boxes-scale.png")
 
 SHEETS = [
-    ("แผ่นที่ 1", "ของขวัญหลัก: PR-PHONE-NEW, PR-PHONE-BOX, PR-SOAP, PR-LIPSTICK, PR-BEAR, PR-DRILL, PR-SOCKS", "รออนุมัติ"),
-    ("แผ่นที่ 2", "กล่องและการจับฉลาก: PR-GIFT (กล่อง 1–5), PR-NESTBOX, PR-CATBOX, PR-LOTS, PR-BAGS", "ถัดไป"),
-    ("แผ่นที่ 3", "ของกินและของใช้: PR-DRINK, PR-CUP-S07 + เค้ก, PR-CAMERA, PR-MONEY", "–"),
+    ("แผ่นที่ 1", "ของขวัญหลัก: PR-PHONE-NEW, PR-PHONE-BOX, PR-SOAP, PR-LIPSTICK, PR-BEAR, PR-DRILL, PR-SOCKS", "อนุมัติแล้ว"),
+    ("แผ่นที่ 2", "กล่องและการจับฉลาก: PR-GIFT (กล่อง 1–5), PR-NESTBOX, PR-CATBOX, PR-LOTS, PR-BAGS", "รออนุมัติ"),
+    ("แผ่นที่ 3", "ของกินและของใช้: PR-DRINK, PR-CUP-S07 + เค้ก, PR-CAMERA, PR-MONEY", "ถัดไป"),
     ("แผ่นที่ 4", "ของชิ้นใหญ่และของตกแต่ง: PR-CAROUSEL (แยกชิ้นหมุนได้), PR-TREE, PR-DECOR", "–"),
 ]
 rows = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in SHEETS)
@@ -38,13 +40,36 @@ figcaption{{padding:8px 14px;font-size:13px;color:var(--mute);background:var(--c
 td{{padding:8px 12px;border-top:1px solid #2a3354;vertical-align:top}} td:first-child{{white-space:nowrap;color:var(--gold)}}
 code{{background:#26304f;padding:1px 6px;border-radius:5px;font-size:13px}}
 ul{{padding-left:20px}} li{{margin:4px 0}}
+.badge.ok{{background:#3f8a5a}} h3{{font-size:17px;margin:20px 0 8px;color:var(--pink)}} .note{{color:var(--gold);font-size:14px}}
+.mini{{margin:8px 0;font-size:14px}} .mini td:first-child{{white-space:normal}}
 .ask{{margin-top:36px;padding:16px 18px;border:1px solid var(--purple);border-radius:12px;background:#221b3a}}
 </style></head><body><main>
-<h1>EP.01 · Phase 04 แผ่นที่ 1: ของขวัญหลักของเรื่อง <span class="badge">รออนุมัติ</span></h1>
+<h1>EP.01 · Phase 04 แผ่นที่ 2: กล่องของขวัญ ฉลาก และถุง <span class="badge">รออนุมัติ</span></h1>
+<div class="sub">เรนเดอร์จริงจาก Remotion (<code>PropsBoxes</code>, <code>PropsBoxesScale</code>, 3840×2160) · สเกลเดียวกับแผ่นที่ 1 (K = 4.6 หน่วย/ซม.)</div>
+<figure><img src="data:image/jpeg;base64,{boxes}" alt="กล่องของขวัญ ฉลาก และถุง 9 ช่อง"><figcaption>ขยายให้เห็นรายละเอียด</figcaption></figure>
+<figure><img src="data:image/jpeg;base64,{boxes_scale}" alt="เทียบขนาดกล่องกับเสี่ยวเยว่และคุณพ่อ"><figcaption>เทียบขนาดกับเสี่ยวเยว่และคุณพ่อ · เดลต้านั่งอยู่ในกล่องกระดาษ</figcaption></figure>
+<h2>ในแผ่นนี้มีอะไร</h2>
+<ul>
+<li><b>กล่องของขวัญ 1–5 (PR-GIFT):</b> ห่อแต่ละใบให้บอกนิสัยคนห่อ มีป้ายเลขห้อยที่โบ · <span class="note">การจับคู่เลขกับคนเป็นข้อเสนอ แก้ได้</span>
+<table class="mini">
+<tr><td>กล่อง</td><td>คนห่อ → ข้างใน</td><td>คนเปิด</td><td>ลายห่อ</td></tr>
+<tr><td>1</td><td>พี่ชาย → กล่องมือถือใส่สบู่</td><td>เสี่ยวเยว่ S05</td><td>กระดาษฟ้าลายเกล็ดหิมะ ริบบิ้นเงิน เรียบร้อย</td></tr>
+<tr><td>2</td><td>น้องชาย → ลิปสติก</td><td>คุณแม่ S06A</td><td>เขียวลายจุดแดง เทปเยอะ โบเบี้ยว (เด็กห่อเอง)</td></tr>
+<tr><td>3</td><td>คุณพ่อ → กล่องซ้อน 6 ชั้น</td><td>น้องชาย S06B</td><td>กล่องกระดาษคราฟต์ใบใหญ่ ริบบิ้นแดง</td></tr>
+<tr><td>4</td><td>คุณแม่ → ตุ๊กตาหมี</td><td>พี่ชาย S06C</td><td>ชมพูลายจุดขาว โบแดงใหญ่</td></tr>
+<tr><td>5</td><td>เสี่ยวเยว่ → สว่าน</td><td>คุณพ่อ S06D</td><td>แดงลายดาวกับหัวใจ ริบบิ้นทอง</td></tr>
+</table></li>
+<li><b>กล่องซ้อน 6 ชั้น (PR-NESTBOX, S06B):</b> เล็กลงทีละขั้น สีสลับกัน ใบสุดท้ายเปิดฝาเห็นถุงเท้าโผล่ออกมา</li>
+<li><b>กล่องแมว (PR-CATBOX, S06B, S07):</b> กล่องกระดาษเปิดฝา มีรอยบุบ กระดาษทิชชู แยกเป็นชั้นหลังกับชั้นหน้า ให้เดลต้านั่งอยู่ข้างในได้</li>
+<li><b>ฉลากจับหมายเลข (PR-LOTS, S02):</b> โหลแก้วใส่กระดาษพับ กับกระดาษคลี่ออกที่เขียนเลข 1</li>
+<li><b>ถุงช็อปปิ้ง 4 ใบ (PR-BAGS, S03):</b> 五金 ร้านเครื่องมือ · 美妆 ร้านเครื่องสำอาง · 玩具 ร้านตุ๊กตา · 冬装 ร้านเสื้อผ้า สีตามร้าน</li>
+</ul>
+<div class="ask"><b>ขออนุมัติ:</b> Phase 04 แผ่นที่ 2 กล่องของขวัญ ฉลาก และถุง · ถ้าผ่านจะทำแผ่นที่ 3 ของกินและของใช้ (เครื่องดื่ม แก้วกับเค้ก มือถือบนขาตั้ง เงิน)</div>
+<h2>แผ่นที่ 1: ของขวัญหลักของเรื่อง <span class="badge ok">อนุมัติแล้ว</span></h2>
 <div class="sub">เรนเดอร์จริงจาก Remotion (<code>PropsGifts</code>, <code>PropsGiftsScale</code>, 3840×2160) · พร็อพทุกชิ้นอยู่ในไลบรารี <code>tools/props.py</code> ใช้ซ้ำในฉากได้</div>
 <figure><img src="data:image/jpeg;base64,{gifts}" alt="ของขวัญหลัก 8 ช่อง"><figcaption>ขยายให้เห็นรายละเอียด</figcaption></figure>
 <figure><img src="data:image/jpeg;base64,{gifts_scale}" alt="เทียบขนาดพร็อพกับเสี่ยวเยว่และพี่ชาย"><figcaption>เทียบขนาดกับเสี่ยวเยว่และพี่ชาย บนพื้นเดียวกัน</figcaption></figure>
-<h2>ในแผ่นนี้มีอะไร</h2>
+<h3>ในแผ่นนี้มีอะไร</h3>
 <ul>
 <li><b>มือถือเครื่องใหม่ (S01, S05):</b> กรอบสีม่วงลาเวนเดอร์ จอวอลเปเปอร์ม่วงชมพูโทนเดียวกับภาพจินตนาการ มีเวลา 12:25 · ตอนอยู่ในฝันมีแสงฟุ้งกับประกายสี่แฉกรอบ ๆ</li>
 <li><b>กล่องมือถือเก่า (S03E, S05):</b> กล่องสีครีมมีรูปมือถือ ดูเก่า: มุมถลอก มีเทปแปะ รอยพับ ไม่มีโลโก้ยี่ห้อ · แบบเปิดฝาเห็นสบู่วางอยู่ข้างใน ใช้ตอนเฉลยใน S05</li>
@@ -55,7 +80,6 @@ ul{{padding-left:20px}} li{{margin:4px 0}}
 <li><b>ถุงเท้าคริสต์มาส 1 คู่ (S03D, S06B, S07):</b> สีแดง ขอบขาว ส้นและปลายเท้าสีเขียว ลายต้นสนกับดาว มีป้ายห้อย</li>
 <li><b>สเกล:</b> ของทุกชิ้นขยายราว 1.35 เท่าของขนาดจริง เพราะตัวละครหัวโตตัวสั้น ถ้าย่อตามจริงมือถือจะเล็กจนมองไม่เห็นในมือ</li>
 </ul>
-<div class="ask"><b>ขออนุมัติ:</b> Phase 04 แผ่นที่ 1 ของขวัญหลัก · ถ้าผ่านจะทำแผ่นที่ 2 กล่องของขวัญ 1–5 กล่องซ้อน กล่องแมว ฉลากจับหมายเลข และถุงช็อปปิ้ง</div>
 <h2>แผนของ Phase 04</h2>
 <div class="wrap"><table>{rows}</table></div>
 </main></body></html>"""

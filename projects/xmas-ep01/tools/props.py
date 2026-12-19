@@ -219,3 +219,220 @@ SHEET1 = [
 
 DEFS = ('<linearGradient id="phoneScreen" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#5d4c8c"></stop><stop offset="0.6" stop-color="#a77fae"></stop><stop offset="1" stop-color="#e3a9b8"></stop></linearGradient>'
         '<radialGradient id="propHalo"><stop offset="0" stop-color="#fff4ea" stop-opacity="0.85"></stop><stop offset="0.6" stop-color="#f6c6d2" stop-opacity="0.35"></stop><stop offset="1" stop-color="#d8c8f0" stop-opacity="0"></stop></radialGradient>')
+
+
+# ================================================================== SHEET 2: boxes, lots, bags
+def _bow(x, y, s, c1, c2, crooked=0.0):
+    a = crooked
+    return (f'<g transform="translate({x:.2f} {y:.2f}) rotate({a}) scale({s})">'
+            + P('M0 0 C-5 -4.6 -6 1.4 -0.8 1.0 Z', c1) + P('M0 0 C5 -4.6 6 1.4 0.8 1.0 Z', c2)
+            + C(0, 0.2, 1.1, c2) + P('M-0.5 0.9 L-2.6 5.6 L-1.1 5.0 Z', c1) + P('M0.5 0.9 L2.8 5.4 L1.3 5.0 Z', c2) + '</g>')
+
+def number_tag(x, y, n, s=1.0):
+    return (f'<g transform="translate({x:.2f} {y:.2f}) scale({s})">'
+            + P('M0 0 L5.6 0 L5.6 6.4 L2.8 8.0 L0 6.4 Z', CREAM) + C(2.8, 1.4, 0.5, '#4a3f63')
+            + f'<text x="2.8" y="6.0" text-anchor="middle" font-family="EP Pinyin, Inter, sans-serif" font-size="4.2" font-weight="700" fill="{BURG}">{n}</text></g>')
+
+def wrapped(w, h, d, paper, top, side, motif, rib, rib_d, n=None, crooked=0.0, tape=False, bow_s=1.0):
+    """Wrapped gift box, origin bottom-centre. motif(x0,y0,w,h) draws the paper pattern on the front face."""
+    x0 = -w / 2 - d * 0.22
+    dx, dy = d * 0.45, -d * 0.32
+    out = box3d(x0, -h, w, h, d, paper, top, side)
+    out += motif(x0, -h, w, h)
+    rw = max(1.2, w * 0.09)
+    cx = x0 + w / 2
+    out += R(cx - rw / 2, -h, rw, h, rib) + R(x0, -h * 0.5 - rw / 2, w, rw, rib)                         # front ribbons
+    out += P(f'M{x0+w} {-h*0.5-rw/2} L{x0+w+dx} {-h*0.5-rw/2+dy} L{x0+w+dx} {-h*0.5+rw/2+dy} L{x0+w} {-h*0.5+rw/2} Z', rib_d)   # side ribbon
+    out += P(f'M{cx-rw/2} {-h} L{cx-rw/2+dx} {-h+dy} L{cx+rw/2+dx} {-h+dy} L{cx+rw/2} {-h} Z', rib_d)                       # top ribbon
+    out += P(f'M{x0+dx/2} {-h+dy/2-rw/4} L{x0+w+dx/2} {-h+dy/2-rw/4} L{x0+w+dx/2} {-h+dy/2+rw/4} L{x0+dx/2} {-h+dy/2+rw/4} Z', rib, ' opacity="0.9"')
+    if tape:
+        for tx, ty, ang in ((x0 + w * 0.2, -h * 0.15, -18), (x0 + w * 0.74, -h * 0.82, 24), (x0 + w * 0.82, -h * 0.3, -8), (x0 + w * 0.12, -h * 0.7, 12)):
+            tp = R(-1.8, -0.6, 3.6, 1.2, '#eef3f6', 0.1, ' opacity="0.65"')
+            out += f'<g transform="translate({tx:.2f} {ty:.2f}) rotate({ang})">{tp}</g>'
+    out += _bow(cx + dx / 2, -h + dy / 2, bow_s * max(0.9, w / 16), rib, rib_d, crooked)
+    if n is not None:
+        out += P(f'M{cx+rw/2} {-h+dy/2+1.2} C{cx+w*0.18} {-h+2} {cx+w*0.22} {-h+3} {cx+w*0.26} {-h+4.6}', 'none', ' stroke="#c9bca5" stroke-width="0.25"')
+        out += number_tag(cx + w * 0.26 - 2.8 * max(1, w / 22), -h + 4.4, n, max(1, w / 22))
+    return out
+
+def m_snow(x0, y0, w, h):
+    out = ''
+    for i in range(int(w / 3.2)):
+        for j in range(int(h / 3.6)):
+            x = x0 + 1.6 + i * 3.2 + (1.6 if j % 2 else 0); y = y0 + 1.8 + j * 3.6
+            if x < x0 + w - 1:
+                out += twinkle(x, y, 0.7, '#e6ecf8', 0.85) if (i + j) % 3 else C(x, y, 0.35, '#e6ecf8')
+    return out
+
+def m_dots(c, step=3.0, r=0.55, jitter=False):
+    def f(x0, y0, w, h):
+        out = ''
+        for i in range(int(w / step)):
+            for j in range(int(h / step)):
+                x = x0 + step / 2 + i * step + (step / 2 if j % 2 else 0); y = y0 + step / 2 + j * step
+                if jitter:
+                    x += ((i * 7 + j * 3) % 5 - 2) * 0.25; y += ((i * 3 + j * 5) % 5 - 2) * 0.25
+                if x < x0 + w - r:
+                    out += C(x, y, r, c)
+        return out
+    return f
+
+def m_kraft(x0, y0, w, h):
+    return ''.join(R(x0, y0 + j * 2.4, w, 0.18, '#9c7658', 0, ' opacity="0.4"') for j in range(int(h / 2.4)))
+
+def m_stars_hearts(x0, y0, w, h):
+    out = ''
+    for i in range(int(w / 4)):
+        for j in range(int(h / 4)):
+            x = x0 + 2 + i * 4 + (2 if j % 2 else 0); y = y0 + 2 + j * 4
+            if x > x0 + w - 1.5:
+                continue
+            if (i + j) % 2:
+                out += twinkle(x, y, 0.9, '#f4ece2', 0.95)
+            else:
+                out += P(f'M{x} {y+0.9} C{x-1.4} {y-0.1} {x-0.8} {y-1.2} {x} {y-0.4} C{x+0.8} {y-1.2} {x+1.4} {y-0.1} {x} {y+0.9} Z', '#f6c6d2')
+    return out
+
+TARTAN, TARTAN_D = '#b8232f', '#2d6a52'
+
+def gift(n):
+    """Numbered exchange gifts. Proposed mapping (who wrapped → who opens):
+    1 Gege's (phone box + soap) → Xiaoyue S05 · 2 Didi's lipstick → Mama S06A · 3 Baba's nested boxes → Didi S06B
+    4 Mama's bear → Gege S06C · 5 Xiaoyue's drill → Baba S06D"""
+    if n == 1:   # Gege: blue snowflake paper, silver ribbon, neat-ish
+        return wrapped(15, 23, 8, '#3b5bab', '#5574c0', '#2c4688', m_snow, '#d6dae4', '#aab1c2', 1), 26, 32
+    if n == 2:   # Didi: green paper, red dots, too much tape, crooked bow
+        return wrapped(15, 17, 7, GREEN, '#3a7a62', GREEN_D, m_dots('#b8232f', 3.2, 0.6, True), '#e8c35a', '#c99a4a', 2, crooked=-24, tape=True), 24, 26
+    if n == 3:   # Baba: huge kraft box, tartan-ish ribbon (red with green edge)
+        return wrapped(44, 40, 30, '#b38b6a', '#c49c7a', '#977157', m_kraft, TARTAN, '#951b26', 3, bow_s=1.1), 64, 56
+    if n == 4:   # Mama: pink polka paper, big satin bow
+        return wrapped(32, 34, 22, PINK, PINK_L, PINK_D, m_dots('#ffffff', 3.4, 0.75), RED, RED_D, 4, bow_s=1.35), 50, 50
+    if n == 5:   # Xiaoyue: red paper, cream stars + pink hearts, gold ribbon
+        return wrapped(30, 20, 14, RED, '#c9333f', RED_D, m_stars_hearts, GOLD, '#a87f3a', 5), 44, 34
+    raise ValueError(n)
+
+def gifts_row():
+    out, x = '', -110
+    for n in (1, 2, 3, 4, 5):
+        g, w, h = gift(n)
+        out += f'<g transform="translate({x + w/2:.1f} 0)">{g}</g>'
+        x += w + 3
+    return out, 220, 56
+
+# ------------------------------------------------------------------ PR-NESTBOX
+NEST = [(38, 34, '#e9dcc6', '#f3e9d8', '#cdbda4', RED), (31, 28, '#2d6a52', '#3a7a62', '#245744', CREAM),
+        (25, 22, '#b9a6d6', '#cbbbe4', '#9c88bf', RED), (19, 17, '#e8a7b4', PINK_L, PINK_D, GREEN),
+        (14, 12, '#f4ece2', '#fbf6ee', '#d9cdb8', BURG), (9, 7, RED, '#c9333f', RED_D, CREAM)]
+
+def lidded(w, h, base, top, side, band, open_lid=False):
+    d = w * 0.7
+    x0 = -w / 2 - d * 0.22
+    out = box3d(x0, -h, w, h, d, base, top, side)
+    lh = max(1.4, h * 0.18)
+    if open_lid:   # lid tipped back, open dark top
+        dx, dy = d * 0.45, -d * 0.32
+        out += P(f'M{x0} {-h} L{x0+dx} {-h+dy} L{x0+w+dx} {-h+dy} L{x0+w} {-h} Z', '#4a3a40')
+        out += f'<g transform="translate({x0 + w*0.55:.2f} {-h + dy - lh*0.6:.2f}) rotate(-14)">{R(-w/2-0.6, -lh, w+1.2, lh, base)}{R(-w/2-0.6, -lh, w+1.2, lh*0.35, band)}</g>'
+    else:
+        out += R(x0 - 0.5, -h - 0.3, w + 1.0, lh, base) + R(x0 - 0.5, -h - 0.3, w + 1.0, lh * 0.35, band)
+        out += P(f'M{x0+w+0.5} {-h-0.3} L{x0+w+0.5+d*0.45} {-h-0.3-d*0.32} L{x0+w+0.5+d*0.45} {-h-0.3+lh-d*0.32} L{x0+w+0.5} {-h-0.3+lh} Z', side)
+    return out
+
+def nest_row(open_last=True):
+    out, x = '', -66
+    for i, (w, h, b, t, s, band) in enumerate(NEST):
+        last = i == len(NEST) - 1
+        out += f'<g transform="translate({x + w/2:.1f} 0)">{lidded(w, h, b, t, s, band, open_lid=last and open_last)}</g>'
+        if last and open_last:   # socks peeking out of the smallest box
+            out += f'<g transform="translate({x + w/2 + 0.6:.1f} {-h + 0.6}) scale(0.32) rotate(-8)">{sock(RED, RED_D)}</g>'
+        x += w + 6
+    return out, 160, 40
+
+# ------------------------------------------------------------------ PR-CATBOX
+def catbox(parts=False):
+    """Open cardboard box Delta sleeps in (S06B, S07): flaps out, a soft dent, a scrap of tissue."""
+    w, h, d = 30, 11, 22
+    x0 = -w / 2 - d * 0.22
+    dx, dy = d * 0.45, -d * 0.32
+    K1, K2, K3, IN = '#c49c7a', '#b38b6a', '#977157', '#6e5042'
+    out = P(f'M{x0+dx} {-h+dy} L{x0+dx+2} {-h+dy-8} L{x0+w+dx-2} {-h+dy-8} L{x0+w+dx} {-h+dy} Z', K3)             # back flap
+    out += P(f'M{x0} {-h} L{x0+dx} {-h+dy} L{x0+w+dx} {-h+dy} L{x0+w} {-h} Z', IN)                                    # opening
+    out += P(f'M{x0+0.6} {-h} L{x0+dx+0.4} {-h+dy+0.4} L{x0+w+dx-0.6} {-h+dy+0.4} L{x0+w-0.4} {-h} Z', '#8a6852', ' opacity="0.6"')
+    out += P(f'M{x0+w*0.25} {-h+dy*0.5} C{x0+w*0.45} {-h+dy*0.5-1.6} {x0+w*0.7} {-h+dy*0.5+0.6} {x0+w*0.85} {-h+dy*0.6} L{x0+w*0.8} {-h+dy*0.3} C{x0+w*0.6} {-h+dy*0.2} {x0+w*0.4} {-h+dy*0.1} {x0+w*0.25} {-h+dy*0.5} Z', '#f6dfe4', ' opacity="0.9"')   # tissue
+    back = out
+    out = P(f'M{x0+w} {-h} L{x0+w+dx} {-h+dy} L{x0+w+dx} {dy} L{x0+w} 0 Z', K3) + R(x0, -h, w, h, K1)
+    out += P(f'M{x0} {-h} L{x0-5} {-h-6} L{x0+w*0.1} {-h-5} L{x0+3} {-h} Z', K2)                                     # left flap
+    out += P(f'M{x0+w} {-h} L{x0+w+dx+5} {-h+dy+6} L{x0+w+dx+3} {-h+dy} L{x0+w+dx} {-h+dy} Z', K2)                      # right flap
+    out += P(f'M{x0} {-h} L{x0+w*0.15} {-h+6} L{x0+w*0.85} {-h+6} L{x0+w} {-h} L{x0+w-2} {-h+4} L{x0+2} {-h+4} Z', K2, ' opacity="0.0"')
+    out += R(x0 + w * 0.42, -h, w * 0.16, h, '#d8c2a0', 0, ' opacity="0.7"')                                         # tape strip
+    out += P(f'M{x0+3} {-5} L{x0+9} {-5} L{x0+6} {-9} Z', '#8a6852', ' opacity="0.55"')                                # "this way up" arrow
+    out += P(f'M{x0+w*0.62} {-h*0.62} C{x0+w*0.7} {-h*0.56} {x0+w*0.78} {-h*0.6} {x0+w*0.84} {-h*0.54}', 'none', ' stroke="#977157" stroke-width="0.3"')   # dent crease
+    if parts:
+        return back, out
+    return back + out, 48, 30
+
+# ------------------------------------------------------------------ PR-LOTS
+def slip(n=None, folded=True):
+    if folded:
+        return P('M-2.6 -1.6 L2.6 -1.6 L2.2 1.6 L-2.2 1.6 Z', CREAM) + P('M-2.6 -1.6 L2.6 -1.6 L0 0.2 Z', CREAM_D)
+    return (R(-3.6, -4.4, 7.2, 8.8, '#fbf6ee', 0.4) + P('M-3.6 0 L3.6 0', 'none', ' stroke="#e3d8c6" stroke-width="0.25"')
+            + f'<text x="0" y="2.6" text-anchor="middle" font-family="EP Pinyin, Inter, sans-serif" font-size="6.4" font-weight="700" fill="{BURG}">{n}</text>')
+
+def lots():
+    """Glass jar with five folded number slips + slip no.1 unfolded (S04 我抽到了一号！)."""
+    out = ''
+    out += E(-8, -0.2, 9.2, 1.4, '#b9c6dc', ' opacity="0.35"')
+    out += R(-17, -20, 18, 20, '#cfe0f0', 4.0, ' opacity="0.28"') + R(-17, -20, 18, 20, 'none', 4.0)
+    for x, y, a in ((-12, -3.2, 18), (-6, -2.8, -12), (-9, -6.6, 40), (-4, -6.4, -30), (-12.6, -8.6, 5)):
+        out += f'<g transform="translate({x} {y}) rotate({a})">{slip()}</g>'
+    out += R(-16.0, -19.0, 3.0, 16.0, '#ffffff', 1.5, ' opacity="0.35"') + R(-17, -20, 18, 20, '#dde8f4', 4.0, ' opacity="0.12"')
+    out += R(-17.8, -23.0, 19.6, 3.6, '#d9cdb8', 1.2) + R(-17.8, -23.0, 19.6, 1.2, CREAM, 0.6)                    # lid
+    out += R(-17.2, -17.4, 18.4, 2.0, RED) + _bow(-8, -16.4, 0.7, RED, RED_D)
+    out += f'<g transform="translate(9 -5.2) rotate(-8)">{slip(1, folded=False)}</g>'
+    return out, 32, 26
+
+# ------------------------------------------------------------------ PR-BAGS
+def bag(w, h, c, cs, ct, icon, label, ink):
+    d = w * 0.38
+    x0 = -w / 2 - d * 0.22
+    dx, dy = d * 0.45, -d * 0.32
+    out = P(f'M{x0+w*0.25} {-h} C{x0+w*0.25} {-h-7} {x0+w*0.75} {-h-7} {x0+w*0.75} {-h}', 'none', f' stroke="{cs}" stroke-width="0.9"')
+    out += box3d(x0, -h, w, h, d, c, ct, cs)
+    out += P(f'M{x0} {-h} L{x0+dx} {-h+dy} L{x0+w+dx} {-h+dy} L{x0+w} {-h} Z', '#3a2f3a', ' opacity="0.55"')
+    out += P(f'M{x0+w*0.3} {-h+0.2} C{x0+w*0.34} {-h-4} {x0+w*0.6} {-h-4.6} {x0+w*0.7} {-h+0.2} Z', '#f6e3e8', ' opacity="0.9"')   # tissue
+    out += P(f'M{x0+w*0.25} {-h+0.2} C{x0+w*0.25} {-h-6} {x0+w*0.75} {-h-6} {x0+w*0.75} {-h+0.2}', 'none', f' stroke="{ct}" stroke-width="0.9"')
+    out += icon(x0 + w / 2, -h * 0.58)
+    out += f'<text x="{x0 + w/2:.2f}" y="{-h*0.2:.2f}" text-anchor="middle" font-family="EP Hanzi, Noto Sans SC, sans-serif" font-size="{w*0.13:.2f}" font-weight="700" fill="{ink}">{label}</text>'
+    return out
+
+def ic_wrench(x, y):
+    return f'<g transform="translate({x} {y}) rotate(-35)">' + R(-0.8, -4, 1.6, 8, CREAM, 0.6) + C(0, -4.4, 2.0, CREAM) + R(-0.7, -6.6, 1.4, 2.4, GREEN) + '</g>'
+def ic_lips(x, y):
+    return P(f'M{x-4} {y} C{x-2.6} {y-2.4} {x-0.8} {y-2.2} {x} {y-1.2} C{x+0.8} {y-2.2} {x+2.6} {y-2.4} {x+4} {y} C{x+2} {y+2.6} {x-2} {y+2.6} {x-4} {y} Z', RED)
+def ic_bunny(x, y):
+    return (E(x - 1.2, y - 4.2, 0.9, 2.6, '#f4ece2') + E(x + 1.2, y - 4.2, 0.9, 2.6, '#f4ece2') + C(x, y - 0.6, 2.4, '#f4ece2')
+            + C(x - 0.8, y - 0.9, 0.3, '#5a2b3e') + C(x + 0.8, y - 0.9, 0.3, '#5a2b3e'))
+def ic_sweater(x, y):
+    return P(f'M{x-2.6} {y-3} L{x+2.6} {y-3} L{x+4.6} {y-1} L{x+3.4} {y+0.6} L{x+2.6} {y} L{x+2.6} {y+3.4} L{x-2.6} {y+3.4} L{x-2.6} {y} L{x-3.4} {y+0.6} L{x-4.6} {y-1} Z', CREAM) + R(x - 2.6, y + 0.6, 5.2, 1.0, RED)
+
+def bags():
+    items = [(bag(18, 22, GREEN, GREEN_D, '#3a7a62', ic_wrench, '五金', CREAM), 'tool'),
+             (bag(16, 20, PINK, PINK_D, PINK_L, ic_lips, '美妆', BURG), 'cos'),
+             (bag(18, 21, '#b9a6d6', '#9c88bf', '#cbbbe4', ic_bunny, '玩具', '#4a3f63'), 'toy'),
+             (bag(20, 23, BURG, BURG_D, '#a23a4a', ic_sweater, '冬装', CREAM), 'clo')]
+    out, x = '', -48
+    for g, _ in items:
+        out += f'<g transform="translate({x} 0)">{g}</g>'
+        x += 30
+    return out, 120, 32
+
+SHEET2 = [
+    ('PR-GIFT', 'กล่อง 1 · พี่ชายห่อ (มือถือ→สบู่)', 'S04 · S05', lambda: gift(1)),
+    ('PR-GIFT', 'กล่อง 2 · น้องชายห่อ (ลิปสติก)', 'S04 · S06A', lambda: gift(2)),
+    ('PR-GIFT', 'กล่อง 3 · คุณพ่อห่อ (กล่องซ้อน)', 'S04 · S06B', lambda: gift(3)),
+    ('PR-GIFT', 'กล่อง 4 · คุณแม่ห่อ (หมีชมพู)', 'S04 · S06C', lambda: gift(4)),
+    ('PR-GIFT', 'กล่อง 5 · เสี่ยวเยว่ห่อ (สว่าน)', 'S04 · S06D', lambda: gift(5)),
+    ('PR-NESTBOX', 'กล่องซ้อน 6 ใบ จนถึงถุงเท้า', 'S03D · S06B', nest_row),
+    ('PR-CATBOX', 'กล่องกระดาษที่เดลต้านอน', 'S06B · S07', catbox),
+    ('PR-LOTS', 'โหลจับฉลาก + ฉลากหมายเลข 1', 'S04', lots),
+]

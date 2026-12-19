@@ -2,6 +2,7 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {useEpisodeFonts} from '../components/Fonts';
 import {PROPS_GIFTS, PROPS_GIFTS_SCALE} from '../generated/props_gifts';
+import {PROPS_BOXES, PROPS_BOXES_SCALE} from '../generated/props_boxes';
 
 // Phase 04: prop sheets (cut-out, flat tones, gouache texture).
 const Sheet: React.FC<{html: string}> = ({html}) => {
@@ -14,3 +15,5 @@ const Sheet: React.FC<{html: string}> = ({html}) => {
 };
 export const PropsGifts: React.FC = () => <Sheet html={PROPS_GIFTS} />;
 export const PropsGiftsScale: React.FC = () => <Sheet html={PROPS_GIFTS_SCALE} />;
+export const PropsBoxes: React.FC = () => <Sheet html={PROPS_BOXES} />;
+export const PropsBoxesScale: React.FC = () => <Sheet html={PROPS_BOXES_SCALE} />;
