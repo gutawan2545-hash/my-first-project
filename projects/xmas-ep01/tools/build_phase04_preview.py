@@ -23,7 +23,7 @@ SHEETS = [
     ("แผ่นที่ 1", "ของขวัญหลัก: PR-PHONE-NEW, PR-PHONE-BOX, PR-SOAP, PR-LIPSTICK, PR-BEAR, PR-DRILL, PR-SOCKS", "อนุมัติแล้ว"),
     ("แผ่นที่ 2", "กล่องและการจับฉลาก: PR-GIFT (กล่อง 1–5), PR-NESTBOX, PR-CATBOX, PR-LOTS, PR-BAGS", "อนุมัติแล้ว"),
     ("แผ่นที่ 3", "ของกินและของใช้: PR-DRINK, PR-CUP-S07 + เค้ก, PR-CAMERA, PR-MONEY", "อนุมัติแล้ว"),
-    ("แผ่นที่ 4", "ของชิ้นใหญ่และของตกแต่ง: PR-CAROUSEL (แยกชิ้นหมุนได้), PR-TREE, PR-DECOR", "รออนุมัติ"),
+    ("แผ่นที่ 4", "ของชิ้นใหญ่และของตกแต่ง: PR-CAROUSEL (แยกชิ้นหมุนได้), PR-TREE, PR-DECOR", "อนุมัติแล้ว"),
 ]
 rows = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in SHEETS)
 
@@ -49,7 +49,9 @@ ul{{padding-left:20px}} li{{margin:4px 0}}
 .mini{{margin:8px 0;font-size:14px}} .mini td:first-child{{white-space:normal}}
 .ask{{margin-top:36px;padding:16px 18px;border:1px solid var(--purple);border-radius:12px;background:#221b3a}}
 </style></head><body><main>
-<h1>EP.01 · Phase 04 แผ่นที่ 4: ม้าหมุน ต้นคริสต์มาส และของตกแต่ง <span class="badge">รออนุมัติ</span></h1>
+<h1>EP.01 · Phase 04 Prop Design <span class="badge ok">อนุมัติครบ 4 แผ่น</span></h1>
+<div class="ask" style="border-color:#3f8a5a;background:#183526;margin:12px 0 24px"><b>Phase 04 อนุมัติครบทั้ง 4 แผ่นแล้ว</b> · ต่อไป Phase 05 Storyboard</div>
+<h2>แผ่นที่ 4: ม้าหมุน ต้นคริสต์มาส และของตกแต่ง <span class="badge ok">อนุมัติแล้ว</span></h2>
 <div class="sub">เรนเดอร์จริงจาก Remotion (<code>PropsCarousel</code>, <code>PropsCarouselLayers</code>, <code>PropsDecor</code> ที่ 3840×2160 และ <code>PropsCarouselSpin</code>) · แผ่นสุดท้ายของ Phase 04</div>
 <figure><video src="carousel-spin.mp4" autoplay loop muted playsinline style="display:block;width:100%;height:auto"></video><figcaption>ทดสอบหมุนจริง 4.5 วินาที เล่นวนซ้ำ (วิดีโอย่อขนาดเพื่อให้โหลดเร็ว) · หมุนครบ 120° ภาพกลับมาตรงเดิมพอดี ต่อกันได้ไม่สะดุด</figcaption></figure>
 <figure><img src="data:image/jpeg;base64,{car}" alt="ม้าหมุนประกอบครบและ 4 จังหวะการหมุน"><figcaption>ประกอบครบ และ 4 จังหวะของการหมุน</figcaption></figure>
@@ -67,7 +69,7 @@ ul{{padding-left:20px}} li{{margin:4px 0}}
 <li><b>ต้นคริสต์มาส (PR-TREE, S02, S04–S07):</b> ใช้ต้นเดียวกับในห้องนั่งเล่นที่ผ่านแล้ว ไม่ได้วาดใหม่ · ภาพนี้คือสภาพ S04 ที่มีกล่อง 1–5 วางอยู่ใต้ต้น หลังแกะของขวัญแล้วจะเอากล่องออกทีละใบตามฉาก</li>
 <li><b>ของตกแต่ง (PR-DECOR):</b> พวงมาลัยสน ลูกบอล 4 สี (แดง ทอง ชมพู ม่วง) ดาวยอดต้น โบแดงกับโบชมพู ริบบิ้นม่วงกับสายลูกปัดทอง ใบฮอลลี่ สายไฟประดับ ถุงเท้าแขวน 5 ใบกับถุงเท้าเล็กของเดลต้า และพวงหรีด · แบบและสีตรงกับของในห้องนั่งเล่นที่ผ่านแล้ว มีชมพูกับม่วงทุกชิ้นตามกฎของงาน</li>
 </ul>
-<div class="ask"><b>ขออนุมัติ:</b> Phase 04 แผ่นที่ 4 ม้าหมุน ต้นคริสต์มาส และของตกแต่ง · ถ้าผ่าน Phase 04 จะครบทุกแผ่น และจะเริ่ม Phase 05 Storyboard</div>
+
 <h2>แผ่นที่ 3: ของกินและของใช้ <span class="badge ok">อนุมัติแล้ว</span></h2>
 <div class="sub">เรนเดอร์จริงจาก Remotion (<code>PropsFood</code>, <code>PropsFoodScale</code>, 3840×2160) · สเกลเดียวกับแผ่นที่ 1–2</div>
 <figure><img src="data:image/jpeg;base64,{food}" alt="ของกินและของใช้ 8 ช่อง"><figcaption>ขยายให้เห็นรายละเอียด</figcaption></figure>

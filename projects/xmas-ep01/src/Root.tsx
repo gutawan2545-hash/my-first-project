@@ -1,5 +1,6 @@
 import React from 'react';
 import {Composition, Still} from 'remotion';
+import {Storyboard, SB_COUNT} from './compositions/Storyboard';
 import {VIDEO} from './style/tokens';
 import {StyleFrame} from './compositions/StyleFrame';
 import {CharacterLineup} from './compositions/CharacterLineup';
@@ -50,6 +51,7 @@ export const RemotionRoot: React.FC = () => (
       <Still id="PropsCarousel" component={PropsCarousel} width={VIDEO.width} height={VIDEO.height} />
       <Still id="PropsCarouselLayers" component={PropsCarouselLayers} width={VIDEO.width} height={VIDEO.height} />
       <Still id="PropsDecor" component={PropsDecor} width={VIDEO.width} height={VIDEO.height} />
+      <Composition id="Storyboard" component={Storyboard} width={VIDEO.width} height={VIDEO.height} fps={VIDEO.fps} durationInFrames={SB_COUNT} />
       <Composition id="PropsCarouselSpin" component={PropsCarouselSpin} width={VIDEO.width} height={VIDEO.height} fps={VIDEO.fps} durationInFrames={135} />
     <Composition id="StyleFrameMotionTest" component={StyleFrame} width={VIDEO.width} height={VIDEO.height}
       fps={VIDEO.fps} durationInFrames={30} defaultProps={{lineId: 'S01-L03'}} />
