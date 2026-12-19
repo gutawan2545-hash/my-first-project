@@ -11,6 +11,11 @@ import props as pr  # noqa: E402
 import env_living as lv  # noqa: E402
 import env_park as park  # noqa: E402
 import env_dream as dr  # noqa: E402
+import env_bedroom as bd  # noqa: E402
+import env_toolshop as tsh  # noqa: E402
+import env_cosmetics as csm  # noqa: E402
+import env_dollshop as dsh  # noqa: E402
+import env_clothes as cls  # noqa: E402
 from costume_sheet import xy_out  # noqa: E402
 from expression_sheet import xy_expr  # noqa: E402
 from look_sheet import xy_look, uniq  # noqa: E402
@@ -24,13 +29,16 @@ def defs():
     d = re.search(r'<defs>(.*?)</defs>', src, re.S).group(1)
     xy = (root/'assets/characters/xiaoyue/xiaoyue-front.svg').read_text()
     xyd = re.search(r'<defs>(.*?)</defs>', xy.split('<svg', 1)[1], re.S).group(1)
-    allm = d + xyd + pr.DEFS + park.DEFS + dr.DEFS + lv.EXTRA_DEFS
+    allm = d + xyd + pr.DEFS + park.DEFS + dr.DEFS + lv.EXTRA_DEFS + bd.DEFS + tsh.DEFS + csm.DEFS
     seen, out = set(), ''
     for m in re.finditer(r'<(linearGradient|radialGradient|clipPath|filter|pattern|mask)\b[^>]*\bid="([^"]+)".*?</\1>', allm, re.S):
         if m.group(2) not in seen:
             seen.add(m.group(2)); out += m.group(0)
     rest = re.sub(r'<(linearGradient|radialGradient|clipPath|filter|pattern|mask)\b[^>]*\bid="([^"]+)".*?</\1>', '', allm, flags=re.S)
-    return f'<defs>{out}{rest}</defs>'
+    dof = ('<filter id="dof" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="4.5"></feGaussianBlur></filter>'
+           '<clipPath id="frameClip"><rect x="0" y="0" width="1920" height="1080"></rect></clipPath>'
+           '<filter id="dof2" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.2"></feGaussianBlur></filter>')
+    return f'<defs>{out}{rest}{dof}</defs>'
 
 def fig(cid, expr='base', look=0.0, gaze=0.0, out=True):
     """A character figure (markup, ground y) with expression, look (head turn) and gaze. cid: xy dd gg mm bb cl."""
@@ -51,18 +59,27 @@ def fig(cid, expr='base', look=0.0, gaze=0.0, out=True):
     return uniq(g, f's{_n[0]}'), gr
 
 # hand positions in figure units (x in the 400-wide figure box, y from the figure's own top)
-HANDS = {'xy': ((122, 386), (278, 386)), 'dd': ((130, 386), (270, 386))}
+HANDS = {'xy': ((122, 386), (278, 386)), 'dd': ((130, 386), (270, 386)), 'mm': ((127, 394), (273, 394)),
+         'bb': ((123, 409), (277, 409)), 'gg': ((120, 408), (280, 408)), 'cl': ((126, 406), (274, 406))}
+FACE = {'xy': 210, 'mm': 210, 'bb': 210, 'gg': 210, 'cl': 210, 'dd': 232}     # face-centre y in figure units
+GROUND = {'dd': 508}
 
-def put(cid, x, feet, sc, expr='base', look=0.0, gaze=0.0, out=True, hold=None, shade='#5e6a90'):
-    """Place a figure; hold = list of (hand 0/1, prop markup in cm, dx, dy) drawn over the hand."""
+def put(cid, x, feet, sc, expr='base', look=0.0, gaze=0.0, out=True, hold=None, shade='#5e6a90', chest=None, split=False):
+    """Place a figure; hold = list of (hand 0/1, prop markup in cm, dx, dy) drawn over the hand;
+    chest = (prop markup, dy, k) held in both hands on the figure's centre line. split=True returns (figure, props)."""
     g, gr = fig(cid, expr, look, gaze, out)
     m = park.place(g, gr, x, feet, sc, shade)
+    p = ''
     for hnd, pm, dx, dy in (hold or []):
         hx, hy = HANDS[cid][hnd]
         X = x - 200 * sc + hx * sc + dx * sc
         Y = feet - gr * sc + hy * sc + dy * sc
-        m += f'<g filter="url(#gouacheFine)" transform="translate({X:.1f} {Y:.1f}) scale({pr.K * sc:.3f})">{pm}</g>'
-    return m
+        p += f'<g filter="url(#gouacheFine)" transform="translate({X:.1f} {Y:.1f}) scale({pr.K * sc:.3f})">{pm}</g>'
+    if chest:
+        pm, dy, k = chest
+        Y = feet - gr * sc + HANDS[cid][0][1] * sc + dy * sc
+        p += f'<g filter="url(#gouacheFine)" transform="translate({x:.1f} {Y:.1f}) scale({pr.K * sc * k:.3f})">{pm}</g>'
+    return (m, p) if split else m + p
 
 def cup(kind):
     return pr.takeaway_cup(*( (pr.PINK, pr.PINK_D) if kind == 'xy' else (pr.GREEN, pr.GREEN_D, '#cfe3d6') ))[0]
@@ -120,3 +137,155 @@ def frame(world, cam, notes='', dialogue=False):
     k = 1920 / w     # camera = a plain transform (a nested <svg> viewport breaks the tiled grain filters)
     view = f'<g transform="scale({k:.5f}) translate({-x} {-y})">{world}</g>'
     return view + (subzone() if dialogue else '') + notes
+
+
+def face(cid, feet, sc):
+    return feet - GROUND.get(cid, 566) * sc + FACE[cid] * sc
+
+def cam(cx, fy, w, at=0.4):
+    """Crop of width w centred on x=cx with the face line fy at `at` of the frame height."""
+    return (round(cx - w / 2), round(fy - at * w * 9 / 16), w)
+
+def item(pm, x, y, s, filt=True):
+    """A prop (cm units, origin bottom centre) in world space at character scale s."""
+    f = ' filter="url(#gouacheFine)"' if filt else ''
+    return f'<g{f} transform="translate({x:.1f} {y:.1f}) scale({pr.K * s:.3f})">{pm}</g>'
+
+def shadow(x, y, rx, op=0.4):
+    return f'<ellipse cx="{x+8:.0f}" cy="{y+4:.0f}" rx="{rx:.0f}" ry="{max(6, rx*0.12):.0f}" fill="#1d1424" opacity="{op}" filter="url(#soft)"></ellipse>'
+
+def cat(x, feet, s=1.0, expr='base', look=0.0, gaze=0.0, box=False):
+    """Delta (the approved sitting front view). box=True: sitting in the cardboard cat box."""
+    ch.VIEW.update(expr=expr, look=look, gaze=gaze)
+    d = ch.delta()
+    ch.VIEW.update(expr='base', look=0.0, gaze=0.0)
+    if not box:
+        return shadow(x, feet, 34 * s) + f'<g transform="translate({x} {feet}) scale({s})">{d}</g>'
+    back, front = pr.catbox(parts=True)
+    k = pr.K * s * 0.8
+    return (shadow(x, feet, 48 * k * 0.7) + f'<g filter="url(#gouacheFine)" transform="translate({x} {feet}) scale({k:.3f})">{back}</g>'
+            + f'<g transform="translate({x - 11*s:.1f} {feet - 6*k:.1f}) scale({s})">{d}</g>'
+            + f'<g filter="url(#gouacheFine)" transform="translate({x} {feet}) scale({k:.3f})">{front}</g>')
+
+def zzz(x, y, s=1.0):
+    return ''.join(f'<text x="{x + i*24*s:.0f}" y="{y - i*28*s:.0f}" font-family="EP Pinyin, sans-serif" font-size="{(26 + i*9)*s:.0f}" fill="#f4ece2" opacity="0.85">z</text>' for i in range(3))
+
+# ---------------------------------------------------------------- locations
+def living(people='', under=False, front=''):
+    """ENV-02 living room. under=True: the five numbered gifts under the tree (S04 state)."""
+    g = ''
+    if under:
+        for n, dx, dy in ((3, -125, -40), (4, 150, -34), (1, -60, 0), (2, 35, 6), (5, 150, 12)):
+            m, w, h = pr.gift(n)
+            g += shadow(1560 + dx, 782 + dy, w * pr.K * 0.35) + item(m, 1560 + dx, 782 + dy, 1.0)
+    return lv.scene() + g + people + front
+
+def bedroom(people=''):
+    return bd.scene() + people
+
+def low_table(x0=260, x1=1660, top=800):
+    """Low wooden coffee table with a pink runner (S07 cake time); hides the seated cast below the waist."""
+    n = (x1 - x0 - 500) // 20
+    fringe = f'M{x0+250} {top+154} ' + ''.join(f'L{x0+250+i*20+10} {top+168} L{x0+250+(i+1)*20} {top+154} ' for i in range(n)) + 'Z'
+    out = (f'<path d="M{x0} {top} L{x1} {top} L{x1+30} {top+34} L{x0-30} {top+34} Z" fill="#7d553d"></path>'
+           f'<rect x="{x0-30}" y="{top+34}" width="{x1-x0+60}" height="{1080-top}" fill="#5a3c2c"></rect>'
+           f'<rect x="{x0-30}" y="{top+34}" width="{x1-x0+60}" height="14" fill="#6e4a36"></rect>'
+           f'<path d="M{x0+260} {top} L{x1-260} {top} L{x1-250} {top+34} L{x0+250} {top+34} Z" fill="#e8a7b4"></path>'
+           f'<rect x="{x0+250}" y="{top+34}" width="{x1-x0-500}" height="120" fill="#e8a7b4"></rect>'
+           f'<path d="{fringe}" fill="#e8a7b4"></path>'
+           f'<rect x="{x0+250}" y="{top+136}" width="{x1-x0-500}" height="7" fill="#b8232f"></rect>'
+           f'<rect x="{x0+250}" y="{top+34}" width="{x1-x0-500}" height="10" fill="#c98b9c"></rect>')
+    return f'<g filter="url(#gouacheFine)">{out}</g>'
+
+# ---------------------------------------------------------------- motion graphics (frame space 1920x1080; every one animates in)
+CREAM, INK, PINKT, PURP, BURG = '#fbf2ea', '#2a1f3a', '#c9537a', '#6f5aa8', '#8e2a3a'
+
+def card(x, y, w, h, inner='', fill=CREAM, rx=28, op=1.0):
+    return (f'<g opacity="{op}"><rect x="{x+8}" y="{y+12}" width="{w}" height="{h}" rx="{rx}" fill="#120c1c" opacity="0.35" filter="url(#soft)"></rect>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}"></rect>{inner}</g>')
+
+def T(x, y, size, text, fill=INK, fam='EP Thai', anchor='middle'):
+    return f'<text x="{x:.0f}" y="{y:.0f}" text-anchor="{anchor}" font-family="{fam}, sans-serif" font-size="{size}" fill="{fill}">{text}</text>'
+
+def icon(pm, x, y, s):
+    """A prop (cm, origin bottom centre) drawn at frame position x, y; s = px per cm."""
+    return f'<g filter="url(#gouacheFine)" transform="translate({x:.1f} {y:.1f}) scale({s:.3f})">{pm}</g>'
+
+def vocab_tile(x, y, w, h, v, pic=None, hi=False, dim=False):
+    """Vocabulary card: picture, Hanzi (purple), pinyin (pink), Thai reading, Thai meaning. pic = (markup, w_cm, h_cm)."""
+    inner = ''
+    if pic is not None:
+        pm, pw, ph = pic
+        s = min(w * 0.6 / pw, h * 0.34 / ph)
+        inner += icon(pm, x + w / 2, y + h * 0.42, s)
+    inner += T(x + w/2, y + h*0.6, round(h*0.13), v['hanzi'], PURP, 'EP Hanzi')
+    inner += T(x + w/2, y + h*0.71, round(h*0.068), v['pinyin'], PINKT, 'EP Pinyin')
+    inner += T(x + w/2, y + h*0.81, round(h*0.058), v['thai_phonetic'], '#7b6a9a')
+    inner += T(x + w/2, y + h*0.92, round(h*0.066), v['thai'], INK, 'EP Thai Bold')
+    st = f'<rect x="{x-7}" y="{y-7}" width="{w+14}" height="{h+14}" rx="34" fill="none" stroke="#f2c46d" stroke-width="8"></rect>' if hi else ''
+    return st + card(x, y, w, h, inner, op=0.45 if dim else 1.0)
+
+def loc(text, sub=''):
+    """Location title pill (top left), slides in at every new place."""
+    w = len(text) * 31 + (len(sub) * 17 + 36 if sub else 0) + 64
+    return (f'<rect x="48" y="44" width="{w}" height="66" rx="33" fill="#1d1630" opacity="0.84"></rect>'
+            f'<rect x="48" y="44" width="14" height="66" rx="7" fill="#e8a7b4"></rect>'
+            + T(80, 89, 34, text, CREAM, 'EP Thai Bold', 'start') + (T(80 + len(text) * 31 + 28, 89, 28, sub, '#c9b6ff', 'EP Hanzi', 'start') if sub else ''))
+
+def label(x, y, text, fill='#f2c46d', ink='#2a1f3a', size=40):
+    w = len(text) * size * 0.62 + 60
+    return (f'<rect x="{x - w/2:.0f}" y="{y - size:.0f}" width="{w:.0f}" height="{size*1.5:.0f}" rx="{size*0.75:.0f}" fill="{fill}"></rect>'
+            + T(x, y + size*0.22, size, text, ink, 'EP Thai Bold'))
+
+def num_tile(x, y, s, hz, py, n=None, hi=False):
+    fill = '#f2c46d' if hi else CREAM
+    inner = T(x + s/2, y + s*0.6, round(s*0.5), hz, BURG if hi else PURP, 'EP Hanzi') + T(x + s/2, y + s*0.86, round(s*0.16), py, PINKT, 'EP Pinyin')
+    if n is not None:
+        inner += T(x + s*0.17, y + s*0.22, round(s*0.15), str(n), '#7b6a9a', 'EP Pinyin')
+    return card(x, y, s, s, inner, fill, rx=round(s*0.16))
+
+def quiz(no, q, opts, answer=None, timer=None, x=980, y=96, w=880):
+    """Quiz card: question + A/B/C; timer = seconds left on the bar; answer reveals the right choice."""
+    h = 580
+    inner = (f'<rect x="{x+36}" y="{y+30}" width="190" height="52" rx="26" fill="{PURP}"></rect>' + T(x + 131, y + 67, 30, f'Quiz {no:02d}', '#ffffff', 'EP Pinyin'))
+    inner += T(x + w/2, y + 150, 50, q['hanzi'], PURP, 'EP Hanzi') + T(x + w/2, y + 198, 28, q['pinyin'], PINKT, 'EP Pinyin')
+    inner += T(x + w/2, y + 238, 26, q['thai'], INK, 'EP Thai')
+    for i, (k, v) in enumerate(opts.items()):
+        yy = y + 268 + i * 86
+        right = answer == k
+        dim = answer is not None and not right
+        f = '#2d6a52' if right else ('#ece4da' if dim else '#efe2f2')
+        ink = '#ffffff' if right else ('#a89cb0' if dim else INK)
+        inner += f'<rect x="{x+60}" y="{yy}" width="{w-120}" height="68" rx="34" fill="{f}"></rect>'
+        inner += f'<circle cx="{x+102}" cy="{yy+34}" r="24" fill="{"#ffffff" if right else (PURP if not dim else "#c9bfd2")}"></circle>' + T(x+102, yy+44, 28, k, '#2d6a52' if right else '#ffffff', 'EP Thai Bold')
+        inner += T(x + 150, yy + 47, 36, v, ink, 'EP Hanzi', 'start')
+        if right:
+            inner += T(x + w - 96, yy + 46, 30, 'ถูกต้อง', '#ffffff', 'EP Thai Bold', 'end')
+    if timer is not None:
+        inner += (f'<rect x="{x+60}" y="{y+h-32}" width="{w-120}" height="12" rx="6" fill="#e3d8e6"></rect>'
+                  f'<rect x="{x+60}" y="{y+h-32}" width="{(w-120)*timer/5:.0f}" height="12" rx="6" fill="#e8a7b4"></rect>'
+                  + T(x + w - 60, y + h - 46, 26, f'นับถอยหลัง {timer} วินาที', '#7b6a9a', 'EP Thai Bold', 'end'))
+    return card(x, y, w, h, inner)
+
+def flash(op=0.85):
+    return f'<rect width="1920" height="1080" fill="#ffffff" opacity="{op}"></rect>'
+
+def photo(inner_frame, tilt=-2.5):
+    """Freeze frame: the shot shrinks into a white-bordered printed photo, tilted, on a dark warm blur."""
+    return (f'<rect width="1920" height="1080" fill="#1d1424" opacity="0.6"></rect>'
+            f'<g transform="rotate({tilt} 960 470)"><rect x="300" y="60" width="1320" height="860" fill="#120c1c" opacity="0.4" filter="url(#soft)"></rect>'
+            f'<rect x="290" y="44" width="1340" height="880" fill="#fbf7f0"></rect>'
+            f'<g transform="translate(330 84) scale(0.6875)"><g clip-path="url(#frameClip)">{inner_frame}</g></g>'
+            + T(960, 900, 34, '圣诞快乐 · 2026', '#8e2a3a', 'EP Hanzi') + '</g>')
+
+def timed(start, shots):
+    """Fill start/end from a scene start time and each shot's 'dur' (seconds)."""
+    m, s = start.split(':'); t = int(m) * 60 + int(s)
+    for sh in shots:
+        sh['start'] = f'{t // 60:02d}:{t % 60:02d}'; t += sh.pop('dur')
+        sh['end'] = f'{t // 60:02d}:{t % 60:02d}'
+    return shots
+
+def blur(m, strong=True, dim=0.92):
+    """Depth of field for whoever is not in focus (shallow focus on the speaker)."""
+    return f'<g filter="url(#{"dof" if strong else "dof2"})" opacity="{dim}">{m}</g>'

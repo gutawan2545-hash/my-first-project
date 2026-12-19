@@ -7,10 +7,10 @@ Run: python3 -I tools/storyboard.py && npm run render:storyboard
 import json, re, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import sb_engine as E  # noqa: E402
-import sb_s01  # noqa: E402
+import sb_s01, sb_s02, sb_s03, sb_s04, sb_s05, sb_s06, sb_s07, sb_s08  # noqa: E402,E401
 
 root = E.root
-SCENES = [('S01', sb_s01)]
+SCENES = [('S01', sb_s01), ('S02', sb_s02), ('S03', sb_s03), ('S04', sb_s04), ('S05', sb_s05), ('S06', sb_s06), ('S07', sb_s07), ('S08', sb_s08)]
 
 def secs(t):
     m, s = t.split(':'); return int(m) * 60 + int(s)
@@ -21,13 +21,16 @@ def main():
     shots, frames = [], []
     for sid, mod in SCENES:
         for s in mod.SHOTS:
-            l = lines.get(s['line']) if s['line'] else None
+            if isinstance(s['line'], dict):      # on-screen learning content read by Xiaoyue (S08 vocab / sentences / quiz)
+                l = dict(s['line'], speaker_hanzi=s['line']['speaker'])
+            else:
+                l = lines.get(s['line']) if s['line'] else None
             rec = {'scene': sid, 'shot': s['id'], 'start': s['start'], 'end': s['end'], 'duration': secs(s['end']) - secs(s['start']),
                    'camera_angle': s['angle'], 'shot_size': s['size'], 'camera_movement': s['move'], 'character_position': s['pos'],
                    'character_action': s['action'], 'facial_expression': s['face'],
                    'speaker': l['speaker_hanzi'] if l else None, 'dialogue': l['hanzi'] if l else None,
                    'pinyin': l['pinyin'] if l else None, 'thai_phonetic': l['thai_phonetic'] if l else None,
-                   'thai': l['thai'] if l else None, 'line_id': s['line'],
+                   'thai': l['thai'] if l else None, 'line_id': s['line'] if isinstance(s['line'], str) else None,
                    'sfx': s['sfx'], 'bgm': s['bgm'], 'transition': s['trans'], 'assets': s['assets']}
             shots.append(rec)
             frames.append(s['build']())
