@@ -42,6 +42,10 @@ PR.STEAM_LOC = E.rig.ON
 # walk-ins (storyboard: "เดินเข้าเฟรม"): cid -> (from x offset in world units, start s, end s) of the shot
 WALK = {
     'S01-SH02': {'xy': (-760, 0.2, 4.4), 'dd': (-760, 0.5, 4.8)},
+    'S02-SH01': {'mm': (-300, 0.0, 1.6)},
+    'S03A-SH01': {'xy': (-720, 0.4, 3.4)},
+    'S03B-SH01': {'dd': (-420, 0.1, 2.6)},
+    'S03C-SH01': {'mm': (-640, 0.1, 2.6)},
     'S08-SH01': {'xy': (-700, 0.3, 3.6)},
 }
 AMB_USED = set()

@@ -126,6 +126,16 @@ def split_legs(alpha, cxp, feety, unit):
     for y in range(int(bot - (bot - top) * 0.08), int(top + (bot - top) * 0.45), -1):
         if width[y] > legw * 1.12 + 3:
             return y + 1
+    # long skirt / coat: only the lower legs show under the hem. Narrowest part near the feet = the legs; going up,
+    # the first row clearly wider than that is the hem
+    h = bot - top
+    lo = int(bot - h * 0.2)
+    win = width[lo:int(bot - h * 0.02)]
+    ylo = lo + int(np.argmin(np.where(win > 0, win, 1 << 20)))      # ankles: narrowest row above the shoes
+    legw = width[ylo]
+    for y in range(ylo, int(top + h * 0.45), -1):
+        if width[y] > legw * 1.35 + 4:
+            return y + 1 if bot - y > h * 0.05 else None
     return None
 
 def steam_boxes(img):
