@@ -26,7 +26,7 @@
     "render:storyboard": "remotion render Storyboard out/storyboard --sequence --image-format=jpeg --jpeg-quality=90 --concurrency=1",
     "render:carousel-spin": "remotion render PropsCarouselSpin out/phase04-04-carousel-spin.mp4 --scale=0.25 --crf=23",
     "render:animatic-plates": "remotion render AnimaticFrames out/animatic-plates --sequence --image-format=jpeg --jpeg-quality=90 --concurrency=1",
-    "render:animatic": "remotion render Animatic out/animatic.mp4 --scale=0.3333 --crf=26 --concurrency=4"
+    "render:animatic": "remotion render Animatic out/animatic.mp4 --scale=0.5 --crf=26 --concurrency=4"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.550",

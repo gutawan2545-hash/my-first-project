@@ -13,7 +13,7 @@
 | 03 | Environment Design | ตัวประกอบ CH-EX แบบ B (เต็มตัว หน้าเรียบ) · แผ่นที่ 1 ห้องนั่งเล่น ENV-02 อนุมัติแล้ว · แผ่นที่ 2 ห้องนอนพี่ชาย ENV-07 อนุมัติแล้ว · แผ่นที่ 3 ร้านเครื่องมือช่าง ENV-03 + ตัวประกอบ อนุมัติแล้ว · แผ่นที่ 4 ร้านเครื่องสำอาง ENV-04 อนุมัติแล้ว · แผ่นที่ 5 ร้านตุ๊กตา ENV-05 อนุมัติแล้ว · แผ่นที่ 6 ร้านเสื้อผ้า ENV-06 อนุมัติแล้ว · แผ่นที่ 7 พื้นหลังภาพจินตนาการ ENV-08 อนุมัติแล้ว · แผ่นที่ 8 สวนสนุก ENV-01 ออกแบบใหม่ (ฉบับจาก Style Frame เก็บไว้ใน assets/environments/_superseded/) อนุมัติแล้ว · **Phase 03 ครบ** |
 | 04 | Prop Design | สเกลพร็อพ ~1.35 เท่าของจริง (K = 4.6 หน่วย/ซม.) · แผ่นที่ 1 ของขวัญหลัก (มือถือ กล่องมือถือ สบู่ ลิปสติก หมี สว่าน ถุงเท้า) อนุมัติแล้ว · แผ่นที่ 2 กล่องของขวัญ 1–5 กล่องซ้อน กล่องแมว ฉลาก ถุงช็อปปิ้ง อนุมัติแล้ว · แผ่นที่ 3 เครื่องดื่ม แก้วโกโก้ เค้ก มือถือบนขาตั้ง ธนบัตร อนุมัติแล้ว · แผ่นที่ 4 ม้าหมุนแยก 7 ชั้นหมุนได้ (tools/prop_carousel.py) ต้นคริสต์มาส ของตกแต่ง อนุมัติแล้ว · **Phase 04 ครบ** |
 | 05 | Storyboard shot-by-shot | ภาพแต่ละช็อตประกอบจาก Asset จริง (tools/sb_engine.py, sb_s01.py … sb_s08.py) ข้อมูลครบทุกหัวข้อใน data/storyboard.json · 142 ช็อต 13:40 · **อนุมัติครบแล้ว** (สีในบ้านแบบสดใส · ตัดภาพฝัน S01, S05 · เลิกเบลอ) (หน้า preview/phase05/) |
-| 06 | Animatic | – |
+| 06 | Animatic | เสียงพากย์ชั่วคราว ElevenLabs (tools/vo_temp.py) · จับเวลาใหม่ตามเสียงและเวลาอ่านซับ (tools/animatic.py) · 142 ช็อต 11:36 · รอตรวจ (หน้า preview/phase06/) |
 | 07 | Final Animation | – |
 | 08 | Final QC + Render MP4 | – |
 
@@ -65,6 +65,13 @@ REMOTION_CHROMIUM=/opt/pw-browsers/chromium npm run still:props-food
 python3 -I tools/props_sheet4.py      # Phase 04 แผ่นที่ 4 ม้าหมุน ต้นไม้ ของตกแต่ง (src/generated/props_set.ts, props_carousel_spin.ts)
 REMOTION_CHROMIUM=/opt/pw-browsers/chromium npm run still:props-set && npm run render:carousel-spin && cp out/phase04-04-carousel-spin.mp4 preview/carousel-spin.mp4
 python3 -I tools/storyboard.py         # Phase 05 storyboard (data/storyboard.json, src/generated/storyboard.ts)
+python3 -I tools/vo_temp.py            # Phase 06 เสียงพากย์ชั่วคราว (public/vo/*.mp3, data/vo_temp.json)
+python3 -I tools/animatic.py           # Phase 06 จับเวลาใหม่ (data/animatic.json, src/generated/animatic.ts)
+SB_CLEAN=1 python3 -I tools/storyboard.py   # ภาพช็อตแบบไม่มีลูกศร/ป้าย (src/generated/animatic_frames.ts)
+REMOTION_CHROMIUM=/opt/pw-browsers/chromium npm run render:animatic-plates
+python3 -I tools/animatic_plates.py    # public/animatic/sb/<shot>.jpg
+REMOTION_CHROMIUM=/opt/pw-browsers/chromium npm run render:animatic   # out/animatic.mp4 (1920×1080)
+python3 -I tools/build_phase06_preview.py   # preview/phase06/
 REMOTION_CHROMIUM=/opt/pw-browsers/chromium npm run render:storyboard   # ภาพทุกช็อต out/storyboard/ (concurrency 1 กันฟิลเตอร์เกรนเพี้ยน)
 python3 -I tools/build_phase05_preview.py   # -> preview/phase05/index.html + sb/*.jpg
 python3 -I tools/build_phase04_preview.py
