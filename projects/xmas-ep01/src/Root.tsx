@@ -7,7 +7,7 @@ import {LooksCast, LooksXY} from './compositions/Looks';
 import {ExprFamily, ExprOthers, ExprXY} from './compositions/Expressions';
 import {MouthsCast, MouthsXY} from './compositions/Mouths';
 import {CostumeOut} from './compositions/Costumes';
-import {EnvBedroom, EnvBedroomCast, EnvLiving, EnvLivingCast, EnvToolshop, EnvToolshopCast, ExtrasSheet, EnvCosmetics, EnvCosmeticsCast, EnvDollshop, EnvDollshopCast} from './compositions/Environments';
+import {EnvBedroom, EnvBedroomCast, EnvLiving, EnvLivingCast, EnvToolshop, EnvToolshopCast, ExtrasSheet, EnvCosmetics, EnvCosmeticsCast, EnvDollshop, EnvDollshopCast, EnvClothes, EnvClothesCast} from './compositions/Environments';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -33,6 +33,8 @@ export const RemotionRoot: React.FC = () => (
       <Still id="EnvCosmeticsCast" component={EnvCosmeticsCast} width={VIDEO.width} height={VIDEO.height} />
       <Still id="EnvDollshop" component={EnvDollshop} width={VIDEO.width} height={VIDEO.height} />
       <Still id="EnvDollshopCast" component={EnvDollshopCast} width={VIDEO.width} height={VIDEO.height} />
+      <Still id="EnvClothes" component={EnvClothes} width={VIDEO.width} height={VIDEO.height} />
+      <Still id="EnvClothesCast" component={EnvClothesCast} width={VIDEO.width} height={VIDEO.height} />
     <Composition id="StyleFrameMotionTest" component={StyleFrame} width={VIDEO.width} height={VIDEO.height}
       fps={VIDEO.fps} durationInFrames={30} defaultProps={{lineId: 'S01-L03'}} />
   </>

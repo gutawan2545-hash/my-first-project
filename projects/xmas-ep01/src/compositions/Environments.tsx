@@ -7,6 +7,7 @@ import {ENV_TOOLSHOP, ENV_TOOLSHOP_CAST} from '../generated/env_toolshop';
 import {EXTRAS_SHEET} from '../generated/extras';
 import {ENV_COSMETICS, ENV_COSMETICS_CAST} from '../generated/env_cosmetics';
 import {ENV_DOLLSHOP, ENV_DOLLSHOP_CAST} from '../generated/env_dollshop';
+import {ENV_CLOTHES, ENV_CLOTHES_CAST} from '../generated/env_clothes';
 
 // Phase 03: environment plates (front view, gouache texture, real light sources).
 const Plate: React.FC<{html: string}> = ({html}) => {
@@ -28,3 +29,5 @@ export const EnvCosmetics: React.FC = () => <Plate html={ENV_COSMETICS} />;
 export const EnvCosmeticsCast: React.FC = () => <Plate html={ENV_COSMETICS_CAST} />;
 export const EnvDollshop: React.FC = () => <Plate html={ENV_DOLLSHOP} />;
 export const EnvDollshopCast: React.FC = () => <Plate html={ENV_DOLLSHOP_CAST} />;
+export const EnvClothes: React.FC = () => <Plate html={ENV_CLOTHES} />;
+export const EnvClothesCast: React.FC = () => <Plate html={ENV_CLOTHES_CAST} />;

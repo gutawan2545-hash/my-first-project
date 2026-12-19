@@ -20,6 +20,8 @@ cos = jpeg(ROOT / "out/phase03-04-cosmetics.png")
 cos_cast = jpeg(ROOT / "out/phase03-04-cosmetics-cast.png")
 doll = jpeg(ROOT / "out/phase03-05-dollshop.png")
 doll_cast = jpeg(ROOT / "out/phase03-05-dollshop-cast.png")
+clo = jpeg(ROOT / "out/phase03-06-clothes.png")
+clo_cast = jpeg(ROOT / "out/phase03-06-clothes-cast.png")
 
 ENVS = [
     ("ENV-02", "ห้องนั่งเล่น + ต้นคริสต์มาส", "S02, S04–S07", "อนุมัติแล้ว"),
@@ -27,9 +29,9 @@ ENVS = [
     ("ENV-07", "ห้องนอนพี่ชาย", "S03E", "อนุมัติแล้ว"),
     ("ENV-03", "ร้านเครื่องมือช่าง", "S03A", "อนุมัติแล้ว"),
     ("ENV-04", "ร้านเครื่องสำอาง", "S03B", "อนุมัติแล้ว"),
-    ("ENV-05", "ร้านตุ๊กตา", "S03C", "รออนุมัติ"),
-    ("ENV-06", "ร้านเสื้อผ้า", "S03D", "ถัดไป"),
-    ("ENV-08", "พื้นหลังภาพจินตนาการ", "S01, S05", "–"),
+    ("ENV-05", "ร้านตุ๊กตา", "S03C", "อนุมัติแล้ว"),
+    ("ENV-06", "ร้านเสื้อผ้า", "S03D", "รออนุมัติ"),
+    ("ENV-08", "พื้นหลังภาพจินตนาการ", "S01, S05", "ถัดไป"),
 ]
 rows = "".join(f"<tr><td><code>{a}</code></td><td>{b}</td><td>{c}</td><td>{d}</td></tr>" for a, b, c, d in ENVS)
 
@@ -53,7 +55,22 @@ code{{background:#26304f;padding:1px 6px;border-radius:5px;font-size:13px}}
 ul{{padding-left:20px}} li{{margin:4px 0}}
 .ask{{margin-top:36px;padding:16px 18px;border:1px solid var(--purple);border-radius:12px;background:#221b3a}}
 </style></head><body><main>
-<h1>EP.01 · Phase 03 แผ่นที่ 5: ร้านตุ๊กตา (ENV-05) <span class="badge">รออนุมัติ</span></h1>
+<h1>EP.01 · Phase 03 แผ่นที่ 6: ร้านเสื้อผ้า (ENV-06) <span class="badge">รออนุมัติ</span></h1>
+<div class="sub">ใช้ในฉาก S03D คุณพ่อเลือกถุงเท้า (冬天很冷，袜子很实用。) · เรนเดอร์จริงจาก Remotion (<code>EnvClothes</code>, <code>EnvClothesCast</code>, 3840×2160)</div>
+<figure><img src="data:image/jpeg;base64,{clo}" alt="ร้านเสื้อผ้า ฉากเปล่า"><figcaption>ฉากเปล่า</figcaption></figure>
+<figure><img src="data:image/jpeg;base64,{clo_cast}" alt="ร้านเสื้อผ้าพร้อมคุณพ่อและตัวประกอบ"><figcaption>เทียบขนาด: คุณพ่อ (โค้ตสีอูฐ ชุดนอกบ้าน) ด้านหน้า · ตัวประกอบผู้ชายหมวกไหมพรมอยู่ด้านหลัง · ตำแหน่งจริงจะจัดใน Storyboard</figcaption></figure>
+<h2>ในฉากมีอะไร</h2>
+<ul>
+<li><b>โทน:</b> ร้านเสื้อผ้าฤดูหนาว ผนังไม้ตีแนวตั้งสีเทาอมม่วง (ไม่ซ้ำกับร้านก่อน ๆ) เฟอร์นิเจอร์ไม้วอลนัทหม่น · โคมลูกกลมแสงขาวอุ่น 3 ดวง ไฟประดับห้อยโค้งเต็มผนัง พื้นไม้ พรมกลมสีแดงเลือดหมู</li>
+<li><b>ซ้าย:</b> หน้าต่างเห็นหิมะตก มีพวงหรีด · ต้นคริสต์มาสเล็ก · ราวแขวนเสื้อสเวตเตอร์และโค้ตสีชมพู ม่วง แดง ครีม เขียว ป้าย <b>冬装</b> (ชุดฤดูหนาว) · ผ้าพันคอแขวนผนัง 3 ผืน</li>
+<li><b>กลาง:</b> หุ่นโชว์ไม่มีหัว ใส่สเวตเตอร์คริสต์มาสสีเขียวลายแดงขาว กับผ้าพันคอสีม่วง</li>
+<li><b>ขวา:</b> ตู้ช่องไม้ ช่องบนเป็นหมวกไหมพรมมีปอมปอม ช่องล่างเป็นเสื้อพับซ้อนหลายสี · ห้องลองเสื้อม่านสีม่วงพลัมกับกระจกบานยาว</li>
+<li><b>โต๊ะไม้ด้านหน้าขวา:</b> ติดพวงมาลัยกับโบแดง ชั้นล่างมีผ้าห่มลายสก็อตพับไว้ · <b>ผิวโต๊ะเว้นว่าง</b>ไว้วางถุงเท้าคริสต์มาส (PR-SOCKS) และชุดกล่องซ้อน (PR-NESTBOX) ใน Phase 04</li>
+<li><b>ตั้งใจไม่ใส่ถุงเท้าที่อื่นในร้านเลย</b> เพื่อให้ถุงเท้าของคุณพ่อเด่นตัวเดียว</li>
+</ul>
+<div class="ask"><b>ขออนุมัติ:</b> ร้านเสื้อผ้า ENV-06 · ถ้าผ่านจะทำแผ่นที่ 7 พื้นหลังภาพจินตนาการ (ENV-08) ต่อ</div>
+
+<h2 style="margin-top:56px">แผ่นที่ 5: ร้านตุ๊กตา (ENV-05) <span class="badge" style="background:#2f6b4f">อนุมัติแล้ว</span></h2>
 <div class="sub">ใช้ในฉาก S03C คุณแม่เจอของขวัญน่ารัก · เรนเดอร์จริงจาก Remotion (<code>EnvDollshop</code>, <code>EnvDollshopCast</code>, 3840×2160)</div>
 <figure><img src="data:image/jpeg;base64,{doll}" alt="ร้านตุ๊กตา ฉากเปล่า"><figcaption>ฉากเปล่า</figcaption></figure>
 <figure><img src="data:image/jpeg;base64,{doll_cast}" alt="ร้านตุ๊กตาพร้อมคุณแม่และตัวประกอบ"><figcaption>เทียบขนาด: คุณแม่ (โค้ตดำ ชุดนอกบ้าน) ด้านหน้า · ตัวประกอบผู้หญิงผมบ๊อบเลือกของอยู่ด้านหลัง · ตำแหน่งจริงจะจัดใน Storyboard</figcaption></figure>
@@ -66,7 +83,6 @@ ul{{padding-left:20px}} li{{margin:4px 0}}
 <li><b>แท่นโชว์ด้านขวา:</b> แท่นกลมสีชมพูบนพรมกลมสีม่วง ติดพวงมาลัยกับโบแดง มีป้ายเปล่าเล็ก ๆ · <b>เว้นว่างไว้วางตุ๊กตาหมีสีชมพู (PR-BEAR)</b> ใน Phase 04</li>
 <li><b>ตั้งใจไม่ใส่ตุ๊กตาหมีตัวอื่นในร้านเลย</b> เพื่อให้หมีชมพูเด่นตัวเดียวตอนคุณแม่พูดว่า 哇，好可爱啊！</li>
 </ul>
-<div class="ask"><b>ขออนุมัติ:</b> ร้านตุ๊กตา ENV-05 · ถ้าผ่านจะทำแผ่นที่ 6 ร้านเสื้อผ้า (ENV-06) ต่อ</div>
 
 <h2 style="margin-top:56px">แผ่นที่ 4: ร้านเครื่องสำอาง (ENV-04) <span class="badge" style="background:#2f6b4f">อนุมัติแล้ว</span></h2>
 <div class="sub">ใช้ในฉาก S03B น้องชายเลือกลิปสติก · เรนเดอร์จริงจาก Remotion (<code>EnvCosmetics</code>, <code>EnvCosmeticsCast</code>, 3840×2160)</div>
