@@ -436,3 +436,238 @@ SHEET2 = [
     ('PR-CATBOX', 'กล่องกระดาษที่เดลต้านอน', 'S06B · S07', catbox),
     ('PR-LOTS', 'โหลจับฉลาก + ฉลากหมายเลข 1', 'S04', lots),
 ]
+
+# ================================================================== SHEET 3: food, drinks, camera, money
+COCOA, COCOA_D = '#6b3f2e', '#55301f'
+LAV, LAV_D, LAV_L = '#b9a6d6', '#9c88bf', '#d6c9ea'
+
+def steam(x, y, s=1.0, op=0.32):
+    out = ''
+    for dx, hh in ((-1.6, 6.5), (0.6, 8.2), (2.4, 5.6)):
+        a = x + dx * s
+        out += P(f'M{a} {y} C{a-1.2*s} {y-hh*0.3*s} {a+1.4*s} {y-hh*0.55*s} {a+0.1*s} {y-hh*s} '
+                 f'C{a+1.0*s} {y-hh*0.6*s} {a-0.4*s} {y-hh*0.35*s} {a+0.7*s} {y} Z', '#fff6ee', f' opacity="{op}"')
+    return out
+
+# ------------------------------------------------------------------ PR-DRINK (S01, from the 热饮 hut)
+def takeaway_cup(sleeve, sleeve_d, mark=PINK_L):
+    H, top, bot = 12.0, 4.4, 3.2
+    hw = lambda y: bot + (top - bot) * (-y / H)
+    out = P(f'M{-bot} 0 L{bot} 0 L{top} {-H} L{-top} {-H} Z', '#f6efe6')
+    out += P(f'M{bot-1.1} 0 L{bot} 0 L{top} {-H} L{top-1.3} {-H} Z', '#ddd2c3')
+    y0, y1 = -8.6, -3.8
+    out += P(f'M{-hw(y1)-0.15} {y1} L{hw(y1)+0.15} {y1} L{hw(y0)+0.15} {y0} L{-hw(y0)-0.15} {y0} Z', sleeve)
+    out += P(f'M{hw(y1)-1.2} {y1} L{hw(y1)+0.15} {y1} L{hw(y0)+0.15} {y0} L{hw(y0)-1.3} {y0} Z', sleeve_d)
+    hx, hy, s = -0.4, -6.2, 0.9   # little heart mark on the sleeve
+    out += P(f'M{hx} {hy+s} C{hx-2.2*s} {hy-0.4*s} {hx-1.1*s} {hy-1.9*s} {hx} {hy-0.8*s} C{hx+1.1*s} {hy-1.9*s} {hx+2.2*s} {hy-0.4*s} {hx} {hy+s} Z', mark)
+    out += R(-top - 0.45, -H - 1.0, 2 * top + 0.9, 1.1, '#4a3f63', 0.5)            # lid rim
+    out += P(f'M{-top+0.4} {-H-1.0} C{-top+0.8} {-H-2.3} {top-0.8} {-H-2.3} {top-0.4} {-H-1.0} Z', '#5d5077')   # lid dome
+    out += R(1.2, -H - 2.05, 1.6, 0.5, '#3a3150', 0.25)                              # sip hole
+    out += R(-top + 0.5, -H + 0.6, 1.0, H - 1.6, '#ffffff', 0.5, ' opacity="0.35"')
+    out += steam(0.2, -H - 2.4, 0.8)
+    return out, 2 * top + 1, H + 9
+
+def drinks():
+    a, _, _ = takeaway_cup(PINK, PINK_D)
+    b, _, _ = takeaway_cup(GREEN, GREEN_D, '#cfe3d6')
+    return f'<g transform="translate(-6 0)">{a}</g><g transform="translate(6.5 0)">{b}</g>', 24, 21
+
+# ------------------------------------------------------------------ PR-CUP-S07 mugs + cake
+def mug(body, body_d, body_l, motif, mc=CREAM):
+    w, h = 8.4, 9.0
+    out = P(f'M{w/2-0.3} {-h+2.2} C{w/2+3.6} {-h+1.6} {w/2+3.8} {-2.8} {w/2-0.3} {-2.2} L{w/2-0.3} {-3.6} '
+            f'C{w/2+2.2} {-3.9} {w/2+2.1} {-h+3.4} {w/2-0.3} {-h+3.5} Z', body_d)              # handle
+    out += P(f'M{-w/2} {-h} L{w/2} {-h} L{w/2} -1.0 Q{w/2} 0 {w/2-1.0} 0 L{-w/2+1.0} 0 Q{-w/2} 0 {-w/2} -1.0 Z', body)
+    out += P(f'M{w/2-1.6} {-h} L{w/2} {-h} L{w/2} -1.0 Q{w/2} 0 {w/2-1.0} 0 L{w/2-1.6} 0 Z', body_d)
+    out += R(-w / 2 + 0.5, -h + 1.4, 0.9, h - 2.8, body_l, 0.45, ' opacity="0.8"')
+    out += E(0, -h, w / 2, 1.15, body_l) + E(0, -h + 0.05, w / 2 - 0.55, 0.82, COCOA) + E(0.5, -h + 0.25, w / 2 - 1.6, 0.42, COCOA_D)
+    for x, y, c in ((-1.4, -h - 0.15, '#ffffff'), (0.6, -h - 0.35, PINK_L), (1.8, -h + 0.05, '#ffffff')):   # marshmallows
+        out += R(x - 0.6, y - 0.45, 1.2, 0.9, c, 0.3)
+    cx, cy = -0.4, -h / 2 + 0.2
+    if motif == 'heart':
+        out += P(f'M{cx} {cy+1.3} C{cx-2.6} {cy-0.4} {cx-1.3} {cy-2.3} {cx} {cy-1.0} C{cx+1.3} {cy-2.3} {cx+2.6} {cy-0.4} {cx} {cy+1.3} Z', mc)
+    elif motif == 'star':
+        pts = ' '.join(f'{cx + (1.8 if i % 2 == 0 else 0.75) * math.sin(i * math.pi / 5):.2f},{cy - (1.8 if i % 2 == 0 else 0.75) * math.cos(i * math.pi / 5):.2f}' for i in range(10))
+        out += f'<polygon points="{pts}" fill="{mc}"></polygon>'
+    elif motif == 'flake':
+        for a in range(3):
+            t = a * math.pi / 3
+            out += f'<line x1="{cx - 1.8*math.cos(t):.2f}" y1="{cy - 1.8*math.sin(t):.2f}" x2="{cx + 1.8*math.cos(t):.2f}" y2="{cy + 1.8*math.sin(t):.2f}" stroke="{mc}" stroke-width="0.42" stroke-linecap="round"></line>'
+    elif motif == 'tree':
+        out += P(f'M{cx} {cy-2.0} L{cx+1.7} {cy+1.2} L{cx-1.7} {cy+1.2} Z', mc) + R(cx - 0.3, cy + 1.2, 0.6, 0.7, mc)
+    elif motif == 'stripes':
+        for y in (-h + 2.6, -h + 4.2, -h + 5.8):
+            out += R(-w / 2, y, w - 1.6, 0.6, mc) + R(w / 2 - 1.6, y, 1.6, 0.6, CREAM_D)
+    out += steam(0.2, -h - 0.6, 0.75, 0.28)
+    return out, w + 3.5, h + 7
+
+MUGS = [('#2d6a52', '#245744', '#3d8064', 'tree', 'คุณพ่อ'), (BURG, BURG_D, '#a23a4a', 'heart', 'คุณแม่'),
+        ('#34446e', '#283658', '#45578a', 'flake', 'พี่ชาย'), (PINK, PINK_D, PINK_L, 'star', 'เสี่ยวเยว่'),
+        (LAV, LAV_D, LAV_L, 'stripes', 'น้องชาย')]
+
+def mugs_row():
+    out, x = '', -26
+    for body, d, l, m, _ in MUGS:
+        g, _, _ = mug(body, d, l, m)
+        out += f'<g transform="translate({x} 0)">{g}</g>'
+        x += 13
+    return out, 64, 16
+
+def _strawberry(x, y, s=1.0):
+    return (P(f'M{x} {y+1.5*s} C{x-1.4*s} {y+0.6*s} {x-1.3*s} {y-0.9*s} {x} {y-0.9*s} C{x+1.3*s} {y-0.9*s} {x+1.4*s} {y+0.6*s} {x} {y+1.5*s} Z', RED)
+            + P(f'M{x+0.2*s} {y+1.3*s} C{x+1.1*s} {y+0.5*s} {x+1.2*s} {y-0.6*s} {x+0.4*s} {y-0.85*s} L{x+0.2*s} {y-0.9*s} Z', RED_D)
+            + P(f'M{x-0.9*s} {y-0.8*s} L{x} {y-1.5*s} L{x+0.9*s} {y-0.8*s} L{x} {y-0.55*s} Z', '#3d8064')
+            + C(x - 0.4 * s, y + 0.1 * s, 0.13 * s, '#f4c2cc') + C(x + 0.3 * s, y + 0.5 * s, 0.13 * s, '#f4c2cc'))
+
+def _holly(x, y, s=1.0):
+    leaf = lambda a: (f'<g transform="translate({x} {y}) rotate({a}) scale({s})">'
+                      + P('M0 0 C0.8 -0.6 1.6 -0.4 2.2 -1.0 C2.4 -0.4 3.0 -0.2 3.6 -0.4 C3.2 0.3 3.0 0.8 3.4 1.2 C2.6 1.1 2.0 1.4 1.6 1.0 C1.0 1.3 0.4 0.8 0 0 Z', '#2d6a52')
+                      + '</g>')
+    return leaf(-20) + leaf(200) + C(x - 0.3 * s, y - 0.5 * s, 0.6 * s, RED) + C(x + 0.5 * s, y - 0.1 * s, 0.6 * s, RED_D) + C(x - 0.5 * s, y - 0.7 * s, 0.18 * s, '#ffb0b6')
+
+def cake():
+    r, ry, H, base = 11.0, 2.6, 9.5, -2.2
+    top = base - H
+    out = E(0.6, -1.0, 15.5, 3.0, '#c9bfd2') + E(0, -1.4, 15.5, 2.9, '#ece6f1') + E(0, -1.6, 12.8, 2.2, '#f7f3f9')   # plate
+    out += E(0, base, r, ry, '#ddd3d6') + R(-r, top, 2 * r, H, '#f8f2ec')
+    out += P(f'M{r-4.2} {top} L{r} {top} L{r} {base} A{r} {ry} 0 0 1 {r-4.2} {base+ry*0.67} Z', '#e3d8da')
+    out += R(-r, base - 2.6, 2 * r, 1.5, LAV) + R(r - 4.2, base - 2.6, 4.2, 1.5, LAV_D)          # lavender ribbon band
+    for x in (-8, -4, 0, 4, 8):
+        out += C(x, base - 1.85, 0.32, LAV_L)
+    drips = [(-8.5, 2.6), (-4.8, 3.8), (-1.2, 2.0), (2.4, 3.4), (6.0, 2.2), (9.0, 3.0)]
+    pts = []
+    n = 60
+    for i in range(n + 1):
+        x = -r + 2 * r * i / n
+        y = top + ry * math.sqrt(max(0, 1 - (x / r) ** 2))
+        for dx, L in drips:
+            y += L * math.exp(-((x - dx) / 0.75) ** 4)
+        pts.append(f'{x:.2f} {y:.2f}')
+    out += P(f'M{-r} {top} L' + ' L'.join(pts) + f' L{r} {top} A{r} {ry} 0 0 0 {-r} {top} Z', PINK)
+    for dx, L in drips:
+        y = top + ry * math.sqrt(max(0, 1 - (dx / r) ** 2)) + L - 0.6
+        out += C(dx, y, 0.62, PINK)
+    out += E(0, top, r, ry, PINK) + E(0, top - 0.25, r - 0.8, ry - 0.55, '#fbf6f2')
+    for x in (-7.5, -2.5, 2.5, 7.5):
+        out += C(x, top - 0.9, 1.0, '#ffffff') + C(x + 0.25, top - 1.35, 0.55, '#f4efea')       # cream dollops (back rim)
+    for x in (-5.0, 0, 5.0):
+        out += _strawberry(x, top - 1.6, 1.0)
+    out += R(-4.3, top - 4.6, 8.6, 3.0, '#5a3a2c', 0.5) + R(-4.0, top - 4.3, 8.0, 2.4, '#6b4636', 0.4)   # chocolate plaque
+    out += f'<text x="0" y="{top - 2.55:.2f}" text-anchor="middle" font-family="EP Hanzi, sans-serif" font-size="1.75" fill="#f8efe6">圣诞快乐</text>'
+    out += _holly(-7.4, top + 0.8, 0.85) + _strawberry(7.6, top + 0.9, 0.9)
+    out += R(-r + 0.8, top + 3.2, 1.1, H - 6.8, '#ffffff', 0.5, ' opacity="0.6"')
+    return out, 32, 20
+
+def cake_slice():
+    out = E(0.4, -0.9, 8.6, 2.0, '#c9bfd2') + E(0, -1.2, 8.6, 1.9, '#ece6f1') + E(0, -1.35, 6.8, 1.4, '#f7f3f9')
+    x0, x1, yb, yt = -4.6, 3.6, -1.6, -7.8
+    out += P(f'M{x0} {yt} L{x1} {yt} L{x1 + 2.6} {yt - 1.6} L{x0 + 4.8} {yt - 2.4} Z', '#fbf6f2')    # top face
+    out += P(f'M{x1} {yt} L{x1 + 2.6} {yt - 1.6} L{x1 + 2.6} {yb - 1.6} L{x1} {yb} Z', '#ebdfd8')       # outer frosted side
+    out += P(f'M{x1 + 2.0} {yt - 1.2} L{x1 + 2.6} {yt - 1.6} L{x1 + 2.6} {yt + 1.4} Q{x1 + 2.3} {yt + 2.4} {x1 + 2.0} {yt + 1.2} Z', PINK)
+    lay = [(yt, 0.9, '#fbf6f2'), (yt + 0.9, 1.6, '#f1dcc8'), (yt + 2.5, 0.9, '#fbf6f2'), (yt + 3.4, 1.6, '#f1dcc8'), (yt + 5.0, 1.2, '#e9d1bd')]
+    for y, hh, c in lay:
+        out += R(x0, y, x1 - x0, hh, c)
+    for x in (-3.4, -1.2, 1.0, 3.0):
+        out += E(x, yt + 2.95, 0.75, 0.42, RED)
+    out += R(x0, yt, x1 - x0, 0.5, PINK)
+    out += _strawberry(x0 + 4.0, yt - 2.0, 0.8)
+    return out, 18, 12
+
+# ------------------------------------------------------------------ PR-CAMERA (S07 self-timer on a tripod)
+def _leg(x0, y0, x1, y1, w0, w1, c, cl):
+    ang = math.atan2(y1 - y0, x1 - x0)
+    nx, ny = -math.sin(ang), math.cos(ang)
+    q = lambda x, y, w, s: f'{x + nx*w*s:.2f} {y + ny*w*s:.2f}'
+    out = P(f'M{q(x0, y0, w0, 1)} L{q(x1, y1, w1, 1)} L{q(x1, y1, w1, -1)} L{q(x0, y0, w0, -1)} Z', c)
+    out += P(f'M{q(x0, y0, w0, 1)} L{q(x1, y1, w1, 1)} L{q(x1, y1, 0, 1)} L{q(x0, y0, 0, 1)} Z', cl)
+    mx, my = x0 + (x1 - x0) * 0.5, y0 + (y1 - y0) * 0.5
+    out += f'<circle cx="{mx:.2f}" cy="{my:.2f}" r="{w0*0.95:.2f}" fill="#24222c"></circle>'
+    return out
+
+def tripod_phone():
+    head = -62.0
+    out = _leg(0, head + 1, 3.0, -2.0, 0.9, 0.5, '#2f2c38', '#4a4658')               # back leg (behind)
+    out += _leg(0, head + 1, -15.0, 0, 1.1, 0.6, '#3b3846', '#5a566c')
+    out += _leg(0, head + 1, 15.0, 0, 1.1, 0.6, '#34313f', '#4d495f')
+    for x in (-15.0, 15.0):
+        out += E(x, 0, 1.3, 0.55, '#24222c')
+    out += E(3.0, -2.0, 1.1, 0.45, '#24222c')
+    out += R(-1.1, head - 5.0, 2.2, 7.0, '#5a566c', 0.4) + R(0.3, head - 5.0, 0.8, 7.0, '#3b3846', 0.3)   # centre column
+    out += R(-2.6, head - 1.2, 5.2, 2.6, '#3b3846', 0.8)                                               # leg hub
+    out += R(-1.8, head - 7.4, 3.6, 2.6, '#2f2c38', 0.5) + R(1.6, head - 6.6, 3.6, 0.8, '#4a4658', 0.4)   # pan head + handle
+    # phone, landscape, back facing us (dusty-rose case)
+    pw, ph = 16.0, 7.8
+    py = head - 8.0
+    out += R(-pw / 2, py - ph, pw, ph, '#d39aa6', 1.0) + R(-pw / 2, py - 1.4, pw, 1.4, '#b97f8c', 0.7)
+    out += R(-1.2, py - ph - 0.7, 2.4, ph + 1.4, '#2f2c38', 0.4)                                        # clamp
+    out += R(-pw / 2 + 0.8, py - ph + 0.8, 4.4, 4.4, '#b97f8c', 1.0)                                    # camera bump
+    out += C(-pw / 2 + 2.1, py - ph + 2.1, 1.0, '#1b1924') + C(-pw / 2 + 2.1, py - ph + 2.1, 0.45, '#3d3a5a')
+    out += C(-pw / 2 + 2.1, py - ph + 4.0, 1.0, '#1b1924') + C(-pw / 2 + 2.1, py - ph + 4.0, 0.45, '#3d3a5a')
+    out += C(-pw / 2 + 4.0, py - ph + 2.1, 0.55, '#fff4e4')
+    out += C(-pw / 2 + 4.0, py - ph + 2.1, 2.6, 'url(#propHalo)')                                     # blinking timer light
+    out += R(-pw / 2 + 0.5, py - ph + 0.4, pw - 1.0, 0.7, '#ffffff', 0.35, ' opacity="0.3"')
+    hx, hy, s = 3.6, py - ph / 2 + 0.6, 0.85
+    out += P(f'M{hx} {hy+s} C{hx-2.2*s} {hy-0.4*s} {hx-1.1*s} {hy-1.9*s} {hx} {hy-0.8*s} C{hx+1.1*s} {hy-1.9*s} {hx+2.2*s} {hy-0.4*s} {hx} {hy+s} Z', '#f4c2cc')
+    return out, 34, 80
+
+def phone_timer():
+    pw, ph = 16.0, 7.8
+    out = R(-pw / 2, -ph, pw, ph, '#2a2633', 1.0) + R(-pw / 2, -1.2, pw, 1.2, '#1e1b26', 0.7)
+    sx, sy, sw, sh = -pw / 2 + 0.45, -ph + 0.45, pw - 0.9, ph - 0.9
+    out += R(sx, sy, sw, sh, 'url(#phoneTimer)', 0.6)
+    out += P(f'M{sx + 1.0} {sy + sh} L{sx + 2.6} {sy + 2.4} L{sx + 4.2} {sy + sh} Z', '#2d6a52', ' opacity="0.75"')     # tree in preview
+    for i in range(9):
+        out += C(sx + 1.2 + i * 1.6, sy + 1.2 + 0.5 * math.sin(i * 1.3), 0.22, '#ffe7c4', ' opacity="0.8"')
+    for f in (1 / 3, 2 / 3):
+        out += R(sx + sw * f, sy, 0.06, sh, '#ffffff', 0, ' opacity="0.35"') + R(sx, sy + sh * f, sw, 0.06, '#ffffff', 0, ' opacity="0.35"')
+    out += C(-0.6, -ph / 2, 2.3, '#1b1924', ' opacity="0.45"')
+    out += f'<text x="-0.6" y="{-ph/2 + 1.15:.2f}" text-anchor="middle" font-family="EP Pinyin, Inter, sans-serif" font-size="3.3" font-weight="700" fill="#ffffff">3</text>'
+    out += C(pw / 2 - 1.9, -ph / 2, 1.05, '#ffffff') + C(pw / 2 - 1.9, -ph / 2, 0.78, '#f4f1f6')        # shutter
+    out += C(sx + 1.0, sy + 0.9, 0.5, '#ffe7c4')                                                       # timer icon
+    out += f'<text x="{sx + 1.8:.2f}" y="{sy + 1.25:.2f}" font-family="EP Pinyin, Inter, sans-serif" font-size="0.9" fill="#ffffff">10s</text>'
+    return out, 17, 9
+
+# ------------------------------------------------------------------ PR-MONEY (generic illustration, no real note design)
+NOTE_C = {100: ('#e48f8a', '#c4625e', '#f6c3bc', 'หนึ่งร้อยบาท'), 500: ('#b39ad6', '#8a6fb8', '#ddd0f0', 'ห้าร้อยบาท'),
+          1000: ('#b8a593', '#8e7a68', '#dccfc2', 'หนึ่งพันบาท')}
+
+def banknote(v=500):
+    w, h = 15.6, 7.2
+    c, cd, cl, word = NOTE_C[v]
+    out = R(-w / 2, -h, w, h, c, 0.3) + R(-w / 2 + 0.45, -h + 0.45, w - 0.9, h - 0.9, cl, 0.2) + R(-w / 2 + 0.75, -h + 0.75, w - 1.5, h - 1.5, c, 0.15)
+    out += R(-w / 2 + 0.75, -h + 0.75, 4.6, h - 1.5, cd, 0.15)                                    # left panel
+    for i in range(6):                                                                          # flower rosette
+        a = i * math.pi / 3
+        out += E(-w / 2 + 3.05 + 1.05 * math.cos(a), -h / 2 + 1.05 * math.sin(a), 0.85, 0.85, cl, ' opacity="0.55"')
+    out += C(-w / 2 + 3.05, -h / 2, 0.75, cl)
+    for k in range(4):                                                                          # wavy guilloche
+        y = -h + 1.6 + k * 1.3
+        d = f'M{-w/2 + 5.6} {y}' + ''.join(f' Q{-w/2 + 6.2 + j*1.2} {y - 0.45 if j % 2 == 0 else y + 0.45} {-w/2 + 6.8 + j*1.2} {y}' for j in range(0, 7, 1))
+        out += f'<path d="{d}" fill="none" stroke="{cl}" stroke-width="0.12" opacity="0.7"></path>'
+    out += E(w / 2 - 2.9, -h / 2 + 0.2, 1.9, 2.3, cl, ' opacity="0.75"')                           # plain watermark oval
+    out += f'<text x="{w/2 - 1.0:.2f}" y="{-h + 2.0:.2f}" text-anchor="end" font-family="EP Pinyin, Inter, sans-serif" font-size="1.4" font-weight="700" fill="{cd}">{v}</text>'
+    out += f'<text x="{-w/2 + 5.8:.2f}" y="{-1.15:.2f}" font-family="EP Pinyin, Inter, sans-serif" font-size="2.3" font-weight="800" fill="#ffffff">{v}</text>'
+    out += f'<text x="{0.7:.2f}" y="{-h + 2.0:.2f}" text-anchor="middle" font-family="EP Thai Bold, sans-serif" font-size="0.85" fill="{cd}">{word}</text>'
+    out += f'<text x="{-w/2 + 3.05:.2f}" y="{-1.2:.2f}" text-anchor="middle" font-family="EP Pinyin, Inter, sans-serif" font-size="1.3" font-weight="700" fill="{cl}">฿</text>'
+    return out, w, h
+
+def notes_fan():
+    out = ''
+    for v, dx, rot in ((100, -9.5, -10), (1000, 9.5, 10), (500, 0, 0)):
+        g, _, _ = banknote(v)
+        out += f'<g transform="translate({dx} {-0.4 if v != 500 else 0}) rotate({rot} 0 -3.6)">{g}</g>'
+    return out, 36, 11
+
+SHEET3 = [
+    ('PR-DRINK', 'เครื่องดื่มร้อน 2 แก้ว (ร้าน 热饮)', 'S01', drinks),
+    ('PR-CUP-S07', 'แก้วโกโก้ร้อน 5 ใบ คนละสี', 'S07', mugs_row),
+    ('PR-CUP-S07', 'เค้กคริสต์มาส 圣诞快乐', 'S07', cake),
+    ('PR-CUP-S07', 'เค้กแบ่งชิ้น (เสริม ใช้หรือไม่ก็ได้)', 'S07', cake_slice),
+    ('PR-CAMERA', 'มือถือคุณแม่บนขาตั้ง (ด้านหลัง)', 'S07', tripod_phone),
+    ('PR-CAMERA', 'หน้าจอตั้งเวลา นับ 3 2 1', 'S07', phone_timer),
+    ('PR-MONEY', 'ธนบัตร 500 บาท (ภาพประกอบ)', 'S02 · S03A', lambda: banknote(500)),
+    ('PR-MONEY', '100 · 500 · 1000 บาท สำหรับคำถามทบทวน', 'S08', notes_fan),
+]
+
+DEFS += ('<linearGradient id="phoneTimer" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#4a3d6e"></stop>'
+         '<stop offset="0.65" stop-color="#8a6a96"></stop><stop offset="1" stop-color="#c98b9c"></stop></linearGradient>')

@@ -1,5 +1,5 @@
 """สร้าง preview/phase04.html: Phase 04 Prop Design (ทีละแผ่น รออนุมัติทีละแผ่น)
-ต้องเรนเดอร์ก่อน: npm run still:props-gifts และ still:props-boxes"""
+ต้องเรนเดอร์ก่อน: npm run still:props-gifts, still:props-boxes และ still:props-food"""
 import base64, io, pathlib
 from PIL import Image
 
@@ -13,12 +13,14 @@ gifts = jpeg(ROOT / "out/phase04-01-gifts.png")
 gifts_scale = jpeg(ROOT / "out/phase04-01-gifts-scale.png")
 boxes = jpeg(ROOT / "out/phase04-02-boxes.png")
 boxes_scale = jpeg(ROOT / "out/phase04-02-boxes-scale.png")
+food = jpeg(ROOT / "out/phase04-03-food.png")
+food_scale = jpeg(ROOT / "out/phase04-03-food-scale.png")
 
 SHEETS = [
     ("แผ่นที่ 1", "ของขวัญหลัก: PR-PHONE-NEW, PR-PHONE-BOX, PR-SOAP, PR-LIPSTICK, PR-BEAR, PR-DRILL, PR-SOCKS", "อนุมัติแล้ว"),
-    ("แผ่นที่ 2", "กล่องและการจับฉลาก: PR-GIFT (กล่อง 1–5), PR-NESTBOX, PR-CATBOX, PR-LOTS, PR-BAGS", "รออนุมัติ"),
-    ("แผ่นที่ 3", "ของกินและของใช้: PR-DRINK, PR-CUP-S07 + เค้ก, PR-CAMERA, PR-MONEY", "ถัดไป"),
-    ("แผ่นที่ 4", "ของชิ้นใหญ่และของตกแต่ง: PR-CAROUSEL (แยกชิ้นหมุนได้), PR-TREE, PR-DECOR", "–"),
+    ("แผ่นที่ 2", "กล่องและการจับฉลาก: PR-GIFT (กล่อง 1–5), PR-NESTBOX, PR-CATBOX, PR-LOTS, PR-BAGS", "อนุมัติแล้ว"),
+    ("แผ่นที่ 3", "ของกินและของใช้: PR-DRINK, PR-CUP-S07 + เค้ก, PR-CAMERA, PR-MONEY", "รออนุมัติ"),
+    ("แผ่นที่ 4", "ของชิ้นใหญ่และของตกแต่ง: PR-CAROUSEL (แยกชิ้นหมุนได้), PR-TREE, PR-DECOR", "ถัดไป"),
 ]
 rows = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in SHEETS)
 
@@ -44,13 +46,27 @@ ul{{padding-left:20px}} li{{margin:4px 0}}
 .mini{{margin:8px 0;font-size:14px}} .mini td:first-child{{white-space:normal}}
 .ask{{margin-top:36px;padding:16px 18px;border:1px solid var(--purple);border-radius:12px;background:#221b3a}}
 </style></head><body><main>
-<h1>EP.01 · Phase 04 แผ่นที่ 2: กล่องของขวัญ ฉลาก และถุง <span class="badge">รออนุมัติ</span></h1>
+<h1>EP.01 · Phase 04 แผ่นที่ 3: ของกินและของใช้ <span class="badge">รออนุมัติ</span></h1>
+<div class="sub">เรนเดอร์จริงจาก Remotion (<code>PropsFood</code>, <code>PropsFoodScale</code>, 3840×2160) · สเกลเดียวกับแผ่นที่ 1–2</div>
+<figure><img src="data:image/jpeg;base64,{food}" alt="ของกินและของใช้ 8 ช่อง"><figcaption>ขยายให้เห็นรายละเอียด</figcaption></figure>
+<figure><img src="data:image/jpeg;base64,{food_scale}" alt="เทียบขนาดกับน้องชายและคุณแม่"><figcaption>เทียบขนาดกับน้องชายและคุณแม่ บนพื้นเดียวกัน</figcaption></figure>
+<h2>ในแผ่นนี้มีอะไร</h2>
+<ul>
+<li><b>เครื่องดื่มร้อน 2 แก้ว (S01):</b> แก้วกระดาษจากซุ้ม 热饮 ในสวนสนุก ฝาสีม่วงเข้ม ปลอกชมพูของเสี่ยวเยว่ ปลอกเขียวของน้องชาย มีไอร้อนจาง ๆ</li>
+<li><b>แก้วโกโก้ร้อน 5 ใบ (S07):</b> คนละสีคนละลาย ให้รู้ว่าใบไหนของใคร: คุณพ่อเขียวลายต้นสน · คุณแม่แดงเลือดหมูลายหัวใจ · พี่ชายกรมลายเกล็ดหิมะ · เสี่ยวเยว่ชมพูลายดาว · น้องชายม่วงลาเวนเดอร์ลายทาง · มีมาร์ชเมลโลว์ลอยข้างบน <span class="note">(สีประจำคนเป็นข้อเสนอ)</span></li>
+<li><b>เค้กคริสต์มาส (S07):</b> เค้กกลมครีมขาว ซอสชมพูไหลลงข้าง สตรอว์เบอร์รี ใบฮอลลี่ ริบบิ้นม่วงรอบฐาน ป้ายช็อกโกแลตเขียน <b>圣诞快乐</b></li>
+<li><b>เค้กแบ่งชิ้น (เสริม):</b> ชิ้นเค้กบนจาน เห็นชั้นครีมกับสตรอว์เบอร์รี ใส่หรือไม่ใส่ในฉากก็ได้</li>
+<li><b>มือถือบนขาตั้ง (S07):</b> มือถือของคุณแม่ เคสสีชมพูตุ่น วางแนวนอนบนขาตั้งสามขา สูงราวอกผู้ใหญ่ · ด้านหลังมีไฟกะพริบตอนตั้งเวลา · หน้าจอนับถอยหลัง 3 2 1 มีภาพห้องพรีวิว ต้นคริสต์มาส ไฟประดับ เส้นตาราง และปุ่มชัตเตอร์</li>
+<li><b>ธนบัตร (S02, S03A, S08):</b> เป็นภาพประกอบเรียบ ๆ ไม่ลอกแบบธนบัตรจริง ไม่มีรูปบุคคลหรือตราใด ๆ · ใบ 500 สีม่วงตามสีจริงของแบงก์ 500 ให้คนดูจำได้ · มีใบ 100 สีแดง และ 1000 สีเทาน้ำตาล สำหรับตัวเลือกคำถามทบทวนใน S08 (一百 / 五百 / 一千泰铢)</li>
+</ul>
+<div class="ask"><b>ขออนุมัติ:</b> Phase 04 แผ่นที่ 3 ของกินและของใช้ · ถ้าผ่านจะทำแผ่นที่ 4 ม้าหมุนแยกชิ้นหมุนได้ ต้นคริสต์มาส และของตกแต่ง</div>
+<h2>แผ่นที่ 2: กล่องของขวัญ ฉลาก และถุง <span class="badge ok">อนุมัติแล้ว</span></h2>
 <div class="sub">เรนเดอร์จริงจาก Remotion (<code>PropsBoxes</code>, <code>PropsBoxesScale</code>, 3840×2160) · สเกลเดียวกับแผ่นที่ 1 (K = 4.6 หน่วย/ซม.)</div>
 <figure><img src="data:image/jpeg;base64,{boxes}" alt="กล่องของขวัญ ฉลาก และถุง 9 ช่อง"><figcaption>ขยายให้เห็นรายละเอียด</figcaption></figure>
 <figure><img src="data:image/jpeg;base64,{boxes_scale}" alt="เทียบขนาดกล่องกับเสี่ยวเยว่และคุณพ่อ"><figcaption>เทียบขนาดกับเสี่ยวเยว่และคุณพ่อ · เดลต้านั่งอยู่ในกล่องกระดาษ</figcaption></figure>
-<h2>ในแผ่นนี้มีอะไร</h2>
+<h3>ในแผ่นนี้มีอะไร</h3>
 <ul>
-<li><b>กล่องของขวัญ 1–5 (PR-GIFT):</b> ห่อแต่ละใบให้บอกนิสัยคนห่อ มีป้ายเลขห้อยที่โบ · <span class="note">การจับคู่เลขกับคนเป็นข้อเสนอ แก้ได้</span>
+<li><b>กล่องของขวัญ 1–5 (PR-GIFT):</b> ห่อแต่ละใบให้บอกนิสัยคนห่อ มีป้ายเลขห้อยที่โบ · <span class="note">อนุมัติการจับคู่เลขแล้ว</span>
 <table class="mini">
 <tr><td>กล่อง</td><td>คนห่อ → ข้างใน</td><td>คนเปิด</td><td>ลายห่อ</td></tr>
 <tr><td>1</td><td>พี่ชาย → กล่องมือถือใส่สบู่</td><td>เสี่ยวเยว่ S05</td><td>กระดาษฟ้าลายเกล็ดหิมะ ริบบิ้นเงิน เรียบร้อย</td></tr>
@@ -64,7 +80,7 @@ ul{{padding-left:20px}} li{{margin:4px 0}}
 <li><b>ฉลากจับหมายเลข (PR-LOTS, S02):</b> โหลแก้วใส่กระดาษพับ กับกระดาษคลี่ออกที่เขียนเลข 1</li>
 <li><b>ถุงช็อปปิ้ง 4 ใบ (PR-BAGS, S03):</b> 五金 ร้านเครื่องมือ · 美妆 ร้านเครื่องสำอาง · 玩具 ร้านตุ๊กตา · 冬装 ร้านเสื้อผ้า สีตามร้าน</li>
 </ul>
-<div class="ask"><b>ขออนุมัติ:</b> Phase 04 แผ่นที่ 2 กล่องของขวัญ ฉลาก และถุง · ถ้าผ่านจะทำแผ่นที่ 3 ของกินและของใช้ (เครื่องดื่ม แก้วกับเค้ก มือถือบนขาตั้ง เงิน)</div>
+
 <h2>แผ่นที่ 1: ของขวัญหลักของเรื่อง <span class="badge ok">อนุมัติแล้ว</span></h2>
 <div class="sub">เรนเดอร์จริงจาก Remotion (<code>PropsGifts</code>, <code>PropsGiftsScale</code>, 3840×2160) · พร็อพทุกชิ้นอยู่ในไลบรารี <code>tools/props.py</code> ใช้ซ้ำในฉากได้</div>
 <figure><img src="data:image/jpeg;base64,{gifts}" alt="ของขวัญหลัก 8 ช่อง"><figcaption>ขยายให้เห็นรายละเอียด</figcaption></figure>
