@@ -70,7 +70,14 @@ python3 -I tools/animatic.py           # Phase 06 จับเวลาใหม
 SB_CLEAN=1 python3 -I tools/storyboard.py   # ภาพช็อตแบบไม่มีลูกศร/ป้าย (src/generated/animatic_frames.ts)
 REMOTION_CHROMIUM=/opt/pw-browsers/chromium npm run render:animatic-plates
 python3 -I tools/animatic_plates.py    # public/animatic/sb/<shot>.jpg
-REMOTION_CHROMIUM=/opt/pw-browsers/chromium npm run render:animatic   # out/animatic.mp4 (1920×1080)
+REMOTION_CHROMIUM=/opt/pw-browsers/chromium npm run render:animatic   # out/animatic.mp4 (1920×1080) · ทำหลังขั้น rig และเสียงด้านล่าง
+# Phase 06 การเคลื่อนไหว (กะพริบตา ปากตามเสียง หายใจ แขน/ขา เดินเข้าฉาก ควัน ไฟกะพริบ ชิงช้าสวรรค์/ม้าหมุน หิมะ)
+SB_RIG=1 SB_CLEAN=1 python3 -I tools/storyboard.py      # public/rig/src/*.json, src/generated/rig_jobs.ts (SB_RIG_SHOTS=... เฉพาะบางช็อต)
+npx remotion render RigW out/rigW --sequence --image-format=jpeg --jpeg-quality=96 --concurrency=1   # ~1 วินาที/ภาพ
+npx remotion render RigM out/rigM --sequence --image-format=png --concurrency=1
+npx remotion render RigA out/rigA --sequence --image-format=png --concurrency=1     # ชิ้นส่วนชิงช้าสวรรค์/ม้าหมุน
+python3 -I tools/rig_post.py           # public/rig/<shot>/*.webp, src/generated/rig.ts (~11 นาที)
+python3 -I tools/sound.py              # เพลง + เสียงเอฟเฟกต์ (ElevenLabs, สร้างครั้งเดียว) แล้วมิกซ์ -> public/audio/mix_animatic.mp3 (-16 LUFS)
 python3 -I tools/build_phase06_preview.py   # preview/phase06/
 REMOTION_CHROMIUM=/opt/pw-browsers/chromium npm run render:storyboard   # ภาพทุกช็อต out/storyboard/ (concurrency 1 กันฟิลเตอร์เกรนเพี้ยน)
 python3 -I tools/build_phase05_preview.py   # -> preview/phase05/index.html + sb/*.jpg
