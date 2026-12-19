@@ -4,7 +4,7 @@ A shot frame = world (1920x1080 environment + placed cast + props/effects) seen 
 (x, y, w; h = w * 9/16), plus storyboard notes drawn on top: camera-move arrows, an end-frame box for
 push-ins, and the 4-line subtitle zone (bottom 35% of the frame) on dialogue shots.
 """
-import re, sys, pathlib
+import os, re, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import characters as ch  # noqa: E402
 import props as pr  # noqa: E402
@@ -105,7 +105,11 @@ def trail(pts):
     return '<g filter="url(#gouacheFine)">' + ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fbf2ea"></circle>' for x, y, r in pts) + '</g>'
 
 # ---------------------------------------------------------------- storyboard notes (drawn in frame space 1920x1080)
+CLEAN = os.environ.get('SB_CLEAN') == '1'   # Phase 06 animatic plates: no notes (arrows, tags, end boxes, subtitle zone)
+
 def arrow(x0, y0, x1, y1, label='', w=6):
+    if CLEAN:
+        return ''
     import math
     a = math.atan2(y1 - y0, x1 - x0); L = 34
     hx1, hy1 = x1 - L * math.cos(a - 0.45), y1 - L * math.sin(a - 0.45)
@@ -117,16 +121,22 @@ def arrow(x0, y0, x1, y1, label='', w=6):
     return out
 
 def tag(x, y, text, size=30):
+    if CLEAN:
+        return ''
     w = len(text) * size * 0.62 + 30
     return (f'<rect x="{x - w/2:.0f}" y="{y - size*0.85:.0f}" width="{w:.0f}" height="{size*1.35:.0f}" rx="{size*0.6:.0f}" fill="{NOTE}"></rect>'
             f'<text x="{x:.0f}" y="{y + size*0.25:.0f}" text-anchor="middle" font-family="EP Thai Bold, sans-serif" font-size="{size}" fill="#ffffff">{text}</text>')
 
 def endbox(x, y, w, label='เฟรมจบ'):
+    if CLEAN:
+        return ''
     h = w * 9 / 16
     return (f'<rect x="{x}" y="{y}" width="{w}" height="{h:.0f}" fill="none" stroke="{NOTE}" stroke-width="6" stroke-dasharray="22 14"></rect>'
             + tag(x + 90, y + 34, label, 26))
 
 def subzone():
+    if CLEAN:
+        return ''
     return ('<rect x="0" y="700" width="1920" height="380" fill="#0c1026" opacity="0.28"></rect>'
             '<line x1="0" x2="1920" y1="700" y2="700" stroke="#ffffff" stroke-width="3" stroke-dasharray="12 10" opacity="0.55"></line>'
             '<text x="1890" y="735" text-anchor="end" font-family="EP Thai, sans-serif" font-size="26" fill="#ffffff" opacity="0.75">เขตซับ 4 บรรทัด</text>')

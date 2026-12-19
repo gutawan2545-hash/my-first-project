@@ -1,6 +1,7 @@
 import React from 'react';
 import {Composition, Still} from 'remotion';
 import {Storyboard, SB_COUNT} from './compositions/Storyboard';
+import {Animatic, AnimaticFrames, AF_COUNT, ANIMATIC_FRAMES} from './compositions/Animatic';
 import {VIDEO} from './style/tokens';
 import {StyleFrame} from './compositions/StyleFrame';
 import {CharacterLineup} from './compositions/CharacterLineup';
@@ -51,6 +52,8 @@ export const RemotionRoot: React.FC = () => (
       <Still id="PropsCarousel" component={PropsCarousel} width={VIDEO.width} height={VIDEO.height} />
       <Still id="PropsCarouselLayers" component={PropsCarouselLayers} width={VIDEO.width} height={VIDEO.height} />
       <Still id="PropsDecor" component={PropsDecor} width={VIDEO.width} height={VIDEO.height} />
+ <Composition id="AnimaticFrames" component={AnimaticFrames} width={VIDEO.width} height={VIDEO.height} fps={VIDEO.fps} durationInFrames={AF_COUNT} />
+      <Composition id="Animatic" component={Animatic} width={VIDEO.width} height={VIDEO.height} fps={VIDEO.fps} durationInFrames={ANIMATIC_FRAMES} />
       <Composition id="Storyboard" component={Storyboard} width={VIDEO.width} height={VIDEO.height} fps={VIDEO.fps} durationInFrames={SB_COUNT} />
       <Composition id="PropsCarouselSpin" component={PropsCarouselSpin} width={VIDEO.width} height={VIDEO.height} fps={VIDEO.fps} durationInFrames={135} />
     <Composition id="StyleFrameMotionTest" component={StyleFrame} width={VIDEO.width} height={VIDEO.height}

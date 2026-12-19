@@ -1,0 +1,688 @@
+[
+ {
+  "id": "S01-L01",
+  "speaker": "xiaoyue",
+  "text": "哇！这里真漂亮！",
+  "file": "vo/S01-L01.mp3",
+  "seconds": 1.72
+ },
+ {
+  "id": "S01-L02",
+  "speaker": "didi",
+  "text": "姐姐，你喜欢圣诞节吗？",
+  "file": "vo/S01-L02.mp3",
+  "seconds": 2.19
+ },
+ {
+  "id": "S01-L03",
+  "speaker": "xiaoyue",
+  "text": "当然喜欢！我最喜欢收礼物了。",
+  "file": "vo/S01-L03.mp3",
+  "seconds": 2.85
+ },
+ {
+  "id": "S01-L04",
+  "speaker": "didi",
+  "text": "你想要什么礼物？",
+  "file": "vo/S01-L04.mp3",
+  "seconds": 1.65
+ },
+ {
+  "id": "S01-L05",
+  "speaker": "xiaoyue",
+  "text": "我想要一部新手机。",
+  "file": "vo/S01-L05.mp3",
+  "seconds": 1.72
+ },
+ {
+  "id": "S01-L06",
+  "speaker": "didi",
+  "text": "可是，你有钱吗？",
+  "file": "vo/S01-L06.mp3",
+  "seconds": 2.35
+ },
+ {
+  "id": "S01-L07",
+  "speaker": "xiaoyue",
+  "text": "没有。",
+  "file": "vo/S01-L07.mp3",
+  "seconds": 1.07
+ },
+ {
+  "id": "S02-L01",
+  "speaker": "mama",
+  "text": "明天就是圣诞节了！",
+  "file": "vo/S02-L01.mp3",
+  "seconds": 1.65
+ },
+ {
+  "id": "S02-L02",
+  "speaker": "mama",
+  "text": "今年我们来交换礼物吧！",
+  "file": "vo/S02-L02.mp3",
+  "seconds": 1.8
+ },
+ {
+  "id": "S02-L03",
+  "speaker": "gege",
+  "text": "好啊！多少钱？",
+  "file": "vo/S02-L03.mp3",
+  "seconds": 1.12
+ },
+ {
+  "id": "S02-L04",
+  "speaker": "mama",
+  "text": "每个人五百泰铢。",
+  "file": "vo/S02-L04.mp3",
+  "seconds": 1.72
+ },
+ {
+  "id": "S02-L05",
+  "speaker": "didi",
+  "text": "五百泰铢？可以多一点吗？",
+  "file": "vo/S02-L05.mp3",
+  "seconds": 2.85
+ },
+ {
+  "id": "S02-L06",
+  "speaker": "baba",
+  "text": "不可以。",
+  "file": "vo/S02-L06.mp3",
+  "seconds": 0.65
+ },
+ {
+  "id": "S02-L07",
+  "speaker": "xiaoyue",
+  "text": "我们怎么交换礼物？",
+  "file": "vo/S02-L07.mp3",
+  "seconds": 1.54
+ },
+ {
+  "id": "S02-L08",
+  "speaker": "mama",
+  "text": "每个人准备一份礼物，然后抽号码。",
+  "file": "vo/S02-L08.mp3",
+  "seconds": 2.93
+ },
+ {
+  "id": "S02-L09",
+  "speaker": "gege",
+  "text": "什么礼物都可以吗？",
+  "file": "vo/S02-L09.mp3",
+  "seconds": 1.31
+ },
+ {
+  "id": "S02-L10",
+  "speaker": "mama",
+  "text": "都可以。",
+  "file": "vo/S02-L10.mp3",
+  "seconds": 0.76
+ },
+ {
+  "id": "S03A-L01",
+  "speaker": "xiaoyue",
+  "text": "你好，请问这个多少钱？",
+  "file": "vo/S03A-L01.mp3",
+  "seconds": 1.88
+ },
+ {
+  "id": "S03A-L02",
+  "speaker": "clerk",
+  "text": "一千泰铢。",
+  "file": "vo/S03A-L02.mp3",
+  "seconds": 1.2
+ },
+ {
+  "id": "S03A-L03",
+  "speaker": "xiaoyue",
+  "text": "太贵了！有便宜一点的吗？",
+  "file": "vo/S03A-L03.mp3",
+  "seconds": 2.12
+ },
+ {
+  "id": "S03A-L04",
+  "speaker": "clerk",
+  "text": "这个五百泰铢。",
+  "file": "vo/S03A-L04.mp3",
+  "seconds": 1.23
+ },
+ {
+  "id": "S03A-L05",
+  "speaker": "xiaoyue",
+  "text": "好，我要这个。",
+  "file": "vo/S03A-L05.mp3",
+  "seconds": 1.07
+ },
+ {
+  "id": "S03B-L01",
+  "speaker": "didi",
+  "text": "这个颜色真好看！",
+  "file": "vo/S03B-L01.mp3",
+  "seconds": 1.65
+ },
+ {
+  "id": "S03B-L02",
+  "speaker": "didi",
+  "text": "我要买这个。",
+  "file": "vo/S03B-L02.mp3",
+  "seconds": 1.15
+ },
+ {
+  "id": "S03C-L01",
+  "speaker": "mama",
+  "text": "哇，好可爱啊！",
+  "file": "vo/S03C-L01.mp3",
+  "seconds": 1.93
+ },
+ {
+  "id": "S03C-L02",
+  "speaker": "mama",
+  "text": "这个礼物不错。",
+  "file": "vo/S03C-L02.mp3",
+  "seconds": 1.07
+ },
+ {
+  "id": "S03D-L01",
+  "speaker": "baba",
+  "text": "冬天很冷，袜子很实用。",
+  "file": "vo/S03D-L01.mp3",
+  "seconds": 3.0
+ },
+ {
+  "id": "S03E-L01",
+  "speaker": "gege",
+  "text": "这个放在这里……",
+  "file": "vo/S03E-L01.mp3",
+  "seconds": 1.07
+ },
+ {
+  "id": "S03E-L02",
+  "speaker": "gege",
+  "text": "完美！",
+  "file": "vo/S03E-L02.mp3",
+  "seconds": 0.73
+ },
+ {
+  "id": "S04-L01",
+  "speaker": "family",
+  "text": "圣诞快乐！",
+  "file": "vo/S04-L01.mp3",
+  "seconds": 1.41
+ },
+ {
+  "id": "S04-L02",
+  "speaker": "mama",
+  "text": "准备好了吗？",
+  "file": "vo/S04-L02.mp3",
+  "seconds": 0.99
+ },
+ {
+  "id": "S04-L03",
+  "speaker": "didi",
+  "text": "准备好了！",
+  "file": "vo/S04-L03.mp3",
+  "seconds": 0.99
+ },
+ {
+  "id": "S04-L04",
+  "speaker": "mama",
+  "text": "谁先来？",
+  "file": "vo/S04-L04.mp3",
+  "seconds": 0.76
+ },
+ {
+  "id": "S04-L05",
+  "speaker": "xiaoyue",
+  "text": "我先来！我先来！",
+  "file": "vo/S04-L05.mp3",
+  "seconds": 1.12
+ },
+ {
+  "id": "S04-L06",
+  "speaker": "xiaoyue",
+  "text": "我抽到了一号！",
+  "file": "vo/S04-L06.mp3",
+  "seconds": 1.31
+ },
+ {
+  "id": "S05-L01",
+  "speaker": "xiaoyue",
+  "text": "这是什么？",
+  "file": "vo/S05-L01.mp3",
+  "seconds": 1.33
+ },
+ {
+  "id": "S05-L02",
+  "speaker": "xiaoyue",
+  "text": "天啊！是手机！",
+  "file": "vo/S05-L02.mp3",
+  "seconds": 1.23
+ },
+ {
+  "id": "S05-L03",
+  "speaker": "xiaoyue",
+  "text": "我太开心了！",
+  "file": "vo/S05-L03.mp3",
+  "seconds": 1.25
+ },
+ {
+  "id": "S05-L04",
+  "speaker": "xiaoyue",
+  "text": "啊？",
+  "file": "vo/S05-L04.mp3",
+  "seconds": 0.44
+ },
+ {
+  "id": "S05-L05",
+  "speaker": "xiaoyue",
+  "text": "这不是手机！这是肥皂！",
+  "file": "vo/S05-L05.mp3",
+  "seconds": 2.56
+ },
+ {
+  "id": "S05-L06",
+  "speaker": "gege",
+  "text": "哈哈哈！你喜欢吗？",
+  "file": "vo/S05-L06.mp3",
+  "seconds": 1.49
+ },
+ {
+  "id": "S05-L07",
+  "speaker": "xiaoyue",
+  "text": "我不喜欢！",
+  "file": "vo/S05-L07.mp3",
+  "seconds": 0.99
+ },
+ {
+  "id": "S05-L08",
+  "speaker": "gege",
+  "text": "可是，肥皂很实用啊！",
+  "file": "vo/S05-L08.mp3",
+  "seconds": 1.88
+ },
+ {
+  "id": "S05-L09",
+  "speaker": "xiaoyue",
+  "text": "那你自己用吧！",
+  "file": "vo/S05-L09.mp3",
+  "seconds": 0.99
+ },
+ {
+  "id": "S06A-L01",
+  "speaker": "mama",
+  "text": "哇！是口红！",
+  "file": "vo/S06A-L01.mp3",
+  "seconds": 1.57
+ },
+ {
+  "id": "S06A-L02",
+  "speaker": "mama",
+  "text": "这个口红真好看！",
+  "file": "vo/S06A-L02.mp3",
+  "seconds": 1.72
+ },
+ {
+  "id": "S06A-L03",
+  "speaker": "didi",
+  "text": "妈妈，你喜欢吗？",
+  "file": "vo/S06A-L03.mp3",
+  "seconds": 1.65
+ },
+ {
+  "id": "S06A-L04",
+  "speaker": "mama",
+  "text": "我很喜欢，谢谢你！",
+  "file": "vo/S06A-L04.mp3",
+  "seconds": 1.49
+ },
+ {
+  "id": "S06A-L05",
+  "speaker": "didi",
+  "text": "不客气！",
+  "file": "vo/S06A-L05.mp3",
+  "seconds": 0.84
+ },
+ {
+  "id": "S06A-L06",
+  "speaker": "mama",
+  "text": "好看吗？",
+  "file": "vo/S06A-L06.mp3",
+  "seconds": 0.6
+ },
+ {
+  "id": "S06A-L07",
+  "speaker": "baba",
+  "text": "很好看！",
+  "file": "vo/S06A-L07.mp3",
+  "seconds": 0.89
+ },
+ {
+  "id": "S06B-L01",
+  "speaker": "didi",
+  "text": "好大的礼物！",
+  "file": "vo/S06B-L01.mp3",
+  "seconds": 1.49
+ },
+ {
+  "id": "S06B-L02",
+  "speaker": "didi",
+  "text": "里面有什么？",
+  "file": "vo/S06B-L02.mp3",
+  "seconds": 1.33
+ },
+ {
+  "id": "S06B-L03",
+  "speaker": "didi",
+  "text": "还有一个？",
+  "file": "vo/S06B-L03.mp3",
+  "seconds": 0.91
+ },
+ {
+  "id": "S06B-L04",
+  "speaker": "didi",
+  "text": "又是一个盒子！",
+  "file": "vo/S06B-L04.mp3",
+  "seconds": 1.52
+ },
+ {
+  "id": "S06B-L05",
+  "speaker": "didi",
+  "text": "到底有多少个盒子啊？",
+  "file": "vo/S06B-L05.mp3",
+  "seconds": 2.04
+ },
+ {
+  "id": "S06B-L06",
+  "speaker": "didi",
+  "text": "袜子？只有一双袜子？",
+  "file": "vo/S06B-L06.mp3",
+  "seconds": 2.43
+ },
+ {
+  "id": "S06B-L07",
+  "speaker": "baba",
+  "text": "很暖和，对吧？",
+  "file": "vo/S06B-L07.mp3",
+  "seconds": 0.99
+ },
+ {
+  "id": "S06C-L01",
+  "speaker": "gege",
+  "text": "这次一定是好东西！",
+  "file": "vo/S06C-L01.mp3",
+  "seconds": 1.49
+ },
+ {
+  "id": "S06C-L02",
+  "speaker": "gege",
+  "text": "粉红色的小熊？",
+  "file": "vo/S06C-L02.mp3",
+  "seconds": 1.49
+ },
+ {
+  "id": "S06C-L03",
+  "speaker": "xiaoyue",
+  "text": "哇！太适合你了！",
+  "file": "vo/S06C-L03.mp3",
+  "seconds": 1.8
+ },
+ {
+  "id": "S06C-L04",
+  "speaker": "mama",
+  "text": "可爱吧？",
+  "file": "vo/S06C-L04.mp3",
+  "seconds": 0.68
+ },
+ {
+  "id": "S06C-L05",
+  "speaker": "gege",
+  "text": "嗯……还可以。",
+  "file": "vo/S06C-L05.mp3",
+  "seconds": 1.23
+ },
+ {
+  "id": "S06D-L01",
+  "speaker": "baba",
+  "text": "哇！是电钻！",
+  "file": "vo/S06D-L01.mp3",
+  "seconds": 1.7
+ },
+ {
+  "id": "S06D-L02",
+  "speaker": "baba",
+  "text": "这个礼物太棒了！",
+  "file": "vo/S06D-L02.mp3",
+  "seconds": 1.78
+ },
+ {
+  "id": "S06D-L03",
+  "speaker": "xiaoyue",
+  "text": "这是我买的！",
+  "file": "vo/S06D-L03.mp3",
+  "seconds": 1.07
+ },
+ {
+  "id": "S06D-L04",
+  "speaker": "baba",
+  "text": "谢谢你，我非常喜欢！",
+  "file": "vo/S06D-L04.mp3",
+  "seconds": 1.88
+ },
+ {
+  "id": "S06D-L05",
+  "speaker": "xiaoyue",
+  "text": "爸爸，你可以帮我修桌子吗？",
+  "file": "vo/S06D-L05.mp3",
+  "seconds": 2.19
+ },
+ {
+  "id": "S06D-L06",
+  "speaker": "baba",
+  "text": "原来是这样啊……",
+  "file": "vo/S06D-L06.mp3",
+  "seconds": 3.24
+ },
+ {
+  "id": "S07-L01",
+  "speaker": "mama",
+  "text": "今天开心吗？",
+  "file": "vo/S07-L01.mp3",
+  "seconds": 1.23
+ },
+ {
+  "id": "S07-L02",
+  "speaker": "didi",
+  "text": "很开心，但是我想要别的礼物。",
+  "file": "vo/S07-L02.mp3",
+  "seconds": 3.24
+ },
+ {
+  "id": "S07-L03",
+  "speaker": "xiaoyue",
+  "text": "我也是！",
+  "file": "vo/S07-L03.mp3",
+  "seconds": 0.97
+ },
+ {
+  "id": "S07-L04",
+  "speaker": "gege",
+  "text": "你们的礼物不是很好吗？",
+  "file": "vo/S07-L04.mp3",
+  "seconds": 2.35
+ },
+ {
+  "id": "S07-L05",
+  "speaker": "gege",
+  "text": "好吧，好吧。",
+  "file": "vo/S07-L05.mp3",
+  "seconds": 0.65
+ },
+ {
+  "id": "S07-L06",
+  "speaker": "baba",
+  "text": "礼物不一定要很贵。",
+  "file": "vo/S07-L06.mp3",
+  "seconds": 2.48
+ },
+ {
+  "id": "S07-L07",
+  "speaker": "mama",
+  "text": "一家人在一起，最重要。",
+  "file": "vo/S07-L07.mp3",
+  "seconds": 2.04
+ },
+ {
+  "id": "S07-L08",
+  "speaker": "didi",
+  "text": "你们看！德尔塔！",
+  "file": "vo/S07-L08.mp3",
+  "seconds": 1.7
+ },
+ {
+  "id": "S07-L09",
+  "speaker": "xiaoyue",
+  "text": "它才是今天最开心的！",
+  "file": "vo/S07-L09.mp3",
+  "seconds": 1.88
+ },
+ {
+  "id": "S07-L10",
+  "speaker": "mama",
+  "text": "来，我们一起拍照吧！",
+  "file": "vo/S07-L10.mp3",
+  "seconds": 1.36
+ },
+ {
+  "id": "S07-L11",
+  "speaker": "family",
+  "text": "一、二、三，圣诞快乐！",
+  "file": "vo/S07-L11.mp3",
+  "seconds": 4.21
+ },
+ {
+  "id": "S08-L01",
+  "speaker": "xiaoyue",
+  "text": "你们还记得今天的礼物吗？",
+  "file": "vo/S08-L01.mp3",
+  "seconds": 2.04
+ },
+ {
+  "id": "S08-L02",
+  "speaker": "xiaoyue",
+  "text": "我们一起来复习吧！",
+  "file": "vo/S08-L02.mp3",
+  "seconds": 1.28
+ },
+ {
+  "id": "S08-L03",
+  "speaker": "xiaoyue",
+  "text": "明年圣诞节，你想要什么礼物呢？",
+  "file": "vo/S08-L03.mp3",
+  "seconds": 3.08
+ },
+ {
+  "id": "S08-L04",
+  "speaker": "xiaoyue",
+  "text": "欢迎在评论区告诉我！",
+  "file": "vo/S08-L04.mp3",
+  "seconds": 1.59
+ },
+ {
+  "id": "S08-L05",
+  "speaker": "xiaoyue",
+  "text": "我们下次见，圣诞快乐！",
+  "file": "vo/S08-L05.mp3",
+  "seconds": 1.88
+ },
+ {
+  "id": "S08-SH04",
+  "speaker": "xiaoyue",
+  "text": "礼物 / 手机 / 肥皂",
+  "file": "vo/S08-SH04.mp3",
+  "seconds": 5.17
+ },
+ {
+  "id": "S08-SH05",
+  "speaker": "xiaoyue",
+  "text": "口红 / 袜子 / 小熊",
+  "file": "vo/S08-SH05.mp3",
+  "seconds": 5.07
+ },
+ {
+  "id": "S08-SH06",
+  "speaker": "xiaoyue",
+  "text": "电钻 / 盒子 / 圣诞节",
+  "file": "vo/S08-SH06.mp3",
+  "seconds": 5.43
+ },
+ {
+  "id": "S08-SH08",
+  "speaker": "xiaoyue",
+  "text": "你想要什么礼物？ / 这个多少钱？ / 太贵了！",
+  "file": "vo/S08-SH08.mp3",
+  "seconds": 6.27
+ },
+ {
+  "id": "S08-SH09",
+  "speaker": "xiaoyue",
+  "text": "我很喜欢。 / 我不喜欢。 / 圣诞快乐！",
+  "file": "vo/S08-SH09.mp3",
+  "seconds": 5.56
+ },
+ {
+  "id": "S08-SH10",
+  "speaker": "xiaoyue",
+  "text": "小月收到了什么礼物？",
+  "file": "vo/S08-SH10.mp3",
+  "seconds": 1.88
+ },
+ {
+  "id": "S08-SH11",
+  "speaker": "xiaoyue",
+  "text": "B，肥皂",
+  "file": "vo/S08-SH11.mp3",
+  "seconds": 1.07
+ },
+ {
+  "id": "S08-SH12",
+  "speaker": "xiaoyue",
+  "text": "每个人有多少钱？",
+  "file": "vo/S08-SH12.mp3",
+  "seconds": 1.8
+ },
+ {
+  "id": "S08-SH13",
+  "speaker": "xiaoyue",
+  "text": "B，五百泰铢",
+  "file": "vo/S08-SH13.mp3",
+  "seconds": 1.44
+ },
+ {
+  "id": "S08-SH14",
+  "speaker": "xiaoyue",
+  "text": "爸爸收到了什么礼物？",
+  "file": "vo/S08-SH14.mp3",
+  "seconds": 1.78
+ },
+ {
+  "id": "S08-SH15",
+  "speaker": "xiaoyue",
+  "text": "A，电钻",
+  "file": "vo/S08-SH15.mp3",
+  "seconds": 1.33
+ },
+ {
+  "id": "S04-NUMBERS",
+  "speaker": "xiaoyue",
+  "text": "一 / 二 / 三 / 四 / 五",
+  "file": "vo/S04-NUMBERS.mp3",
+  "seconds": 8.33
+ },
+ {
+  "id": "S05-VOCAB",
+  "speaker": "xiaoyue",
+  "text": "手机 / 肥皂 / 这不是手机，这是肥皂。",
+  "file": "vo/S05-VOCAB.mp3",
+  "seconds": 6.66
+ }
+]
