@@ -17,7 +17,8 @@
     "still:env-cosmetics": "remotion still EnvCosmetics out/phase03-04-cosmetics.png --frame=0 && remotion still EnvCosmeticsCast out/phase03-04-cosmetics-cast.png --frame=0",
     "still:env-dollshop": "remotion still EnvDollshop out/phase03-05-dollshop.png --frame=0 && remotion still EnvDollshopCast out/phase03-05-dollshop-cast.png --frame=0",
     "still:env-clothes": "remotion still EnvClothes out/phase03-06-clothes.png --frame=0 && remotion still EnvClothesCast out/phase03-06-clothes-cast.png --frame=0",
-    "still:env-dream": "remotion still EnvDream out/phase03-07-dream.png --frame=0 && remotion still EnvDreamCast out/phase03-07-dream-cast.png --frame=0 && remotion still EnvDreamBubble out/phase03-07-dream-bubble.png --frame=0"
+    "still:env-dream": "remotion still EnvDream out/phase03-07-dream.png --frame=0 && remotion still EnvDreamCast out/phase03-07-dream-cast.png --frame=0 && remotion still EnvDreamBubble out/phase03-07-dream-bubble.png --frame=0",
+    "still:env-park": "remotion still EnvPark out/phase03-08-park.png --frame=0 && remotion still EnvParkCast out/phase03-08-park-cast.png --frame=0"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.550",

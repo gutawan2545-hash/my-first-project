@@ -9,6 +9,7 @@ import {ENV_COSMETICS, ENV_COSMETICS_CAST} from '../generated/env_cosmetics';
 import {ENV_DOLLSHOP, ENV_DOLLSHOP_CAST} from '../generated/env_dollshop';
 import {ENV_CLOTHES, ENV_CLOTHES_CAST} from '../generated/env_clothes';
 import {ENV_DREAM, ENV_DREAM_CAST, ENV_DREAM_BUBBLE} from '../generated/env_dream';
+import {ENV_PARK, ENV_PARK_CAST} from '../generated/env_park';
 
 // Phase 03: environment plates (front view, gouache texture, real light sources).
 const Plate: React.FC<{html: string}> = ({html}) => {
@@ -35,3 +36,5 @@ export const EnvClothesCast: React.FC = () => <Plate html={ENV_CLOTHES_CAST} />;
 export const EnvDream: React.FC = () => <Plate html={ENV_DREAM} />;
 export const EnvDreamCast: React.FC = () => <Plate html={ENV_DREAM_CAST} />;
 export const EnvDreamBubble: React.FC = () => <Plate html={ENV_DREAM_BUBBLE} />;
+export const EnvPark: React.FC = () => <Plate html={ENV_PARK} />;
+export const EnvParkCast: React.FC = () => <Plate html={ENV_PARK_CAST} />;

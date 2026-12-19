@@ -25,16 +25,18 @@ clo_cast = jpeg(ROOT / "out/phase03-06-clothes-cast.png")
 drm = jpeg(ROOT / "out/phase03-07-dream.png")
 drm_cast = jpeg(ROOT / "out/phase03-07-dream-cast.png")
 drm_bub = jpeg(ROOT / "out/phase03-07-dream-bubble.png")
+park = jpeg(ROOT / "out/phase03-08-park.png")
+park_cast = jpeg(ROOT / "out/phase03-08-park-cast.png")
 
 ENVS = [
     ("ENV-02", "ห้องนั่งเล่น + ต้นคริสต์มาส", "S02, S04–S07", "อนุมัติแล้ว"),
-    ("ENV-01", "สวนสนุกคริสต์มาส + ม้าหมุน", "S01, S05, S08", "ถัดไป: ฉากจาก Style Frame ที่ผ่านแล้ว + เติมตัวประกอบ"),
+    ("ENV-01", "สวนสนุกคริสต์มาส + ม้าหมุน", "S01, S05, S08", "รออนุมัติ"),
     ("ENV-07", "ห้องนอนพี่ชาย", "S03E", "อนุมัติแล้ว"),
     ("ENV-03", "ร้านเครื่องมือช่าง", "S03A", "อนุมัติแล้ว"),
     ("ENV-04", "ร้านเครื่องสำอาง", "S03B", "อนุมัติแล้ว"),
     ("ENV-05", "ร้านตุ๊กตา", "S03C", "อนุมัติแล้ว"),
     ("ENV-06", "ร้านเสื้อผ้า", "S03D", "อนุมัติแล้ว"),
-    ("ENV-08", "พื้นหลังภาพจินตนาการ", "S01, S05", "รออนุมัติ"),
+    ("ENV-08", "พื้นหลังภาพจินตนาการ", "S01, S05", "อนุมัติแล้ว"),
 ]
 rows = "".join(f"<tr><td><code>{a}</code></td><td>{b}</td><td>{c}</td><td>{d}</td></tr>" for a, b, c, d in ENVS)
 
@@ -58,7 +60,22 @@ code{{background:#26304f;padding:1px 6px;border-radius:5px;font-size:13px}}
 ul{{padding-left:20px}} li{{margin:4px 0}}
 .ask{{margin-top:36px;padding:16px 18px;border:1px solid var(--purple);border-radius:12px;background:#221b3a}}
 </style></head><body><main>
-<h1>EP.01 · Phase 03 แผ่นที่ 7: พื้นหลังภาพจินตนาการ (ENV-08) <span class="badge">รออนุมัติ</span></h1>
+<h1>EP.01 · Phase 03 แผ่นที่ 8: สวนสนุกคริสต์มาส + ม้าหมุน (ENV-01) <span class="badge">รออนุมัติ</span></h1>
+<div class="sub">ใช้ในฉาก S01 และ S08 · แผ่นสุดท้ายของ Phase 03 · เรนเดอร์จริงจาก Remotion (<code>EnvPark</code>, <code>EnvParkCast</code>, 3840×2160)</div>
+<figure><img src="data:image/jpeg;base64,{park}" alt="สวนสนุกคริสต์มาส ฉากเปล่า"><figcaption>ฉากเปล่า: ภาพจาก Style Frame ที่อนุมัติแล้ว ยกตัวละครออก</figcaption></figure>
+<figure><img src="data:image/jpeg;base64,{park_cast}" alt="สวนสนุกพร้อมเสี่ยวเยว่ น้องชาย และตัวประกอบ"><figcaption>เทียบขนาด: เสี่ยวเยว่กับน้องชายในชุดนอกบ้าน ยืนตรงจุดเดียวกับ Style Frame · ตัวประกอบ 3 คนเดินเล่นอยู่ไกลออกไป</figcaption></figure>
+<h2>ทำอะไรไปบ้าง</h2>
+<ul>
+<li><b>ไม่ได้วาดฉากใหม่:</b> ใช้ไฟล์ Style Frame ที่อนุมัติแล้วโดยตรง ม้าหมุน ต้นสน เสาไฟ ชิงช้าสวรรค์ หิมะ และแสง เหมือนเดิมทุกอย่าง ไฟล์ต้นฉบับไม่ถูกแก้</li>
+<li><b>ฉากเปล่า:</b> ยกตัวเสี่ยวเยว่กับเงาออก ให้ใช้ได้ทุกช็อต</li>
+<li><b>ตัวละคร:</b> เสี่ยวเยว่ (โค้ตขาว) และน้องชาย (แจ็กเก็ตกรม) ใช้ชุดนอกบ้านที่อนุมัติใน Phase 02 ขนาดและแนวเท้าเท่ากับใน Style Frame</li>
+<li><b>ตัวประกอบ:</b> 3 คนชุดเดิมจากร้านเครื่องมือช่าง ย่อเล็กลงให้ดูอยู่ไกล เบลอนิดและอมฟ้าเล็กน้อยเพื่อให้ตัวหลักเด่น · จัดตำแหน่งจริงใน Storyboard</li>
+<li><b>แก้ขอบล่าง:</b> ใน Style Frame มีจุดสีเข้มเล็ก ๆ ที่ขอบล่างสุดของภาพ (ปกติซ่อนอยู่ใต้แถบซับ) เติมพื้นหิมะรองไว้ใต้ชั้นพื้นแล้ว ขอบจึงสะอาด ส่วนอื่นไม่เปลี่ยน</li>
+<li><b>ยังไม่ใส่:</b> ม้าหมุนแบบแยกชิ้นสำหรับหมุน (PR-CAROUSEL) อยู่ใน Phase 04</li>
+</ul>
+<div class="ask"><b>ขออนุมัติ:</b> สวนสนุก ENV-01 · ถ้าผ่าน ฉากครบทั้ง 8 ฉากของ Phase 03 แล้ว จะไปต่อ Phase 04 พร็อพ</div>
+
+<h2 style="margin-top:56px">แผ่นที่ 7: พื้นหลังภาพจินตนาการ (ENV-08) <span class="badge" style="background:#2f6b4f">อนุมัติแล้ว</span></h2>
 <div class="sub">ใช้ใน S01 (我想要一部新手机。) และ S05 (天啊！是手机！) ตอนเสี่ยวเยว่นึกถึงมือถือเครื่องใหม่ · เรนเดอร์จริงจาก Remotion (<code>EnvDream</code>, <code>EnvDreamCast</code>, <code>EnvDreamBubble</code>, 3840×2160)</div>
 <figure><img src="data:image/jpeg;base64,{drm}" alt="พื้นหลังภาพจินตนาการ"><figcaption>พื้นหลังเต็มจอ</figcaption></figure>
 <figure><img src="data:image/jpeg;base64,{drm_cast}" alt="เสี่ยวเยว่ในภาพจินตนาการ"><figcaption>เทียบขนาด: เสี่ยวเยว่ยืนอยู่ในก้อนเมฆ (ใช้ได้ถ้าอยากให้ตัวละครเข้าไปอยู่ในฝัน)</figcaption></figure>
@@ -71,7 +88,6 @@ ul{{padding-left:20px}} li{{margin:4px 0}}
 <li><b>ตรงกลาง:</b> เมฆเรืองแสงเป็นเวที มีหัวใจกับจุดเล็ก ๆ ลอยวน · <b>เว้นว่างไว้วางมือถือเครื่องใหม่ (PR-PHONE-NEW)</b> ใน Phase 04</li>
 <li><b>ฟองความคิด:</b> ขอบสีครีม มีวงกลมเล็ก 3 วงไล่จากหัวตัวละคร · แอนิเมชันฟองลอยขึ้นและแตก (MG-DREAM) จะทำใน Phase 07</li>
 </ul>
-<div class="ask"><b>ขออนุมัติ:</b> พื้นหลังภาพจินตนาการ ENV-08 · ถ้าผ่านจะทำแผ่นสุดท้ายของ Phase 03 คือสวนสนุก ENV-01 (ฉากจาก Style Frame + ตัวประกอบ)</div>
 
 <h2 style="margin-top:56px">แผ่นที่ 6: ร้านเสื้อผ้า (ENV-06) <span class="badge" style="background:#2f6b4f">อนุมัติแล้ว</span></h2>
 <div class="sub">ใช้ในฉาก S03D คุณพ่อเลือกถุงเท้า (冬天很冷，袜子很实用。) · เรนเดอร์จริงจาก Remotion (<code>EnvClothes</code>, <code>EnvClothesCast</code>, 3840×2160)</div>
