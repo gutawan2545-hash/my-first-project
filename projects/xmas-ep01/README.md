@@ -12,7 +12,7 @@
 | 02 | Character Design: Lineup, Look Poses (หน้าตรงอย่างเดียว), Expression, Mouth Shape, Costume | แผ่นที่ 1 Lineup อนุมัติแล้ว · แผ่นที่ 2 Look Poses อนุมัติแล้ว · แผ่นที่ 3 Expressions อนุมัติแล้ว · แผ่นที่ 4 Mouth Shapes อนุมัติแล้ว · แผ่นที่ 5 Costume (ชุดนอกบ้าน) อนุมัติแล้ว · **Phase 02 อนุมัติครบแล้ว** |
 | 03 | Environment Design | ตัวประกอบ CH-EX แบบ B (เต็มตัว หน้าเรียบ) · แผ่นที่ 1 ห้องนั่งเล่น ENV-02 อนุมัติแล้ว · แผ่นที่ 2 ห้องนอนพี่ชาย ENV-07 อนุมัติแล้ว · แผ่นที่ 3 ร้านเครื่องมือช่าง ENV-03 + ตัวประกอบ อนุมัติแล้ว · แผ่นที่ 4 ร้านเครื่องสำอาง ENV-04 อนุมัติแล้ว · แผ่นที่ 5 ร้านตุ๊กตา ENV-05 อนุมัติแล้ว · แผ่นที่ 6 ร้านเสื้อผ้า ENV-06 อนุมัติแล้ว · แผ่นที่ 7 พื้นหลังภาพจินตนาการ ENV-08 อนุมัติแล้ว · แผ่นที่ 8 สวนสนุก ENV-01 ออกแบบใหม่ (ฉบับจาก Style Frame เก็บไว้ใน assets/environments/_superseded/) อนุมัติแล้ว · **Phase 03 ครบ** |
 | 04 | Prop Design | สเกลพร็อพ ~1.35 เท่าของจริง (K = 4.6 หน่วย/ซม.) · แผ่นที่ 1 ของขวัญหลัก (มือถือ กล่องมือถือ สบู่ ลิปสติก หมี สว่าน ถุงเท้า) อนุมัติแล้ว · แผ่นที่ 2 กล่องของขวัญ 1–5 กล่องซ้อน กล่องแมว ฉลาก ถุงช็อปปิ้ง อนุมัติแล้ว · แผ่นที่ 3 เครื่องดื่ม แก้วโกโก้ เค้ก มือถือบนขาตั้ง ธนบัตร อนุมัติแล้ว · แผ่นที่ 4 ม้าหมุนแยก 7 ชั้นหมุนได้ (tools/prop_carousel.py) ต้นคริสต์มาส ของตกแต่ง อนุมัติแล้ว · **Phase 04 ครบ** |
-| 05 | Storyboard shot-by-shot | ภาพแต่ละช็อตประกอบจาก Asset จริง (tools/sb_engine.py, sb_s01.py … sb_s08.py) ข้อมูลครบทุกหัวข้อใน data/storyboard.json · 144 ช็อต 13:40 · ทุกฉากผ่านแล้ว · รอบแก้: สีในบ้านสดใสขึ้น ภาพในฝันทำใหม่ เลิกเบลอ **รอตรวจ** (หน้า preview/phase05/) |
+| 05 | Storyboard shot-by-shot | ภาพแต่ละช็อตประกอบจาก Asset จริง (tools/sb_engine.py, sb_s01.py … sb_s08.py) ข้อมูลครบทุกหัวข้อใน data/storyboard.json · 142 ช็อต 13:40 · ทุกฉากผ่านแล้ว · สีในบ้านแบบสดใสอนุมัติแล้ว · รอบแก้: ตัดภาพฝัน (S01, S05) เลิกเบลอ **รอตรวจ** (หน้า preview/phase05/) |
 | 06 | Animatic | – |
 | 07 | Final Animation | – |
 | 08 | Final QC + Render MP4 | – |
@@ -52,7 +52,7 @@ python3 -I tools/env_dollshop.py      # ร้านตุ๊กตา ENV-05 (s
 REMOTION_CHROMIUM=/opt/pw-browsers/chromium npm run still:env-dollshop
 python3 -I tools/env_clothes.py       # ร้านเสื้อผ้า ENV-06 (src/generated/env_clothes.ts)
 REMOTION_CHROMIUM=/opt/pw-browsers/chromium npm run still:env-clothes
-python3 -I tools/env_dream.py         # ภาพจินตนาการ ENV-08 (src/generated/env_dream.ts)
+python3 -I tools/env_dream.py         # ภาพจินตนาการ ENV-08 (src/generated/env_dream.ts) · ไม่ใช้แล้ว ผู้ใช้ให้ตัดภาพฝันออกทั้งหมด
 REMOTION_CHROMIUM=/opt/pw-browsers/chromium npm run still:env-dream
 python3 -I tools/env_park.py          # สวนสนุก ENV-01 แบบใหม่ (src/generated/env_park.ts)
 REMOTION_CHROMIUM=/opt/pw-browsers/chromium npm run still:env-park
@@ -84,6 +84,6 @@ npx remotion studio                  # เปิดดู/แก้แบบส�
 - ผู้ใหญ่สูงเท่ากันหมด 2.9 หัว น้องชาย 2.3 หัว แมวไม่เกินเข่า ทุกคนผมดำ ชุดธีมคริสต์มาส
 
 ## กฎภาพที่ผู้ใช้กำหนด (Phase 05)
-- ในบ้าน (ห้องนั่งเล่น ห้องนอน) ใช้โทนสว่างสดใส ผนังครีมอุ่น งานไม้สีน้ำผึ้ง ขาวนวล แดง เขียว ทอง ไม่ให้ม่วงมาก (ชมพูยังต้องมี) · ฉบับเดิมเก็บใน `assets/environments/_superseded/v1-before-bright/`
-- ภาพในฝัน: เมฆเป็นก้อนทึบเต็มก้อน ฟ้าพาสเทล (ฟ้าคราม ม่วงอ่อน ชมพู เหลืองนวล) มีดาวและริบบิ้นแสง
+- ในบ้าน (ห้องนั่งเล่น ห้องนอน) ใช้โทนสว่างสดใส (อนุมัติแล้ว) ผนังครีมอุ่น งานไม้สีน้ำผึ้ง ขาวนวล แดง เขียว ทอง ไม่ให้ม่วงมาก (ชมพูยังต้องมี) · ฉบับเดิมเก็บใน `assets/environments/_superseded/v1-before-bright/`
+- ไม่มีภาพฝัน/ภาพจินตนาการในเรื่อง (ตัดออกทั้งหมด รวม ENV-08 และช็อต EXPECTATION ใน S05) · บทพูดยังครบ
 - ไม่ใช้ฉากหน้าชัดหลังเบลอ (ระยะชัดตื้น) ตัวละครคมชัดทุกช็อต · หลังการ์ดกราฟิกใช้หรี่ฉากแทนเบลอ (`E.veil`)

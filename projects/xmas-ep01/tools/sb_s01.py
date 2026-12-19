@@ -3,7 +3,6 @@ import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import sb_engine as E  # noqa: E402
 import env_park as park  # noqa: E402
-import env_dream as dr  # noqa: E402
 import extras  # noqa: E402
 import props as pr  # noqa: E402
 
@@ -25,18 +24,6 @@ XY_FACE, DD_FACE = (880, 513), (1110, 638)     # face centres of the park cast i
 def cam(cx, fy, w, at=0.4):
     """Crop of width w centred on x=cx with the face line fy at `at` of the frame height."""
     return (round(cx - w / 2), round(fy - at * w * 9 / 16), w)
-
-def dream_world():
-    ph, _, _ = pr.phone_new(True)
-    ph = f'<g transform="scale(1.5)">{ph}</g>'      # the dream phone reads bigger than life on purpose
-    xy = E.put('xy', 760, 1065, 1.1, expr='happy', hold=[(1, ph, 10, 60)], shade='#5a3d6e')
-    return dr.dream(xy)
-
-_DW = []
-def dream_once():
-    if not _DW:
-        _DW.append(dream_world())
-    return _DW[0]
 
 SHOTS = [
  dict(id='S01-SH01', start='00:00', end='00:09', angle='ระดับสายตา มองสูงเล็กน้อย', size='Wide Shot (Establishing)',
@@ -82,36 +69,29 @@ SHOTS = [
       move='กล้องนิ่ง', pos='น้องชายกลางเฟรม', action='เอียงคอ ถามพี่', face='อยากรู้ (คิ้วยก)',
       line='S01-L04', sfx='–', bgm='เพลงเดิม', trans='Cut', assets='CH-DD สีหน้าสงสัย · ENV-01',
       build=lambda: E.frame(duo(880, 1110, None, dict(expr='confused', look=-0.6, gaze=-1)), cam(1110, 638, 540), dialogue=True)),
- dict(id='S01-SH08', start='00:46', end='00:52', angle='ระดับสายตา', size='Close-up → Extreme Close-up',
-      move='ดันกล้องเข้าหาหน้าช้า ๆ แสงชมพูม่วงค่อย ๆ ฟุ้งเข้าขอบเฟรม', pos='เสี่ยวเยว่กลางเฟรม',
+ dict(id='S01-SH08', start='00:46', end='00:54', angle='ระดับสายตา', size='Close-up → Extreme Close-up',
+      move='ดันกล้องเข้าหาหน้าช้า ๆ', pos='เสี่ยวเยว่กลางเฟรม',
       action='เงยหน้ามองฟ้า เพ้อฝัน ยิ้มกว้าง', face='เพ้อฝัน ดีใจ', line='S01-L05',
-      sfx='เสียงฮาร์ปไล่ขึ้น (gliss) ตอนจบประโยค', bgm='เพลงเปลี่ยนเป็นโทนฝัน ฮาร์ป + เสียงประสานเบา ๆ', trans='วงฟองความคิดขยายเต็มจอ (Bubble wipe) เข้าภาพจินตนาการ',
-      assets='CH-XY สีหน้าดีใจ · แสงฟุ้ง ENV-08',
+      sfx='เสียงฮาร์ปไล่ขึ้น (gliss) ตอนจบประโยค', bgm='เพลงเดิม ใส่ฮาร์ปเบา ๆ', trans='Cut',
+      assets='CH-XY สีหน้าดีใจ',
       build=lambda: E.frame(duo(880, 1110, dict(expr='happy', look=0.4, gaze=0.8)), cam(880, 513, 560),
                             E.endbox(580, 150, 760, 'ซูมเข้า'), dialogue=True)),
- dict(id='S01-SH09', start='00:52', end='01:00', angle='ระดับสายตา', size='Medium Shot',
-      move='กล้องลอยช้า ๆ ขึ้นบน · ประกายลอยรอบตัว', pos='เสี่ยวเยว่บนเวทีเมฆ ถือมือถือเครื่องใหม่',
-      action='ยกมือถือขึ้นมาดูอย่างดีใจ หมุนตัวเล็กน้อย กอดมือถือ', face='ดีใจสุด ๆ', line=None,
-      sfx='เสียงประกาย · ติ๊ง! ตอนมือถือปรากฏ', bgm='เพลงโทนฝันดังขึ้น', trans='Imaginary cutaway (ภาพจินตนาการ)',
-      assets='ENV-08 · CH-XY ชุดนอกบ้าน · PR-PHONE-NEW แบบมีแสงฟุ้ง',
-      build=lambda: E.frame(dream_once(), cam(840, 673, 1100, 0.36), E.arrow(1720, 640, 1720, 260, 'กล้องลอยขึ้น'))),
- dict(id='S01-SH10', start='01:00', end='01:04', angle='ระดับสายตา', size='Wide Two-shot',
-      move='ตัดกลับสวนสนุก กล้องนิ่ง', pos='เสี่ยวเยว่ซ้าย ฟองความคิดลอยเหนือหัว · น้องชายขวา',
+ dict(id='S01-SH09', start='00:54', end='01:00', angle='ระดับสายตา', size='Wide Two-shot',
+      move='กล้องนิ่ง', pos='เสี่ยวเยว่ซ้าย · น้องชายขวา',
       action='เสี่ยวเยว่ยังยิ้มเพ้อ · น้องชายจิบเครื่องดื่ม แล้วถามหน้าเรียบ', face='เสี่ยวเยว่เพ้อฝัน · น้องชายหน้าเฉย',
-      line='S01-L06', sfx='–', bgm='เพลงโทนฝันเบาลง', trans='Bubble wipe ย้อนกลับ',
-      assets='ENV-01 · CH-XY · CH-DD · ฟองความคิดจาก ENV-08 · PR-PHONE-NEW',
-      build=lambda: E.frame(duo(880, 1110, dict(expr='shy'), dict(look=-0.6, gaze=-1),
-                                bub=E.trail([(820, 330, 10), (780, 300, 15), (730, 275, 21)]) + E.bubble(540, 250, 0.42, content=dream_once()), crowd=True), (210, 120, 1500), dialogue=True)),
- dict(id='S01-SH11', start='01:04', end='01:07', angle='ระดับสายตา', size='Close-up',
-      move='กล้องสั่นสั้น ๆ ตอนฟองแตก', pos='เสี่ยวเยว่กลางเฟรม ฟองแตกด้านบนซ้าย',
-      action='ฟองความคิดแตกกระจาย · เสี่ยวเยว่ตอบเสียงเบา', face='ยิ้มค้าง แล้วผิดหวัง', line='S01-L07',
-      sfx='เสียงแก้วแตก + ป๊อป · เสียงแผ่นเสียงสะดุด (record scratch)', bgm='ดนตรีหยุดทันที', trans='Cut',
-      assets='CH-XY สีหน้าผิดหวัง · ฟองแตก (เอฟเฟกต์ใหม่)',
-      build=lambda: E.frame(duo(880, 1110, dict(expr='sad'), bub=E.bubble(640, 400, 0.32, broken=True, content=dream_once())), (470, 306, 820), dialogue=True)),
- dict(id='S01-SH12', start='01:07', end='01:10', angle='ระดับสายตา', size='Wide Shot',
+      line='S01-L06', sfx='–', bgm='เพลงเดิม', trans='Cut',
+      assets='ENV-01 · CH-XY · CH-DD · PR-DRINK ×2',
+      build=lambda: E.frame(duo(880, 1110, dict(expr='shy'), dict(look=-0.6, gaze=-1), crowd=True), (210, 120, 1500), dialogue=True)),
+ dict(id='S01-SH10', start='01:00', end='01:04', angle='ระดับสายตา', size='Close-up',
+      move='กล้องนิ่ง', pos='เสี่ยวเยว่กลางเฟรม',
+      action='รอยยิ้มค่อย ๆ หาย · เสี่ยวเยว่ตอบเสียงเบา', face='ยิ้มค้าง แล้วผิดหวัง', line='S01-L07',
+      sfx='เสียงแผ่นเสียงสะดุด (record scratch)', bgm='ดนตรีหยุดทันที', trans='Cut',
+      assets='CH-XY สีหน้าผิดหวัง',
+      build=lambda: E.frame(duo(880, 1110, dict(expr='sad')), (470, 306, 820), dialogue=True)),
+ dict(id='S01-SH11', start='01:04', end='01:10', angle='ระดับสายตา', size='Wide Shot',
       move='กล้องนิ่ง (Awkward silence)', pos='สองพี่น้องยืนเคียงกันหน้าม้าหมุน',
       action='ยืนนิ่ง · ลมพัดหิมะผ่าน · น้องชายดูดเครื่องดื่มเสียงดัง', face='เสี่ยวเยว่เซ็ง · น้องชายหน้าเฉย',
-      line=None, sfx='ลมหวีด · เสียงดูดหลอด · กล่องดนตรีม้าหมุนเบา ๆ', bgm='เงียบ (ไม่มีเพลง) 3 วินาที',
+      line=None, sfx='ลมหวีด · เสียงดูดหลอด · กล่องดนตรีม้าหมุนเบา ๆ', bgm='เงียบ (ไม่มีเพลง) 3 วินาที แล้วกล่องดนตรีม้าหมุนเบา ๆ',
       trans='ภาพจางเป็นดำ แล้วเปิดเข้า S02 (Fade through black)', assets='ENV-01 · CH-XY · CH-DD · PR-DRINK ×2',
       build=lambda: E.frame(duo(880, 1110, dict(expr='sad'), dict(look=-0.3), crowd=True), (0, 0, 1920))),
 ]
