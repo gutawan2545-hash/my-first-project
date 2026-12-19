@@ -22,16 +22,19 @@ doll = jpeg(ROOT / "out/phase03-05-dollshop.png")
 doll_cast = jpeg(ROOT / "out/phase03-05-dollshop-cast.png")
 clo = jpeg(ROOT / "out/phase03-06-clothes.png")
 clo_cast = jpeg(ROOT / "out/phase03-06-clothes-cast.png")
+drm = jpeg(ROOT / "out/phase03-07-dream.png")
+drm_cast = jpeg(ROOT / "out/phase03-07-dream-cast.png")
+drm_bub = jpeg(ROOT / "out/phase03-07-dream-bubble.png")
 
 ENVS = [
     ("ENV-02", "ห้องนั่งเล่น + ต้นคริสต์มาส", "S02, S04–S07", "อนุมัติแล้ว"),
-    ("ENV-01", "สวนสนุกคริสต์มาส + ม้าหมุน", "S01, S05, S08", "มีจาก Style Frame ที่ผ่านแล้ว · จะเติมตัวประกอบ"),
+    ("ENV-01", "สวนสนุกคริสต์มาส + ม้าหมุน", "S01, S05, S08", "ถัดไป: ฉากจาก Style Frame ที่ผ่านแล้ว + เติมตัวประกอบ"),
     ("ENV-07", "ห้องนอนพี่ชาย", "S03E", "อนุมัติแล้ว"),
     ("ENV-03", "ร้านเครื่องมือช่าง", "S03A", "อนุมัติแล้ว"),
     ("ENV-04", "ร้านเครื่องสำอาง", "S03B", "อนุมัติแล้ว"),
     ("ENV-05", "ร้านตุ๊กตา", "S03C", "อนุมัติแล้ว"),
-    ("ENV-06", "ร้านเสื้อผ้า", "S03D", "รออนุมัติ"),
-    ("ENV-08", "พื้นหลังภาพจินตนาการ", "S01, S05", "ถัดไป"),
+    ("ENV-06", "ร้านเสื้อผ้า", "S03D", "อนุมัติแล้ว"),
+    ("ENV-08", "พื้นหลังภาพจินตนาการ", "S01, S05", "รออนุมัติ"),
 ]
 rows = "".join(f"<tr><td><code>{a}</code></td><td>{b}</td><td>{c}</td><td>{d}</td></tr>" for a, b, c, d in ENVS)
 
@@ -55,7 +58,22 @@ code{{background:#26304f;padding:1px 6px;border-radius:5px;font-size:13px}}
 ul{{padding-left:20px}} li{{margin:4px 0}}
 .ask{{margin-top:36px;padding:16px 18px;border:1px solid var(--purple);border-radius:12px;background:#221b3a}}
 </style></head><body><main>
-<h1>EP.01 · Phase 03 แผ่นที่ 6: ร้านเสื้อผ้า (ENV-06) <span class="badge">รออนุมัติ</span></h1>
+<h1>EP.01 · Phase 03 แผ่นที่ 7: พื้นหลังภาพจินตนาการ (ENV-08) <span class="badge">รออนุมัติ</span></h1>
+<div class="sub">ใช้ใน S01 (我想要一部新手机。) และ S05 (天啊！是手机！) ตอนเสี่ยวเยว่นึกถึงมือถือเครื่องใหม่ · เรนเดอร์จริงจาก Remotion (<code>EnvDream</code>, <code>EnvDreamCast</code>, <code>EnvDreamBubble</code>, 3840×2160)</div>
+<figure><img src="data:image/jpeg;base64,{drm}" alt="พื้นหลังภาพจินตนาการ"><figcaption>พื้นหลังเต็มจอ</figcaption></figure>
+<figure><img src="data:image/jpeg;base64,{drm_cast}" alt="เสี่ยวเยว่ในภาพจินตนาการ"><figcaption>เทียบขนาด: เสี่ยวเยว่ยืนอยู่ในก้อนเมฆ (ใช้ได้ถ้าอยากให้ตัวละครเข้าไปอยู่ในฝัน)</figcaption></figure>
+<figure><img src="data:image/jpeg;base64,{drm_bub}" alt="ฟองความคิดในห้องนั่งเล่น"><figcaption>ใช้เป็นฟองความคิดลอยเหนือหัว วางบนห้องนั่งเล่นที่อนุมัติแล้ว (แบบ S05)</figcaption></figure>
+<h2>ในฉากมีอะไร</h2>
+<ul>
+<li><b>โทน:</b> ท้องฟ้าไล่จากม่วงลาเวนเดอร์ลงไปชมพูกุหลาบ มีวงสีชมพูกับม่วงฟุ้ง ๆ เป็นพื้น เทคนิคเดียวกับฉากอื่น (สีกวอช เม็ดเกรน กระดาษ)</li>
+<li><b>แสง:</b> ลำแสงจาง ๆ กระจายออกจากกลางภาพ · วงแสงเบลอ (โบเก้) สีครีม ชมพู ม่วง · ประกายสี่แฉกเล็ก ๆ แค่ไม่กี่จุด ไม่ให้รก</li>
+<li><b>เมฆ:</b> ก้อนเมฆปุยสีครีม ชมพู ม่วง ลงเงา 3 ระดับ ซ้อนหน้าหลังให้มีระยะ</li>
+<li><b>ตรงกลาง:</b> เมฆเรืองแสงเป็นเวที มีหัวใจกับจุดเล็ก ๆ ลอยวน · <b>เว้นว่างไว้วางมือถือเครื่องใหม่ (PR-PHONE-NEW)</b> ใน Phase 04</li>
+<li><b>ฟองความคิด:</b> ขอบสีครีม มีวงกลมเล็ก 3 วงไล่จากหัวตัวละคร · แอนิเมชันฟองลอยขึ้นและแตก (MG-DREAM) จะทำใน Phase 07</li>
+</ul>
+<div class="ask"><b>ขออนุมัติ:</b> พื้นหลังภาพจินตนาการ ENV-08 · ถ้าผ่านจะทำแผ่นสุดท้ายของ Phase 03 คือสวนสนุก ENV-01 (ฉากจาก Style Frame + ตัวประกอบ)</div>
+
+<h2 style="margin-top:56px">แผ่นที่ 6: ร้านเสื้อผ้า (ENV-06) <span class="badge" style="background:#2f6b4f">อนุมัติแล้ว</span></h2>
 <div class="sub">ใช้ในฉาก S03D คุณพ่อเลือกถุงเท้า (冬天很冷，袜子很实用。) · เรนเดอร์จริงจาก Remotion (<code>EnvClothes</code>, <code>EnvClothesCast</code>, 3840×2160)</div>
 <figure><img src="data:image/jpeg;base64,{clo}" alt="ร้านเสื้อผ้า ฉากเปล่า"><figcaption>ฉากเปล่า</figcaption></figure>
 <figure><img src="data:image/jpeg;base64,{clo_cast}" alt="ร้านเสื้อผ้าพร้อมคุณพ่อและตัวประกอบ"><figcaption>เทียบขนาด: คุณพ่อ (โค้ตสีอูฐ ชุดนอกบ้าน) ด้านหน้า · ตัวประกอบผู้ชายหมวกไหมพรมอยู่ด้านหลัง · ตำแหน่งจริงจะจัดใน Storyboard</figcaption></figure>
@@ -68,7 +86,6 @@ ul{{padding-left:20px}} li{{margin:4px 0}}
 <li><b>โต๊ะไม้ด้านหน้าขวา:</b> ติดพวงมาลัยกับโบแดง ชั้นล่างมีผ้าห่มลายสก็อตพับไว้ · <b>ผิวโต๊ะเว้นว่าง</b>ไว้วางถุงเท้าคริสต์มาส (PR-SOCKS) และชุดกล่องซ้อน (PR-NESTBOX) ใน Phase 04</li>
 <li><b>ตั้งใจไม่ใส่ถุงเท้าที่อื่นในร้านเลย</b> เพื่อให้ถุงเท้าของคุณพ่อเด่นตัวเดียว</li>
 </ul>
-<div class="ask"><b>ขออนุมัติ:</b> ร้านเสื้อผ้า ENV-06 · ถ้าผ่านจะทำแผ่นที่ 7 พื้นหลังภาพจินตนาการ (ENV-08) ต่อ</div>
 
 <h2 style="margin-top:56px">แผ่นที่ 5: ร้านตุ๊กตา (ENV-05) <span class="badge" style="background:#2f6b4f">อนุมัติแล้ว</span></h2>
 <div class="sub">ใช้ในฉาก S03C คุณแม่เจอของขวัญน่ารัก · เรนเดอร์จริงจาก Remotion (<code>EnvDollshop</code>, <code>EnvDollshopCast</code>, 3840×2160)</div>
