@@ -25,7 +25,7 @@ def pic(hz):
 
 def park_xy(expr='happy', gaze=0.8, dim=False, extra=''):
     w = park.scene(E.put('xy', XX, ST, 1.1, expr=expr, gaze=gaze, hold=[(1, E.cup('xy'), -6, 40)]) + extra)
-    return w + ('<rect x="860" y="0" width="1060" height="1080" fill="#1d1630" opacity="0.26"></rect>' if dim else '')
+    return w + ('<rect x="860" y="0" width="1060" height="1080" fill="#3a2630" opacity="0.22"></rect>' if dim else '')
 
 def vocab3(i0, hi):
     out = ''

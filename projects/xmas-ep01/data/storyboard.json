@@ -54,7 +54,7 @@
   "camera_angle": "มุมต่ำเล็กน้อย",
   "shot_size": "Medium Shot",
   "camera_movement": "ดันกล้องเข้าช้า ๆ (Slow push-in)",
-  "character_position": "เสี่ยวเยว่กลางเฟรม ม้าหมุนเบลอด้านหลัง",
+  "character_position": "เสี่ยวเยว่กลางเฟรม ม้าหมุนด้านหลัง",
   "character_action": "หยุดเดิน เงยหน้ามองม้าหมุน ยกแก้วขึ้นเล็กน้อย",
   "facial_expression": "ตกใจปนดีใจ (ตาโต ปากเปิด)",
   "speaker": "小月",
@@ -66,7 +66,7 @@
   "sfx": "เสียงประกายเบา ๆ ตอนพูดว่า 哇",
   "bgm": "เพลงเดิม",
   "transition": "Cut",
-  "assets": "ENV-01 (ชัดตื้น ฉากหลังเบลอ) · CH-XY สีหน้าตกใจ · PR-DRINK"
+  "assets": "ENV-01 · CH-XY สีหน้าตกใจ · PR-DRINK"
  },
  {
   "scene": "S01",
@@ -76,7 +76,7 @@
   "duration": 4,
   "camera_angle": "ระดับสายตา",
   "shot_size": "Close-up (Insert)",
-  "camera_movement": "Rack focus จากหลอดไฟด้านหน้าไปที่ม้าที่หมุนผ่าน",
+  "camera_movement": "แพนช้า ๆ จากหลอดไฟไปที่ม้าที่หมุนผ่าน",
   "character_position": "ไม่มีตัวละคร: ม้าหมุนเต็มเฟรม",
   "character_action": "ม้าครีม ชมพู ม่วงหมุนผ่าน ขึ้นลง ไฟวิ่ง",
   "facial_expression": "–",
@@ -135,7 +135,7 @@
   "sfx": "–",
   "bgm": "เพลงเดิม",
   "transition": "Cut",
-  "assets": "CH-XY สีหน้าดีใจ · ENV-01 เบลอ"
+  "assets": "CH-XY สีหน้าดีใจ · ENV-01"
  },
  {
   "scene": "S01",
@@ -158,7 +158,7 @@
   "sfx": "–",
   "bgm": "เพลงเดิม",
   "transition": "Cut",
-  "assets": "CH-DD สีหน้าสงสัย · ENV-01 เบลอ"
+  "assets": "CH-DD สีหน้าสงสัย · ENV-01"
  },
  {
   "scene": "S01",
@@ -307,7 +307,7 @@
   "camera_angle": "ระดับสายตา",
   "shot_size": "Medium Shot",
   "camera_movement": "กล้องนิ่ง",
-  "character_position": "คุณแม่กลางเฟรม คุณพ่อเบลอซ้าย เสี่ยวเยว่เบลอขวา",
+  "character_position": "คุณแม่กลางเฟรม คุณพ่อซ้าย เสี่ยวเยว่ขวา",
   "character_action": "คุณแม่ประกบมือที่อก ประกาศอย่างตื่นเต้น",
   "facial_expression": "ดีใจ ตาเป็นประกาย",
   "speaker": "妈妈",
@@ -319,7 +319,7 @@
   "sfx": "–",
   "bgm": "เพลงเดิม",
   "transition": "Cut",
-  "assets": "ENV-02 (ชัดตื้น) · CH-MM สีหน้าดีใจ"
+  "assets": "ENV-02 · CH-MM สีหน้าดีใจ"
  },
  {
   "scene": "S02",
@@ -365,7 +365,7 @@
   "sfx": "–",
   "bgm": "เพลงเดิม",
   "transition": "Cut",
-  "assets": "CH-GG สีหน้าดีใจ · ENV-02 เบลอ"
+  "assets": "CH-GG สีหน้าดีใจ · ENV-02"
  },
  {
   "scene": "S02",
@@ -559,8 +559,8 @@
   "duration": 11,
   "camera_angle": "ระดับสายตา",
   "shot_size": "Medium → Extreme Close-up",
-  "camera_movement": "ซูมเข้าช้า ๆ หาหน้าพี่ชาย คนอื่นเบลอและมืดลง (Vignette)",
-  "character_position": "พี่ชายกลางเฟรม ครอบครัวด้านหลังเบลอ",
+  "camera_movement": "ซูมเข้าช้า ๆ หาหน้าพี่ชาย คนอื่นมืดลงเล็กน้อย (Vignette)",
+  "character_position": "พี่ชายกลางเฟรม ครอบครัวด้านหลัง",
   "character_action": "พี่ชายยิ้มเลศนัย ตาเหลือบมองกล้อง เตรียมแผนแกล้ง · เดลต้าใต้ต้นไม้ลืมตาข้างเดียว",
   "facial_expression": "ยิ้มเลศนัย (smug)",
   "speaker": null,
@@ -605,7 +605,7 @@
   "duration": 5,
   "camera_angle": "มองลงบนเคาน์เตอร์เล็กน้อย",
   "shot_size": "Close-up (Insert)",
-  "camera_movement": "Rack focus จากป้ายราคาไปที่สว่าน 2 อัน",
+  "camera_movement": "แพนช้า ๆ จากป้ายราคาไปที่สว่าน 2 อัน",
   "character_position": "สว่านไฟฟ้า 2 รุ่นบนเคาน์เตอร์ มีป้ายราคา",
   "character_action": "มือเสี่ยวเยว่เอื้อมเข้ามาชี้สว่านรุ่นใหญ่",
   "facial_expression": "–",
@@ -629,7 +629,7 @@
   "camera_angle": "ระดับสายตา",
   "shot_size": "Medium Shot (Over-the-counter)",
   "camera_movement": "กล้องนิ่ง",
-  "character_position": "เสี่ยวเยว่กลางเฟรม · พนักงานเบลอขอบขวา",
+  "character_position": "เสี่ยวเยว่กลางเฟรม · พนักงานขอบขวา",
   "character_action": "โบกมือทักทาย แล้วชี้สว่านรุ่นใหญ่ ถามราคา",
   "facial_expression": "ยิ้ม สุภาพ",
   "speaker": "小月",
@@ -641,7 +641,7 @@
   "sfx": "–",
   "bgm": "เพลงเดิม",
   "transition": "Cut",
-  "assets": "CH-XY · CH-CL (เบลอ)"
+  "assets": "CH-XY · CH-CL"
  },
  {
   "scene": "S03",
@@ -790,7 +790,7 @@
   "camera_angle": "ระดับสายตา",
   "shot_size": "Medium Shot",
   "camera_movement": "กล้องนิ่ง",
-  "character_position": "น้องชายกลางเฟรม ลูกค้าผู้หญิงเบลอซ้าย",
+  "character_position": "น้องชายกลางเฟรม ลูกค้าผู้หญิงซ้าย",
   "character_action": "กอดลิปสติกไว้ที่อก ตัดสินใจซื้อ · ลูกค้าผู้หญิงหันมามองยิ้ม ๆ",
   "facial_expression": "มุ่งมั่น ยิ้ม",
   "speaker": "弟弟",
@@ -802,7 +802,7 @@
   "sfx": "–",
   "bgm": "เพลงเดิมจบท่อน",
   "transition": "Whip pan",
-  "assets": "CH-DD · PR-LIPSTICK · CH-EX (เบลอ)"
+  "assets": "CH-DD · PR-LIPSTICK · CH-EX"
  },
  {
   "scene": "S03",
@@ -835,7 +835,7 @@
   "duration": 4,
   "camera_angle": "ระดับหมี",
   "shot_size": "Close-up (Insert)",
-  "camera_movement": "Rack focus จากคุณแม่ (เบลอ) ไปที่หมี",
+  "camera_movement": "แพนจากคุณแม่ไปที่หมี",
   "character_position": "ตุ๊กตาหมีชมพูบนแท่น",
   "character_action": "ไฟสปอตส่องหมี ประกายเบา ๆ",
   "facial_expression": "–",
@@ -1043,7 +1043,7 @@
   "camera_angle": "มุมต่ำระดับแมว",
   "shot_size": "Medium Close-up (Reaction)",
   "camera_movement": "กล้องนิ่ง",
-  "character_position": "เดลต้ากลางเฟรม พี่ชายเบลอด้านหลังขวา",
+  "character_position": "เดลต้ากลางเฟรม พี่ชายด้านหลังขวา",
   "character_action": "เดลต้าหันมองพี่ชายนิ่ง ๆ (แมวไม่พูด)",
   "facial_expression": "เดลต้าหน้าเรียบ มองตำหนิ",
   "speaker": null,
@@ -1204,7 +1204,7 @@
   "camera_angle": "ระดับสายตา",
   "shot_size": "Medium Shot",
   "camera_movement": "กล้องนิ่ง",
-  "character_position": "คุณแม่ซ้าย ถือโหล · คุณพ่อเบลอซ้ายสุด",
+  "character_position": "คุณแม่ซ้าย ถือโหล · คุณพ่อซ้ายสุด",
   "character_action": "คุณแม่ยื่นโหลออกมากลางวง มองหน้าทุกคน",
   "facial_expression": "ยิ้ม",
   "speaker": "妈妈",
@@ -1227,7 +1227,7 @@
   "camera_angle": "ระดับสายตา",
   "shot_size": "Medium Two-shot",
   "camera_movement": "กล้องนิ่ง",
-  "character_position": "เสี่ยวเยว่กลาง ยกมือสูง · พี่ชายเบลอขวา",
+  "character_position": "เสี่ยวเยว่กลาง ยกมือสูง · พี่ชายขวา",
   "character_action": "เสี่ยวเยว่ยกมือแข่งกับน้องชาย กระโดดเบา ๆ",
   "facial_expression": "ดีใจ รีบร้อน",
   "speaker": "小月",
@@ -1296,7 +1296,7 @@
   "camera_angle": "–",
   "shot_size": "Montage + Motion Graphic",
   "camera_movement": "ตัดสลับเร็ว: แต่ละคนจับฉลาก (คนละ 2 วินาที) แล้วกราฟิกสรุปผลเลื่อนเข้า",
-  "character_position": "กราฟิกเต็มจอ ฉากห้องนั่งเล่นเบลอด้านหลัง",
+  "character_position": "กราฟิกเต็มจอ ฉากห้องนั่งเล่นหรี่ลงด้านหลัง",
   "character_action": "คุณแม่ได้ 2 · น้องชายได้ 3 · พี่ชายได้ 4 · คุณพ่อได้ 5 (ไม่มีใครได้ของตัวเอง) · กราฟิกสรุปพร้อมตัวเลขจีน",
   "facial_expression": "แต่ละคนดีใจตอนได้เลข · พี่ชายแอบยิ้มตอนเสี่ยวเยว่ได้เลข 1",
   "speaker": null,
@@ -1342,7 +1342,7 @@
   "camera_angle": "ระดับสายตา",
   "shot_size": "Medium Shot",
   "camera_movement": "กล้องนิ่ง",
-  "character_position": "เสี่ยวเยว่กลางเฟรม ถือกล่องเลข 1 · ครอบครัวเบลอรอบ ๆ",
+  "character_position": "เสี่ยวเยว่กลางเฟรม ถือกล่องเลข 1 · ครอบครัวรอบ ๆ",
   "character_action": "เขย่ากล่องข้างหู ทำหน้าลุ้น · พี่ชายด้านหลังกลั้นหัวเราะ",
   "facial_expression": "ลุ้น ดีใจ",
   "speaker": null,
@@ -1354,7 +1354,7 @@
   "sfx": "เสียงของในกล่องกระทบ \"ตุ้บ ๆ\"",
   "bgm": "เพลงลุ้นเบา ๆ",
   "transition": "Cut",
-  "assets": "ENV-02 · CH-XY · PR-GIFT-1 · CH-GG (เบลอ)"
+  "assets": "ENV-02 · CH-XY · PR-GIFT-1 · CH-GG"
  },
  {
   "scene": "S05",
@@ -1572,7 +1572,7 @@
   "camera_angle": "–",
   "shot_size": "Motion Graphic (Learning insert)",
   "camera_movement": "การ์ดเลื่อนเข้าทีละใบ แล้วรูปประโยคเลื่อนขึ้นจากล่าง",
-  "character_position": "การ์ดเต็มจอ ฉากห้องเบลอด้านหลัง",
+  "character_position": "การ์ดเต็มจอ ฉากห้องหรี่ลงด้านหลัง",
   "character_action": "การ์ด 手机 → การ์ด 肥皂 → รูปประโยค 这不是手机，这是肥皂 (คำที่เปลี่ยนได้เป็นสีชมพู) · เสียงเสี่ยวเยว่อ่านตาม",
   "facial_expression": "–",
   "speaker": null,
@@ -1664,7 +1664,7 @@
   "camera_angle": "ระดับสายตา",
   "shot_size": "Medium Two-shot",
   "camera_movement": "กล้องนิ่ง",
-  "character_position": "เสี่ยวเยว่ซ้าย (โฟกัส) · พี่ชายขวา",
+  "character_position": "เสี่ยวเยว่ซ้าย · พี่ชายขวา",
   "character_action": "เสี่ยวเยว่ยัดสบู่ใส่มือพี่ชาย",
   "facial_expression": "เสี่ยวเยว่หน้างอ · พี่ชายอึ้ง",
   "speaker": "小月",
@@ -1710,7 +1710,7 @@
   "camera_angle": "ระดับสายตา",
   "shot_size": "Medium Shot",
   "camera_movement": "กล้องนิ่ง",
-  "character_position": "คุณแม่กลางเฟรม ถือกล่องเลข 2 · ทุกคนรอบ ๆ เบลอ",
+  "character_position": "คุณแม่กลางเฟรม ถือกล่องเลข 2 · ทุกคนรอบ ๆ",
   "character_action": "คุณแม่แกะโบว์ที่ติดเทปเยอะเกิน ดึงเทปยาว ๆ",
   "facial_expression": "ลุ้น ยิ้ม",
   "speaker": null,
@@ -1802,7 +1802,7 @@
   "camera_angle": "ระดับสายตา",
   "shot_size": "Medium Two-shot",
   "camera_movement": "กล้องนิ่ง",
-  "character_position": "คุณแม่ซ้าย (โฟกัส) · น้องชายขวา",
+  "character_position": "คุณแม่ซ้าย · น้องชายขวา",
   "character_action": "คุณแม่ยิ้มขอบคุณ ลูบหัวน้องชาย (เอื้อมมือ)",
   "facial_expression": "คุณแม่ซึ้ง · น้องชายเขิน",
   "speaker": "妈妈",
@@ -2101,7 +2101,7 @@
   "camera_angle": "ระดับสายตา",
   "shot_size": "Medium Two-shot",
   "camera_movement": "กล้องนิ่ง",
-  "character_position": "คุณพ่อซ้าย (โฟกัส) · น้องชายขวาหน้าเรียบ",
+  "character_position": "คุณพ่อซ้าย · น้องชายขวาหน้าเรียบ",
   "character_action": "คุณพ่อยิ้มภูมิใจ ชี้ถุงเท้า · น้องชายจ้องตาปรือ",
   "facial_expression": "คุณพ่อยิ้ม · น้องชายหน้าตาย",
   "speaker": "爸爸",
@@ -2354,7 +2354,7 @@
   "camera_angle": "ระดับสายตา",
   "shot_size": "Medium Two-shot",
   "camera_movement": "กล้องนิ่ง",
-  "character_position": "คุณพ่อซ้าย (โฟกัส) · เสี่ยวเยว่ขวา",
+  "character_position": "คุณพ่อซ้าย · เสี่ยวเยว่ขวา",
   "character_action": "คุณพ่อลูบหัวเสี่ยวเยว่ ขอบคุณ",
   "facial_expression": "คุณพ่อซึ้ง · เสี่ยวเยว่ยิ้ม",
   "speaker": "爸爸",
@@ -2607,7 +2607,7 @@
   "camera_angle": "ระดับสายตา",
   "shot_size": "Medium Two-shot (Awkward silence)",
   "camera_movement": "กล้องนิ่งสนิท",
-  "character_position": "เสี่ยวเยว่กับน้องชายข้างพี่ชาย (พี่ชายเบลอกลาง)",
+  "character_position": "เสี่ยวเยว่กับน้องชายข้างพี่ชาย (พี่ชายกลาง)",
   "character_action": "เสี่ยวเยว่ชูสบู่ น้องชายชูถุงเท้า จ้องพี่ชายนิ่ง ๆ ไม่พูด",
   "facial_expression": "ทั้งสองหน้าตาย จ้องเขม็ง",
   "speaker": null,
@@ -2813,7 +2813,7 @@
   "duration": 6,
   "camera_angle": "ระดับสายตา (หลังมือถือ)",
   "shot_size": "Wide Shot (Over-the-phone)",
-  "camera_movement": "Rack focus จากจอมือถือ (หน้า) ไปที่ครอบครัว (หลัง)",
+  "camera_movement": "ดันกล้องผ่านจอมือถือไปที่ครอบครัว",
   "character_position": "มือถือบนขาตั้งเป็นฉากหน้าขนาดใหญ่ด้านขวา · ครอบครัวด้านหลังชูของขวัญ",
   "character_action": "ทุกคนขยับเข้าใกล้กัน ชูของขวัญของตัวเอง · จอมือถือนับถอยหลัง 3-2-1",
   "facial_expression": "ทุกคนยิ้ม",

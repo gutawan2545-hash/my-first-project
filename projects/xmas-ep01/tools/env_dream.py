@@ -23,11 +23,21 @@ from env_toolshop import place  # noqa: E402
 root = ch.root
 
 def sky():
+    """Bright pastel sky: periwinkle top, lilac, pink, butter-yellow glow at the horizon."""
     out = rect(0, 0, W, H, 'url(#dreamSky)')
-    for cx, cy, r, c, op in [(380, 260, 420, '#b9a6d6', 0.55), (1560, 240, 460, '#e8a7b4', 0.5), (960, 560, 520, '#f6d9cf', 0.35),
-                             (220, 820, 380, '#d995a6', 0.4), (1720, 820, 420, '#8a78b8', 0.45)]:
-        out += f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#bl{c[1:]})" opacity="{op}"></circle>'
-    out += f'<rect width="{W}" height="{H}" filter="url(#blotch)" opacity="0.22"></rect>'
+    for cx, cy, r, c, op in [(960, 640, 620, 'fff3c4', 0.9), (260, 220, 420, 'c9b8f2', 0.6), (1680, 200, 460, 'f6c1d4', 0.55)]:
+        out += f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#bl{c})" opacity="{op}"></circle>'
+    return out
+
+def swooshes():
+    """Big soft ribbon bands sweeping across the sky (dreamy, not a real place)."""
+    bands = [('M-100 330 C300 170 700 430 1100 280 C1400 170 1700 230 2020 130', '#fbeeb0', 90, 0.6),
+             ('M-100 500 C380 380 760 560 1180 440 C1500 350 1760 400 2020 330', '#e4d6fa', 60, 0.55),
+             ('M1100 90 C1400 20 1700 100 2020 30', '#f8cddd', 60, 0.55)]
+    out = ''
+    for d, c, w, op in bands:
+        out += f'<path d="{d}" stroke="{c}" stroke-width="{w}" fill="none" stroke-linecap="round" opacity="{op}"></path>'
+        out += f'<path d="{d}" stroke="#ffffff" stroke-width="{w*0.18:.0f}" fill="none" stroke-linecap="round" opacity="0.35" transform="translate(0 {-w*0.28:.0f})"></path>'
     return out
 
 def rays():
@@ -37,87 +47,114 @@ def rays():
         a = math.radians(-160 + k * 17.5)
         x1, y1 = 960 + 1400 * math.cos(a), 600 + 1400 * math.sin(a)
         x2, y2 = 960 + 1400 * math.cos(a + 0.12), 600 + 1400 * math.sin(a + 0.12)
-        out += P(f'M960 600 L{x1:.0f} {y1:.0f} L{x2:.0f} {y2:.0f} Z', '#fff4ea', ' opacity="0.05" style="mix-blend-mode:screen" filter="url(#soft)"')
+        out += P(f'M960 600 L{x1:.0f} {y1:.0f} L{x2:.0f} {y2:.0f} Z', '#fffbe8', ' opacity="0.14" style="mix-blend-mode:screen" filter="url(#soft)"')
     return out
 
 def bokeh(seed=4):
     rnd = random.Random(seed)
     out = ''
-    for _ in range(40):
-        x, y = rnd.uniform(0, W), rnd.uniform(0, H * 0.6)
-        r = rnd.choice([10, 14, 20, 28, 40, 56])
+    for _ in range(26):
+        x, y = rnd.uniform(0, W), rnd.uniform(0, H * 0.5)
+        r = rnd.choice([10, 14, 20, 28, 40])
         c = rnd.choice(['#fff1dc', '#f6c6d2', '#d8c8f0', '#ffffff'])
-        op = 0.45 if r > 30 else 0.6
-        out += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="url(#bk{c[1:]})" opacity="{op}"></circle>'
-        if r <= 20 and rnd.random() < 0.5:
-            out += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r*0.45:.1f}" fill="#ffffff" opacity="0.35"></circle>'
+        out += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="url(#bk{c[1:]})" opacity="0.5"></circle>'
     return out
 
 def twinkle(x, y, s, c='#fff6ea', op=0.9):
     return P(f'M{x} {y-s} C{x+s*0.12} {y-s*0.12} {x+s*0.12} {y-s*0.12} {x+s} {y} C{x+s*0.12} {y+s*0.12} {x+s*0.12} {y+s*0.12} {x} {y+s} '
              f'C{x-s*0.12} {y+s*0.12} {x-s*0.12} {y+s*0.12} {x-s} {y} C{x-s*0.12} {y-s*0.12} {x-s*0.12} {y-s*0.12} {x} {y-s} Z', c, f' opacity="{op}"')
 
-def twinkles():
-    pts = [(260, 180, 18), (520, 110, 12), (1380, 130, 16), (1690, 330, 20), (760, 300, 10), (1180, 260, 12),
-           (140, 520, 14), (1820, 600, 12), (620, 520, 9), (1310, 470, 10)]
-    return ''.join(twinkle(x, y, s) + glow(x, y, s * 3, 0.35, 'bulbGlow') for x, y, s in pts)
+def star5(x, y, r, c, rot=0):
+    """Chunky rounded 5-point star (cut-out), with a lighter facet."""
+    pts = ' '.join(f'{x + (r if k % 2 == 0 else r*0.48) * math.sin(math.radians(k*36 + rot)):.1f},{y - (r if k % 2 == 0 else r*0.48) * math.cos(math.radians(k*36 + rot)):.1f}' for k in range(10))
+    hi = ' '.join(f'{x + (r if k % 2 == 0 else r*0.48) * 0.55 * math.sin(math.radians(k*36 + rot)) - r*0.12:.1f},{y - (r if k % 2 == 0 else r*0.48) * 0.55 * math.cos(math.radians(k*36 + rot)) - r*0.12:.1f}' for k in range(10))
+    return (f'<polygon points="{pts}" fill="{c}" stroke="{c}" stroke-width="{r*0.22:.1f}" stroke-linejoin="round"></polygon>'
+            f'<polygon points="{hi}" fill="#ffffff" opacity="0.35"></polygon>')
 
-def cloud(cx, cy, w, h, c, cs, cl):
-    """Puffy cut-out cloud: lit top lobes, mid body, shaded underside."""
-    out = ''
-    lobes = [(-0.38, 0.05, 0.30), (-0.14, -0.25, 0.36), (0.14, -0.18, 0.34), (0.38, 0.04, 0.28)]
-    out += f'<ellipse cx="{cx}" cy="{cy + h*0.16:.0f}" rx="{w*0.47:.0f}" ry="{h*0.3:.0f}" fill="{cs}"></ellipse>'
-    for dx, dy, r in lobes:
-        out += f'<circle cx="{cx + dx*w:.0f}" cy="{cy + dy*h:.0f}" r="{r*h*1.15:.0f}" fill="{c}"></circle>'
-    out += f'<ellipse cx="{cx}" cy="{cy + h*0.06:.0f}" rx="{w*0.46:.0f}" ry="{h*0.24:.0f}" fill="{c}"></ellipse>'
-    for dx, dy, r in lobes[:2]:
-        out += f'<circle cx="{cx + dx*w - r*h*0.25:.0f}" cy="{cy + dy*h - r*h*0.3:.0f}" r="{r*h*0.55:.0f}" fill="{cl}" opacity="0.8"></circle>'
+def twinkles():
+    stars = [(250, 170, 34, '#f8d86a', -8), (1700, 300, 40, '#f6a9c4', 12), (560, 90, 22, '#a9b8f5', 5),
+             (1420, 110, 26, '#bfe3a8', -14), (150, 520, 24, '#c9b8f2', 10), (1820, 600, 22, '#f8d86a', -6)]
+    out = ''.join(star5(x, y, r, c, rot) for x, y, r, c, rot in stars)
+    pts = [(760, 300, 14), (1180, 260, 16), (620, 520, 11), (1310, 470, 12), (420, 330, 12), (1560, 470, 14), (900, 140, 12)]
+    out += ''.join(twinkle(x, y, s) + glow(x, y, s * 3, 0.35, 'bulbGlow') for x, y, s in pts)
     return out
 
+def cloud(cx, cy, w, h, c, cs, cl, seed=1, deep=None):
+    """Full, solid cut-out cumulus: a scalloped top of many round lobes merged on a flat base (one fat mass, no gaps).
+    Three flat tones: underside shade, body, and thin lit crescents on the top-left of the lobes."""
+    rnd = random.Random(seed)
+    n = max(6, int(w / (h * 0.36)))
+    lobes = []
+    for i in range(n):
+        t = i / (n - 1)
+        x = cx - w / 2 + w * (0.06 + 0.88 * t) + rnd.uniform(-h * 0.04, h * 0.04)
+        bump = math.sin(t * math.pi) ** 0.8
+        r = h * (0.20 + 0.30 * bump) * rnd.uniform(0.8, 1.15)
+        y = cy - h * (0.02 + 0.36 * bump) + rnd.uniform(-h * 0.05, h * 0.05)
+        lobes.append((x, y, r))
+    depth = h * 0.42 if not (cy >= 600 if deep is None else deep) else H + 60 - (cy - h * 0.14)       # low clouds run off the bottom: no hard flat underside
+    def mass(k=1.0, dy=0.0):
+        return (''.join(f'<circle cx="{x:.0f}" cy="{y + dy:.0f}" r="{r*k:.0f}"></circle>' for x, y, r in lobes)
+                + f'<rect x="{cx - w*0.47:.0f}" y="{cy - h*0.14 + dy:.0f}" width="{w*0.94:.0f}" height="{depth:.0f}" rx="{h*0.21:.0f}"></rect>')
+    dy = -h * 0.1
+    out = f'<g fill="#8a6ab0" opacity="0.14" transform="translate(10 {h*0.1:.0f})">{mass()}</g>'          # soft cast shadow
+    out += f'<g fill="{cs}">{mass()}</g>'                                                                 # underside
+    out += f'<g fill="{c}">{mass(0.96, dy)}</g>'                                                          # body
+    # lit crescents: highlight disc, then body colour pushed down-right on top of it
+    for x, y, r in lobes:
+        if x > cx + w * 0.3 or r < h * 0.24:
+            continue
+        out += (f'<circle cx="{x - r*0.06:.0f}" cy="{y + dy - r*0.06:.0f}" r="{r*0.86:.0f}" fill="{cl}"></circle>'
+                f'<circle cx="{x + r*0.06:.0f}" cy="{y + dy + r*0.1:.0f}" r="{r*0.84:.0f}" fill="{c}"></circle>')
+    return out
+
+CL = dict(pink=('#fff0f5', '#eeb2c9', '#ffffff'), lilac=('#f5f0ff', '#bca8ee', '#ffffff'), cream=('#fffaf0', '#f0c7cf', '#ffffff'),
+          blue=('#eef2ff', '#a9b6f0', '#ffffff'), rose=('#fbdbe7', '#e39ebc', '#fff3f8'), sky=('#dfe6ff', '#9aa9ec', '#f6f8ff'))
+
 def clouds_back():
-    return (cloud(200, 760, 520, 200, '#e9c6d4', '#c9a2bf', '#f6e2ea') + cloud(1720, 740, 560, 210, '#d9c6ea', '#b6a0cf', '#eee4f6')
-            + cloud(640, 860, 460, 170, '#f3d6dc', '#d6aebd', '#fbeaee') + cloud(1300, 880, 520, 180, '#efd3e4', '#cfa9c6', '#f8e8f0'))
+    return (cloud(230, 700, 600, 220, *CL['sky'], 3) + cloud(1700, 680, 640, 240, *CL['rose'], 5)
+            + cloud(640, 840, 600, 200, *CL['rose'], 7) + cloud(1320, 850, 660, 210, *CL['sky'], 9)
+            + cloud(1500, 250, 360, 110, *CL['cream'], 11) + cloud(420, 240, 300, 95, *CL['cream'], 13))
 
 def clouds_front():
-    return (cloud(80, 1010, 620, 230, '#f6e4e6', '#dcbcc8', '#fff4f4') + cloud(1860, 1000, 640, 240, '#ece0f4', '#cbb8de', '#f8f2fc')
-            + cloud(960, 1080, 900, 200, '#f8e8ea', '#e0c4cc', '#fff6f6'))
+    return (cloud(140, 1010, 820, 280, *CL['cream'], 21) + cloud(1800, 1000, 820, 290, *CL['pink'], 23)
+            + cloud(960, 1085, 1150, 250, *CL['cream'], 25))
 
 def stage():
     """Glowing cloud stage, centre. Left EMPTY for PR-PHONE-NEW (Phase 04)."""
     cx, cy = 960, 700
-    out = glow(cx, cy - 120, 330, 0.65, 'stageGlow')
-    out += cloud(cx, cy, 520, 150, '#fff3ef', '#e6cbd6', '#ffffff')
-
-    # ring of tiny hearts / dots floating round the empty spot
+    out = glow(cx, cy - 120, 360, 0.75, 'stageGlow')
+    out += cloud(cx, cy, 560, 170, '#fffaf4', '#f0cfdc', '#ffffff', 31, deep=False)
     for k in range(10):
         a = math.radians(k * 36 + 10)
-        x, y = cx + 250 * math.cos(a), cy - 170 + 110 * math.sin(a)
+        x, y = cx + 260 * math.cos(a), cy - 180 + 110 * math.sin(a)
         if k % 3 == 0:
-            out += P(f'M{x:.0f} {y+8:.0f} C{x-14:.0f} {y-4:.0f} {x-8:.0f} {y-14:.0f} {x:.0f} {y-6:.0f} C{x+8:.0f} {y-14:.0f} {x+14:.0f} {y-4:.0f} {x:.0f} {y+8:.0f} Z', '#e8a7b4', ' opacity="0.85"')
+            out += P(f'M{x:.0f} {y+8:.0f} C{x-14:.0f} {y-4:.0f} {x-8:.0f} {y-14:.0f} {x:.0f} {y-6:.0f} C{x+8:.0f} {y-14:.0f} {x+14:.0f} {y-4:.0f} {x:.0f} {y+8:.0f} Z', '#f28fb0')
         else:
-            out += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{5 if k % 2 else 7}" fill="{["#fff1dc", "#d8c8f0"][k % 2]}" opacity="0.8"></circle>'
+            out += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{5 if k % 2 else 7}" fill="{["#f8d86a", "#b9a6ef"][k % 2]}"></circle>'
     return out
 
 def _rg(prefix, c, inner, edge):
     return (f'<radialGradient id="{prefix}{c[1:]}"><stop offset="0" stop-color="{c}" stop-opacity="{inner}"></stop>'
             f'<stop offset="0.6" stop-color="{c}" stop-opacity="{inner*0.55:.2f}"></stop><stop offset="1" stop-color="{c}" stop-opacity="{edge}"></stop></radialGradient>')
 
-GRADS = (''.join(_rg('bl', c, 1, 0) for c in ('#b9a6d6', '#e8a7b4', '#f6d9cf', '#d995a6', '#8a78b8'))
+GRADS = (''.join(_rg('bl', c, 1, 0) for c in ('#fff3c4', '#c9b8f2', '#f6c1d4'))
          + ''.join(_rg('bk', c, 0.9, 0.15) for c in ('#fff1dc', '#f6c6d2', '#d8c8f0', '#ffffff')))
 
 DEFS = (EXTRA_DEFS + GRADS +
-        '<linearGradient id="dreamSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d4c8c"></stop><stop offset="0.55" stop-color="#a77fae"></stop><stop offset="1" stop-color="#e3a9b8"></stop></linearGradient>'
-        '<radialGradient id="stageGlow"><stop offset="0" stop-color="#fff4ea" stop-opacity="0.9"></stop><stop offset="1" stop-color="#ffd9e2" stop-opacity="0"></stop></radialGradient>'
+        '<linearGradient id="dreamSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ea0ee"></stop><stop offset="0.38" stop-color="#c4b6f2"></stop>'
+        '<stop offset="0.68" stop-color="#f3bfd6"></stop><stop offset="1" stop-color="#fde3b4"></stop></linearGradient>'
+        '<radialGradient id="stageGlow"><stop offset="0" stop-color="#fffbea" stop-opacity="0.95"></stop><stop offset="1" stop-color="#ffe6ee" stop-opacity="0"></stop></radialGradient>'
         '<clipPath id="dreamCloud"><circle cx="1180" cy="330" r="170"></circle><circle cx="1400" cy="270" r="190"></circle><circle cx="1620" cy="330" r="160"></circle>'
         '<circle cx="1300" cy="470" r="150"></circle><circle cx="1520" cy="480" r="150"></circle><ellipse cx="1400" cy="390" rx="330" ry="170"></ellipse></clipPath>')
 
 def dream(people=''):
-    return (f'<g filter="url(#gouache)">{sky()}{clouds_back()}</g>' + rays() + bokeh()
-            + f'<g filter="url(#gouacheFine)">{stage()}</g>' + twinkles()
+    return (f'<g filter="url(#gouache)">{sky()}{swooshes()}</g>' + rays() + bokeh()
+            + f'<g filter="url(#gouacheFine)">{clouds_back()}</g>' + twinkles()
+            + f'<g filter="url(#gouacheFine)">{stage()}</g>'
             + people
             + f'<g filter="url(#gouacheFine)">{clouds_front()}</g>'
-            + f'<rect width="{W}" height="{H}" fill="url(#vignette)" opacity="0.35"></rect>'
-            + f'<rect width="{W}" height="{H}" filter="url(#paper)" opacity="0.35" style="mix-blend-mode:multiply"></rect>')
+            + f'<rect width="{W}" height="{H}" filter="url(#paper)" opacity="0.3" style="mix-blend-mode:multiply"></rect>')
 
 def xiaoyue():
     xy = (root/'assets/characters/xiaoyue/xiaoyue-front.svg').read_text()
@@ -142,9 +179,9 @@ def main():
     xy = (root/'assets/characters/xiaoyue/xiaoyue-front.svg').read_text()
     xy_defs = re.search(r'<defs>(.*?)</defs>', xy.split('<svg', 1)[1], re.S).group(1)
     alldefs = f'<defs>{defs}{xy_defs}{DEFS}</defs>'
-    base = rect(0, 0, W, H, '#5d4c8c')
+    base = rect(0, 0, W, H, '#bba9ee')
     bg = base + dream()
-    cast = base + dream(place(xiaoyue(), 566, 640, 1065, 1.1, '#5a3d6e'))
+    cast = base + dream(place(xiaoyue(), 566, 640, 1065, 1.1, '#9a7fc4'))
     bub = bubble_plate()
     for name, body in (('dream', bg), ('dream-cast', cast), ('dream-bubble', bub)):
         (root/f'assets/environments/{name}.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">{alldefs}{body}</svg>')

@@ -17,48 +17,48 @@ root = ch.root
 rnd = random.Random(31)
 
 def wall():
-    out = rect(0, 0, W, FLOOR, '#323d5c')
-    out += f'<rect width="{W}" height="{FLOOR}" filter="url(#blotch)" opacity="0.35"></rect>'
-    out += rect(0, 0, W, 26, '#28314d') + rect(0, 26, W, 5, '#3d4a6e')
-    out += rect(0, FLOOR - 18, W, 20, '#222a42')
+    out = rect(0, 0, W, FLOOR, '#ecdcc4')
+    out += f'<rect width="{W}" height="{FLOOR}" filter="url(#blotch)" opacity="0.12"></rect>'
+    out += rect(0, 0, W, 26, '#faf3e7') + rect(0, 26, W, 5, '#dcc9ab')
+    out += rect(0, FLOOR - 18, W, 20, '#d2bd9b')
     return out
 
 def floor():
     out = rect(0, FLOOR, W, H - FLOOR, 'url(#floorOak)')
     vp = 960
     for x in range(-900, 2900, 110):
-        out += f'<path d="M{vp + (x - vp) * 0.62:.0f} {FLOOR} L{x} {H}" stroke="#3f2c22" stroke-width="2" opacity="0.5"></path>'
+        out += f'<path d="M{vp + (x - vp) * 0.62:.0f} {FLOOR} L{x} {H}" stroke="#946645" stroke-width="2" opacity="0.45"></path>'
     # round rug, forest green with ivory rings
-    out += '<ellipse cx="960" cy="905" rx="430" ry="104" fill="#120e18" opacity="0.35" filter="url(#soft)"></ellipse>'
-    out += '<ellipse cx="960" cy="898" rx="420" ry="98" fill="#1f4a3a"></ellipse>'
+    out += '<ellipse cx="960" cy="905" rx="430" ry="104" fill="#7a5034" opacity="0.3" filter="url(#soft)"></ellipse>'
+    out += '<ellipse cx="960" cy="898" rx="420" ry="98" fill="#3f7d5f"></ellipse>'
     out += '<ellipse cx="960" cy="898" rx="376" ry="84" fill="none" stroke="#f4ece2" stroke-width="5" opacity="0.8"></ellipse>'
-    out += '<ellipse cx="960" cy="898" rx="300" ry="64" fill="none" stroke="#2d6a52" stroke-width="16"></ellipse>'
+    out += '<ellipse cx="960" cy="898" rx="300" ry="64" fill="none" stroke="#58977a" stroke-width="16"></ellipse>'
     out += '<ellipse cx="960" cy="898" rx="200" ry="40" fill="none" stroke="#f4ece2" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"></ellipse>'
     return out
 
 def window():
     x0, y0, x1, y1 = 300, 140, 600, 420
-    sky = rect(x0, y0, x1 - x0, y1 - y0, 'url(#sky)')
-    city = ''.join(rect(x, y, w, y1 - y, '#1a2244') for x, y, w in [(300, 330, 60), (356, 300, 44), (396, 352, 70), (462, 286, 52), (510, 340, 48), (556, 316, 44)])
-    lit = ''.join(rect(x, y, 7, 9, '#ffd9a0', ' opacity="0.8"') for x, y in [(312, 344), (326, 362), (368, 316), (370, 340), (410, 368), (476, 302), (490, 326), (476, 350), (522, 356), (566, 332)])
-    caps = ''.join(rect(x, y - 4, w, 6, '#dfe4ee') for x, y, w in [(300, 330, 60), (356, 300, 44), (396, 352, 70), (462, 286, 52), (510, 340, 48), (556, 316, 44)])
+    sky = rect(x0, y0, x1 - x0, y1 - y0, 'url(#skyHome)')
+    city = ''.join(rect(x, y, w, y1 - y, '#8592bd') for x, y, w in [(300, 330, 60), (356, 300, 44), (396, 352, 70), (462, 286, 52), (510, 340, 48), (556, 316, 44)])
+    lit = ''.join(rect(x, y, 7, 9, '#ffe2b0', ' opacity="0.95"') for x, y in [(312, 344), (326, 362), (368, 316), (370, 340), (410, 368), (476, 302), (490, 326), (476, 350), (522, 356), (566, 332)])
+    caps = ''.join(rect(x, y - 4, w, 6, '#ffffff') for x, y, w in [(300, 330, 60), (356, 300, 44), (396, 352, 70), (462, 286, 52), (510, 340, 48), (556, 316, 44)])
     flakes = ''.join(f'<circle cx="{rnd.uniform(x0+6, x1-6):.0f}" cy="{rnd.uniform(y0+6, y1-20):.0f}" r="{rnd.choice([1.4, 2, 2.8])}" fill="#eef1f6" opacity="{rnd.choice([0.55, 0.8, 1])}"></circle>' for _ in range(36))
     clip = f'<defs><clipPath id="winBed"><rect x="{x0}" y="{y0}" width="{x1-x0}" height="{y1-y0}"></rect></clipPath></defs>'
     glass = f'{clip}<g clip-path="url(#winBed)">{sky}{city}{caps}{lit}{flakes}</g>'
-    frame = (f'<rect x="{x0-12}" y="{y0-12}" width="{x1-x0+24}" height="{y1-y0+24}" fill="none" stroke="#dcd6cc" stroke-width="14"></rect>'
-             f'<path d="M{(x0+x1)/2} {y0} L{(x0+x1)/2} {y1}" stroke="#dcd6cc" stroke-width="9"></path>'
-             + rect(x0 - 28, y1 + 10, x1 - x0 + 56, 14, '#e6e0d6'))
+    frame = (f'<rect x="{x0-12}" y="{y0-12}" width="{x1-x0+24}" height="{y1-y0+24}" fill="none" stroke="#fffaf2" stroke-width="14"></rect>'
+             f'<path d="M{(x0+x1)/2} {y0} L{(x0+x1)/2} {y1}" stroke="#fffaf2" stroke-width="9"></path>'
+             + rect(x0 - 28, y1 + 10, x1 - x0 + 56, 14, '#fffaf2'))
     # lavender curtains, straight panels
     cur = ''
     for xa in (x0 - 78, x1 + 22):
-        cur += rect(xa, 118, 56, 330, '#8a78b8') + ''.join(f'<path d="M{xa + k} 124 L{xa + k} 444" stroke="#6f5f9c" stroke-width="4"></path>' for k in (14, 30, 44))
-    cur += rect(x0 - 92, 110, x1 - x0 + 184, 8, '#2a2a33')
+        cur += rect(xa, 118, 56, 330, '#e7a6b4') + ''.join(f'<path d="M{xa + k} 124 L{xa + k} 444" stroke="#cc8395" stroke-width="4"></path>' for k in (14, 30, 44))
+    cur += rect(x0 - 92, 110, x1 - x0 + 184, 8, '#c99a4a')
     return glass + frame + cur
 
 def bed():
-    out = P('M60 470 C60 444 80 434 104 434 L556 434 C580 434 600 444 600 470 L600 704 L60 704 Z', '#5a4a6e')           # headboard
-    out += P('M80 470 C80 456 92 452 104 452 L556 452 C568 452 580 456 580 470 L580 560 L80 560 Z', '#6b5a82')
-    out += ''.join(f'<path d="M{x} 460 L{x} 556" stroke="#5a4a6e" stroke-width="3"></path>' for x in range(150, 560, 70))
+    out = P('M60 470 C60 444 80 434 104 434 L556 434 C580 434 600 444 600 470 L600 704 L60 704 Z', '#a8764f')           # headboard
+    out += P('M80 470 C80 456 92 452 104 452 L556 452 C568 452 580 456 580 470 L580 560 L80 560 Z', '#bf8b60')
+    out += ''.join(f'<path d="M{x} 460 L{x} 556" stroke="#a8764f" stroke-width="3"></path>' for x in range(150, 560, 70))
     out += P('M40 600 L620 600 L640 770 L20 770 Z', '#e9e3d8')                                                              # mattress / sheet
     out += P('M100 560 C100 540 120 534 150 536 L290 542 C312 544 318 560 314 584 L306 610 L104 606 Z', '#f4ece2')           # pillows
     out += P('M350 546 C352 532 372 526 400 528 L520 532 C548 534 556 548 552 570 L546 606 L350 606 Z', '#d9d2c6')
@@ -71,7 +71,7 @@ def bed():
 
 def fairy_lights():
     # purple + warm-white lights draped over the headboard
-    out = '<path d="M70 440 Q180 486 330 444 Q470 486 590 440" stroke="#2a2433" stroke-width="2.2" fill="none"></path>'
+    out = '<path d="M70 440 Q180 486 330 444 Q470 486 590 440" stroke="#5a7a5c" stroke-width="2.2" fill="none"></path>'
     for i in range(1, 22):
         t = i / 22
         x = 70 + t * 520
@@ -131,27 +131,26 @@ def wardrobe():
 
 def door():
     # bedroom door on the right, left ajar: warm hallway light slips in
-    out = rect(1700, 150, 210, FLOOR - 150, '#2b2236')                                              # dark frame opening
+    out = rect(1700, 150, 210, FLOOR - 150, '#6b4a3a')                                              # dark frame opening
     out += P('M1716 166 L1760 166 L1760 704 L1716 704 Z', '#ffd9b0', ' opacity="0.9"')                   # lit hallway slice
     out += P('M1760 160 L1900 140 L1900 716 L1760 704 Z', '#5a3a2a') + P('M1772 176 L1888 162 L1888 420 L1772 420 Z', '#6b4532') + P('M1772 440 L1888 440 L1888 700 L1772 694 Z', '#6b4532')
     out += '<circle cx="1782" cy="440" r="7" fill="#c99a4a"></circle>'
-    out += rect(1688, 140, 12, FLOOR - 140, '#dcd6cc') + rect(1688, 136, 226, 14, '#dcd6cc')
+    out += rect(1688, 140, 12, FLOOR - 140, '#fffaf2') + rect(1688, 136, 226, 14, '#fffaf2')
     # light wedge on the floor
     out += P('M1716 704 L1760 704 L1540 1080 L1300 1080 Z', '#ffd9b0', ' opacity="0.22" style="mix-blend-mode:screen"')
     return out
 
 def lighting():
-    return (glow(900, 540, 340, 0.75, 'lampGlow') + glow(1740, 430, 280, 0.35, 'lampGlow') + glow(330, 470, 260, 0.35, 'purpleGlow')
+    return (glow(900, 540, 360, 0.7, 'lampGlow') + glow(1740, 430, 300, 0.4, 'lampGlow') + glow(330, 470, 260, 0.25, 'purpleGlow') + glow(460, 300, 420, 0.25, 'sunGlow')
             + P('M300 434 L600 434 L700 704 L250 704 Z', '#9cc8ff', ' opacity="0.05" style="mix-blend-mode:screen"')
-            + f'<rect width="{W}" height="{H}" fill="#0b1230" opacity="0.06"></rect>'
-            + f'<rect width="{W}" height="{H}" fill="url(#vignette)"></rect>')
+            + f'<rect width="{W}" height="{H}" fill="url(#homeVig)"></rect>')
 
 DEFS = (EXTRA_DEFS +
-        '<linearGradient id="floorOak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f3a30"></stop><stop offset="1" stop-color="#6e5444"></stop></linearGradient>'
+        '<linearGradient id="floorOak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c18e5e"></stop><stop offset="1" stop-color="#d7a874"></stop></linearGradient>'
         '<radialGradient id="purpleGlow"><stop offset="0" stop-color="#c9b6ff" stop-opacity="0.7"></stop><stop offset="1" stop-color="#c9b6ff" stop-opacity="0"></stop></radialGradient>')
 
 def scene():
-    base = rect(0, 0, W, FLOOR, '#323d5c') + rect(0, FLOOR, W, H - FLOOR, '#4f3a30')
+    base = rect(0, 0, W, FLOOR, '#ecdcc4') + rect(0, FLOOR, W, H - FLOOR, '#c18e5e')
     back = wall() + window() + shelf_and_board() + wardrobe() + door() + floor()
     mid = bed() + desk()
     return (base + f'<g filter="url(#gouache)">{back}</g><g filter="url(#gouacheFine)">{mid}</g>'

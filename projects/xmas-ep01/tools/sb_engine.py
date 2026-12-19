@@ -287,5 +287,10 @@ def timed(start, shots):
     return shots
 
 def blur(m, strong=True, dim=0.92):
-    """Depth of field for whoever is not in focus (shallow focus on the speaker)."""
-    return f'<g filter="url(#{"dof" if strong else "dof2"})" opacity="{dim}">{m}</g>'
+    """Depth-of-field blur is no longer used (user, Phase 05 review): everyone stays sharp. Kept as a no-op
+    so the scene scripts' focus= arguments still work; the speaker is shown by framing and the camera only."""
+    return m
+
+def veil(m, op=0.28):
+    """Behind a motion-graphic card: the scene stays sharp (no blur), just a soft warm dim so the card reads."""
+    return m + f'<rect width="1920" height="1080" fill="#3a2630" opacity="{op}"></rect>'

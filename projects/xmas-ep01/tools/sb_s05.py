@@ -25,7 +25,7 @@ def expectation():
 
 def reality():
     """Top-down-ish insert: the opened phone box in Xiaoyue's hands, a bar of white soap inside."""
-    return E.frame('<g filter="url(#dof)">' + fam() + '</g>', (560, 200, 800),
+    return E.frame(E.veil(fam()), (560, 200, 800),
                    E.shadow(960, 900, 260, 0.5) + E.icon(BOX_O, 960, 900, 26)
                    + E.label(960, 140, 'REALITY · ความจริง', '#2a1f3a', '#fbf2ea', 42))
 
@@ -36,9 +36,9 @@ def vocab_mg():
 
 SHOTS = E.timed('05:20', [
  dict(id='S05-SH01', dur=5, angle='ระดับสายตา', size='Medium Shot', move='กล้องนิ่ง',
-      pos='เสี่ยวเยว่กลางเฟรม ถือกล่องเลข 1 · ครอบครัวเบลอรอบ ๆ', action='เขย่ากล่องข้างหู ทำหน้าลุ้น · พี่ชายด้านหลังกลั้นหัวเราะ',
+      pos='เสี่ยวเยว่กลางเฟรม ถือกล่องเลข 1 · ครอบครัวรอบ ๆ', action='เขย่ากล่องข้างหู ทำหน้าลุ้น · พี่ชายด้านหลังกลั้นหัวเราะ',
       face='ลุ้น ดีใจ', line=None, sfx='เสียงของในกล่องกระทบ "ตุ้บ ๆ"', bgm='เพลงลุ้นเบา ๆ', trans='Cut',
-      assets='ENV-02 · CH-XY · PR-GIFT-1 · CH-GG (เบลอ)',
+      assets='ENV-02 · CH-XY · PR-GIFT-1 · CH-GG',
       build=lambda: E.frame(fam({'xy': dict(expr='happy', chest=(G1, 40, 0.8)), 'gg': dict(expr='smug', gaze=-1)}, focus=('xy',)), C('xy', 900))),
  dict(id='S05-SH02', dur=5, angle='ระดับสายตา', size='Medium Close-up', move='กล้องนิ่ง',
       pos='เสี่ยวเยว่กลางเฟรม', action='ฉีกกระดาษห่อ กระดาษปลิว เห็นกล่องโทรศัพท์', face='สงสัย',
@@ -83,10 +83,10 @@ SHOTS = E.timed('05:20', [
                                    + '<path d="M1500 200 L1690 200" stroke="#b8232f" stroke-width="10" stroke-linecap="round"></path>'
                                    + E.T(1595, 350, 80, '肥皂', E.PURP, 'EP Hanzi')), dialogue=True)),
  dict(id='S05-SH11', dur=12, angle='–', size='Motion Graphic (Learning insert)', move='การ์ดเลื่อนเข้าทีละใบ แล้วรูปประโยคเลื่อนขึ้นจากล่าง',
-      pos='การ์ดเต็มจอ ฉากห้องเบลอด้านหลัง', action='การ์ด 手机 → การ์ด 肥皂 → รูปประโยค 这不是手机，这是肥皂 (คำที่เปลี่ยนได้เป็นสีชมพู) · เสียงเสี่ยวเยว่อ่านตาม',
+      pos='การ์ดเต็มจอ ฉากห้องหรี่ลงด้านหลัง', action='การ์ด 手机 → การ์ด 肥皂 → รูปประโยค 这不是手机，这是肥皂 (คำที่เปลี่ยนได้เป็นสีชมพู) · เสียงเสี่ยวเยว่อ่านตาม',
       face='–', line=None, sfx='"ป๊อป" ทุกการ์ด', bgm='เพลงเรียนเบา ๆ (มาริมบา)', trans='Cut',
       assets='MG การ์ดคำศัพท์ · PR-PHONE-NEW · PR-SOAP (เป็นภาพประกอบ)',
-      build=lambda: E.frame('<g filter="url(#dof)">' + fam() + '</g><rect width="1920" height="1080" fill="#1d1630" opacity="0.35"></rect>', (0, 0, 1920), vocab_mg())),
+      build=lambda: E.frame(E.veil(fam(), 0.4), (0, 0, 1920), vocab_mg())),
  dict(id='S05-SH12', dur=5, angle='ระดับสายตา', size='Medium Shot', move='กล้องนิ่ง',
       pos='พี่ชายกลางเฟรม', action='หัวเราะท้องแข็ง ชี้ไปที่สบู่', face='หัวเราะ', line='S05-L06',
       sfx='–', bgm='เพลงตลก', trans='Cut', assets='CH-GG สีหน้าดีใจ',
@@ -100,7 +100,7 @@ SHOTS = E.timed('05:20', [
       trans='Cut', assets='CH-GG สีหน้า smug',
       build=lambda: E.frame(fam({'gg': dict(expr='smug', **look_at('gg', 'xy', 0.5))}, focus=('gg',)), C('gg', 760), dialogue=True)),
  dict(id='S05-SH15', dur=6, angle='ระดับสายตา', size='Medium Two-shot', move='กล้องนิ่ง',
-      pos='เสี่ยวเยว่ซ้าย (โฟกัส) · พี่ชายขวา', action='เสี่ยวเยว่ยัดสบู่ใส่มือพี่ชาย', face='เสี่ยวเยว่หน้างอ · พี่ชายอึ้ง',
+      pos='เสี่ยวเยว่ซ้าย · พี่ชายขวา', action='เสี่ยวเยว่ยัดสบู่ใส่มือพี่ชาย', face='เสี่ยวเยว่หน้างอ · พี่ชายอึ้ง',
       line='S05-L09', sfx='"ปึก" ตอนยัดสบู่', bgm='เพลงตลก', trans='Cut', assets='CH-XY · CH-GG · PR-SOAP',
       build=lambda: E.frame(fam({'xy': dict(expr='sad', gaze=1), 'gg': dict(expr='surprise', gaze=-1, hold=[(0, SOAP, 10, -30)])}, focus=('xy', 'gg')),
                             E.cam(1060, FY['xy'], 860), dialogue=True)),
