@@ -10,7 +10,7 @@
 |---|---|---|
 | 01 | Pre-production: Reference, Art Style, Style Guide, โครงสร้าง, Script DB, Asset Inventory | ได้คำตอบ 6 ข้อแล้ว (บันทึกใน `preview/phase02.html`) |
 | 02 | Character Design: Lineup, Look Poses (หน้าตรงอย่างเดียว), Expression, Mouth Shape, Costume | แผ่นที่ 1 Lineup อนุมัติแล้ว · แผ่นที่ 2 Look Poses อนุมัติแล้ว · แผ่นที่ 3 Expressions อนุมัติแล้ว · แผ่นที่ 4 Mouth Shapes อนุมัติแล้ว · แผ่นที่ 5 Costume (ชุดนอกบ้าน) อนุมัติแล้ว · **Phase 02 อนุมัติครบแล้ว** |
-| 03 | Environment Design | ตัวประกอบ CH-EX แบบ B (เต็มตัว หน้าเรียบ) · แผ่นที่ 1 ห้องนั่งเล่น ENV-02 อนุมัติแล้ว · แผ่นที่ 2 ห้องนอนพี่ชาย ENV-07 อนุมัติแล้ว · แผ่นที่ 3 ร้านเครื่องมือช่าง ENV-03 + ตัวประกอบ อนุมัติแล้ว · แผ่นที่ 4 ร้านเครื่องสำอาง ENV-04 อนุมัติแล้ว · แผ่นที่ 5 ร้านตุ๊กตา ENV-05 อนุมัติแล้ว · แผ่นที่ 6 ร้านเสื้อผ้า ENV-06 อนุมัติแล้ว · แผ่นที่ 7 พื้นหลังภาพจินตนาการ ENV-08 อนุมัติแล้ว · แผ่นที่ 8 สวนสนุก ENV-01 **รออนุมัติ** |
+| 03 | Environment Design | ตัวประกอบ CH-EX แบบ B (เต็มตัว หน้าเรียบ) · แผ่นที่ 1 ห้องนั่งเล่น ENV-02 อนุมัติแล้ว · แผ่นที่ 2 ห้องนอนพี่ชาย ENV-07 อนุมัติแล้ว · แผ่นที่ 3 ร้านเครื่องมือช่าง ENV-03 + ตัวประกอบ อนุมัติแล้ว · แผ่นที่ 4 ร้านเครื่องสำอาง ENV-04 อนุมัติแล้ว · แผ่นที่ 5 ร้านตุ๊กตา ENV-05 อนุมัติแล้ว · แผ่นที่ 6 ร้านเสื้อผ้า ENV-06 อนุมัติแล้ว · แผ่นที่ 7 พื้นหลังภาพจินตนาการ ENV-08 อนุมัติแล้ว · แผ่นที่ 8 สวนสนุก ENV-01 ออกแบบใหม่ (ฉบับจาก Style Frame เก็บไว้ใน assets/environments/_superseded/) **รออนุมัติ** |
 | 04 | Prop Design | – |
 | 05 | Storyboard shot-by-shot | – |
 | 06 | Animatic | – |
@@ -54,7 +54,7 @@ python3 -I tools/env_clothes.py       # ร้านเสื้อผ้า ENV
 REMOTION_CHROMIUM=/opt/pw-browsers/chromium npm run still:env-clothes
 python3 -I tools/env_dream.py         # ภาพจินตนาการ ENV-08 (src/generated/env_dream.ts)
 REMOTION_CHROMIUM=/opt/pw-browsers/chromium npm run still:env-dream
-python3 -I tools/env_park.py          # สวนสนุก ENV-01 จาก Style Frame (src/generated/env_park.ts)
+python3 -I tools/env_park.py          # สวนสนุก ENV-01 แบบใหม่ (src/generated/env_park.ts)
 REMOTION_CHROMIUM=/opt/pw-browsers/chromium npm run still:env-park
 python3 -I tools/build_phase03_preview.py  # สร้าง preview/phase03.html
 npx remotion studio                  # เปิดดู/แก้แบบสด
