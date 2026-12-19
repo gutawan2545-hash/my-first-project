@@ -19,6 +19,7 @@ import env_clothes as cls  # noqa: E402
 from costume_sheet import xy_out  # noqa: E402
 from expression_sheet import xy_expr  # noqa: E402
 from look_sheet import xy_look, uniq  # noqa: E402
+import rig  # noqa: E402
 
 root = ch.root
 NOTE = '#ff6b7d'
@@ -40,8 +41,9 @@ def defs():
            '<filter id="dof2" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.2"></feGaussianBlur></filter>')
     return f'<defs>{out}{rest}{dof}</defs>'
 
-def fig(cid, expr='base', look=0.0, gaze=0.0, out=True):
-    """A character figure (markup, ground y) with expression, look (head turn) and gaze. cid: xy dd gg mm bb cl."""
+def fig(cid, expr='base', look=0.0, gaze=0.0, out=True, blink=False, mouth=None):
+    """A character figure (markup, ground y) with expression, look (head turn) and gaze. cid: xy dd gg mm bb cl.
+    blink / mouth: Phase 06 rig variants (eyes closed, lip-sync mouth shape); arms are tagged for the rig."""
     _n[0] += 1
     if cid == 'xy':
         inner = re.search(r'</defs>(.*)</svg>', (root/'assets/characters/xiaoyue/xiaoyue-front.svg').read_text(), re.S).group(1)
@@ -50,12 +52,16 @@ def fig(cid, expr='base', look=0.0, gaze=0.0, out=True):
         ch.VIEW.update(gaze=0.0)
         if expr == 'base' and (look or gaze):     # with an expression only the gaze moves (the approved art has one look rig)
             svg = xy_look(svg, look, gaze)
+        if mouth:
+            svg = rig.xy_mouth(svg, expr, mouth)
+        if blink:
+            svg = rig.xy_blink(svg, f'xyb{_n[0]}')
         if out:
             svg = xy_out(svg)
-        return uniq(svg, f's{_n[0]}'), 566
-    ch.VIEW.update(expr=expr, look=look, gaze=gaze, outfit='out' if out else 'home')
+        return uniq(rig.xy_tag(svg), f's{_n[0]}'), 566
+    ch.VIEW.update(expr=expr, look=look, gaze=gaze, outfit='out' if out else 'home', blink=blink, mouth=mouth)
     g, gr = {'dd': ch.didi, 'gg': ch.gege, 'mm': ch.mama, 'bb': ch.baba, 'cl': ch.clerk}[cid]()
-    ch.VIEW.update(expr='base', look=0.0, gaze=0.0, outfit='home')
+    ch.VIEW.update(expr='base', look=0.0, gaze=0.0, outfit='home', blink=False, mouth=None)
     return uniq(g, f's{_n[0]}'), gr
 
 # hand positions in figure units (x in the 400-wide figure box, y from the figure's own top)
@@ -69,6 +75,16 @@ def put(cid, x, feet, sc, expr='base', look=0.0, gaze=0.0, out=True, hold=None, 
     chest = (prop markup, dy, k) held in both hands on the figure's centre line. split=True returns (figure, props)."""
     g, gr = fig(cid, expr, look, gaze, out)
     m = park.place(g, gr, x, feet, sc, shade)
+    if rig.ON:
+        v = {'base': g, 'noarm': ch.strip_arms(g)}
+        if ch.EXPRS[expr][1] != 'closed':
+            v['blink'] = fig(cid, expr, look, gaze, out, blink=True)[0]
+        if cid in rig.SPEAK:
+            for k in ('rest', 'a', 'e', 'o'):
+                v[k] = fig(cid, expr, look, gaze, out, mouth=k)[0]
+        locks = [('L' if HANDS[cid][h][0] < 200 else 'R') for h, *_ in (hold or [])] + (['L', 'R'] if chest else [])
+        place = f'translate({x - 200*sc:.1f} {feet - gr*sc:.1f}) scale({sc:.3f})'
+        m = m[:m.index('<g transform=')] + rig.register(cid, place, gr, v, look, locks, expr, out=out)
     p = ''
     for hnd, pm, dx, dy in (hold or []):
         hx, hy = HANDS[cid][hnd]
@@ -145,6 +161,7 @@ def frame(world, cam, notes='', dialogue=False):
     x, y, w = cam
     h = w * 9 / 16
     k = 1920 / w     # camera = a plain transform (a nested <svg> viewport breaks the tiled grain filters)
+    rig.CAMS.append((x, y, w))
     view = f'<g transform="scale({k:.5f}) translate({-x} {-y})">{world}</g>'
     return view + (subzone() if dialogue else '') + notes
 
@@ -170,6 +187,8 @@ def cat(x, feet, s=1.0, expr='base', look=0.0, gaze=0.0, box=False):
     d = ch.delta()
     ch.VIEW.update(expr='base', look=0.0, gaze=0.0)
     if not box:
+        if rig.ON:
+            return shadow(x, feet, 34 * s) + rig.register('dt', f'translate({x} {feet}) scale({s})', 0, {'base': d}, kind='cat')
         return shadow(x, feet, 34 * s) + f'<g transform="translate({x} {feet}) scale({s})">{d}</g>'
     back, front = pr.catbox(parts=True)
     k = pr.K * s * 0.8

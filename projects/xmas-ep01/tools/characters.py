@@ -17,7 +17,7 @@ UNIT = CHIN - HEAD_TOP
 # Look direction for front-only heads (the user chose: no 3/4 or side views).
 # look: -1 = toward viewer's left, +1 = toward viewer's right. Only ears, eyes, nose and mouth move, a little.
 # gaze: iris shift inside the eye (eyes-only glance). Set by the sheet builder; 0 = the approved front.
-VIEW = {'look': 0.0, 'gaze': 0.0, 'expr': 'base', 'mouth': None, 'outfit': 'home'}
+VIEW = {'look': 0.0, 'gaze': 0.0, 'expr': 'base', 'mouth': None, 'outfit': 'home', 'blink': False}
 SHIFT = {'eyes': 5.0, 'nose': 6.5, 'mouth': 5.5, 'cheek': 4.0, 'ear': -3.0, 'gaze': 2.8}
 
 def tx(markup, dx):
@@ -56,6 +56,43 @@ def mirror_d(d):
 def mirror(markup):
     return f'<g transform="translate(400 0) scale(-1 1)">{markup}</g>'
 
+# ---------------------------------------------------------------- Phase 06 motion rig: arm paths
+# Every path that belongs to an arm (sleeve, cuff, hand, bare forearm, coat sleeve) is registered here by its d
+# string; tag_arms() wraps those paths in <g data-arm="L|R"> (side as seen on screen) so the rig can cut the
+# figure into body / arms / head without redrawing anything. The wrappers do not change how the figure looks.
+ARM_D = set()
+
+def arm_d(d):
+    ARM_D.add(d)
+    return d
+
+_TAG = re.compile(r'<g\b[^>]*>|</g>|<path\b[^>]*></path>')
+
+def tag_arms(markup, extra=()):
+    keys = ARM_D | set(extra)
+    out, stack, last = [], [], 0
+    for m in _TAG.finditer(markup):
+        tok = m.group(0)
+        out.append(markup[last:m.start()]); last = m.end()
+        if tok.startswith('<g'):
+            stack.append('scale(-1 1)' in tok and 'translate(400 0)' in tok); out.append(tok); continue
+        if tok == '</g>':
+            stack and stack.pop(); out.append(tok); continue
+        d = re.search(r' d="([^"]*)"', tok)
+        if d and d.group(1) in keys:
+            xs = [float(v) for i, v in enumerate(re.findall(r'-?\d*\.?\d+', d.group(1))) if i % 2 == 0]
+            cx = sum(xs) / len(xs)
+            if sum(stack) % 2:
+                cx = 400 - cx
+            tok = f'<g data-arm="{"L" if cx < 200 else "R"}">{tok}<!--/arm--></g>'
+        out.append(tok)
+    out.append(markup[last:])
+    return ''.join(out)
+
+def strip_arms(markup):
+    """The figure with both arms taken out (rig body layer: what is under the arms)."""
+    return re.sub(r'<g data-arm="[LR]">.*?<!--/arm--></g>', '', markup, flags=re.S)
+
 # ---------------------------------------------------------------- head kit
 def face_path(hw=56, jaw=0):
     """Xiaoyue's oval (hw=56, jaw=0). jaw>0 widens the chin for men."""
@@ -81,6 +118,11 @@ def eyes(pid, scale=1.15, flick=True, lid=3.4, iris='#6b4128', iris2='#4a2b1b', 
     """Xiaoyue's eye, reused. flick=False for men. lidtop>0 lowers the upper lid (sleepy/smug)."""
     g = VIEW['gaze'] * SHIFT['gaze'] / scale
     T = f'translate(-5.5 {dy}) translate(177.5 195) scale({scale}) translate(-177.5 -195)'
+    if VIEW.get('blink') and mode != 'closed':
+        # Phase 06 motion rig: blink frame — the upper lid comes down, a soft lash line sagging a little
+        arc = (f'<path d="M162.6 196.4 Q177 201.6 191.6 197.4" fill="none" stroke="#221815" stroke-width="{lid}" stroke-linecap="round"></path>'
+               + ('<path d="M164 197 L157 195.6" fill="none" stroke="#221815" stroke-width="2.4" stroke-linecap="round"></path>' if flick else ''))
+        return f'<g transform="{T}">{arc}</g><g transform="translate(400 0) scale(-1 1) {T}">{arc}</g>'
     if mode == 'closed':
         # happy / shy closed eye: an upward arc on the lash line (+ the flick for women)
         arc = (f'<path d="M163 197 Q177 185 191.5 197" fill="none" stroke="#221815" stroke-width="{lid}" stroke-linecap="round"></path>'
@@ -337,9 +379,9 @@ def coat(cid, top, hem, sh, ch, cuff, w, hands=(), skin='#fbe7d3', split=False):
     panel = (f'M{200-13} {top+1} C{200-30} {top-1} {200-S} {top+4} {200-S} {top+10} '
              f'C{200-C-8} {top+16} {200-C} {top+30} {200-C} {top+50} '
              f'C{200-C} {top+86} {200-C-4} {hem-40} {200-C-9} {hem} L{200-6} {hem+2} L{200-6} {top+74} Z')
-    sl = sleeve(top, cuff + 2, S - 6, C, w + 6)
+    sl = arm_d(sleeve(top, cuff + 2, S - 6, C, w + 6))
     o = 200 - C - 21
-    cuff_band = P(f'M{o-0.5} {cuff-11} L{o+w+6.5} {cuff-11} L{o+w+6.5} {cuff+2} L{o+1} {cuff+2} Z', dark)
+    cuff_band = P(arm_d(f'M{o-0.5} {cuff-11} L{o+w+6.5} {cuff-11} L{o+w+6.5} {cuff+2} L{o+1} {cuff+2} Z'), dark)
     lapel = P(f'M{200-14} {top+2} L{200-40} {top+30} L{200-7} {top+74} L{200-6} {top+60} Z', dark)
     lapel_hi = f'<path d="M{200-36} {top+31} L{200-9} {top+71}" stroke="{light}" stroke-width="2" stroke-linecap="round" opacity="0.8"></path>'
     side = P(f'M{200-C} {top+50} C{200-C} {top+86} {200-C-4} {hem-40} {200-C-9} {hem} L{200-C+5} {hem} C{200-C+7} {hem-40} {200-C+6} {top+86} {200-C+6} {top+52} Z', dark, ' opacity="0.7"')
@@ -347,7 +389,7 @@ def coat(cid, top, hem, sh, ch, cuff, w, hands=(), skin='#fbe7d3', split=False):
     if c['style'] == 'puffer':
         quilt = ''.join(f'<path d="M{200-C+2} {y} Q{200-C/2-3} {y+4} {200-7} {y}" stroke="{dark}" stroke-width="2.4" fill="none" stroke-linecap="round"></path>'
                         for y in range(top + 40, hem - 4, 22))
-        squilt = ''.join(f'<path d="M{o+2} {y} Q{o+(w+6)/2} {y+3} {o+w+5} {y}" stroke="{dark}" stroke-width="2.2" fill="none" stroke-linecap="round"></path>'
+        squilt = ''.join(f'<path d="{arm_d(f"M{o+2} {y} Q{o+(w+6)/2} {y+3} {o+w+5} {y}")}" stroke="{dark}" stroke-width="2.2" fill="none" stroke-linecap="round"></path>'
                          for y in range(top + 40, cuff - 14, 22))
         hem_band = P(f'M{200-C-8} {hem-9} L{200-6} {hem-7} L{200-6} {hem+2} L{200-C-9} {hem} Z', dark)
         zip_ = f'<path d="M{200-7.5} {top+74} L{200-7.5} {hem}" stroke="{c["trim"]}" stroke-width="1.8"></path>'
@@ -363,7 +405,7 @@ def coat(cid, top, hem, sh, ch, cuff, w, hands=(), skin='#fbe7d3', split=False):
         sl_art = P(sl, base) + cuff_band
     hands_art = ''.join(P(h, skin) + mirror(P(h, skin)) for h in hands)
     art = (hands_art + sl_art + mirror(sl_art) + P(panel, base) + mirror(P(panel, base)) + art_l + mirror(art_l))
-    sil = [panel, mirror_d(panel), sl, mirror_d(sl)]
+    sil = [panel, mirror_d(panel), sl, arm_d(mirror_d(sl))]
     if c['scarf']:
         sb, ss = c['scarf']
         wrap = f'M{170} {top-6} C{182} {top+8} {218} {top+8} {230} {top-6} L{237} {top+8} C{220} {top+26} {180} {top+26} {163} {top+8} Z'
@@ -418,8 +460,8 @@ def mama():
     hearts = ''.join(flake(x, y, 3.6, '#fbf6ee', 1.2) for x, y in [(160, 300), (240, 300), (166, 364), (234, 366), (200, 378)])
     brooch = holly(170, 296, 0.75)
     hem_band = P('M142 386 L258 386 L258 400 L142 400 Z', '#b8232f') + zigzag(142, 258, 393, 2.5, 7, '#f4ece2', 1.6)
-    sl = sleeve(270, 372, 46, 60); cuff = P('M118 360 L148 360 L148 374 L118 374 Z', '#b8232f')
-    hd = hand(133, 382)
+    sl = arm_d(sleeve(270, 372, 46, 60)); cuff = P(arm_d('M118 360 L148 360 L148 374 L118 374 Z'), '#b8232f')
+    hd = arm_d(hand(133, 382))
     skirt = 'M146 396 L254 396 L272 520 L128 520 Z'
     pleats = ''.join(f'<path d="M{x} 400 L{x+(x-200)*0.18} 518" stroke="#5e1018" stroke-width="2" fill="none" opacity="0.7"></path>' for x in (162, 181, 200, 219, 238))
     skirt_art = (f'<defs><clipPath id="skirt_mm"><path d="{skirt}"></path></clipPath></defs>'
@@ -449,7 +491,7 @@ def mama():
     sil += CS
     sil_m = [sl, l1, sh1, hd]
     g = assemble('mm', sil, back, body, hm, front).replace('<path d="M282 0 Z"></path>', mirror(''.join(f'<path d="{d}"></path>' for d in sil_m)))
-    return fit(g, ground, [hd], [sh1]), XY_GROUND
+    return fit(tag_arms(g), ground, [hd], [sh1]), XY_GROUND
 
 def antlers():
     """Reindeer-antler headband (front layer, own dark edge)."""
@@ -473,9 +515,9 @@ def baba():
     flakes_ = ''.join(flake(x, y, 4.2) for x, y in [(152, 300), (248, 300), (158, 384), (200, 374), (242, 386), (178, 400), (222, 402)])
     stars = ''.join(P(f'M{x} {y-5} L{x+1.6} {y-1.6} L{x+5} {y} L{x+1.6} {y+1.6} L{x} {y+5} L{x-1.6} {y+1.6} L{x-5} {y} L{x-1.6} {y-1.6} Z', '#c99a4a') for x, y in [(200, 300)])
     vest_rib = P('M135 414 L265 414 L264 430 L136 430 Z', '#b8232f')
-    sl = sleeve(272, 418, 52, 67, 30); cuff = P('M113 406 L144 406 L144 420 L113 420 Z', '#b8232f')
+    sl = arm_d(sleeve(272, 418, 52, 67, 30)); cuff = P(arm_d('M113 406 L144 406 L144 420 L113 420 Z'), '#b8232f')
     sl_band = P('M115 330 L143 330 L143 344 L115 344 Z', '#f4ece2') + zigzag(115, 143, 337, 2.5, 7, '#b8232f', 1.8)
-    hd = hand(129, 428, 1.05)
+    hd = arm_d(hand(129, 428, 1.05))
     l1 = leg(428, ground - 15, 140, 198); sh1 = shoe(171, ground, 21, 17)
     crease = '<path d="M168 440 L167 600 M232 440 L233 600" stroke="#4a2f22" stroke-width="1.6" opacity="0.6" fill="none"></path>'
     belt = P('M135 424 L265 424 L265 434 L135 434 Z', '#3a2a1e')
@@ -501,7 +543,7 @@ def baba():
     sil += CS
     sil_m = [sl, l1, sh1, hd]
     g = assemble('bb', sil, '', body, hm, front).replace('stroke-linejoin="round">', 'stroke-linejoin="round">' + mirror(''.join(f'<path d="{d}"></path>' for d in sil_m)), 1)
-    return fit(g, ground, [hd], [sh1]), XY_GROUND
+    return fit(tag_arms(g), ground, [hd], [sh1]), XY_GROUND
 
 def gege():
     skin, sh = '#f6dcc6', '#e8c4a8'
@@ -528,9 +570,9 @@ def gege():
     pocket = ''
     patch = deer + band + flakes_
     rib = P('M134 428 L266 428 L266 442 L134 442 Z', '#1f4a3a')
-    sl = sleeve(272, 424, 54, 69, 31); cuff = P('M110 412 L141 412 L141 426 L110 426 Z', '#1f4a3a')
+    sl = arm_d(sleeve(272, 424, 54, 69, 31)); cuff = P(arm_d('M110 412 L141 412 L141 426 L110 426 Z'), '#1f4a3a')
     sl_band = P('M112 344 L140 344 L140 358 L112 358 Z', '#f4ece2') + zigzag(112, 140, 351, 2.5, 7, '#b8232f', 1.8)
-    hd = hand(126, 434, 1.05)
+    hd = arm_d(hand(126, 434, 1.05))
     l1 = leg(440, ground - 16, 138, 198); sh1 = shoe(169, ground, 22, 18)
     seam = '<path d="M150 450 L152 620 M250 450 L248 620" stroke="#1b2644" stroke-width="2" opacity="0.6" fill="none"></path>'
     sole = P(f'M147 {ground-4} L191 {ground-4} L191 {ground} L147 {ground} Z', '#d9d4cc')
@@ -553,7 +595,7 @@ def gege():
     sil += CS
     sil_m = [sl, l1, sh1, hd]
     g = assemble('gg', sil, '', body, hm, front).replace('stroke-linejoin="round">', 'stroke-linejoin="round">' + mirror(''.join(f'<path d="{d}"></path>' for d in sil_m)), 1)
-    return fit(g, ground, [hd], [sh1]), XY_GROUND
+    return fit(tag_arms(g), ground, [hd], [sh1]), XY_GROUND
 
 ELF_CONE = 'M146 136 C148 96 188 66 232 60 C262 56 286 70 302 98 C288 86 270 84 258 92 C248 102 252 122 254 136 Z'
 ELF_BRIM = 'M130 166 C126 110 274 110 270 166 C252 146 148 146 130 166 Z'
@@ -580,8 +622,8 @@ def didi():
              ''.join(f'<path d="M{a} {b} L{c} {b}" stroke="#c99a4a" stroke-width="3.4"></path>' for a, b, c in [(207, 300, 223), (208, 316, 225)]) +
              '<path d="M170 274 L176 287 M190 279 L191 292 M210 279 L209 292 M230 274 L224 287" stroke="#c99a4a" stroke-width="3.4"></path>' +
              '<path d="M209 336 L209 344 M214 336 L214 345 M219 336 L219 344 M224 336 L224 343" stroke="#c99a4a" stroke-width="2" stroke-linecap="round"></path>')
-    sl = sleeve(270, 368, 44, 57, 28); cuff = P('M122 358 L150 358 L150 370 L122 370 Z', '#9b1d27')
-    hd = hand(136, 378, 0.95)
+    sl = arm_d(sleeve(270, 368, 44, 57, 28)); cuff = P(arm_d('M122 358 L150 358 L150 370 L122 370 Z'), '#9b1d27')
+    hd = arm_d(hand(136, 378, 0.95))
     l1 = leg(384, ground - 16, 148, 197); sh1 = shoe(172, ground, 19, 17)
     stripe = '<path d="M150 392 L152 488 M250 392 L248 488" stroke="#c99a4a" stroke-width="3" fill="none"></path>'
     sole = P(f'M155 {ground-4} L192 {ground-4} L192 {ground} L155 {ground} Z', '#b8232f')
@@ -602,7 +644,7 @@ def didi():
     sil += CS
     sil_m = [sl, l1, sh1, hd]
     g = assemble('dd', sil, '', body, hm, front).replace('stroke-linejoin="round">', 'stroke-linejoin="round">' + mirror(''.join(f'<path d="{d}"></path>' for d in sil_m)), 1)
-    return g, ground
+    return tag_arms(g), ground
 
 SANTA_CONE = 'M144 136 C150 96 190 70 236 72 C266 74 284 94 290 116 C278 106 264 102 254 106 C258 116 258 126 256 136 Z'
 SANTA_BRIM = 'M128 170 C122 108 278 108 272 170 C254 148 146 148 128 170 Z'
@@ -620,9 +662,9 @@ def clerk():
              '<rect x="214" y="372" width="14" height="12" rx="3" fill="#d4a64a"></rect>')
     tag = ('<rect x="204" y="318" width="30" height="13" rx="2" fill="#c99a4a"></rect><rect x="208" y="322.5" width="15" height="2" fill="#8e1b24"></rect>' +
            holly(176, 330, 0.7))
-    sl = sleeve(272, 340, 50, 64, 30)
-    arm = 'M118 334 L146 334 L146 410 L120 410 Z'
-    hd = hand(132, 418, 1.0)
+    sl = arm_d(sleeve(272, 340, 50, 64, 30))
+    arm = arm_d('M118 334 L146 334 L146 410 L120 410 Z')
+    hd = arm_d(hand(132, 418, 1.0))
     l1 = leg(424, ground - 15, 144, 198); sh1 = shoe(172, ground, 21, 16)
     nk, nks = neck(sh, 13)
     body = (P(nk, sh) + nks + P(l1, '#b49a72') + mirror(P(l1, '#b49a72')) + P(sh1, '#4a3a2e') + mirror(P(sh1, '#4a3a2e')) +
@@ -639,7 +681,7 @@ def clerk():
     sil = ['M132 198 C122 146 152 108 200 108 C250 108 280 146 268 198 Z', SANTA_CONE, SANTA_BRIM, circ(288, 118, 11), nk, t, sl, arm, l1, sh1, hd, 'M262 178 L290 160 L297 157 L293 164 L265 182 Z'] + hs
     sil_m = [sl, arm, l1, sh1, hd]
     g = assemble('cl', sil, '', body, hm, front).replace('stroke-linejoin="round">', 'stroke-linejoin="round">' + mirror(''.join(f'<path d="{d}"></path>' for d in sil_m)), 1)
-    return fit(g, ground, [hd], [sh1]), XY_GROUND
+    return fit(tag_arms(g), ground, [hd], [sh1]), XY_GROUND
 
 def cat_eyes(expr, cg, fur):
     """Delta's eyes per expression (front only)."""
