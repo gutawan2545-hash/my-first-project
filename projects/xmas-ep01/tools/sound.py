@@ -177,7 +177,7 @@ SOUND.update({
     'S03B-SH02': dict(music=C, sfx=[('sparkle', 0.5, -12, {})]),
     'S03B-SH03': dict(music=C, sfx=[]),
     'S03C-SH01': dict(music=C, sfx=[]),
-    'S03C-SH02': dict(music=('duck', -4), sfx=[('musicbox', 0.2, -17, {'fade_out': 1.2, 'cut': 3.8})]),
+    'S03C-SH02': dict(music=('duck', -4), sfx=[('musicbox', 0.2, -17, {'fade_out': 1.0, 'cut': 2.8})]),
     'S03C-SH03': dict(music=C, sfx=[]),
     'S03D-SH01': dict(music=C, sfx=[]),
     'S03D-SH02': dict(music=('start', 'comic', 0.6), sfx=[('tape', 0.8, -14, {}), ('boxpop', 2.9, -13, {}),
@@ -198,7 +198,7 @@ SOUND.update({
     'S04-SH05': dict(music=C, sfx=[('hup', 0.2, -12, {})]),
     'S04-SH06': dict(music=C, sfx=[]),
     'S04-SH07': dict(music=C, sfx=[]),
-    'S04-SH08': dict(music=('stop', 0.5), sfx=[('drumroll', 0.0, -10, {})]),
+    'S04-SH08': dict(music=('stop', 0.5), sfx=[('drumroll', 0.0, -10, {'cut': 3.3, 'fade_out': 0.3})]),
     'S04-SH09': dict(music=('start', 'party', 0.4), sfx=[('unfold', 0.3, -12, {}), ('ding', 'v+0.0', -11, {}),
                                                          ('cheer', 'v+0.4', -15, {})]),
     'S04-SH10': dict(music=('start', 'fun', 1.0), sfx=[x for t in _spread('S04-SH10', 4, -0.4)
@@ -235,8 +235,8 @@ SOUND.update({
     'S06B-SH02': dict(music=C, sfx=[('tear', 0.3, -11, {})]),
     'S06B-SH03': dict(music=C, sfx=[('boxpop', 0.6, -11, {})]),
     'S06B-SH04': dict(music=C, sfx=[('boxpop', 0.4, -11, {}), ('rimshot', 've+0.1', -11, {})]),
-    'S06B-SH05': dict(music=C, sfx=[('boxpop', 0.5 + 1.15 * k, -12, {'rate': 2 ** (2 * k / 12)}) for k in range(6)]
-                      + [('thud', 7.9, -12, {'rate': 1.3})]),
+    'S06B-SH05': dict(music=C, sfx=[('boxpop', 0.4 + 0.95 * k, -12, {'rate': 2 ** (2 * k / 12)}) for k in range(6)]
+                      + [('thud', 6.2, -12, {'rate': 1.3})]),
     'S06B-SH06': dict(music=('duck', -6), sfx=[]),
     'S06B-SH07': dict(music=('stop', 0.3), sfx=[('aww', 0.5, -13, {})]),
     'S06B-SH08': dict(music=('silent',), sfx=[]),

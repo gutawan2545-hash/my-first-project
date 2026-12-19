@@ -328,7 +328,33 @@
    "hanzi": "明天就是圣诞节了！",
    "pinyin": "Míngtiān jiù shì Shèngdànjié le!",
    "thai_phonetic": "หมิงเทียน จิ้วซื่อ เซิ่งตั้นเจี๋ย เลอ!",
-   "thai": "พรุ่งนี้ก็วันคริสต์มาสแล้ว!"
+   "thai": "พรุ่งนี้ก็วันคริสต์มาสแล้ว!",
+   "segments": [
+    {
+     "hanzi": "明天",
+     "pinyin": "Míngtiān",
+     "thai_phonetic": "หมิงเทียน",
+     "color": "place"
+    },
+    {
+     "hanzi": "就是",
+     "pinyin": "jiù shì",
+     "thai_phonetic": "จิ้วซื่อ",
+     "color": "grammar"
+    },
+    {
+     "hanzi": "圣诞节",
+     "pinyin": "Shèngdànjié",
+     "thai_phonetic": "เซิ่งตั้นเจี๋ย",
+     "color": "thing"
+    },
+    {
+     "hanzi": "了！",
+     "pinyin": "le!",
+     "thai_phonetic": "เลอ!",
+     "color": "grammar"
+    }
+   ]
   },
   {
    "id": "S02-L02",
@@ -338,7 +364,39 @@
    "hanzi": "今年我们来交换礼物吧！",
    "pinyin": "Jīnnián wǒmen lái jiāohuàn lǐwù ba!",
    "thai_phonetic": "จินเหนียน หว่อเมิน ไหล เจียวฮ่วน หลี่วู่ ปะ!",
-   "thai": "ปีนี้เรามาแลกของขวัญกันเถอะ!"
+   "thai": "ปีนี้เรามาแลกของขวัญกันเถอะ!",
+   "segments": [
+    {
+     "hanzi": "今年",
+     "pinyin": "Jīnnián",
+     "thai_phonetic": "จินเหนียน",
+     "color": "place"
+    },
+    {
+     "hanzi": "我们",
+     "pinyin": "wǒmen",
+     "thai_phonetic": "หว่อเมิน",
+     "color": "person"
+    },
+    {
+     "hanzi": "来",
+     "pinyin": "lái",
+     "thai_phonetic": "ไหล",
+     "color": "grammar"
+    },
+    {
+     "hanzi": "交换礼物",
+     "pinyin": "jiāohuàn lǐwù",
+     "thai_phonetic": "เจียวฮ่วน หลี่วู่",
+     "color": "thing"
+    },
+    {
+     "hanzi": "吧！",
+     "pinyin": "ba!",
+     "thai_phonetic": "ปะ!",
+     "color": "grammar"
+    }
+   ]
   },
   {
    "id": "S02-L03",
@@ -348,7 +406,27 @@
    "hanzi": "好啊！多少钱？",
    "pinyin": "Hǎo a! Duōshao qián?",
    "thai_phonetic": "ห่าว อา! ตัวเส่า เฉียน?",
-   "thai": "ได้เลย! เท่าไหร่ล่ะ?"
+   "thai": "ได้เลย! เท่าไหร่ล่ะ?",
+   "segments": [
+    {
+     "hanzi": "好啊！",
+     "pinyin": "Hǎo a!",
+     "thai_phonetic": "ห่าว อา!",
+     "color": "accent"
+    },
+    {
+     "hanzi": "多少",
+     "pinyin": "Duōshao",
+     "thai_phonetic": "ตัวเส่า",
+     "color": "grammar"
+    },
+    {
+     "hanzi": "钱？",
+     "pinyin": "qián?",
+     "thai_phonetic": "เฉียน?",
+     "color": "thing"
+    }
+   ]
   },
   {
    "id": "S02-L04",
@@ -358,7 +436,21 @@
    "hanzi": "每个人五百泰铢。",
    "pinyin": "Měi ge rén wǔbǎi tàizhū.",
    "thai_phonetic": "เหม่ยเกอเหริน อู่ไป่ ไท่จู",
-   "thai": "คนละห้าร้อยบาท"
+   "thai": "คนละห้าร้อยบาท",
+   "segments": [
+    {
+     "hanzi": "每个人",
+     "pinyin": "Měi ge rén",
+     "thai_phonetic": "เหม่ยเกอเหริน",
+     "color": "person"
+    },
+    {
+     "hanzi": "五百泰铢。",
+     "pinyin": "wǔbǎi tàizhū.",
+     "thai_phonetic": "อู่ไป่ ไท่จู",
+     "color": "accent"
+    }
+   ]
   },
   {
    "id": "S02-L05",
@@ -368,7 +460,33 @@
    "hanzi": "五百泰铢？可以多一点吗？",
    "pinyin": "Wǔbǎi tàizhū? Kěyǐ duō yìdiǎn ma?",
    "thai_phonetic": "อู่ไป่ ไท่จู? เข่ออี่ ตัว อี้เตี่ยน มะ?",
-   "thai": "ห้าร้อยบาทเหรอ? เพิ่มอีกหน่อยได้ไหม?"
+   "thai": "ห้าร้อยบาทเหรอ? เพิ่มอีกหน่อยได้ไหม?",
+   "segments": [
+    {
+     "hanzi": "五百泰铢？",
+     "pinyin": "Wǔbǎi tàizhū?",
+     "thai_phonetic": "อู่ไป่ ไท่จู?",
+     "color": "accent"
+    },
+    {
+     "hanzi": "可以",
+     "pinyin": "Kěyǐ",
+     "thai_phonetic": "เข่ออี่",
+     "color": "feel"
+    },
+    {
+     "hanzi": "多一点",
+     "pinyin": "duō yìdiǎn",
+     "thai_phonetic": "ตัว อี้เตี่ยน",
+     "color": "accent"
+    },
+    {
+     "hanzi": "吗？",
+     "pinyin": "ma?",
+     "thai_phonetic": "มะ?",
+     "color": "grammar"
+    }
+   ]
   },
   {
    "id": "S02-L06",
@@ -378,7 +496,21 @@
    "hanzi": "不可以。",
    "pinyin": "Bù kěyǐ.",
    "thai_phonetic": "ปู้ เข่ออี่",
-   "thai": "ไม่ได้"
+   "thai": "ไม่ได้",
+   "segments": [
+    {
+     "hanzi": "不",
+     "pinyin": "Bù",
+     "thai_phonetic": "ปู้",
+     "color": "grammar"
+    },
+    {
+     "hanzi": "可以。",
+     "pinyin": "kěyǐ.",
+     "thai_phonetic": "เข่ออี่",
+     "color": "feel"
+    }
+   ]
   },
   {
    "id": "S02-L07",
@@ -388,7 +520,27 @@
    "hanzi": "我们怎么交换礼物？",
    "pinyin": "Wǒmen zěnme jiāohuàn lǐwù?",
    "thai_phonetic": "หว่อเมิน เจิ่นเมอ เจียวฮ่วน หลี่วู่?",
-   "thai": "เราจะแลกของขวัญกันยังไง?"
+   "thai": "เราจะแลกของขวัญกันยังไง?",
+   "segments": [
+    {
+     "hanzi": "我们",
+     "pinyin": "Wǒmen",
+     "thai_phonetic": "หว่อเมิน",
+     "color": "person"
+    },
+    {
+     "hanzi": "怎么",
+     "pinyin": "zěnme",
+     "thai_phonetic": "เจิ่นเมอ",
+     "color": "grammar"
+    },
+    {
+     "hanzi": "交换礼物？",
+     "pinyin": "jiāohuàn lǐwù?",
+     "thai_phonetic": "เจียวฮ่วน หลี่วู่?",
+     "color": "thing"
+    }
+   ]
   },
   {
    "id": "S02-L08",
@@ -398,7 +550,45 @@
    "hanzi": "每个人准备一份礼物，然后抽号码。",
    "pinyin": "Měi ge rén zhǔnbèi yí fèn lǐwù, ránhòu chōu hàomǎ.",
    "thai_phonetic": "เหม่ยเกอเหริน จุ่นเป้ย อี๋เฟิ่น หลี่วู่ หรานโฮ่ว โชว เฮ่าหม่า",
-   "thai": "ทุกคนเตรียมของขวัญคนละชิ้น แล้วจับหมายเลข"
+   "thai": "ทุกคนเตรียมของขวัญคนละชิ้น แล้วจับหมายเลข",
+   "segments": [
+    {
+     "hanzi": "每个人",
+     "pinyin": "Měi ge rén",
+     "thai_phonetic": "เหม่ยเกอเหริน",
+     "color": "person"
+    },
+    {
+     "hanzi": "准备",
+     "pinyin": "zhǔnbèi",
+     "thai_phonetic": "จุ่นเป้ย",
+     "color": "feel"
+    },
+    {
+     "hanzi": "一份",
+     "pinyin": "yí fèn",
+     "thai_phonetic": "อี๋เฟิ่น",
+     "color": "accent"
+    },
+    {
+     "hanzi": "礼物，",
+     "pinyin": "lǐwù,",
+     "thai_phonetic": "หลี่วู่",
+     "color": "thing"
+    },
+    {
+     "hanzi": "然后",
+     "pinyin": "ránhòu",
+     "thai_phonetic": "หรานโฮ่ว",
+     "color": "grammar"
+    },
+    {
+     "hanzi": "抽号码。",
+     "pinyin": "chōu hàomǎ.",
+     "thai_phonetic": "โชว เฮ่าหม่า",
+     "color": "thing"
+    }
+   ]
   },
   {
    "id": "S02-L09",
@@ -408,7 +598,39 @@
    "hanzi": "什么礼物都可以吗？",
    "pinyin": "Shénme lǐwù dōu kěyǐ ma?",
    "thai_phonetic": "เสินเมอ หลี่วู่ โตว เข่ออี่ มะ?",
-   "thai": "ของขวัญอะไรก็ได้เหรอ?"
+   "thai": "ของขวัญอะไรก็ได้เหรอ?",
+   "segments": [
+    {
+     "hanzi": "什么",
+     "pinyin": "Shénme",
+     "thai_phonetic": "เสินเมอ",
+     "color": "grammar"
+    },
+    {
+     "hanzi": "礼物",
+     "pinyin": "lǐwù",
+     "thai_phonetic": "หลี่วู่",
+     "color": "thing"
+    },
+    {
+     "hanzi": "都",
+     "pinyin": "dōu",
+     "thai_phonetic": "โตว",
+     "color": "accent"
+    },
+    {
+     "hanzi": "可以",
+     "pinyin": "kěyǐ",
+     "thai_phonetic": "เข่ออี่",
+     "color": "feel"
+    },
+    {
+     "hanzi": "吗？",
+     "pinyin": "ma?",
+     "thai_phonetic": "มะ?",
+     "color": "grammar"
+    }
+   ]
   },
   {
    "id": "S02-L10",
@@ -418,7 +640,21 @@
    "hanzi": "都可以。",
    "pinyin": "Dōu kěyǐ.",
    "thai_phonetic": "โตว เข่ออี่",
-   "thai": "อะไรก็ได้"
+   "thai": "อะไรก็ได้",
+   "segments": [
+    {
+     "hanzi": "都",
+     "pinyin": "Dōu",
+     "thai_phonetic": "โตว",
+     "color": "accent"
+    },
+    {
+     "hanzi": "可以。",
+     "pinyin": "kěyǐ.",
+     "thai_phonetic": "เข่ออี่",
+     "color": "feel"
+    }
+   ]
   },
   {
    "id": "S03A-L01",
@@ -428,7 +664,39 @@
    "hanzi": "你好，请问这个多少钱？",
    "pinyin": "Nǐ hǎo, qǐngwèn zhège duōshao qián?",
    "thai_phonetic": "หนี่ห่าว ฉิ่งเวิ่น เจ้อเกอ ตัวเส่า เฉียน?",
-   "thai": "สวัสดีค่ะ ขอถามหน่อย อันนี้ราคาเท่าไหร่คะ?"
+   "thai": "สวัสดีค่ะ ขอถามหน่อย อันนี้ราคาเท่าไหร่คะ?",
+   "segments": [
+    {
+     "hanzi": "你好，",
+     "pinyin": "Nǐ hǎo,",
+     "thai_phonetic": "หนี่ห่าว",
+     "color": "accent"
+    },
+    {
+     "hanzi": "请问",
+     "pinyin": "qǐngwèn",
+     "thai_phonetic": "ฉิ่งเวิ่น",
+     "color": "feel"
+    },
+    {
+     "hanzi": "这个",
+     "pinyin": "zhège",
+     "thai_phonetic": "เจ้อเกอ",
+     "color": "place"
+    },
+    {
+     "hanzi": "多少",
+     "pinyin": "duōshao",
+     "thai_phonetic": "ตัวเส่า",
+     "color": "grammar"
+    },
+    {
+     "hanzi": "钱？",
+     "pinyin": "qián?",
+     "thai_phonetic": "เฉียน?",
+     "color": "thing"
+    }
+   ]
   },
   {
    "id": "S03A-L02",
@@ -438,7 +706,15 @@
    "hanzi": "一千泰铢。",
    "pinyin": "Yìqiān tàizhū.",
    "thai_phonetic": "อี้เชียน ไท่จู",
-   "thai": "หนึ่งพันบาทครับ"
+   "thai": "หนึ่งพันบาทครับ",
+   "segments": [
+    {
+     "hanzi": "一千泰铢。",
+     "pinyin": "Yìqiān tàizhū.",
+     "thai_phonetic": "อี้เชียน ไท่จู",
+     "color": "accent"
+    }
+   ]
   },
   {
    "id": "S03A-L03",
@@ -448,7 +724,39 @@
    "hanzi": "太贵了！有便宜一点的吗？",
    "pinyin": "Tài guì le! Yǒu piányi yìdiǎn de ma?",
    "thai_phonetic": "ไท่ กุ้ย เลอ! โหย่ว เผียนอี อี้เตี่ยน เตอ มะ?",
-   "thai": "แพงไปค่ะ! มีถูกกว่านี้หน่อยไหมคะ?"
+   "thai": "แพงไปค่ะ! มีถูกกว่านี้หน่อยไหมคะ?",
+   "segments": [
+    {
+     "hanzi": "太贵了！",
+     "pinyin": "Tài guì le!",
+     "thai_phonetic": "ไท่ กุ้ย เลอ!",
+     "color": "feel"
+    },
+    {
+     "hanzi": "有",
+     "pinyin": "Yǒu",
+     "thai_phonetic": "โหย่ว",
+     "color": "grammar"
+    },
+    {
+     "hanzi": "便宜",
+     "pinyin": "piányi",
+     "thai_phonetic": "เผียนอี",
+     "color": "feel"
+    },
+    {
+     "hanzi": "一点的",
+     "pinyin": "yìdiǎn de",
+     "thai_phonetic": "อี้เตี่ยน เตอ",
+     "color": "accent"
+    },
+    {
+     "hanzi": "吗？",
+     "pinyin": "ma?",
+     "thai_phonetic": "มะ?",
+     "color": "grammar"
+    }
+   ]
   },
   {
    "id": "S03A-L04",
@@ -458,7 +766,21 @@
    "hanzi": "这个五百泰铢。",
    "pinyin": "Zhège wǔbǎi tàizhū.",
    "thai_phonetic": "เจ้อเกอ อู่ไป่ ไท่จู",
-   "thai": "อันนี้ห้าร้อยบาทครับ"
+   "thai": "อันนี้ห้าร้อยบาทครับ",
+   "segments": [
+    {
+     "hanzi": "这个",
+     "pinyin": "Zhège",
+     "thai_phonetic": "เจ้อเกอ",
+     "color": "place"
+    },
+    {
+     "hanzi": "五百泰铢。",
+     "pinyin": "wǔbǎi tàizhū.",
+     "thai_phonetic": "อู่ไป่ ไท่จู",
+     "color": "accent"
+    }
+   ]
   },
   {
    "id": "S03A-L05",
@@ -468,7 +790,33 @@
    "hanzi": "好，我要这个。",
    "pinyin": "Hǎo, wǒ yào zhège.",
    "thai_phonetic": "ห่าว หว่อ เย่า เจ้อเกอ",
-   "thai": "โอเค เอาอันนี้ค่ะ"
+   "thai": "โอเค เอาอันนี้ค่ะ",
+   "segments": [
+    {
+     "hanzi": "好，",
+     "pinyin": "Hǎo,",
+     "thai_phonetic": "ห่าว",
+     "color": "accent"
+    },
+    {
+     "hanzi": "我",
+     "pinyin": "wǒ",
+     "thai_phonetic": "หว่อ",
+     "color": "person"
+    },
+    {
+     "hanzi": "要",
+     "pinyin": "yào",
+     "thai_phonetic": "เย่า",
+     "color": "feel"
+    },
+    {
+     "hanzi": "这个。",
+     "pinyin": "zhège.",
+     "thai_phonetic": "เจ้อเกอ",
+     "color": "place"
+    }
+   ]
   },
   {
    "id": "S03B-L01",
@@ -478,7 +826,27 @@
    "hanzi": "这个颜色真好看！",
    "pinyin": "Zhège yánsè zhēn hǎokàn!",
    "thai_phonetic": "เจ้อเกอ เหยียนเซ่อ เจิน ห่าวค่าน!",
-   "thai": "สีนี้สวยจริง ๆ!"
+   "thai": "สีนี้สวยจริง ๆ!",
+   "segments": [
+    {
+     "hanzi": "这个",
+     "pinyin": "Zhège",
+     "thai_phonetic": "เจ้อเกอ",
+     "color": "place"
+    },
+    {
+     "hanzi": "颜色",
+     "pinyin": "yánsè",
+     "thai_phonetic": "เหยียนเซ่อ",
+     "color": "thing"
+    },
+    {
+     "hanzi": "真好看！",
+     "pinyin": "zhēn hǎokàn!",
+     "thai_phonetic": "เจิน ห่าวค่าน!",
+     "color": "feel"
+    }
+   ]
   },
   {
    "id": "S03B-L02",
@@ -488,7 +856,27 @@
    "hanzi": "我要买这个。",
    "pinyin": "Wǒ yào mǎi zhège.",
    "thai_phonetic": "หว่อ เย่า ไหม่ เจ้อเกอ",
-   "thai": "ผมจะซื้ออันนี้"
+   "thai": "ผมจะซื้ออันนี้",
+   "segments": [
+    {
+     "hanzi": "我",
+     "pinyin": "Wǒ",
+     "thai_phonetic": "หว่อ",
+     "color": "person"
+    },
+    {
+     "hanzi": "要买",
+     "pinyin": "yào mǎi",
+     "thai_phonetic": "เย่า ไหม่",
+     "color": "feel"
+    },
+    {
+     "hanzi": "这个。",
+     "pinyin": "zhège.",
+     "thai_phonetic": "เจ้อเกอ",
+     "color": "place"
+    }
+   ]
   },
   {
    "id": "S03C-L01",
@@ -498,7 +886,21 @@
    "hanzi": "哇，好可爱啊！",
    "pinyin": "Wā, hǎo kě'ài a!",
    "thai_phonetic": "วา ห่าว เข่ออ้าย อา!",
-   "thai": "ว้าย น่ารักจังเลย!"
+   "thai": "ว้าย น่ารักจังเลย!",
+   "segments": [
+    {
+     "hanzi": "哇，",
+     "pinyin": "Wā,",
+     "thai_phonetic": "วา",
+     "color": "accent"
+    },
+    {
+     "hanzi": "好可爱啊！",
+     "pinyin": "hǎo kě'ài a!",
+     "thai_phonetic": "ห่าว เข่ออ้าย อา!",
+     "color": "feel"
+    }
+   ]
   },
   {
    "id": "S03C-L02",
@@ -508,7 +910,27 @@
    "hanzi": "这个礼物不错。",
    "pinyin": "Zhège lǐwù búcuò.",
    "thai_phonetic": "เจ้อเกอ หลี่วู่ ปู๋ชั่ว",
-   "thai": "ของขวัญชิ้นนี้ไม่เลวเลย"
+   "thai": "ของขวัญชิ้นนี้ไม่เลวเลย",
+   "segments": [
+    {
+     "hanzi": "这个",
+     "pinyin": "Zhège",
+     "thai_phonetic": "เจ้อเกอ",
+     "color": "place"
+    },
+    {
+     "hanzi": "礼物",
+     "pinyin": "lǐwù",
+     "thai_phonetic": "หลี่วู่",
+     "color": "thing"
+    },
+    {
+     "hanzi": "不错。",
+     "pinyin": "búcuò.",
+     "thai_phonetic": "ปู๋ชั่ว",
+     "color": "feel"
+    }
+   ]
   },
   {
    "id": "S03D-L01",
@@ -518,7 +940,33 @@
    "hanzi": "冬天很冷，袜子很实用。",
    "pinyin": "Dōngtiān hěn lěng, wàzi hěn shíyòng.",
    "thai_phonetic": "ตงเทียน เหิ่น เหลิ่ง ว่าจือ เหิ่น สือย่ง",
-   "thai": "หน้าหนาวอากาศหนาว ถุงเท้าใช้งานได้จริง"
+   "thai": "หน้าหนาวอากาศหนาว ถุงเท้าใช้งานได้จริง",
+   "segments": [
+    {
+     "hanzi": "冬天",
+     "pinyin": "Dōngtiān",
+     "thai_phonetic": "ตงเทียน",
+     "color": "place"
+    },
+    {
+     "hanzi": "很冷，",
+     "pinyin": "hěn lěng,",
+     "thai_phonetic": "เหิ่น เหลิ่ง",
+     "color": "feel"
+    },
+    {
+     "hanzi": "袜子",
+     "pinyin": "wàzi",
+     "thai_phonetic": "ว่าจือ",
+     "color": "thing"
+    },
+    {
+     "hanzi": "很实用。",
+     "pinyin": "hěn shíyòng.",
+     "thai_phonetic": "เหิ่น สือย่ง",
+     "color": "feel"
+    }
+   ]
   },
   {
    "id": "S03E-L01",
@@ -528,7 +976,27 @@
    "hanzi": "这个放在这里……",
    "pinyin": "Zhège fàng zài zhèlǐ……",
    "thai_phonetic": "เจ้อเกอ ฟ่าง ไจ้ เจ้อหลี่……",
-   "thai": "อันนี้ใส่ไว้ตรงนี้……"
+   "thai": "อันนี้ใส่ไว้ตรงนี้……",
+   "segments": [
+    {
+     "hanzi": "这个",
+     "pinyin": "Zhège",
+     "thai_phonetic": "เจ้อเกอ",
+     "color": "place"
+    },
+    {
+     "hanzi": "放在",
+     "pinyin": "fàng zài",
+     "thai_phonetic": "ฟ่าง ไจ้",
+     "color": "feel"
+    },
+    {
+     "hanzi": "这里……",
+     "pinyin": "zhèlǐ……",
+     "thai_phonetic": "เจ้อหลี่……",
+     "color": "place"
+    }
+   ]
   },
   {
    "id": "S03E-L02",
@@ -538,7 +1006,15 @@
    "hanzi": "完美！",
    "pinyin": "Wánměi!",
    "thai_phonetic": "หวานเหม่ย!",
-   "thai": "เพอร์เฟกต์!"
+   "thai": "เพอร์เฟกต์!",
+   "segments": [
+    {
+     "hanzi": "完美！",
+     "pinyin": "Wánměi!",
+     "thai_phonetic": "หวานเหม่ย!",
+     "color": "feel"
+    }
+   ]
   },
   {
    "id": "S04-L01",
@@ -548,7 +1024,21 @@
    "hanzi": "圣诞快乐！",
    "pinyin": "Shèngdàn kuàilè!",
    "thai_phonetic": "เซิ่งตั้น ไคว่เล่อ!",
-   "thai": "สุขสันต์วันคริสต์มาส!"
+   "thai": "สุขสันต์วันคริสต์มาส!",
+   "segments": [
+    {
+     "hanzi": "圣诞",
+     "pinyin": "Shèngdàn",
+     "thai_phonetic": "เซิ่งตั้น",
+     "color": "thing"
+    },
+    {
+     "hanzi": "快乐！",
+     "pinyin": "kuàilè!",
+     "thai_phonetic": "ไคว่เล่อ!",
+     "color": "feel"
+    }
+   ]
   },
   {
    "id": "S04-L02",
@@ -558,7 +1048,21 @@
    "hanzi": "准备好了吗？",
    "pinyin": "Zhǔnbèi hǎo le ma?",
    "thai_phonetic": "จุ่นเป้ย ห่าว เลอ มะ?",
-   "thai": "เตรียมพร้อมหรือยัง?"
+   "thai": "เตรียมพร้อมหรือยัง?",
+   "segments": [
+    {
+     "hanzi": "准备好",
+     "pinyin": "Zhǔnbèi hǎo",
+     "thai_phonetic": "จุ่นเป้ย ห่าว",
+     "color": "feel"
+    },
+    {
+     "hanzi": "了吗？",
+     "pinyin": "le ma?",
+     "thai_phonetic": "เลอ มะ?",
+     "color": "grammar"
+    }
+   ]
   },
   {
    "id": "S04-L03",
@@ -568,7 +1072,21 @@
    "hanzi": "准备好了！",
    "pinyin": "Zhǔnbèi hǎo le!",
    "thai_phonetic": "จุ่นเป้ย ห่าว เลอ!",
-   "thai": "พร้อมแล้ว!"
+   "thai": "พร้อมแล้ว!",
+   "segments": [
+    {
+     "hanzi": "准备好",
+     "pinyin": "Zhǔnbèi hǎo",
+     "thai_phonetic": "จุ่นเป้ย ห่าว",
+     "color": "feel"
+    },
+    {
+     "hanzi": "了！",
+     "pinyin": "le!",
+     "thai_phonetic": "เลอ!",
+     "color": "grammar"
+    }
+   ]
   },
   {
    "id": "S04-L04",
@@ -578,7 +1096,21 @@
    "hanzi": "谁先来？",
    "pinyin": "Shéi xiān lái?",
    "thai_phonetic": "เสย เซียน ไหล?",
-   "thai": "ใครจะเริ่มก่อน?"
+   "thai": "ใครจะเริ่มก่อน?",
+   "segments": [
+    {
+     "hanzi": "谁",
+     "pinyin": "Shéi",
+     "thai_phonetic": "เสย",
+     "color": "person"
+    },
+    {
+     "hanzi": "先来？",
+     "pinyin": "xiān lái?",
+     "thai_phonetic": "เซียน ไหล?",
+     "color": "feel"
+    }
+   ]
   },
   {
    "id": "S04-L05",
@@ -588,7 +1120,33 @@
    "hanzi": "我先来！我先来！",
    "pinyin": "Wǒ xiān lái! Wǒ xiān lái!",
    "thai_phonetic": "หว่อ เซียน ไหล! หว่อ เซียน ไหล!",
-   "thai": "หนูก่อน! หนูก่อน!"
+   "thai": "หนูก่อน! หนูก่อน!",
+   "segments": [
+    {
+     "hanzi": "我",
+     "pinyin": "Wǒ",
+     "thai_phonetic": "หว่อ",
+     "color": "person"
+    },
+    {
+     "hanzi": "先来！",
+     "pinyin": "xiān lái!",
+     "thai_phonetic": "เซียน ไหล!",
+     "color": "feel"
+    },
+    {
+     "hanzi": "我",
+     "pinyin": "Wǒ",
+     "thai_phonetic": "หว่อ",
+     "color": "person"
+    },
+    {
+     "hanzi": "先来！",
+     "pinyin": "xiān lái!",
+     "thai_phonetic": "เซียน ไหล!",
+     "color": "feel"
+    }
+   ]
   },
   {
    "id": "S04-L06",
@@ -598,7 +1156,27 @@
    "hanzi": "我抽到了一号！",
    "pinyin": "Wǒ chōudào le yī hào!",
    "thai_phonetic": "หว่อ โชวเต้า เลอ อี เฮ่า!",
-   "thai": "หนูจับได้หมายเลขหนึ่ง!"
+   "thai": "หนูจับได้หมายเลขหนึ่ง!",
+   "segments": [
+    {
+     "hanzi": "我",
+     "pinyin": "Wǒ",
+     "thai_phonetic": "หว่อ",
+     "color": "person"
+    },
+    {
+     "hanzi": "抽到了",
+     "pinyin": "chōudào le",
+     "thai_phonetic": "โชวเต้า เลอ",
+     "color": "feel"
+    },
+    {
+     "hanzi": "一号！",
+     "pinyin": "yī hào!",
+     "thai_phonetic": "อี เฮ่า!",
+     "color": "accent"
+    }
+   ]
   },
   {
    "id": "S05-L01",
@@ -608,7 +1186,21 @@
    "hanzi": "这是什么？",
    "pinyin": "Zhè shì shénme?",
    "thai_phonetic": "เจ้อ ซื่อ เสินเมอ?",
-   "thai": "นี่คืออะไรนะ?"
+   "thai": "นี่คืออะไรนะ?",
+   "segments": [
+    {
+     "hanzi": "这",
+     "pinyin": "Zhè",
+     "thai_phonetic": "เจ้อ",
+     "color": "place"
+    },
+    {
+     "hanzi": "是什么？",
+     "pinyin": "shì shénme?",
+     "thai_phonetic": "ซื่อ เสินเมอ?",
+     "color": "grammar"
+    }
+   ]
   },
   {
    "id": "S05-L02",
@@ -618,7 +1210,27 @@
    "hanzi": "天啊！是手机！",
    "pinyin": "Tiān a! Shì shǒujī!",
    "thai_phonetic": "เทียน อา! ซื่อ โส่วจี!",
-   "thai": "ตายแล้ว! มือถือ!"
+   "thai": "ตายแล้ว! มือถือ!",
+   "segments": [
+    {
+     "hanzi": "天啊！",
+     "pinyin": "Tiān a!",
+     "thai_phonetic": "เทียน อา!",
+     "color": "accent"
+    },
+    {
+     "hanzi": "是",
+     "pinyin": "Shì",
+     "thai_phonetic": "ซื่อ",
+     "color": "grammar"
+    },
+    {
+     "hanzi": "手机！",
+     "pinyin": "shǒujī!",
+     "thai_phonetic": "โส่วจี!",
+     "color": "thing"
+    }
+   ]
   },
   {
    "id": "S05-L03",
@@ -628,7 +1240,27 @@
    "hanzi": "我太开心了！",
    "pinyin": "Wǒ tài kāixīn le!",
    "thai_phonetic": "หว่อ ไท่ ไคซิน เลอ!",
-   "thai": "ดีใจสุด ๆ เลย!"
+   "thai": "ดีใจสุด ๆ เลย!",
+   "segments": [
+    {
+     "hanzi": "我",
+     "pinyin": "Wǒ",
+     "thai_phonetic": "หว่อ",
+     "color": "person"
+    },
+    {
+     "hanzi": "太开心",
+     "pinyin": "tài kāixīn",
+     "thai_phonetic": "ไท่ ไคซิน",
+     "color": "feel"
+    },
+    {
+     "hanzi": "了！",
+     "pinyin": "le!",
+     "thai_phonetic": "เลอ!",
+     "color": "grammar"
+    }
+   ]
   },
   {
    "id": "S05-L04",
@@ -638,7 +1270,15 @@
    "hanzi": "啊？",
    "pinyin": "Á?",
    "thai_phonetic": "อ๋า?",
-   "thai": "ห๊ะ?"
+   "thai": "ห๊ะ?",
+   "segments": [
+    {
+     "hanzi": "啊？",
+     "pinyin": "Á?",
+     "thai_phonetic": "อ๋า?",
+     "color": "accent"
+    }
+   ]
   },
   {
    "id": "S05-L05",
@@ -648,7 +1288,45 @@
    "hanzi": "这不是手机！这是肥皂！",
    "pinyin": "Zhè bú shì shǒujī! Zhè shì féizào!",
    "thai_phonetic": "เจ้อ ปู๋ซื่อ โส่วจี! เจ้อ ซื่อ เฝยเจ้า!",
-   "thai": "นี่ไม่ใช่มือถือ! นี่มันสบู่!"
+   "thai": "นี่ไม่ใช่มือถือ! นี่มันสบู่!",
+   "segments": [
+    {
+     "hanzi": "这",
+     "pinyin": "Zhè",
+     "thai_phonetic": "เจ้อ",
+     "color": "place"
+    },
+    {
+     "hanzi": "不是",
+     "pinyin": "bú shì",
+     "thai_phonetic": "ปู๋ซื่อ",
+     "color": "grammar"
+    },
+    {
+     "hanzi": "手机！",
+     "pinyin": "shǒujī!",
+     "thai_phonetic": "โส่วจี!",
+     "color": "thing"
+    },
+    {
+     "hanzi": "这",
+     "pinyin": "Zhè",
+     "thai_phonetic": "เจ้อ",
+     "color": "place"
+    },
+    {
+     "hanzi": "是",
+     "pinyin": "shì",
+     "thai_phonetic": "ซื่อ",
+     "color": "grammar"
+    },
+    {
+     "hanzi": "肥皂！",
+     "pinyin": "féizào!",
+     "thai_phonetic": "เฝยเจ้า!",
+     "color": "thing"
+    }
+   ]
   },
   {
    "id": "S05-L06",
@@ -658,7 +1336,33 @@
    "hanzi": "哈哈哈！你喜欢吗？",
    "pinyin": "Hāhāhā! Nǐ xǐhuan ma?",
    "thai_phonetic": "ฮาฮาฮา! หนี่ สี่ฮวน มะ?",
-   "thai": "ฮ่าฮ่าฮ่า! ชอบไหมล่ะ?"
+   "thai": "ฮ่าฮ่าฮ่า! ชอบไหมล่ะ?",
+   "segments": [
+    {
+     "hanzi": "哈哈哈！",
+     "pinyin": "Hāhāhā!",
+     "thai_phonetic": "ฮาฮาฮา!",
+     "color": "accent"
+    },
+    {
+     "hanzi": "你",
+     "pinyin": "Nǐ",
+     "thai_phonetic": "หนี่",
+     "color": "person"
+    },
+    {
+     "hanzi": "喜欢",
+     "pinyin": "xǐhuan",
+     "thai_phonetic": "สี่ฮวน",
+     "color": "feel"
+    },
+    {
+     "hanzi": "吗？",
+     "pinyin": "ma?",
+     "thai_phonetic": "มะ?",
+     "color": "grammar"
+    }
+   ]
   },
   {
    "id": "S05-L07",
@@ -668,7 +1372,27 @@
    "hanzi": "我不喜欢！",
    "pinyin": "Wǒ bù xǐhuan!",
    "thai_phonetic": "หว่อ ปู้ สี่ฮวน!",
-   "thai": "ไม่ชอบ!"
+   "thai": "ไม่ชอบ!",
+   "segments": [
+    {
+     "hanzi": "我",
+     "pinyin": "Wǒ",
+     "thai_phonetic": "หว่อ",
+     "color": "person"
+    },
+    {
+     "hanzi": "不",
+     "pinyin": "bù",
+     "thai_phonetic": "ปู้",
+     "color": "grammar"
+    },
+    {
+     "hanzi": "喜欢！",
+     "pinyin": "xǐhuan!",
+     "thai_phonetic": "สี่ฮวน!",
+     "color": "feel"
+    }
+   ]
   },
   {
    "id": "S05-L08",
@@ -678,7 +1402,27 @@
    "hanzi": "可是，肥皂很实用啊！",
    "pinyin": "Kěshì, féizào hěn shíyòng a!",
    "thai_phonetic": "เข่อซื่อ เฝยเจ้า เหิ่น สือย่ง อา!",
-   "thai": "แต่สบู่มันใช้ประโยชน์ได้นะ!"
+   "thai": "แต่สบู่มันใช้ประโยชน์ได้นะ!",
+   "segments": [
+    {
+     "hanzi": "可是，",
+     "pinyin": "Kěshì,",
+     "thai_phonetic": "เข่อซื่อ",
+     "color": "accent"
+    },
+    {
+     "hanzi": "肥皂",
+     "pinyin": "féizào",
+     "thai_phonetic": "เฝยเจ้า",
+     "color": "thing"
+    },
+    {
+     "hanzi": "很实用啊！",
+     "pinyin": "hěn shíyòng a!",
+     "thai_phonetic": "เหิ่น สือย่ง อา!",
+     "color": "feel"
+    }
+   ]
   },
   {
    "id": "S05-L09",
@@ -688,7 +1432,33 @@
    "hanzi": "那你自己用吧！",
    "pinyin": "Nà nǐ zìjǐ yòng ba!",
    "thai_phonetic": "น่า หนี่ จื้อจี่ ย่ง ปะ!",
-   "thai": "งั้นพี่ก็เอาไปใช้เองสิ!"
+   "thai": "งั้นพี่ก็เอาไปใช้เองสิ!",
+   "segments": [
+    {
+     "hanzi": "那",
+     "pinyin": "Nà",
+     "thai_phonetic": "น่า",
+     "color": "accent"
+    },
+    {
+     "hanzi": "你自己",
+     "pinyin": "nǐ zìjǐ",
+     "thai_phonetic": "หนี่ จื้อจี่",
+     "color": "person"
+    },
+    {
+     "hanzi": "用",
+     "pinyin": "yòng",
+     "thai_phonetic": "ย่ง",
+     "color": "feel"
+    },
+    {
+     "hanzi": "吧！",
+     "pinyin": "ba!",
+     "thai_phonetic": "ปะ!",
+     "color": "grammar"
+    }
+   ]
   },
   {
    "id": "S06A-L01",
@@ -698,7 +1468,27 @@
    "hanzi": "哇！是口红！",
    "pinyin": "Wā! Shì kǒuhóng!",
    "thai_phonetic": "วา! ซื่อ โข่วหง!",
-   "thai": "ว้าว! ลิปสติก!"
+   "thai": "ว้าว! ลิปสติก!",
+   "segments": [
+    {
+     "hanzi": "哇！",
+     "pinyin": "Wā!",
+     "thai_phonetic": "วา!",
+     "color": "accent"
+    },
+    {
+     "hanzi": "是",
+     "pinyin": "Shì",
+     "thai_phonetic": "ซื่อ",
+     "color": "grammar"
+    },
+    {
+     "hanzi": "口红！",
+     "pinyin": "kǒuhóng!",
+     "thai_phonetic": "โข่วหง!",
+     "color": "thing"
+    }
+   ]
   },
   {
    "id": "S06A-L02",
@@ -708,7 +1498,27 @@
    "hanzi": "这个口红真好看！",
    "pinyin": "Zhège kǒuhóng zhēn hǎokàn!",
    "thai_phonetic": "เจ้อเกอ โข่วหง เจิน ห่าวค่าน!",
-   "thai": "ลิปสติกแท่งนี้สวยจริง ๆ!"
+   "thai": "ลิปสติกแท่งนี้สวยจริง ๆ!",
+   "segments": [
+    {
+     "hanzi": "这个",
+     "pinyin": "Zhège",
+     "thai_phonetic": "เจ้อเกอ",
+     "color": "place"
+    },
+    {
+     "hanzi": "口红",
+     "pinyin": "kǒuhóng",
+     "thai_phonetic": "โข่วหง",
+     "color": "thing"
+    },
+    {
+     "hanzi": "真好看！",
+     "pinyin": "zhēn hǎokàn!",
+     "thai_phonetic": "เจิน ห่าวค่าน!",
+     "color": "feel"
+    }
+   ]
   },
   {
    "id": "S06A-L03",
@@ -718,7 +1528,33 @@
    "hanzi": "妈妈，你喜欢吗？",
    "pinyin": "Māma, nǐ xǐhuan ma?",
    "thai_phonetic": "มามา หนี่ สี่ฮวน มะ?",
-   "thai": "แม่ครับ แม่ชอบไหม?"
+   "thai": "แม่ครับ แม่ชอบไหม?",
+   "segments": [
+    {
+     "hanzi": "妈妈，",
+     "pinyin": "Māma,",
+     "thai_phonetic": "มามา",
+     "color": "accent"
+    },
+    {
+     "hanzi": "你",
+     "pinyin": "nǐ",
+     "thai_phonetic": "หนี่",
+     "color": "person"
+    },
+    {
+     "hanzi": "喜欢",
+     "pinyin": "xǐhuan",
+     "thai_phonetic": "สี่ฮวน",
+     "color": "feel"
+    },
+    {
+     "hanzi": "吗？",
+     "pinyin": "ma?",
+     "thai_phonetic": "มะ?",
+     "color": "grammar"
+    }
+   ]
   },
   {
    "id": "S06A-L04",
@@ -728,7 +1564,33 @@
    "hanzi": "我很喜欢，谢谢你！",
    "pinyin": "Wǒ hěn xǐhuan, xièxie nǐ!",
    "thai_phonetic": "หว่อ เหิ่น สี่ฮวน เซี่ยเซีย หนี่!",
-   "thai": "แม่ชอบมาก ขอบใจนะลูก!"
+   "thai": "แม่ชอบมาก ขอบใจนะลูก!",
+   "segments": [
+    {
+     "hanzi": "我",
+     "pinyin": "Wǒ",
+     "thai_phonetic": "หว่อ",
+     "color": "person"
+    },
+    {
+     "hanzi": "很喜欢，",
+     "pinyin": "hěn xǐhuan,",
+     "thai_phonetic": "เหิ่น สี่ฮวน",
+     "color": "feel"
+    },
+    {
+     "hanzi": "谢谢",
+     "pinyin": "xièxie",
+     "thai_phonetic": "เซี่ยเซีย",
+     "color": "accent"
+    },
+    {
+     "hanzi": "你！",
+     "pinyin": "nǐ!",
+     "thai_phonetic": "หนี่!",
+     "color": "person"
+    }
+   ]
   },
   {
    "id": "S06A-L05",
@@ -738,7 +1600,15 @@
    "hanzi": "不客气！",
    "pinyin": "Bú kèqi!",
    "thai_phonetic": "ปู๋ เค่อชี!",
-   "thai": "ไม่เป็นไรครับ!"
+   "thai": "ไม่เป็นไรครับ!",
+   "segments": [
+    {
+     "hanzi": "不客气！",
+     "pinyin": "Bú kèqi!",
+     "thai_phonetic": "ปู๋ เค่อชี!",
+     "color": "accent"
+    }
+   ]
   },
   {
    "id": "S06A-L06",
@@ -748,7 +1618,21 @@
    "hanzi": "好看吗？",
    "pinyin": "Hǎokàn ma?",
    "thai_phonetic": "ห่าวค่าน มะ?",
-   "thai": "สวยไหม?"
+   "thai": "สวยไหม?",
+   "segments": [
+    {
+     "hanzi": "好看",
+     "pinyin": "Hǎokàn",
+     "thai_phonetic": "ห่าวค่าน",
+     "color": "feel"
+    },
+    {
+     "hanzi": "吗？",
+     "pinyin": "ma?",
+     "thai_phonetic": "มะ?",
+     "color": "grammar"
+    }
+   ]
   },
   {
    "id": "S06A-L07",
@@ -758,7 +1642,15 @@
    "hanzi": "很好看！",
    "pinyin": "Hěn hǎokàn!",
    "thai_phonetic": "เหิ่น ห่าวค่าน!",
-   "thai": "สวยมาก!"
+   "thai": "สวยมาก!",
+   "segments": [
+    {
+     "hanzi": "很好看！",
+     "pinyin": "Hěn hǎokàn!",
+     "thai_phonetic": "เหิ่น ห่าวค่าน!",
+     "color": "feel"
+    }
+   ]
   },
   {
    "id": "S06B-L01",
@@ -768,7 +1660,21 @@
    "hanzi": "好大的礼物！",
    "pinyin": "Hǎo dà de lǐwù!",
    "thai_phonetic": "ห่าว ต้า เตอ หลี่วู่!",
-   "thai": "ของขวัญใหญ่จัง!"
+   "thai": "ของขวัญใหญ่จัง!",
+   "segments": [
+    {
+     "hanzi": "好大的",
+     "pinyin": "Hǎo dà de",
+     "thai_phonetic": "ห่าว ต้า เตอ",
+     "color": "feel"
+    },
+    {
+     "hanzi": "礼物！",
+     "pinyin": "lǐwù!",
+     "thai_phonetic": "หลี่วู่!",
+     "color": "thing"
+    }
+   ]
   },
   {
    "id": "S06B-L02",
@@ -778,7 +1684,21 @@
    "hanzi": "里面有什么？",
    "pinyin": "Lǐmiàn yǒu shénme?",
    "thai_phonetic": "หลี่เมี่ยน โหย่ว เสินเมอ?",
-   "thai": "ข้างในมีอะไรนะ?"
+   "thai": "ข้างในมีอะไรนะ?",
+   "segments": [
+    {
+     "hanzi": "里面",
+     "pinyin": "Lǐmiàn",
+     "thai_phonetic": "หลี่เมี่ยน",
+     "color": "place"
+    },
+    {
+     "hanzi": "有什么？",
+     "pinyin": "yǒu shénme?",
+     "thai_phonetic": "โหย่ว เสินเมอ?",
+     "color": "grammar"
+    }
+   ]
   },
   {
    "id": "S06B-L03",
@@ -788,7 +1708,21 @@
    "hanzi": "还有一个？",
    "pinyin": "Hái yǒu yí ge?",
    "thai_phonetic": "ไห โหย่ว อี๋เกอ?",
-   "thai": "มีอีกกล่องเหรอ?"
+   "thai": "มีอีกกล่องเหรอ?",
+   "segments": [
+    {
+     "hanzi": "还有",
+     "pinyin": "Hái yǒu",
+     "thai_phonetic": "ไห โหย่ว",
+     "color": "grammar"
+    },
+    {
+     "hanzi": "一个？",
+     "pinyin": "yí ge?",
+     "thai_phonetic": "อี๋เกอ?",
+     "color": "accent"
+    }
+   ]
   },
   {
    "id": "S06B-L04",
@@ -798,7 +1732,27 @@
    "hanzi": "又是一个盒子！",
    "pinyin": "Yòu shì yí ge hézi!",
    "thai_phonetic": "โย่ว ซื่อ อี๋เกอ เหอจือ!",
-   "thai": "กล่องอีกแล้ว!"
+   "thai": "กล่องอีกแล้ว!",
+   "segments": [
+    {
+     "hanzi": "又是",
+     "pinyin": "Yòu shì",
+     "thai_phonetic": "โย่ว ซื่อ",
+     "color": "grammar"
+    },
+    {
+     "hanzi": "一个",
+     "pinyin": "yí ge",
+     "thai_phonetic": "อี๋เกอ",
+     "color": "accent"
+    },
+    {
+     "hanzi": "盒子！",
+     "pinyin": "hézi!",
+     "thai_phonetic": "เหอจือ!",
+     "color": "thing"
+    }
+   ]
   },
   {
    "id": "S06B-L05",
@@ -808,7 +1762,27 @@
    "hanzi": "到底有多少个盒子啊？",
    "pinyin": "Dàodǐ yǒu duōshao ge hézi a?",
    "thai_phonetic": "เต้าตี่ โหย่ว ตัวเส่า เกอ เหอจือ อา?",
-   "thai": "ตกลงมีกี่กล่องกันแน่เนี่ย?"
+   "thai": "ตกลงมีกี่กล่องกันแน่เนี่ย?",
+   "segments": [
+    {
+     "hanzi": "到底",
+     "pinyin": "Dàodǐ",
+     "thai_phonetic": "เต้าตี่",
+     "color": "accent"
+    },
+    {
+     "hanzi": "有多少个",
+     "pinyin": "yǒu duōshao ge",
+     "thai_phonetic": "โหย่ว ตัวเส่า เกอ",
+     "color": "grammar"
+    },
+    {
+     "hanzi": "盒子啊？",
+     "pinyin": "hézi a?",
+     "thai_phonetic": "เหอจือ อา?",
+     "color": "thing"
+    }
+   ]
   },
   {
    "id": "S06B-L06",
@@ -818,7 +1792,33 @@
    "hanzi": "袜子？只有一双袜子？",
    "pinyin": "Wàzi? Zhǐ yǒu yì shuāng wàzi?",
    "thai_phonetic": "ว่าจือ? จื่อโหย่ว อี้ ซวง ว่าจือ?",
-   "thai": "ถุงเท้า? มีแค่ถุงเท้าคู่เดียวเองเหรอ?"
+   "thai": "ถุงเท้า? มีแค่ถุงเท้าคู่เดียวเองเหรอ?",
+   "segments": [
+    {
+     "hanzi": "袜子？",
+     "pinyin": "Wàzi?",
+     "thai_phonetic": "ว่าจือ?",
+     "color": "thing"
+    },
+    {
+     "hanzi": "只有",
+     "pinyin": "Zhǐ yǒu",
+     "thai_phonetic": "จื่อโหย่ว",
+     "color": "grammar"
+    },
+    {
+     "hanzi": "一双",
+     "pinyin": "yì shuāng",
+     "thai_phonetic": "อี้ ซวง",
+     "color": "accent"
+    },
+    {
+     "hanzi": "袜子？",
+     "pinyin": "wàzi?",
+     "thai_phonetic": "ว่าจือ?",
+     "color": "thing"
+    }
+   ]
   },
   {
    "id": "S06B-L07",
@@ -828,7 +1828,21 @@
    "hanzi": "很暖和，对吧？",
    "pinyin": "Hěn nuǎnhuo, duì ba?",
    "thai_phonetic": "เหิ่น หน่วนฮัว ตุ้ย ปะ?",
-   "thai": "อุ่นดีนะ ใช่ไหมล่ะ?"
+   "thai": "อุ่นดีนะ ใช่ไหมล่ะ?",
+   "segments": [
+    {
+     "hanzi": "很暖和，",
+     "pinyin": "Hěn nuǎnhuo,",
+     "thai_phonetic": "เหิ่น หน่วนฮัว",
+     "color": "feel"
+    },
+    {
+     "hanzi": "对吧？",
+     "pinyin": "duì ba?",
+     "thai_phonetic": "ตุ้ย ปะ?",
+     "color": "grammar"
+    }
+   ]
   },
   {
    "id": "S06C-L01",
@@ -838,7 +1852,27 @@
    "hanzi": "这次一定是好东西！",
    "pinyin": "Zhè cì yídìng shì hǎo dōngxi!",
    "thai_phonetic": "เจ้อชื่อ อี๋ติ้ง ซื่อ ห่าว ตงซี!",
-   "thai": "รอบนี้ต้องเป็นของดีแน่ ๆ!"
+   "thai": "รอบนี้ต้องเป็นของดีแน่ ๆ!",
+   "segments": [
+    {
+     "hanzi": "这次",
+     "pinyin": "Zhè cì",
+     "thai_phonetic": "เจ้อชื่อ",
+     "color": "place"
+    },
+    {
+     "hanzi": "一定是",
+     "pinyin": "yídìng shì",
+     "thai_phonetic": "อี๋ติ้ง ซื่อ",
+     "color": "accent"
+    },
+    {
+     "hanzi": "好东西！",
+     "pinyin": "hǎo dōngxi!",
+     "thai_phonetic": "ห่าว ตงซี!",
+     "color": "thing"
+    }
+   ]
   },
   {
    "id": "S06C-L02",
@@ -848,7 +1882,21 @@
    "hanzi": "粉红色的小熊？",
    "pinyin": "Fěnhóngsè de xiǎoxióng?",
    "thai_phonetic": "เฝิ่นหงเซ่อ เตอ เสี่ยวสยง?",
-   "thai": "หมีน้อยสีชมพูเหรอ?"
+   "thai": "หมีน้อยสีชมพูเหรอ?",
+   "segments": [
+    {
+     "hanzi": "粉红色的",
+     "pinyin": "Fěnhóngsè de",
+     "thai_phonetic": "เฝิ่นหงเซ่อ เตอ",
+     "color": "feel"
+    },
+    {
+     "hanzi": "小熊？",
+     "pinyin": "xiǎoxióng?",
+     "thai_phonetic": "เสี่ยวสยง?",
+     "color": "thing"
+    }
+   ]
   },
   {
    "id": "S06C-L03",
@@ -858,7 +1906,33 @@
    "hanzi": "哇！太适合你了！",
    "pinyin": "Wā! Tài shìhé nǐ le!",
    "thai_phonetic": "วา! ไท่ ซื่อเหอ หนี่ เลอ!",
-   "thai": "ว้าว! เหมาะกับพี่สุด ๆ เลย!"
+   "thai": "ว้าว! เหมาะกับพี่สุด ๆ เลย!",
+   "segments": [
+    {
+     "hanzi": "哇！",
+     "pinyin": "Wā!",
+     "thai_phonetic": "วา!",
+     "color": "accent"
+    },
+    {
+     "hanzi": "太适合",
+     "pinyin": "Tài shìhé",
+     "thai_phonetic": "ไท่ ซื่อเหอ",
+     "color": "feel"
+    },
+    {
+     "hanzi": "你",
+     "pinyin": "nǐ",
+     "thai_phonetic": "หนี่",
+     "color": "person"
+    },
+    {
+     "hanzi": "了！",
+     "pinyin": "le!",
+     "thai_phonetic": "เลอ!",
+     "color": "grammar"
+    }
+   ]
   },
   {
    "id": "S06C-L04",
@@ -868,7 +1942,21 @@
    "hanzi": "可爱吧？",
    "pinyin": "Kě'ài ba?",
    "thai_phonetic": "เข่ออ้าย ปะ?",
-   "thai": "น่ารักใช่ไหมล่ะ?"
+   "thai": "น่ารักใช่ไหมล่ะ?",
+   "segments": [
+    {
+     "hanzi": "可爱",
+     "pinyin": "Kě'ài",
+     "thai_phonetic": "เข่ออ้าย",
+     "color": "feel"
+    },
+    {
+     "hanzi": "吧？",
+     "pinyin": "ba?",
+     "thai_phonetic": "ปะ?",
+     "color": "grammar"
+    }
+   ]
   },
   {
    "id": "S06C-L05",
@@ -878,7 +1966,21 @@
    "hanzi": "嗯……还可以。",
    "pinyin": "Ng…… hái kěyǐ.",
    "thai_phonetic": "อืม…… ไห เข่ออี่",
-   "thai": "อืม…… ก็พอได้"
+   "thai": "อืม…… ก็พอได้",
+   "segments": [
+    {
+     "hanzi": "嗯……",
+     "pinyin": "Ng……",
+     "thai_phonetic": "อืม……",
+     "color": "accent"
+    },
+    {
+     "hanzi": "还可以。",
+     "pinyin": "hái kěyǐ.",
+     "thai_phonetic": "ไห เข่ออี่",
+     "color": "feel"
+    }
+   ]
   },
   {
    "id": "S06D-L01",
@@ -888,7 +1990,27 @@
    "hanzi": "哇！是电钻！",
    "pinyin": "Wā! Shì diànzuàn!",
    "thai_phonetic": "วา! ซื่อ เตี้ยนจ้วน!",
-   "thai": "ว้าว! สว่านไฟฟ้า!"
+   "thai": "ว้าว! สว่านไฟฟ้า!",
+   "segments": [
+    {
+     "hanzi": "哇！",
+     "pinyin": "Wā!",
+     "thai_phonetic": "วา!",
+     "color": "accent"
+    },
+    {
+     "hanzi": "是",
+     "pinyin": "Shì",
+     "thai_phonetic": "ซื่อ",
+     "color": "grammar"
+    },
+    {
+     "hanzi": "电钻！",
+     "pinyin": "diànzuàn!",
+     "thai_phonetic": "เตี้ยนจ้วน!",
+     "color": "thing"
+    }
+   ]
   },
   {
    "id": "S06D-L02",
@@ -898,7 +2020,27 @@
    "hanzi": "这个礼物太棒了！",
    "pinyin": "Zhège lǐwù tài bàng le!",
    "thai_phonetic": "เจ้อเกอ หลี่วู่ ไท่ ป้าง เลอ!",
-   "thai": "ของขวัญชิ้นนี้เยี่ยมไปเลย!"
+   "thai": "ของขวัญชิ้นนี้เยี่ยมไปเลย!",
+   "segments": [
+    {
+     "hanzi": "这个",
+     "pinyin": "Zhège",
+     "thai_phonetic": "เจ้อเกอ",
+     "color": "place"
+    },
+    {
+     "hanzi": "礼物",
+     "pinyin": "lǐwù",
+     "thai_phonetic": "หลี่วู่",
+     "color": "thing"
+    },
+    {
+     "hanzi": "太棒了！",
+     "pinyin": "tài bàng le!",
+     "thai_phonetic": "ไท่ ป้าง เลอ!",
+     "color": "feel"
+    }
+   ]
   },
   {
    "id": "S06D-L03",
@@ -908,7 +2050,33 @@
    "hanzi": "这是我买的！",
    "pinyin": "Zhè shì wǒ mǎi de!",
    "thai_phonetic": "เจ้อ ซื่อ หว่อ ไหม่ เตอ!",
-   "thai": "อันนี้หนูซื้อเองค่ะ!"
+   "thai": "อันนี้หนูซื้อเองค่ะ!",
+   "segments": [
+    {
+     "hanzi": "这",
+     "pinyin": "Zhè",
+     "thai_phonetic": "เจ้อ",
+     "color": "place"
+    },
+    {
+     "hanzi": "是",
+     "pinyin": "shì",
+     "thai_phonetic": "ซื่อ",
+     "color": "grammar"
+    },
+    {
+     "hanzi": "我",
+     "pinyin": "wǒ",
+     "thai_phonetic": "หว่อ",
+     "color": "person"
+    },
+    {
+     "hanzi": "买的！",
+     "pinyin": "mǎi de!",
+     "thai_phonetic": "ไหม่ เตอ!",
+     "color": "feel"
+    }
+   ]
   },
   {
    "id": "S06D-L04",
@@ -918,7 +2086,33 @@
    "hanzi": "谢谢你，我非常喜欢！",
    "pinyin": "Xièxie nǐ, wǒ fēicháng xǐhuan!",
    "thai_phonetic": "เซี่ยเซีย หนี่ หว่อ เฟยฉาง สี่ฮวน!",
-   "thai": "ขอบใจนะลูก พ่อชอบมากเลย!"
+   "thai": "ขอบใจนะลูก พ่อชอบมากเลย!",
+   "segments": [
+    {
+     "hanzi": "谢谢",
+     "pinyin": "Xièxie",
+     "thai_phonetic": "เซี่ยเซีย",
+     "color": "accent"
+    },
+    {
+     "hanzi": "你，",
+     "pinyin": "nǐ,",
+     "thai_phonetic": "หนี่",
+     "color": "person"
+    },
+    {
+     "hanzi": "我",
+     "pinyin": "wǒ",
+     "thai_phonetic": "หว่อ",
+     "color": "person"
+    },
+    {
+     "hanzi": "非常喜欢！",
+     "pinyin": "fēicháng xǐhuan!",
+     "thai_phonetic": "เฟยฉาง สี่ฮวน!",
+     "color": "feel"
+    }
+   ]
   },
   {
    "id": "S06D-L05",
@@ -928,7 +2122,45 @@
    "hanzi": "爸爸，你可以帮我修桌子吗？",
    "pinyin": "Bàba, nǐ kěyǐ bāng wǒ xiū zhuōzi ma?",
    "thai_phonetic": "ป้าปา หนี่ เข่ออี่ ปาง หว่อ ซิว จัวจือ มะ?",
-   "thai": "พ่อคะ ช่วยซ่อมโต๊ะให้หนูได้ไหมคะ?"
+   "thai": "พ่อคะ ช่วยซ่อมโต๊ะให้หนูได้ไหมคะ?",
+   "segments": [
+    {
+     "hanzi": "爸爸，",
+     "pinyin": "Bàba,",
+     "thai_phonetic": "ป้าปา",
+     "color": "accent"
+    },
+    {
+     "hanzi": "你",
+     "pinyin": "nǐ",
+     "thai_phonetic": "หนี่",
+     "color": "person"
+    },
+    {
+     "hanzi": "可以帮",
+     "pinyin": "kěyǐ bāng",
+     "thai_phonetic": "เข่ออี่ ปาง",
+     "color": "feel"
+    },
+    {
+     "hanzi": "我",
+     "pinyin": "wǒ",
+     "thai_phonetic": "หว่อ",
+     "color": "person"
+    },
+    {
+     "hanzi": "修桌子",
+     "pinyin": "xiū zhuōzi",
+     "thai_phonetic": "ซิว จัวจือ",
+     "color": "thing"
+    },
+    {
+     "hanzi": "吗？",
+     "pinyin": "ma?",
+     "thai_phonetic": "มะ?",
+     "color": "grammar"
+    }
+   ]
   },
   {
    "id": "S06D-L06",
@@ -938,7 +2170,21 @@
    "hanzi": "原来是这样啊……",
    "pinyin": "Yuánlái shì zhèyàng a……",
    "thai_phonetic": "หยวนไหล ซื่อ เจ้อย่าง อา……",
-   "thai": "อ๋อ…… ที่แท้ก็อย่างนี้นี่เอง……"
+   "thai": "อ๋อ…… ที่แท้ก็อย่างนี้นี่เอง……",
+   "segments": [
+    {
+     "hanzi": "原来",
+     "pinyin": "Yuánlái",
+     "thai_phonetic": "หยวนไหล",
+     "color": "accent"
+    },
+    {
+     "hanzi": "是这样啊……",
+     "pinyin": "shì zhèyàng a……",
+     "thai_phonetic": "ซื่อ เจ้อย่าง อา……",
+     "color": "grammar"
+    }
+   ]
   },
   {
    "id": "S07-L01",
@@ -948,7 +2194,27 @@
    "hanzi": "今天开心吗？",
    "pinyin": "Jīntiān kāixīn ma?",
    "thai_phonetic": "จินเทียน ไคซิน มะ?",
-   "thai": "วันนี้สนุกไหม?"
+   "thai": "วันนี้สนุกไหม?",
+   "segments": [
+    {
+     "hanzi": "今天",
+     "pinyin": "Jīntiān",
+     "thai_phonetic": "จินเทียน",
+     "color": "place"
+    },
+    {
+     "hanzi": "开心",
+     "pinyin": "kāixīn",
+     "thai_phonetic": "ไคซิน",
+     "color": "feel"
+    },
+    {
+     "hanzi": "吗？",
+     "pinyin": "ma?",
+     "thai_phonetic": "มะ?",
+     "color": "grammar"
+    }
+   ]
   },
   {
    "id": "S07-L02",
@@ -958,7 +2224,39 @@
    "hanzi": "很开心，但是我想要别的礼物。",
    "pinyin": "Hěn kāixīn, dànshì wǒ xiǎng yào bié de lǐwù.",
    "thai_phonetic": "เหิ่น ไคซิน ตั้นซื่อ หว่อ เสี่ยงเย่า เปี๋ยเตอ หลี่วู่",
-   "thai": "สนุกมากครับ แต่ผมอยากได้ของขวัญอย่างอื่น"
+   "thai": "สนุกมากครับ แต่ผมอยากได้ของขวัญอย่างอื่น",
+   "segments": [
+    {
+     "hanzi": "很开心，",
+     "pinyin": "Hěn kāixīn,",
+     "thai_phonetic": "เหิ่น ไคซิน",
+     "color": "feel"
+    },
+    {
+     "hanzi": "但是",
+     "pinyin": "dànshì",
+     "thai_phonetic": "ตั้นซื่อ",
+     "color": "accent"
+    },
+    {
+     "hanzi": "我",
+     "pinyin": "wǒ",
+     "thai_phonetic": "หว่อ",
+     "color": "person"
+    },
+    {
+     "hanzi": "想要",
+     "pinyin": "xiǎng yào",
+     "thai_phonetic": "เสี่ยงเย่า",
+     "color": "feel"
+    },
+    {
+     "hanzi": "别的礼物。",
+     "pinyin": "bié de lǐwù.",
+     "thai_phonetic": "เปี๋ยเตอ หลี่วู่",
+     "color": "thing"
+    }
+   ]
   },
   {
    "id": "S07-L03",
@@ -968,7 +2266,21 @@
    "hanzi": "我也是！",
    "pinyin": "Wǒ yě shì!",
    "thai_phonetic": "หว่อ เหย่ ซื่อ!",
-   "thai": "หนูก็เหมือนกัน!"
+   "thai": "หนูก็เหมือนกัน!",
+   "segments": [
+    {
+     "hanzi": "我",
+     "pinyin": "Wǒ",
+     "thai_phonetic": "หว่อ",
+     "color": "person"
+    },
+    {
+     "hanzi": "也是！",
+     "pinyin": "yě shì!",
+     "thai_phonetic": "เหย่ ซื่อ!",
+     "color": "grammar"
+    }
+   ]
   },
   {
    "id": "S07-L04",
@@ -978,7 +2290,39 @@
    "hanzi": "你们的礼物不是很好吗？",
    "pinyin": "Nǐmen de lǐwù bú shì hěn hǎo ma?",
    "thai_phonetic": "หนี่เมิน เตอ หลี่วู่ ปู๋ซื่อ เหิ่น ห่าว มะ?",
-   "thai": "ของขวัญของพวกเธอก็ดีออกไม่ใช่เหรอ?"
+   "thai": "ของขวัญของพวกเธอก็ดีออกไม่ใช่เหรอ?",
+   "segments": [
+    {
+     "hanzi": "你们的",
+     "pinyin": "Nǐmen de",
+     "thai_phonetic": "หนี่เมิน เตอ",
+     "color": "person"
+    },
+    {
+     "hanzi": "礼物",
+     "pinyin": "lǐwù",
+     "thai_phonetic": "หลี่วู่",
+     "color": "thing"
+    },
+    {
+     "hanzi": "不是",
+     "pinyin": "bú shì",
+     "thai_phonetic": "ปู๋ซื่อ",
+     "color": "grammar"
+    },
+    {
+     "hanzi": "很好",
+     "pinyin": "hěn hǎo",
+     "thai_phonetic": "เหิ่น ห่าว",
+     "color": "feel"
+    },
+    {
+     "hanzi": "吗？",
+     "pinyin": "ma?",
+     "thai_phonetic": "มะ?",
+     "color": "grammar"
+    }
+   ]
   },
   {
    "id": "S07-L05",
@@ -988,7 +2332,15 @@
    "hanzi": "好吧，好吧。",
    "pinyin": "Hǎo ba, hǎo ba.",
    "thai_phonetic": "ห่าว ปะ ห่าว ปะ",
-   "thai": "ก็ได้ ๆ"
+   "thai": "ก็ได้ ๆ",
+   "segments": [
+    {
+     "hanzi": "好吧，好吧。",
+     "pinyin": "Hǎo ba, hǎo ba.",
+     "thai_phonetic": "ห่าว ปะ ห่าว ปะ",
+     "color": "accent"
+    }
+   ]
   },
   {
    "id": "S07-L06",
@@ -998,7 +2350,27 @@
    "hanzi": "礼物不一定要很贵。",
    "pinyin": "Lǐwù bù yídìng yào hěn guì.",
    "thai_phonetic": "หลี่วู่ ปู้ อี๋ติ้ง เย่า เหิ่น กุ้ย",
-   "thai": "ของขวัญไม่จำเป็นต้องแพงหรอก"
+   "thai": "ของขวัญไม่จำเป็นต้องแพงหรอก",
+   "segments": [
+    {
+     "hanzi": "礼物",
+     "pinyin": "Lǐwù",
+     "thai_phonetic": "หลี่วู่",
+     "color": "thing"
+    },
+    {
+     "hanzi": "不一定要",
+     "pinyin": "bù yídìng yào",
+     "thai_phonetic": "ปู้ อี๋ติ้ง เย่า",
+     "color": "grammar"
+    },
+    {
+     "hanzi": "很贵。",
+     "pinyin": "hěn guì.",
+     "thai_phonetic": "เหิ่น กุ้ย",
+     "color": "feel"
+    }
+   ]
   },
   {
    "id": "S07-L07",
@@ -1008,7 +2380,27 @@
    "hanzi": "一家人在一起，最重要。",
    "pinyin": "Yì jiā rén zài yìqǐ, zuì zhòngyào.",
    "thai_phonetic": "อี้เจียเหริน ไจ้ อี้ฉี่ จุ้ย จ้งเย่า",
-   "thai": "ครอบครัวได้อยู่ด้วยกัน สำคัญที่สุด"
+   "thai": "ครอบครัวได้อยู่ด้วยกัน สำคัญที่สุด",
+   "segments": [
+    {
+     "hanzi": "一家人",
+     "pinyin": "Yì jiā rén",
+     "thai_phonetic": "อี้เจียเหริน",
+     "color": "person"
+    },
+    {
+     "hanzi": "在一起，",
+     "pinyin": "zài yìqǐ,",
+     "thai_phonetic": "ไจ้ อี้ฉี่",
+     "color": "place"
+    },
+    {
+     "hanzi": "最重要。",
+     "pinyin": "zuì zhòngyào.",
+     "thai_phonetic": "จุ้ย จ้งเย่า",
+     "color": "feel"
+    }
+   ]
   },
   {
    "id": "S07-L08",
@@ -1018,7 +2410,27 @@
    "hanzi": "你们看！德尔塔！",
    "pinyin": "Nǐmen kàn! Dé'ěrtǎ!",
    "thai_phonetic": "หนี่เมิน ค่าน! เต๋อเอ่อร์ถ่า!",
-   "thai": "ดูสิ! เดลต้า!"
+   "thai": "ดูสิ! เดลต้า!",
+   "segments": [
+    {
+     "hanzi": "你们",
+     "pinyin": "Nǐmen",
+     "thai_phonetic": "หนี่เมิน",
+     "color": "person"
+    },
+    {
+     "hanzi": "看！",
+     "pinyin": "kàn!",
+     "thai_phonetic": "ค่าน!",
+     "color": "feel"
+    },
+    {
+     "hanzi": "德尔塔！",
+     "pinyin": "Dé'ěrtǎ!",
+     "thai_phonetic": "เต๋อเอ่อร์ถ่า!",
+     "color": "accent"
+    }
+   ]
   },
   {
    "id": "S07-L09",
@@ -1028,7 +2440,33 @@
    "hanzi": "它才是今天最开心的！",
    "pinyin": "Tā cái shì jīntiān zuì kāixīn de!",
    "thai_phonetic": "ทา ไฉซื่อ จินเทียน จุ้ย ไคซิน เตอ!",
-   "thai": "เจ้านี่แหละที่มีความสุขที่สุดวันนี้!"
+   "thai": "เจ้านี่แหละที่มีความสุขที่สุดวันนี้!",
+   "segments": [
+    {
+     "hanzi": "它",
+     "pinyin": "Tā",
+     "thai_phonetic": "ทา",
+     "color": "person"
+    },
+    {
+     "hanzi": "才是",
+     "pinyin": "cái shì",
+     "thai_phonetic": "ไฉซื่อ",
+     "color": "grammar"
+    },
+    {
+     "hanzi": "今天",
+     "pinyin": "jīntiān",
+     "thai_phonetic": "จินเทียน",
+     "color": "place"
+    },
+    {
+     "hanzi": "最开心的！",
+     "pinyin": "zuì kāixīn de!",
+     "thai_phonetic": "จุ้ย ไคซิน เตอ!",
+     "color": "feel"
+    }
+   ]
   },
   {
    "id": "S07-L10",
@@ -1038,7 +2476,39 @@
    "hanzi": "来，我们一起拍照吧！",
    "pinyin": "Lái, wǒmen yìqǐ pāizhào ba!",
    "thai_phonetic": "ไหล หว่อเมิน อี้ฉี่ ไพเจ้า ปะ!",
-   "thai": "มา เรามาถ่ายรูปด้วยกันเถอะ!"
+   "thai": "มา เรามาถ่ายรูปด้วยกันเถอะ!",
+   "segments": [
+    {
+     "hanzi": "来，",
+     "pinyin": "Lái,",
+     "thai_phonetic": "ไหล",
+     "color": "accent"
+    },
+    {
+     "hanzi": "我们",
+     "pinyin": "wǒmen",
+     "thai_phonetic": "หว่อเมิน",
+     "color": "person"
+    },
+    {
+     "hanzi": "一起",
+     "pinyin": "yìqǐ",
+     "thai_phonetic": "อี้ฉี่",
+     "color": "place"
+    },
+    {
+     "hanzi": "拍照",
+     "pinyin": "pāizhào",
+     "thai_phonetic": "ไพเจ้า",
+     "color": "feel"
+    },
+    {
+     "hanzi": "吧！",
+     "pinyin": "ba!",
+     "thai_phonetic": "ปะ!",
+     "color": "grammar"
+    }
+   ]
   },
   {
    "id": "S07-L11",
@@ -1048,7 +2518,27 @@
    "hanzi": "一、二、三，圣诞快乐！",
    "pinyin": "Yī, èr, sān, Shèngdàn kuàilè!",
    "thai_phonetic": "อี เอ้อร์ ซาน เซิ่งตั้น ไคว่เล่อ!",
-   "thai": "หนึ่ง สอง สาม สุขสันต์วันคริสต์มาส!"
+   "thai": "หนึ่ง สอง สาม สุขสันต์วันคริสต์มาส!",
+   "segments": [
+    {
+     "hanzi": "一、二、三，",
+     "pinyin": "Yī, èr, sān,",
+     "thai_phonetic": "อี เอ้อร์ ซาน",
+     "color": "accent"
+    },
+    {
+     "hanzi": "圣诞",
+     "pinyin": "Shèngdàn",
+     "thai_phonetic": "เซิ่งตั้น",
+     "color": "thing"
+    },
+    {
+     "hanzi": "快乐！",
+     "pinyin": "kuàilè!",
+     "thai_phonetic": "ไคว่เล่อ!",
+     "color": "feel"
+    }
+   ]
   },
   {
    "id": "S08-L01",
@@ -1058,7 +2548,39 @@
    "hanzi": "你们还记得今天的礼物吗？",
    "pinyin": "Nǐmen hái jìde jīntiān de lǐwù ma?",
    "thai_phonetic": "หนี่เมิน ไห จี้เตอ จินเทียน เตอ หลี่วู่ มะ?",
-   "thai": "ทุกคนยังจำของขวัญวันนี้ได้ไหม?"
+   "thai": "ทุกคนยังจำของขวัญวันนี้ได้ไหม?",
+   "segments": [
+    {
+     "hanzi": "你们",
+     "pinyin": "Nǐmen",
+     "thai_phonetic": "หนี่เมิน",
+     "color": "person"
+    },
+    {
+     "hanzi": "还记得",
+     "pinyin": "hái jìde",
+     "thai_phonetic": "ไห จี้เตอ",
+     "color": "feel"
+    },
+    {
+     "hanzi": "今天的",
+     "pinyin": "jīntiān de",
+     "thai_phonetic": "จินเทียน เตอ",
+     "color": "place"
+    },
+    {
+     "hanzi": "礼物",
+     "pinyin": "lǐwù",
+     "thai_phonetic": "หลี่วู่",
+     "color": "thing"
+    },
+    {
+     "hanzi": "吗？",
+     "pinyin": "ma?",
+     "thai_phonetic": "มะ?",
+     "color": "grammar"
+    }
+   ]
   },
   {
    "id": "S08-L02",
@@ -1068,7 +2590,33 @@
    "hanzi": "我们一起来复习吧！",
    "pinyin": "Wǒmen yìqǐ lái fùxí ba!",
    "thai_phonetic": "หว่อเมิน อี้ฉี่ ไหล ฟู่สี ปะ!",
-   "thai": "มาทบทวนไปด้วยกันเถอะ!"
+   "thai": "มาทบทวนไปด้วยกันเถอะ!",
+   "segments": [
+    {
+     "hanzi": "我们",
+     "pinyin": "Wǒmen",
+     "thai_phonetic": "หว่อเมิน",
+     "color": "person"
+    },
+    {
+     "hanzi": "一起",
+     "pinyin": "yìqǐ",
+     "thai_phonetic": "อี้ฉี่",
+     "color": "place"
+    },
+    {
+     "hanzi": "来复习",
+     "pinyin": "lái fùxí",
+     "thai_phonetic": "ไหล ฟู่สี",
+     "color": "feel"
+    },
+    {
+     "hanzi": "吧！",
+     "pinyin": "ba!",
+     "thai_phonetic": "ปะ!",
+     "color": "grammar"
+    }
+   ]
   },
   {
    "id": "S08-L03",
@@ -1078,7 +2626,51 @@
    "hanzi": "明年圣诞节，你想要什么礼物呢？",
    "pinyin": "Míngnián Shèngdànjié, nǐ xiǎng yào shénme lǐwù ne?",
    "thai_phonetic": "หมิงเหนียน เซิ่งตั้นเจี๋ย หนี่ เสี่ยงเย่า เสินเมอ หลี่วู่ เนอ?",
-   "thai": "คริสต์มาสปีหน้า เธออยากได้ของขวัญอะไรล่ะ?"
+   "thai": "คริสต์มาสปีหน้า เธออยากได้ของขวัญอะไรล่ะ?",
+   "segments": [
+    {
+     "hanzi": "明年",
+     "pinyin": "Míngnián",
+     "thai_phonetic": "หมิงเหนียน",
+     "color": "place"
+    },
+    {
+     "hanzi": "圣诞节，",
+     "pinyin": "Shèngdànjié,",
+     "thai_phonetic": "เซิ่งตั้นเจี๋ย",
+     "color": "thing"
+    },
+    {
+     "hanzi": "你",
+     "pinyin": "nǐ",
+     "thai_phonetic": "หนี่",
+     "color": "person"
+    },
+    {
+     "hanzi": "想要",
+     "pinyin": "xiǎng yào",
+     "thai_phonetic": "เสี่ยงเย่า",
+     "color": "feel"
+    },
+    {
+     "hanzi": "什么",
+     "pinyin": "shénme",
+     "thai_phonetic": "เสินเมอ",
+     "color": "grammar"
+    },
+    {
+     "hanzi": "礼物",
+     "pinyin": "lǐwù",
+     "thai_phonetic": "หลี่วู่",
+     "color": "thing"
+    },
+    {
+     "hanzi": "呢？",
+     "pinyin": "ne?",
+     "thai_phonetic": "เนอ?",
+     "color": "grammar"
+    }
+   ]
   },
   {
    "id": "S08-L04",
@@ -1088,7 +2680,33 @@
    "hanzi": "欢迎在评论区告诉我！",
    "pinyin": "Huānyíng zài pínglùnqū gàosu wǒ!",
    "thai_phonetic": "ฮวนหยิง ไจ้ ผิงลุ่นชวี เก้าซู หว่อ!",
-   "thai": "บอกฉันในช่องคอมเมนต์ได้เลยนะ!"
+   "thai": "บอกฉันในช่องคอมเมนต์ได้เลยนะ!",
+   "segments": [
+    {
+     "hanzi": "欢迎",
+     "pinyin": "Huānyíng",
+     "thai_phonetic": "ฮวนหยิง",
+     "color": "accent"
+    },
+    {
+     "hanzi": "在评论区",
+     "pinyin": "zài pínglùnqū",
+     "thai_phonetic": "ไจ้ ผิงลุ่นชวี",
+     "color": "place"
+    },
+    {
+     "hanzi": "告诉",
+     "pinyin": "gàosu",
+     "thai_phonetic": "เก้าซู",
+     "color": "feel"
+    },
+    {
+     "hanzi": "我！",
+     "pinyin": "wǒ!",
+     "thai_phonetic": "หว่อ!",
+     "color": "person"
+    }
+   ]
   },
   {
    "id": "S08-L05",
@@ -1098,7 +2716,33 @@
    "hanzi": "我们下次见，圣诞快乐！",
    "pinyin": "Wǒmen xià cì jiàn, Shèngdàn kuàilè!",
    "thai_phonetic": "หว่อเมิน เซี่ยชื่อ เจี้ยน เซิ่งตั้น ไคว่เล่อ!",
-   "thai": "แล้วพบกันใหม่ สุขสันต์วันคริสต์มาส!"
+   "thai": "แล้วพบกันใหม่ สุขสันต์วันคริสต์มาส!",
+   "segments": [
+    {
+     "hanzi": "我们",
+     "pinyin": "Wǒmen",
+     "thai_phonetic": "หว่อเมิน",
+     "color": "person"
+    },
+    {
+     "hanzi": "下次见，",
+     "pinyin": "xià cì jiàn,",
+     "thai_phonetic": "เซี่ยชื่อ เจี้ยน",
+     "color": "feel"
+    },
+    {
+     "hanzi": "圣诞",
+     "pinyin": "Shèngdàn",
+     "thai_phonetic": "เซิ่งตั้น",
+     "color": "thing"
+    },
+    {
+     "hanzi": "快乐！",
+     "pinyin": "kuàilè!",
+     "thai_phonetic": "ไคว่เล่อ!",
+     "color": "feel"
+    }
+   ]
   }
  ],
  "vocab": [

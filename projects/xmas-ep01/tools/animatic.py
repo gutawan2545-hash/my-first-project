@@ -15,13 +15,21 @@ import json, pathlib, re
 
 root = pathlib.Path(__file__).resolve().parents[1]
 FPS = 30
-LEAD, TAIL = 0.45, 0.6
-ACTION = 0.7    # a dialogue shot keeps at least 70% of its storyboard time, for the action written in it
+LEAD, TAIL = 0.3, 0.45          # v2 (user: pacing too slow): tighter in/out around each line
+ACTION = 0.6    # a dialogue shot keeps at least 60% of its storyboard time, for the action written in it
+# v2: silent shots (action, reaction, establishing) trimmed one by one; comedic silences (S03E-SH05/06, S05-SH08) kept
+SILENT = {'S01-SH01': 5.0, 'S01-SH02': 5.0, 'S01-SH04': 2.5, 'S01-SH11': 4.0, 'S02-SH01': 4.0, 'S02-SH08': 2.5,
+          'S02-SH13': 6.0, 'S03A-SH01': 3.8, 'S03A-SH02': 3.0, 'S03B-SH01': 3.0, 'S03C-SH02': 2.5, 'S03D-SH02': 6.0,
+          'S03D-SH03': 2.5, 'S03E-SH01': 2.5, 'S03E-SH03': 2.5, 'S04-SH01': 4.0, 'S04-SH08': 3.0, 'S04-SH10': 11.0,
+          'S04-SH11': 5.0, 'S05-SH01': 3.5, 'S05-SH05': 2.8, 'S05-SH06': 5.0, 'S05-SH15': 4.0, 'S06A-SH01': 3.0,
+          'S06A-SH09': 2.5, 'S06B-SH05': 6.5, 'S06B-SH07': 3.0, 'S06C-SH02': 3.0, 'S06C-SH07': 5.0, 'S06D-SH06': 4.0,
+          'S06D-SH08': 2.5, 'S07-SH01': 4.5, 'S07-SH02': 3.0, 'S07-SH07': 4.0, 'S07-SH11': 2.5, 'S07-SH13': 5.0,
+          'S07-SH16': 4.5, 'S07-SH18': 6.0, 'S08-SH01': 4.5, 'S08-SH07': 3.0, 'S08-SH19': 6.0}
 EXTRA_VO = {'S04-SH03': 'S04-NUMBERS', 'S05-SH10': 'S05-VOCAB'}
 
 def read_time(thai):
     """Seconds to read the 4-line subtitle (Thai translation length drives it)."""
-    return max(2.6, 1.2 + 0.05 * len(thai))
+    return max(2.2, 1.0 + 0.045 * len(thai))
 
 def move(t):
     t = t.lower()
@@ -56,7 +64,7 @@ def main():
             dur = max(plan, LEAD + v['seconds'] + (5.5 if quiz else 1.0))
             kind = 'quiz' if quiz else 'reading'
         else:
-            dur, kind = plan, 'silent'
+            dur, kind = min(plan, SILENT.get(s['shot'], plan) * 1.15), 'silent'
         dur = round(dur * FPS) / FPS
         out.append(dict(i=i, scene=s['scene'], shot=s['shot'], start=round(t, 3), dur=dur, plan=plan, kind=kind,
                         vo=v['file'] if v else None, vo_sec=v['seconds'] if v else 0, vo_at=LEAD,
