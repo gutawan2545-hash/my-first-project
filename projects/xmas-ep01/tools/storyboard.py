@@ -30,12 +30,20 @@ RIG_DEFS = ('<filter id="rigKey" x="-50%" y="-50%" width="200%" height="200%" co
             '.rigmk [data-arm="L"]{fill:#00ff00;stroke:#00ff00}.rigmk [data-arm="L"] [fill]:not([fill="none"]){fill:#00ff00}'
             '.rigmk [data-arm="L"] [stroke]:not([stroke="none"]){stroke:#00ff00}'
             '.rigmk [data-arm="R"]{fill:#0000ff;stroke:#0000ff}.rigmk [data-arm="R"] [fill]:not([fill="none"]){fill:#0000ff}'
-            '.rigmk [data-arm="R"] [stroke]:not([stroke="none"]){stroke:#0000ff}</style>')
+            '.rigmk [data-arm="R"] [stroke]:not([stroke="none"]){stroke:#0000ff}'
+            '.locjob *{visibility:hidden!important}.locjob [data-loc]{visibility:visible!important}</style>')
 JOBS_W, JOBS_M, RIGGED = [], [], []
 # moving set pieces (Ferris wheel, carousel): placeholders §A:name§ in the park, see env_park.AMB
 import env_park as PARK  # noqa: E402
 import prop_carousel as PC  # noqa: E402
 PARK.AMB = E.rig.ON
+import props as PR  # noqa: E402
+PR.STEAM_LOC = E.rig.ON
+# walk-ins (storyboard: "เดินเข้าเฟรม"): cid -> (from x offset in world units, start s, end s) of the shot
+WALK = {
+    'S01-SH02': {'xy': (-760, 0.2, 4.4), 'dd': (-760, 0.5, 4.8)},
+    'S08-SH01': {'xy': (-700, 0.3, 3.6)},
+}
 AMB_USED = set()
 AMB_KS = 3.0                 # sprite scale (px per world unit) of the moving set pieces
 CAR_N = 120                  # carousel loop: 120 frames = one 120-degree turn (repeats exactly), 4 s at 30 fps
@@ -68,7 +76,7 @@ def rig_shot(sid, frame):
     out = []
     for i in inst:
         v = i['variants']
-        if i['kind'] == 'cat':
+        if i['kind'] in ('cat', 'extra'):
             m1 = f'<g style="mix-blend-mode:screen"><g filter="url(#rigR)">{v["base"]}</g></g>'
             m2 = ''
         else:
@@ -82,6 +90,10 @@ def rig_shot(sid, frame):
         JOBS_W.extend([sid, i['iid'], k] for k in list(v) + ['key', 'alone'])
         JOBS_M.extend([sid, i['iid'], k] for k in ('m1', 'm2') if (k == 'm1' or m2))
     JOBS_W.append([sid, -1, 'plate'])
+    # where steam rises: world without the cast (static cups, mugs) and each character alone (held cups)
+    if 'data-loc' in frame:
+        JOBS_W.append([sid, -1, 'loc'])
+    JOBS_W.extend([sid, i['iid'], 'loc'] for i in inst if 'data-loc' in i['variants']['base'])
     amb = {}
     names = sorted(set(re.findall(r'§A:(\w+)§', frame)))
     if names and len(E.rig.CAMS) == 1:
@@ -98,7 +110,8 @@ def rig_shot(sid, frame):
     if inst or amb:
         RIGGED.append(sid)
     d = root/'public/rig/src'; d.mkdir(parents=True, exist_ok=True)
-    (d/f'{sid}.json').write_text(json.dumps(dict(shot=sid, frame=frame, cam=E.rig.CAMS[0] if E.rig.CAMS else None, inst=out, amb=amb)))
+    tw = PARK.twinkle_points() if amb else []
+    (d/f'{sid}.json').write_text(json.dumps(dict(shot=sid, frame=frame, cam=E.rig.CAMS[0] if E.rig.CAMS else None, inst=out, amb=amb, twinkle=tw)))
 
 def secs(t):
     m, s = t.split(':'); return int(m) * 60 + int(s)
@@ -126,6 +139,7 @@ def main():
                     continue
                 E.rig.INST.clear(); E.rig.CAMS.clear()
                 E.rig.SPEAK = SPEAKERS.get(SPK.get(s['id']), set())
+                E.rig.WALK = WALK.get(s['id'], {})
             frames.append(s['build']())
             if E.rig.ON:
                 rig_shot(s['id'], frames[-1])

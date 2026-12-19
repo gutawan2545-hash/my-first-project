@@ -21,6 +21,7 @@ ON = os.environ.get('SB_RIG') == '1'
 INST = []       # instances of the shot being built
 SPEAK = set()   # cids that speak in the shot being built (set by storyboard.py before the build)
 CAMS = []       # camera of every frame() call during the build
+WALK = {}       # cid -> walk-in spec for the shot being built (set by storyboard.py); walkers get no baked shadow
 
 # Xiaoyue's approved file: her arm paths (sleeves, cuffs, hands; the sleeve-edge line is split in two)
 XY_EDGE = 'M150 282 C147 300 146 322 146 352 M250 282 C253 300 254 322 254 352'
@@ -75,8 +76,10 @@ def eye_mouth(look):
     ex, mx = ch.SHIFT['eyes'] * look, ch.SHIFT['mouth'] * look
     return (200 + ex, 204, 60, 16), (200 + mx, 245, 22, 14)
 
-def register(cid, place, ground, variants, look=0.0, locks=(), expr='base', kind='human', out=False):
+def register(cid, place, ground, variants, look=0.0, locks=(), expr='base', kind='human', out=False, shadow=None):
+    """shadow = (cx, cy, rx, ry, colour) in world units when the shadow is not baked into the plate (it moves)."""
     iid = len(INST)
     INST.append(dict(iid=iid, cid=cid, place=place, ground=ground, variants=variants, look=look,
-                     locks=sorted(set(locks)), expr=expr, kind=kind, out=out))
+                     locks=sorted(set(locks)), expr=expr, kind=kind, out=out, shadow=shadow,
+                     walk=WALK.get(cid) if kind == 'human' else None))
     return f'§R{iid}§'

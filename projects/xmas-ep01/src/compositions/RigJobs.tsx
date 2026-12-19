@@ -35,7 +35,15 @@ const Job: React.FC<{job: [string, number, string]; mask: boolean}> = ({job, mas
   if (!d) return null;
   let body = '';
   const cam = () => { const [x, y, w] = d.cam!; return `scale(${(1920 / w).toFixed(5)}) translate(${-x} ${-y})`; };
-  if (!mask && kind === 'alone') {
+  if (!mask && kind === 'loc') {
+    // steam locators only (red boxes on black): of the world without the cast (iid -1) or of one character alone
+    if (iid < 0) {
+      body = `<rect width="1920" height="1080" fill="#000"></rect><g class="locjob">${d.frame.replace(/§A:(\w+)§/g, '').replace(/§R(\d+)§/g, '')}</g>`;
+    } else {
+      const i = d.inst.find((x) => x.iid === iid)!;
+      body = `<rect width="1920" height="1080" fill="#000"></rect><g class="locjob"><g transform="${cam()}"><g transform="${i.place}">${i.variants.base}</g></g></g>`;
+    }
+  } else if (!mask && kind === 'alone') {
     const i = d.inst.find((x) => x.iid === iid)!;
     body = `<rect width="1920" height="1080" fill="#000"></rect><g transform="${cam()}"><g transform="${i.place}">${i.variants.base}</g></g>`;
   } else if (mask) {
@@ -60,7 +68,7 @@ const Job: React.FC<{job: [string, number, string]; mask: boolean}> = ({job, mas
     });
   }
   return (
-    <AbsoluteFill style={{background: mask ? '#000' : '#121a33'}}>
+    <AbsoluteFill style={{background: mask || kind === 'loc' ? '#000' : '#121a33'}}>
       <svg viewBox="0 0 1920 1080" width="100%" height="100%" dangerouslySetInnerHTML={{__html: RIG_DEFS + body}} />
     </AbsoluteFill>
   );

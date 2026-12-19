@@ -10,6 +10,12 @@ ST, XS, DS = park.STAND, 1.1, 0.99      # park cast line and scales (same as the
 
 def far():
     ex_a, ga = extras.ex_a(); ex_b, gb = extras.ex_b(); ex_c, gc = extras.ex_c()
+    if E.rig.ON:     # people strolling in the distance: rig instances that walk a little, shadows go with them
+        f = ''
+        for n, (g, gr, x, feet, sc) in enumerate([(ex_b, gb, 420, 728, 0.52), (ex_c, gc, 1250, 722, 0.5), (ex_a, ga, 1385, 730, 0.53)]):
+            place = f'translate({x - 200*sc:.1f} {feet - gr*sc:.1f}) scale({sc:.3f})'
+            f += E.rig.register(f'ex{n}', place, gr, {'base': g}, kind='extra', shadow=(x + 8, feet + 4, 68 * sc, 9 * sc, '#2c3350'))
+        return f'<g opacity="0.95" filter="url(#soft2)">{f}</g>'
     f = (park.place(ex_b, gb, 420, 728, 0.52, '#2c3350') + park.place(ex_c, gc, 1250, 722, 0.5, '#2c3350')
          + park.place(ex_a, ga, 1385, 730, 0.53, '#2c3350'))
     return f'<g opacity="0.95" filter="url(#soft2)">{f}</g>'

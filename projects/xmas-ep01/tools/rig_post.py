@@ -96,6 +96,49 @@ def lipsync(a):
             out[f] = out[f - 1]
     return ''.join(out)
 
+# ---------------------------------------------------------------- legs + steam
+def split_legs(alpha, cxp, feety, unit):
+    """Find the gap between the legs under the centre line of a body silhouette (frame px): the top of the highest
+    empty run of the centre column in the lower half of the figure (shoes may touch below it). Hip row or None."""
+    H_, W_ = alpha.shape
+    x0, x1 = max(0, int(cxp) - 2), min(W_, int(cxp) + 3)
+    col = alpha[:, x0:x1].max(1) > 128
+    rows = np.where(alpha[:, max(0, int(cxp - 60 * unit)):min(W_, int(cxp + 60 * unit))].max(1) > 128)[0]
+    if len(rows) == 0:
+        return None
+    top, bot = int(rows.min()), int(rows.max())
+    best, y = None, bot
+    while y > top + (bot - top) * 0.5:
+        if not col[y]:
+            y1 = y
+            while y > top and not col[y]:
+                y -= 1
+            if y1 - y >= 8 * unit:
+                best = y + 1
+        y -= 1
+    if best is not None and bot - best > (bot - top) * 0.16:
+        return best
+    # legs drawn as one block (trousers with a seam, a coat to the knees): the legs start where the figure gets wider
+    # than the legs going up (jacket / coat hem)
+    mask = alpha[:, max(0, int(cxp - 90 * unit)):min(W_, int(cxp + 90 * unit))] > 128
+    width = mask.sum(1)
+    legw = np.median(width[int(bot - (bot - top) * 0.2):int(bot - (bot - top) * 0.05)])
+    for y in range(int(bot - (bot - top) * 0.08), int(top + (bot - top) * 0.45), -1):
+        if width[y] > legw * 1.12 + 3:
+            return y + 1
+    return None
+
+def steam_boxes(img):
+    from scipy import ndimage
+    m = (img[:, :, 0] > 90) & (img[:, :, 1] < 80)
+    lab, n = ndimage.label(np.asarray(Image.fromarray(m.astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(3))) > 0)
+    out = []
+    for sl in ndimage.find_objects(lab):
+        y, x = sl
+        if (y.stop - y.start) * (x.stop - x.start) >= 12:
+            out.append([int(x.start), int(y.start), int(x.stop - x.start), int(y.stop - y.start)])
+    return out
+
 # ---------------------------------------------------------------- per shot
 def parse_place(p):
     a, b, s = map(float, re.match(r'translate\(([-\d.]+) ([-\d.]+)\) scale\(([-\d.]+)\)', p).groups())
@@ -136,6 +179,9 @@ for sid in shots:
             bg[inside] = bgs['wheel'][inside]
         Image.fromarray(bg).save(out/'amb-bg.jpg', 'JPEG', quality=94)
         amb = dict(cam=[cx, cy, cw], parts=sorted(d['amb']))
+    steam = steam_boxes(rgb(W[(sid, -1, 'loc')])) if (sid, -1, 'loc') in W else []
+    tw = [[round((x - cx) * k, 1), round((y - cy) * k, 1), round(r * k, 1)] for x, y, r in d.get('twinkle', [])]
+    tw = [t for t in tw if -40 < t[0] < 1960 and -40 < t[1] < 1120]
     for i in sorted(d['inst'], key=lambda i: order[i['iid']]):
         iid, cid = i['iid'], i['cid']
         px, py, s = parse_place(i['place'])
@@ -154,15 +200,37 @@ for sid in shots:
         base = clean(raw)
         rec = dict(iid=iid, cid=cid, unit=round(s * k, 4), locks=i['locks'], spr={})
         sil = m1.max(2)
+        walker = bool(i.get('walk'))
         if i['kind'] == 'cat':
             rec['spr']['body'] = sprite(base, m1[:, :, 0], out/f'{iid}-body.webp')
             rec.update(feet=P(0, 0), kind='cat')
+        elif i['kind'] == 'extra':
+            body_a = m1[:, :, 0].copy()
+            fx, fy = P(200, i['ground'])
+            hip = split_legs(body_a, fx, fy, s * k)
+            if hip is not None:
+                legs = body_a.copy(); legs[:hip] = 0; body_a[hip:] = 0
+                xs = np.arange(body_a.shape[1])[None, :]
+                rec['spr']['legL'] = sprite(base, np.where(xs < fx, legs, 0), out/f'{iid}-legL.webp')
+                rec['spr']['legR'] = sprite(base, np.where(xs >= fx, legs, 0), out/f'{iid}-legR.webp')
+                rec['hip'] = [fx, float(hip)]
+            rec['spr']['body'] = sprite(base, body_a, out/f'{iid}-body.webp')
+            rec.update(feet=[fx, fy], kind='extra', x=fx)
         else:
             m2 = rgb(M[(sid, iid, 'm2')])
             sil = np.maximum(sil, m2[:, :, 0])
             noarm = clean(rgb(W[(sid, iid, 'noarm')]))
             head = m2[:, :, 0].astype(np.float32)
-            rec['spr']['body'] = sprite(noarm, m1[:, :, 0], out/f'{iid}-body.webp')
+            body_a = m1[:, :, 0].copy()
+            fx, fy = P(200, i['ground'])
+            hip = split_legs(body_a, fx, fy, s * k) if walker else None
+            if hip is not None:       # walkers: legs become their own pieces (pivot at the hip, under the body)
+                legs = body_a.copy(); legs[:hip] = 0; body_a[hip:] = 0
+                xs = np.arange(body_a.shape[1])[None, :]
+                rec['spr']['legL'] = sprite(noarm, np.where(xs < fx, legs, 0), out/f'{iid}-legL.webp')
+                rec['spr']['legR'] = sprite(noarm, np.where(xs >= fx, legs, 0), out/f'{iid}-legR.webp')
+                rec['hip'] = [fx, float(hip)]
+            rec['spr']['body'] = sprite(noarm, body_a, out/f'{iid}-body.webp')
             rec['spr']['armL'] = sprite(base, m1[:, :, 1], out/f'{iid}-armL.webp')
             rec['spr']['armR'] = sprite(base, m1[:, :, 2], out/f'{iid}-armR.webp')
             rec['spr']['head'] = sprite(base, m2[:, :, 0], out/f'{iid}-head.webp')
@@ -181,8 +249,19 @@ for sid in shots:
         F = lambda m, flt: np.asarray(Image.fromarray(m).filter(flt))
         occ0 = ((sil > 8) & ~vis).astype(np.uint8) * 255
         occ = F(F(F(occ0, ImageFilter.MinFilter(5)), ImageFilter.MaxFilter(5)), ImageFilter.MaxFilter(7))
-        rec['spr']['occ'] = sprite(raw, occ, out/f'{iid}-occ.webp')
-        if i['kind'] != 'cat':
+        if walker:            # a walker leaves its final spot's occluders behind (it is not there for most of the walk)
+            occ = np.zeros_like(occ)
+        if not walker and i['kind'] != 'extra':
+            rec['spr']['occ'] = sprite(raw, occ, out/f'{iid}-occ.webp')
+        if (sid, iid, 'loc') in W:
+            rec['steam'] = steam_boxes(rgb(W[(sid, iid, 'loc')]))
+        if i.get('walk'):
+            dxw, t0, t1 = i['walk']
+            rec['walk'] = [round(dxw * k, 1), t0, t1]
+        if i.get('shadow'):
+            scx, scy, srx, sry, scol = i['shadow']
+            rec['shadow'] = [round((scx - cx) * k, 1), round((scy - cy) * k, 1), round(srx * k, 1), round(sry * k, 1), scol]
+        if i['kind'] == 'human':
             hm, mm = m2[:, :, 0] > 128, (m2[:, :, 2] > 128) & (m2[:, :, 0] > 128)
             rec['headOcc'] = round(float((occ[hm] > 0).mean()) if hm.any() else 0, 3)
             # an arm partly behind a prop/table keeps still (its cut edge would slide out from under the occ layer)
@@ -201,7 +280,7 @@ for sid in shots:
                     rec['spr'].pop(v, None)
         rec['spr'] = {k_: v for k_, v in rec['spr'].items() if v}
         insts.append(rec)
-    RIG[sid] = dict(inst=insts, speaking=any(r.get('lips') for r in insts), amb=amb)
+    RIG[sid] = dict(inst=insts, speaking=any(r.get('lips') for r in insts), amb=amb, steam=steam, twinkle=tw)
     print(sid, len(insts), 'instances ·', sum(len(r['spr']) for r in insts), 'sprites')
 
 # ---------------------------------------------------------------- moving set-piece sprites (RigA: on black K / on white W)
@@ -231,8 +310,9 @@ print('ok set-piece sprites', len(AMB_SPR))
     '// Generated by tools/rig_post.py — do not edit by hand.\n'
     'export type RigSprite = [number, number, number, number];\n'
     'export type RigInst = {iid: number; cid: string; kind: string; unit: number; locks: string[]; spr: Record<string, RigSprite>;\n'
-    '  feet: [number, number]; neck?: [number, number]; shL?: [number, number]; shR?: [number, number]; behind?: boolean; x?: number; lips?: string; headOcc?: number; edgeX?: boolean; edgeY?: boolean};\n'
+    '  feet: [number, number]; neck?: [number, number]; shL?: [number, number]; shR?: [number, number]; behind?: boolean; x?: number; lips?: string; headOcc?: number; edgeX?: boolean; edgeY?: boolean;\n'
+    '  hip?: [number, number]; walk?: [number, number, number]; shadow?: [number, number, number, number, string]; steam?: number[][]};\n'
     'export type RigAmb = {cam: [number, number, number]; parts: string[]} | null;\n'
-    f'export const RIG: Record<string, {{inst: RigInst[]; speaking: boolean; amb?: RigAmb}}> = {json.dumps(RIG)};\n'
+    f'export const RIG: Record<string, {{inst: RigInst[]; speaking: boolean; amb?: RigAmb; steam?: number[][]; twinkle?: number[][]}}> = {json.dumps(RIG)};\n'
     f'export const RIG_AMB = {json.dumps(AMB_CONST)} as {{ks: number; wheel: [number, number, number]; cabinOff: number; spr: Record<string, [number, number, number, number]>; car: number}};\n')
 print('ok rig.ts', len(RIG), 'shots')

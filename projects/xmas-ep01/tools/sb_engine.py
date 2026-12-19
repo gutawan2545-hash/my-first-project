@@ -20,6 +20,7 @@ from costume_sheet import xy_out  # noqa: E402
 from expression_sheet import xy_expr  # noqa: E402
 from look_sheet import xy_look, uniq  # noqa: E402
 import rig  # noqa: E402
+pr.STEAM_LOC = rig.ON     # Phase 06 rig: steam is animated by the animatic, drawings only mark where it rises
 
 root = ch.root
 NOTE = '#ff6b7d'
@@ -84,7 +85,20 @@ def put(cid, x, feet, sc, expr='base', look=0.0, gaze=0.0, out=True, hold=None, 
                 v[k] = fig(cid, expr, look, gaze, out, mouth=k)[0]
         locks = [('L' if HANDS[cid][h][0] < 200 else 'R') for h, *_ in (hold or [])] + (['L', 'R'] if chest else [])
         place = f'translate({x - 200*sc:.1f} {feet - gr*sc:.1f}) scale({sc:.3f})'
-        m = m[:m.index('<g transform=')] + rig.register(cid, place, gr, v, look, locks, expr, out=out)
+        # held props are drawn inside the figure (figure units), so they move with it (walk) and are not occluders
+        fx0, fy0 = x - 200 * sc, feet - gr * sc
+        props = ''
+        for hnd, pm, dx, dy in (hold or []):
+            hx, hy = HANDS[cid][hnd]
+            props += (f'<g filter="url(#gouacheFine)" transform="translate({hx + dx:.2f} {hy + dy:.2f}) scale({pr.K:.4f})">{pm}</g>')
+        if chest:
+            pm, dy, k = chest
+            props += (f'<g filter="url(#gouacheFine)" transform="translate(200 {HANDS[cid][0][1] + dy:.2f}) scale({pr.K * k:.4f})">{pm}</g>')
+        v = {k_: g_ + props for k_, g_ in v.items()}
+        walk = cid in rig.WALK
+        sh = (x + 8, feet + 4, 68 * sc, 9 * sc, shade) if walk else None
+        m = ('' if walk else m[:m.index('<g transform=')]) + rig.register(cid, place, gr, v, look, locks, expr, out=out, shadow=sh)
+        return (m, '') if split else m
     p = ''
     for hnd, pm, dx, dy in (hold or []):
         hx, hy = HANDS[cid][hnd]

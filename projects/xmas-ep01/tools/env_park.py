@@ -239,6 +239,20 @@ def string_lights():
             out += bulb(x, y, 5, ['#fff1dc', '#f6c6d2', '#fff1dc', '#d8c8f0', '#f4b0b8'][k % 5], 16, 0.6)
     return out
 
+def twinkle_points():
+    """(x, y, r) of the bulbs that twinkle in the animatic: overhead string lights and the fence garlands."""
+    pts = []
+    swags = [((40, 300), (560, 250)), ((560, 250), (1060, 230)), ((1060, 230), (1880, 290))]
+    for (xa, ya), (xb, yb) in swags:
+        mx, my = (xa + xb) / 2, max(ya, yb) + 70
+        for k in range(1, 12):
+            t = k / 12
+            pts.append((round((1 - t) ** 2 * xa + 2 * (1 - t) * t * mx + t * t * xb, 1),
+                        round((1 - t) ** 2 * ya + 2 * (1 - t) * t * my + t * t * yb + 6, 1), 16))
+    for xa, xb in ((300, 820), (1240, 1700)):
+        pts += [(x, 784, 12) for x in range(xa + 35, xb, 70)]
+    return pts
+
 def ground():
     out = rect(0, HZ, W, H - HZ, 'url(#ground)')
     out += P(f'M0 {HZ+10} C400 {HZ-6} 900 {HZ+14} 1400 {HZ} C1640 {HZ-8} 1800 {HZ+6} 1920 {HZ} L1920 {HZ+40} L0 {HZ+40} Z', '#c9d2e6', ' opacity="0.7"')

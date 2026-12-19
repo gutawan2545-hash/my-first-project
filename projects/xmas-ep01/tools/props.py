@@ -441,7 +441,12 @@ SHEET2 = [
 COCOA, COCOA_D = '#6b3f2e', '#55301f'
 LAV, LAV_D, LAV_L = '#b9a6d6', '#9c88bf', '#d6c9ea'
 
+STEAM_LOC = False      # Phase 06 rig: steam is animated, the drawing only marks where it rises from
+
 def steam(x, y, s=1.0, op=0.32):
+    if STEAM_LOC:
+        return (f'<rect data-loc="steam" x="{x - 2.4*s:.2f}" y="{y - 8.2*s:.2f}" width="{4.8*s:.2f}" height="{8.2*s:.2f}" '
+                f'fill="#ff0000" style="visibility:hidden"></rect>')
     out = ''
     for dx, hh in ((-1.6, 6.5), (0.6, 8.2), (2.4, 5.6)):
         a = x + dx * s
