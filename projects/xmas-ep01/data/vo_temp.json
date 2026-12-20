@@ -674,9 +674,61 @@
  {
   "id": "S04-NUMBERS",
   "speaker": "xiaoyue",
-  "text": "一 / 二 / 三 / 四 / 五",
+  "text": "一 / หนึ่ง / 二 / สอง / 三 / สาม / 四 / สี่ / 五 / ห้า",
   "file": "vo/S04-NUMBERS.mp3",
-  "seconds": 8.33
+  "seconds": 11.68,
+  "marks": [
+   {
+    "text": "一",
+    "lang": "zh",
+    "at": 0.0
+   },
+   {
+    "text": "หนึ่ง",
+    "lang": "th",
+    "at": 0.766
+   },
+   {
+    "text": "二",
+    "lang": "zh",
+    "at": 2.545
+   },
+   {
+    "text": "สอง",
+    "lang": "th",
+    "at": 3.188
+   },
+   {
+    "text": "三",
+    "lang": "zh",
+    "at": 5.127
+   },
+   {
+    "text": "สาม",
+    "lang": "th",
+    "at": 5.769
+   },
+   {
+    "text": "四",
+    "lang": "zh",
+    "at": 7.693
+   },
+   {
+    "text": "สี่",
+    "lang": "th",
+    "at": 8.419
+   },
+   {
+    "text": "五",
+    "lang": "zh",
+    "at": 10.142
+   },
+   {
+    "text": "ห้า",
+    "lang": "th",
+    "at": 11.0
+   }
+  ]
  },
  {
   "id": "S05-VOCAB",

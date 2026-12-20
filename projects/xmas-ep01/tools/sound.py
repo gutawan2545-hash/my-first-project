@@ -149,6 +149,10 @@ def _spread(shot, k, a=0.0, b=0.0):
     z = _AN[shot]
     t0, t1 = z['vo_at'] + a, z['vo_at'] + (z['vo_sec'] or z['dur'] - 1) - b
     return [round(t0 + (t1 - t0) * i / max(1, k - 1), 2) for i in range(k)]
+def _marks(shot, vo_id, lang):
+    """Start times (from the shot start) of the parts of a mixed-language reading list in one language."""
+    m = next(v for v in json.load(open(ROOT / 'data/vo_temp.json')) if v['id'] == vo_id)
+    return [round(_AN[shot]['vo_at'] + k['at'], 2) for k in m['marks'] if k['lang'] == lang]
 SOUND.update({
     # S02 living room, the gift-exchange rules
     'S02-SH01': dict(music=('start', 'home', 3.0), sfx=[('fire', 0, -24, {'bed': 'S02-SH13'}), ('clock', 0.5, -24, {}),
@@ -193,7 +197,7 @@ SOUND.update({
     'S04-SH01': dict(music=('start', 'party', 2.0), sfx=[('fire', 0, -24, {'bed': 'S04-SH11'}), ('sleigh', 0.6, -20, {})]),
     'S04-SH02': dict(music=C, sfx=[('popper', 'v+0.1', -10, {}), ('horn', 'v+0.4', -14, {})]),
     'S04-SH03': dict(music=('duck', -6), sfx=[('bell', t, -12, {'rate': 2 ** (sem / 12)})
-                                              for t, sem in zip(_spread('S04-SH03', 5), (0, 2, 4, 5, 7))]),
+                                              for t, sem in zip(_marks('S04-SH03', 'S04-NUMBERS', 'zh'), (0, 2, 4, 5, 7))]),
     'S04-SH04': dict(music=('start', 'suspense', 1.0), sfx=[('jar', 0.3, -12, {})]),
     'S04-SH05': dict(music=C, sfx=[('hup', 0.2, -12, {})]),
     'S04-SH06': dict(music=C, sfx=[]),

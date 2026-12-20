@@ -1,4 +1,5 @@
 import React from 'react';
+import {MG} from '../generated/mg';
 import {AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {useEpisodeFonts} from '../components/Fonts';
 import {Subtitle4} from '../components/Subtitle4';
@@ -288,6 +289,80 @@ const RigStage: React.FC<{s: Shot}> = ({s}) => {
   );
 };
 
+// Animated motion graphics on top of the plate (tools/mg_overlay.py): number tiles that light up with the voice,
+// quiz cards with pinyin + Thai, a highlight stepping A/B/C and a running timer bar.
+const svgFull: React.CSSProperties = {position: 'absolute', left: 0, top: 0, width: '100%', height: '100%', overflow: 'visible'};
+const MG_DEFS = '<defs><filter id="mgsoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"></feGaussianBlur></filter></defs>';
+const Raw: React.FC<{svg: string; style?: React.CSSProperties}> = ({svg, style}) =>
+  <g style={style} dangerouslySetInnerHTML={{__html: svg}} />;
+const bump = (dt: number, len = 0.35, amt = 0.14) => (dt < 0 || dt > len ? 0 : amt * Math.sin(Math.PI * dt / len));
+
+const NumberTiles: React.FC<{m: typeof MG.numbers['S04-SH03']; t: number}> = ({m, t}) => (
+  <svg viewBox="0 0 1920 1080" style={svgFull}>
+    <g dangerouslySetInnerHTML={{__html: MG_DEFS}} />
+    {m.tiles.map((tl, i) => {
+      const t0 = m.zh[i], t1 = i < 4 ? m.zh[i + 1] : 1e9;
+      const active = t >= t0 - 0.05 && t < t1 - 0.05;
+      const dt = t - t0;
+      // waiting tiles are faded, the spoken one pops and blinks twice then stays lit, finished ones stay cream
+      const wait = t < t0 - 0.05;
+      const hi = active ? (dt < 0.7 ? 0.5 + 0.5 * Math.cos(2 * Math.PI * dt / 0.35) : 1) : 0;
+      const s = 1 + bump(dt) + (active ? 0.04 : 0);
+      const cx = tl.x + tl.w / 2, cy = tl.y + tl.h / 2;
+      const ring = dt >= 0 && dt < 0.6 ? dt / 0.6 : -1;
+      const tb = bump(t - m.th[i], 0.4, 0.22);
+      return <g key={i} transform={`translate(${cx} ${cy}) scale(${s}) translate(${-cx} ${-cy})`}>
+        {ring >= 0 ? <rect x={tl.x - 14 - 30 * ring} y={tl.y - 14 - 30 * ring} width={tl.w + 28 + 60 * ring} height={tl.h + 28 + 60 * ring}
+          rx={44} fill="none" stroke="#f2c46d" strokeWidth={10 * (1 - ring)} opacity={1 - ring} /> : null}
+        <Raw svg={tl.normal} />
+        <Raw svg={tl.hi} style={{opacity: hi}} />
+        <text x={cx} y={tl.y + 202} textAnchor="middle" fontFamily="EP Thai Bold, sans-serif" fontSize={36}
+          fill={active ? '#8e2a3a' : '#2a1f3a'} transform={`translate(${cx} ${tl.y + 190}) scale(${1 + tb}) translate(${-cx} ${-(tl.y + 190)})`}>{tl.thai}</text>
+        {wait ? <rect x={tl.x} y={tl.y} width={tl.w} height={tl.h} rx={34} fill="#fbf2ea" opacity={0.5} /> : null}
+      </g>;
+    })}
+  </svg>
+);
+
+const QuizCard: React.FC<{q: typeof MG.quiz[keyof typeof MG.quiz]; t: number}> = ({q, t}) => {
+  const [x, y, w, h] = q.box;
+  let step = -1;
+  q.steps.forEach((s, j) => { if (t >= s) step = j; });
+  const timer = q.timer as readonly number[] | null;
+  const left = timer ? Math.min(1, Math.max(0, 1 - (t - timer[0]) / timer[1])) : 0;
+  const secs = Math.ceil(left * 5 - 1e-6);
+  const inT = interpolate(t, [0, 0.35], [0, 1], {extrapolateRight: 'clamp'});
+  return <svg viewBox="0 0 1920 1080" style={svgFull}>
+    <g dangerouslySetInnerHTML={{__html: MG_DEFS}} />
+    <Raw svg={q.card} />
+    {q.rows.map((r, i) => {
+      const on = step >= 0 && step % q.rows.length === i && left > 0;
+      const s = on ? 1 + bump(t - q.steps[step], 0.25, 0.03) : 1;
+      const cx = x + w / 2, cy = y + 272 + i * 96 + 40;
+      return <g key={i} transform={`translate(${cx} ${cy}) scale(${s}) translate(${-cx} ${-cy})`}>
+        <Raw svg={on ? r.hi : r.normal} />
+      </g>;
+    })}
+    {timer ? <>
+      <rect x={x + 60} y={y + h - 32} width={w - 120} height={12} rx={6} fill="#e3d8e6" />
+      <rect x={x + 60} y={y + h - 32} width={(w - 120) * left} height={12} rx={6} fill="#e8a7b4" />
+      <text x={x + w - 60} y={y + h - 46} textAnchor="end" fontFamily="EP Thai Bold, sans-serif" fontSize={26} fill="#7b6a9a" opacity={inT}>
+        {t < timer[0] ? 'นับถอยหลัง 5 วินาที' : left > 0 ? `นับถอยหลัง ${secs} วินาที` : 'หมดเวลา!'}</text>
+    </> : null}
+  </svg>;
+};
+
+const Overlay: React.FC<{s: Shot}> = ({s}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const t = f / fps;
+  const num = (MG.numbers as Record<string, typeof MG.numbers['S04-SH03']>)[s.shot];
+  const qz = (MG.quiz as Record<string, typeof MG.quiz[keyof typeof MG.quiz]>)[s.shot];
+  if (num) return <NumberTiles m={num} t={t} />;
+  if (qz) return <QuizCard q={qz} t={t} />;
+  return null;
+};
+
 const Plate: React.FC<{s: Shot; inTr: string; hud: boolean}> = ({s, inTr, hud}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -313,6 +388,7 @@ const Plate: React.FC<{s: Shot; inTr: string; hud: boolean}> = ({s, inTr, hud}) 
       <AbsoluteFill style={{opacity, filter, overflow: 'hidden'}}>
         <AbsoluteFill style={{transformOrigin: '50% 42%', transform: `${cam.transform ?? ''}${extra}`}}>
           {RIG[s.shot] ? <RigStage s={s} /> : <Img src={staticFile(`animatic/sb/${s.shot}.jpg`)} style={{width: '100%', height: '100%'}} />}
+          <Overlay s={s} />
         </AbsoluteFill>
       </AbsoluteFill>
       {line ? <Subtitle4 line={line} speaker={s.speaker ?? undefined} opacity={subOp} /> : null}
