@@ -79,6 +79,8 @@ npx remotion render RigA out/rigA --sequence --image-format=png --concurrency=1 
 python3 -I tools/rig_post.py           # public/rig/<shot>/*.webp, src/generated/rig.ts (~11 นาที)
 python3 -I tools/sound.py              # เพลง + เสียงเอฟเฟกต์ (ElevenLabs, สร้างครั้งเดียว) แล้วมิกซ์ -> public/audio/mix_animatic.mp3 (-16 LUFS)
 python3 -I tools/build_phase06_preview.py   # preview/phase06/
+# คลิป Episode/Animatic: ช็อตสวนสนุก S01-SH03..SH10 (เฟรม 344-1224) และ S08-SH02..SH18 (14370-17841)
+# ต้องเรนเดอร์ --concurrency=1 ถ้าใช้ 4 จะมีเฟรมแว๊บ (กล้อง/ซับผิดจังหวะ 1 เฟรม) ส่วนอื่นใช้ 4 ได้
 REMOTION_CHROMIUM=/opt/pw-browsers/chromium npm run render:storyboard   # ภาพทุกช็อต out/storyboard/ (concurrency 1 กันฟิลเตอร์เกรนเพี้ยน)
 python3 -I tools/build_phase05_preview.py   # -> preview/phase05/index.html + sb/*.jpg
 python3 -I tools/build_phase04_preview.py
