@@ -55,6 +55,7 @@ export const RemotionRoot: React.FC = () => (
       <Still id="PropsDecor" component={PropsDecor} width={VIDEO.width} height={VIDEO.height} />
  <Composition id="AnimaticFrames" component={AnimaticFrames} width={VIDEO.width} height={VIDEO.height} fps={VIDEO.fps} durationInFrames={AF_COUNT} />
       <Composition id="Animatic" component={Animatic} width={VIDEO.width} height={VIDEO.height} fps={VIDEO.fps} durationInFrames={ANIMATIC_FRAMES} />
+      <Composition id="Episode" component={Animatic} width={VIDEO.width} height={VIDEO.height} fps={VIDEO.fps} durationInFrames={ANIMATIC_FRAMES} defaultProps={{hud: false}} />
       <Composition id="RigW" component={RigW} width={1920} height={1080} fps={VIDEO.fps} durationInFrames={RIG_W_COUNT} />
       <Composition id="RigM" component={RigM} width={1920} height={1080} fps={VIDEO.fps} durationInFrames={RIG_M_COUNT} />
       <Composition id="RigA" component={RigA} width={2600} height={2620} fps={VIDEO.fps} durationInFrames={RIG_A_COUNT} />

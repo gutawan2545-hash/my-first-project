@@ -288,7 +288,7 @@ const RigStage: React.FC<{s: Shot}> = ({s}) => {
   );
 };
 
-const Plate: React.FC<{s: Shot; inTr: string}> = ({s, inTr}) => {
+const Plate: React.FC<{s: Shot; inTr: string; hud: boolean}> = ({s, inTr, hud}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const n = Math.round(s.dur * fps);
@@ -316,15 +316,16 @@ const Plate: React.FC<{s: Shot; inTr: string}> = ({s, inTr}) => {
         </AbsoluteFill>
       </AbsoluteFill>
       {line ? <Subtitle4 line={line} speaker={s.speaker ?? undefined} opacity={subOp} /> : null}
-      <div style={{position: 'absolute', left: 40, top: 34, display: 'flex', gap: 16, fontFamily: 'EP Pinyin', fontSize: 40, color: '#fff'}}>
+      {hud ? <div style={{position: 'absolute', left: 40, top: 34, display: 'flex', gap: 16, fontFamily: 'EP Pinyin', fontSize: 40, color: '#fff'}}>
         <span style={{background: 'rgba(12,16,38,.72)', padding: '6px 18px', borderRadius: 12}}>{s.shot}</span>
         <span style={{background: 'rgba(12,16,38,.72)', padding: '6px 18px', borderRadius: 12}}>{tc}</span>
-      </div>
+      </div> : null}
     </AbsoluteFill>
   );
 };
 
-export const Animatic: React.FC = () => {
+// hud: shot code + timecode for review copies. The YouTube master (composition "Episode") renders without it.
+export const Animatic: React.FC<{hud?: boolean}> = ({hud = true}) => {
   useEpisodeFonts();
   const {fps} = useVideoConfig();
   return (
@@ -333,7 +334,7 @@ export const Animatic: React.FC = () => {
       <Audio src={staticFile('audio/mix_animatic.mp3')} />
       {AN_SHOTS.map((s, i) => (
         <Sequence key={s.shot} from={Math.round(s.start * fps)} durationInFrames={Math.round(s.dur * fps)}>
-          <Plate s={s} inTr={i > 0 ? AN_SHOTS[i - 1].trans : 'black'} />
+          <Plate s={s} inTr={i > 0 ? AN_SHOTS[i - 1].trans : 'black'} hud={hud} />
         </Sequence>
       ))}
     </AbsoluteFill>
